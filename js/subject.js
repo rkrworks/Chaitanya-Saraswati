@@ -4,6 +4,7 @@
     const code = document.body.getAttribute("data-course");
     if (!code) return;
     const esc = window.CS.escapeHtml;
+    const fmt = function (s) { return window.CS.formatMath(s, code); };
     const course = window.CS_DATA.courses.courses.find(function (c) { return c.code === code; });
     const unitData = window.CS_DATA.units[code];
     const mcqData = window.CS_DATA.mcq[code];
@@ -16,7 +17,7 @@
     if (headerEl) {
       const hrs = course.type === "Theory" ? (course.L + "L Hours/Week") : ((course.P || course.D) + (course.D ? "D" : "P") + " Hours/Week");
       headerEl.innerHTML =
-        '<div class="eyebrow"><span class="mono">' + esc(course.code) + '</span> · ' + esc(course.type) + ' · R26 Semester-1</div>' +
+        '<div class="eyebrow"><span class="mono">' + esc(course.code) + '</span> · ' + esc(course.type) + ' · R26 Semester-1 (CSE / IT / CIC / CSM / CSE-IoT / AI&amp;DS)</div>' +
         '<h1>' + esc(course.title) + '</h1>' +
         '<div class="meta-row" style="margin-top:12px">' +
           '<span class="badge badge--accent mono">' + esc(course.credits) + ' Credits</span>' +
@@ -56,22 +57,22 @@
             '<h3>' + esc(u.title) + '</h3>' +
             '<button type="button" class="btn btn--sm ' + (done ? "btn--primary" : "btn--secondary") + '" data-complete-unit="' + u.unit + '">' + (done ? "Completed" : "Mark Unit Complete") + '</button>' +
           '</div>' +
-          '<p class="muted" style="font-size:0.9375rem"><strong>Syllabus topics:</strong> ' + esc(u.syllabusTopics) + '</p>' +
-          '<p class="measure">' + esc(u.summary) + '</p>' +
-          '<div><h4 style="margin-bottom:8px">Key Concepts & Formulas</h4><ul class="concept-list">' + u.keyConcepts.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join("") + '</ul></div>' +
-          '<div class="callout"><strong>Worked Example:</strong> ' + esc(u.workedExample) + '</div>' +
-          '<div class="glance-box"><h4>Quick Glance (Recall Points)</h4><ul>' + u.quickGlance.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</ul></div>' +
+          '<p class="muted" style="font-size:0.9375rem"><strong>Syllabus topics:</strong> ' + fmt(u.syllabusTopics) + '</p>' +
+          '<p class="measure">' + fmt(u.summary) + '</p>' +
+          '<div><h4 style="margin-bottom:8px">Key Concepts &amp; Formulas</h4><ul class="concept-list">' + u.keyConcepts.map(function (k) { return '<li>' + fmt(k) + '</li>'; }).join("") + '</ul></div>' +
+          '<div class="callout"><strong>Worked Example:</strong> ' + fmt(u.workedExample) + '</div>' +
+          '<div class="glance-box"><h4>Quick Glance (Recall Points)</h4><ul>' + u.quickGlance.map(function (g) { return '<li>' + fmt(g) + '</li>'; }).join("") + '</ul></div>' +
         '</article>';
       });
 
       if (unitData.isLab && unitData.experiments) {
-        html += '<div class="stack"><h2>Full Lab Experiment List & Templates</h2>';
+        html += '<div class="stack"><h2>Full Lab Experiment List &amp; Templates</h2>';
         unitData.experiments.forEach(function (ex) {
           html += '<article class="card">' +
-            '<div style="display:flex;gap:10px;align-items:baseline"><span class="badge badge--accent mono">Exp ' + esc(ex.no) + '</span><h3>' + esc(ex.title) + '</h3></div>' +
-            '<p><strong>Procedure outline:</strong> ' + esc(ex.procedure) + '</p>' +
-            '<div><strong>Viva Questions:</strong><ul class="concept-list" style="margin-top:4px">' + ex.viva.map(function (v) { return '<li>' + esc(v) + '</li>'; }).join("") + '</ul></div>' +
-            '<div class="callout"><strong class="mono" style="font-size:0.875rem">Observation / Result Table Columns:</strong> <span class="mono" style="font-size:0.875rem">' + esc(ex.observationTemplate) + '</span></div>' +
+            '<div style="display:flex;gap:10px;align-items:baseline"><span class="badge badge--accent mono">Exp ' + esc(ex.no) + '</span><h3>' + fmt(ex.title) + '</h3></div>' +
+            '<p><strong>Procedure outline:</strong> ' + fmt(ex.procedure) + '</p>' +
+            '<div><strong>Viva Questions:</strong><ul class="concept-list" style="margin-top:4px">' + ex.viva.map(function (v) { return '<li>' + fmt(v) + '</li>'; }).join("") + '</ul></div>' +
+            '<div class="callout"><strong style="font-size:0.875rem">Observation / Result Table Columns:</strong> <span class="math-expr" style="font-size:0.9375rem">' + fmt(ex.observationTemplate) + '</span></div>' +
           '</article>';
         });
         html += '</div>';
@@ -99,7 +100,7 @@
       resPanel.innerHTML = '<div class="stack-lg">' +
         '<div class="card"><h3>Text Books (R26 Syllabus)</h3>' + tb + '</div>' +
         '<div class="card"><h3>Suggested Reading</h3>' + sr + '</div>' +
-        '<div class="card"><h3>Online Resources & Virtual Labs</h3>' + ol + '</div>' +
+        '<div class="card"><h3>Online Resources &amp; Virtual Labs</h3>' + ol + '</div>' +
       '</div>';
     }
 
@@ -139,8 +140,8 @@
                   '<span class="badge ' + dBadge + '">' + esc(q.difficulty) + '</span>' +
                   '<span class="badge badge--neutral">source: ' + esc(q.source) + '</span>' +
                 '</div>' +
-                '<p style="font-weight:500">' + esc(q.question) + '</p>' +
-                '<details><summary style="cursor:pointer;color:var(--action);font-weight:500">Show key approach / answer hint</summary><p class="muted" style="margin-top:8px">' + esc(q.hint) + '</p></details>' +
+                '<p style="font-weight:500">' + fmt(q.question) + '</p>' +
+                '<details><summary style="cursor:pointer;color:var(--action);font-weight:500">Show key approach / answer hint</summary><p class="muted" style="margin-top:8px">' + fmt(q.hint) + '</p></details>' +
               '</article>';
             }).join("") +
           '</div>';
@@ -173,10 +174,10 @@
                   '<span class="mono muted" style="font-size:0.8125rem">Q' + (idx + 1) + ' · ' + esc(q.topic) + '</span>' +
                   '<span class="badge badge--neutral">' + esc(q.difficulty) + '</span>' +
                 '</div>' +
-                '<p style="font-weight:500">' + esc(q.question) + '</p>' +
+                '<p style="font-weight:500">' + fmt(q.question) + '</p>' +
                 '<div class="quiz-options">' +
                   q.options.map(function (opt, oi) {
-                    return '<label class="quiz-opt"><input type="radio" name="q_' + idx + '" value="' + oi + '"><span>' + esc(opt) + '</span></label>';
+                    return '<label class="quiz-opt"><input type="radio" name="q_' + idx + '" value="' + oi + '"><span>' + fmt(opt) + '</span></label>';
                   }).join("") +
                 '</div>' +
                 '<div class="quiz-exp" hidden></div>' +
@@ -217,10 +218,10 @@
             expEl.hidden = false;
             if (chosen === q.answer) {
               score++;
-              expEl.innerHTML = '<strong style="color:var(--ok)">Correct.</strong> ' + esc(q.explanation);
+              expEl.innerHTML = '<strong style="color:var(--ok)">Correct.</strong> ' + fmt(q.explanation);
             } else {
               wrongList.push(q);
-              expEl.innerHTML = '<strong style="color:var(--err)">Incorrect.</strong> Correct answer: <strong>' + esc(q.options[q.answer]) + '</strong>. ' + esc(q.explanation);
+              expEl.innerHTML = '<strong style="color:var(--err)">Incorrect.</strong> Correct answer: <strong>' + fmt(q.options[q.answer]) + '</strong>. ' + fmt(q.explanation);
             }
           });
           const pct = Math.round((score / qs.length) * 100);
@@ -276,10 +277,10 @@
                   '<span class="mono muted" style="font-size:0.8125rem">Q' + (idx + 1) + ' · Unit ' + q.unit + ' · ' + esc(q.topic) + '</span>' +
                   '<span class="badge badge--neutral">' + esc(q.difficulty) + '</span>' +
                 '</div>' +
-                '<p style="font-weight:500">' + esc(q.question) + '</p>' +
+                '<p style="font-weight:500">' + fmt(q.question) + '</p>' +
                 '<div class="quiz-options">' +
                   q.options.map(function (opt, oi) {
-                    return '<label class="quiz-opt"><input type="radio" name="rq_' + idx + '" value="' + oi + '"><span>' + esc(opt) + '</span></label>';
+                    return '<label class="quiz-opt"><input type="radio" name="rq_' + idx + '" value="' + oi + '"><span>' + fmt(opt) + '</span></label>';
                   }).join("") +
                 '</div>' +
                 '<div class="quiz-exp" hidden></div>' +
@@ -310,11 +311,11 @@
             expEl.hidden = false;
             if (chosen === q.answer) {
               score++;
-              expEl.innerHTML = '<strong style="color:var(--ok)">Correct.</strong> ' + esc(q.explanation);
+              expEl.innerHTML = '<strong style="color:var(--ok)">Correct.</strong> ' + fmt(q.explanation);
             } else {
               const key = "Unit " + q.unit + ": " + q.topic;
               topicMiss[key] = (topicMiss[key] || 0) + 1;
-              expEl.innerHTML = '<strong style="color:var(--err)">Incorrect.</strong> Correct: <strong>' + esc(q.options[q.answer]) + '</strong>. ' + esc(q.explanation);
+              expEl.innerHTML = '<strong style="color:var(--err)">Incorrect.</strong> Correct: <strong>' + fmt(q.options[q.answer]) + '</strong>. ' + fmt(q.explanation);
             }
           });
           const pct = Math.round((score / qs.length) * 100);

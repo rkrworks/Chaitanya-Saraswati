@@ -21,47 +21,47 @@
       "short": "IT",
       "status": "loaded",
       "statusLabel": "R26 Scheme Loaded",
-      "note": "Official CBIT R26 Scheme & Syllabi (AY 2026-27) loaded from BE-IT-R26-Scheme-Syllabi-10.09.26-Final.docx.pdf."
+      "note": "Official CBIT R26 Semester-1 Scheme & Syllabi (AY 2026-27) loaded — common across CSE, IT, CIC, CSM, CSE-IoT, and AI&DS (20.5 credits, 27 clock hours/week)."
     },
     {
       "id": "CSE",
       "name": "Computer Science & Engineering",
       "short": "CSE",
-      "status": "pending",
-      "statusLabel": "Scheme pending upload",
-      "note": "Dedicated CSE R26 PDF not attached. Core Sem-1 courses listed as common to CSE on IT R26 syllabus pages are shown below."
+      "status": "loaded",
+      "statusLabel": "R26 Scheme Loaded",
+      "note": "Official CBIT R26 Semester-1 Scheme & Syllabi (AY 2026-27) loaded — common across CSE, IT, CIC, CSM, CSE-IoT, and AI&DS (20.5 credits, 27 clock hours/week)."
     },
     {
       "id": "CIC",
       "name": "CSE (IoT & Cyber Security incl. BCT)",
       "short": "CIC",
-      "status": "pending",
-      "statusLabel": "Scheme pending upload",
-      "note": "Dedicated CIC R26 PDF not attached. Core Sem-1 courses listed as common to CIC / IoT-CS-BCT are shown below."
+      "status": "loaded",
+      "statusLabel": "R26 Scheme Loaded",
+      "note": "Official CBIT R26 Semester-1 Scheme & Syllabi (AY 2026-27) loaded — common across CSE, IT, CIC, CSM, CSE-IoT, and AI&DS (20.5 credits, 27 clock hours/week)."
     },
     {
       "id": "CSM",
       "name": "CSE (AI & Machine Learning)",
       "short": "CSM",
-      "status": "pending",
-      "statusLabel": "Scheme pending upload",
-      "note": "Dedicated CSM R26 PDF not attached. Core Sem-1 courses listed as common to CSE (AI&ML) are shown below."
+      "status": "loaded",
+      "statusLabel": "R26 Scheme Loaded",
+      "note": "Official CBIT R26 Semester-1 Scheme & Syllabi (AY 2026-27) loaded — common across CSE, IT, CIC, CSM, CSE-IoT, and AI&DS (20.5 credits, 27 clock hours/week)."
     },
     {
       "id": "CSE-IoT",
       "name": "CSE — Internet of Things",
       "short": "CSE-IoT",
-      "status": "pending",
-      "statusLabel": "Scheme pending upload",
-      "note": "Dedicated CSE-IoT R26 PDF not attached. Shared Sem-1 R26 core curriculum is shown for reference."
+      "status": "loaded",
+      "statusLabel": "R26 Scheme Loaded",
+      "note": "Official CBIT R26 Semester-1 Scheme & Syllabi (AY 2026-27) loaded — common across CSE, IT, CIC, CSM, CSE-IoT, and AI&DS (20.5 credits, 27 clock hours/week)."
     },
     {
       "id": "AI&DS",
       "name": "Artificial Intelligence & Data Science",
       "short": "AI&DS",
-      "status": "pending",
-      "statusLabel": "Scheme pending upload",
-      "note": "Dedicated AI&DS R26 PDF not attached. Core Sem-1 courses listed as common to AI&DS are shown below."
+      "status": "loaded",
+      "statusLabel": "R26 Scheme Loaded",
+      "note": "Official CBIT R26 Semester-1 Scheme & Syllabi (AY 2026-27) loaded — common across CSE, IT, CIC, CSM, CSE-IoT, and AI&DS (20.5 credits, 27 clock hours/week)."
     }
   ],
   "courses": [
