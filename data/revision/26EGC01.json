@@ -1,0 +1,407 @@
+{
+  "course": "26EGC01",
+  "title": "26EGC01 Full-Syllabus Revision Test",
+  "durationMinutes": 30,
+  "questions": [
+    {
+      "id": "26EGC01-U1-Q01",
+      "unit": 1,
+      "topic": "Communication Process",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which element completes the two-way communication cycle?",
+      "options": [
+        "Noise",
+        "Feedback",
+        "Encoding",
+        "Channel"
+      ],
+      "answer": 1,
+      "explanation": "Feedback lets the sender verify that the receiver decoded the intended message."
+    },
+    {
+      "id": "26EGC01-U1-Q02",
+      "unit": 1,
+      "topic": "Non-verbal Communication",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The study of body movements, gestures, and facial expressions in communication is called:",
+      "options": [
+        "Proxemics",
+        "Kinesics",
+        "Chronemics",
+        "Semantics"
+      ],
+      "answer": 1,
+      "explanation": "Kinesics refers to body language; proxemics is space, and chronemics is time."
+    },
+    {
+      "id": "26EGC01-U1-Q03",
+      "unit": 1,
+      "topic": "Johari Window",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In the Johari Window, information known to others but unknown to oneself lies in the:",
+      "options": [
+        "Open Area",
+        "Blind Spot",
+        "Hidden Area",
+        "Unknown Area"
+      ],
+      "answer": 1,
+      "explanation": "The Blind Spot holds traits others observe that we are unaware of; feedback shrinks it."
+    },
+    {
+      "id": "26EGC01-U1-Q04",
+      "unit": 1,
+      "topic": "Johari Window",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Self-disclosure primarily helps reduce which quadrant of the Johari Window?",
+      "options": [
+        "Blind Spot",
+        "Hidden Area (Facade)",
+        "Unknown Area",
+        "Open Area"
+      ],
+      "answer": 1,
+      "explanation": "Sharing information about oneself moves it from the Hidden Area into the Open Area."
+    },
+    {
+      "id": "26EGC01-U1-Q05",
+      "unit": 1,
+      "topic": "Barriers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Misunderstanding caused by overly technical jargon or ambiguous wording is a:",
+      "options": [
+        "Physical barrier",
+        "Semantic barrier",
+        "Chronemic barrier",
+        "Physiological barrier"
+      ],
+      "answer": 1,
+      "explanation": "Semantic barriers stem from differences in word meanings, jargon, or language precision."
+    },
+    {
+      "id": "26EGC01-U2-Q01",
+      "unit": 2,
+      "topic": "Reading Techniques",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Quickly glancing through headings and first sentences to get the general gist of an article is called:",
+      "options": [
+        "Scanning",
+        "Skimming",
+        "Proofreading",
+        "Translating"
+      ],
+      "answer": 1,
+      "explanation": "Skimming extracts the overall theme rapidly; scanning searches for a specific detail."
+    },
+    {
+      "id": "26EGC01-U2-Q02",
+      "unit": 2,
+      "topic": "Reading Techniques",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Looking through an exam timetable strictly to find the room number for 26MTC01 is an example of:",
+      "options": [
+        "Skimming",
+        "Scanning",
+        "Extensive reading",
+        "Critical synthesis"
+      ],
+      "answer": 1,
+      "explanation": "Scanning targets a specific piece of data without reading the whole text."
+    },
+    {
+      "id": "26EGC01-U2-Q03",
+      "unit": 2,
+      "topic": "Comprehension",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Drawing an inference while reading means:",
+      "options": [
+        "Copying a sentence verbatim",
+        "Deducing unstated meaning logically from textual clues",
+        "Ignoring the author's evidence",
+        "Memorizing definitions"
+      ],
+      "answer": 1,
+      "explanation": "An inference is a reasoned conclusion supported by implicit clues in the passage."
+    },
+    {
+      "id": "26EGC01-U2-Q04",
+      "unit": 2,
+      "topic": "Synonyms",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which word is the closest synonym for 'concise'?",
+      "options": [
+        "Verbose",
+        "Succinct",
+        "Ambiguous",
+        "Redundant"
+      ],
+      "answer": 1,
+      "explanation": "Succinct means brief and clearly expressed, matching concise."
+    },
+    {
+      "id": "26EGC01-U2-Q05",
+      "unit": 2,
+      "topic": "Antonyms",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which word is an antonym of 'mitigate'?",
+      "options": [
+        "Alleviate",
+        "Aggravate",
+        "Reduce",
+        "Soften"
+      ],
+      "answer": 1,
+      "explanation": "Mitigate means to make less severe; aggravate means to make worse."
+    },
+    {
+      "id": "26EGC01-U3-Q01",
+      "unit": 3,
+      "topic": "Paragraph Writing",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The sentence that introduces the main controlling idea of a paragraph is the:",
+      "options": [
+        "Concluding sentence",
+        "Topic sentence",
+        "Footnote",
+        "Salutation"
+      ],
+      "answer": 1,
+      "explanation": "A topic sentence states the paragraph's central point."
+    },
+    {
+      "id": "26EGC01-U3-Q02",
+      "unit": 3,
+      "topic": "Precis Writing",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "A standard precis should be approximately what fraction of the original passage's length?",
+      "options": [
+        "One-half",
+        "One-third",
+        "Two-thirds",
+        "Equal length"
+      ],
+      "answer": 1,
+      "explanation": "A precis condenses the original to roughly one-third of its word count."
+    },
+    {
+      "id": "26EGC01-U3-Q03",
+      "unit": 3,
+      "topic": "Precis Writing",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which of the following should be AVOIDED in a precis?",
+      "options": [
+        "A concise title",
+        "Original wording",
+        "Personal opinions and new examples",
+        "Main ideas"
+      ],
+      "answer": 2,
+      "explanation": "A precis must stay faithful to the author's ideas without adding commentary or new illustrations."
+    },
+    {
+      "id": "26EGC01-U3-Q04",
+      "unit": 3,
+      "topic": "Discourse Markers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which discourse marker signals contrast?",
+      "options": [
+        "Furthermore",
+        "However",
+        "Therefore",
+        "For instance"
+      ],
+      "answer": 1,
+      "explanation": "'However' introduces a contrasting idea; 'therefore' signals consequence and 'furthermore' adds support."
+    },
+    {
+      "id": "26EGC01-U3-Q05",
+      "unit": 3,
+      "topic": "Discourse Markers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which discourse marker indicates cause and effect?",
+      "options": [
+        "Consequently",
+        "Nevertheless",
+        "Meanwhile",
+        "Similarly"
+      ],
+      "answer": 0,
+      "explanation": "'Consequently' links a cause to its resulting effect."
+    },
+    {
+      "id": "26EGC01-U4-Q01",
+      "unit": 4,
+      "topic": "Formal Letters",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In a Full-Block formal letter format, all components are aligned to the:",
+      "options": [
+        "Center",
+        "Left margin",
+        "Right margin",
+        "Alternating margins"
+      ],
+      "answer": 1,
+      "explanation": "Full-block format places every line flush against the left margin."
+    },
+    {
+      "id": "26EGC01-U4-Q02",
+      "unit": 4,
+      "topic": "Formal Letters",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If a formal letter opens with 'Dear Sir/Madam', the standard British/Indian complimentary close is:",
+      "options": [
+        "Yours sincerely",
+        "Yours faithfully",
+        "Warmly",
+        "Cheers"
+      ],
+      "answer": 1,
+      "explanation": "'Yours faithfully' pairs with unnamed salutations ('Dear Sir/Madam'); 'Yours sincerely' pairs with named recipients."
+    },
+    {
+      "id": "26EGC01-U4-Q03",
+      "unit": 4,
+      "topic": "Email Writing",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which email field hides recipients' addresses from one another?",
+      "options": [
+        "To",
+        "CC",
+        "BCC",
+        "Subject"
+      ],
+      "answer": 2,
+      "explanation": "Blind Carbon Copy (BCC) conceals recipient addresses from other recipients."
+    },
+    {
+      "id": "26EGC01-U4-Q04",
+      "unit": 4,
+      "topic": "Email Writing",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "What makes an effective professional email subject line?",
+      "options": [
+        "'Hi' or 'Urgent!!!'",
+        "Specific, concise summary of the topic and action",
+        "Leaving it blank",
+        "Pasting the whole email in it"
+      ],
+      "answer": 1,
+      "explanation": "Clear, specific subject lines help recipients prioritize and search emails."
+    },
+    {
+      "id": "26EGC01-U4-Q05",
+      "unit": 4,
+      "topic": "Subject-Verb Agreement",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Choose the correct verb: 'Each of the students ____ submitted the assignment.'",
+      "options": [
+        "have",
+        "has",
+        "are",
+        "were"
+      ],
+      "answer": 1,
+      "explanation": "'Each' is singular, so it requires the singular verb 'has'."
+    },
+    {
+      "id": "26EGC01-U5-Q01",
+      "unit": 5,
+      "topic": "Report Writing",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which section of a formal report provides a brief overview of objectives, findings, and recommendations?",
+      "options": [
+        "Appendix",
+        "Abstract / Executive Summary",
+        "Glossary",
+        "Bibliography"
+      ],
+      "answer": 1,
+      "explanation": "The Abstract or Executive Summary condenses the entire report for busy decision-makers."
+    },
+    {
+      "id": "26EGC01-U5-Q02",
+      "unit": 5,
+      "topic": "Report Writing",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Supplementary raw data, long tables, and code listings in a formal report belong in the:",
+      "options": [
+        "Introduction",
+        "Appendices",
+        "Letter of Transmittal",
+        "Title Page"
+      ],
+      "answer": 1,
+      "explanation": "Appendices hold supporting detail without cluttering the main body."
+    },
+    {
+      "id": "26EGC01-U5-Q03",
+      "unit": 5,
+      "topic": "Report Writing",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The tone of a formal engineering report should be:",
+      "options": [
+        "Emotional and conversational",
+        "Objective, concise, and impersonal",
+        "Poetic and metaphorical",
+        "Sarcastic"
+      ],
+      "answer": 1,
+      "explanation": "Technical reports prioritize verifiable facts, clarity, and neutral tone."
+    },
+    {
+      "id": "26EGC01-U5-Q04",
+      "unit": 5,
+      "topic": "Confusable Words",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Choose the correct pair: 'The new policy will ____ productivity and have a positive ____.'",
+      "options": [
+        "effect, affect",
+        "affect, effect",
+        "effect, effect",
+        "affect, affect"
+      ],
+      "answer": 1,
+      "explanation": "'Affect' is the verb (to influence); 'effect' is the noun (the outcome)."
+    },
+    {
+      "id": "26EGC01-U5-Q05",
+      "unit": 5,
+      "topic": "Confusable Words",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Choose the correct word: 'Archimedes' ____ explains buoyancy.'",
+      "options": [
+        "Principal",
+        "Principle",
+        "Princely",
+        "Pricipal"
+      ],
+      "answer": 1,
+      "explanation": "'Principle' means a fundamental law or rule; 'principal' means head or primary."
+    }
+  ]
+}
