@@ -2,6 +2,7 @@
   function initGlobalPages() {
     if (!window.CS_DATA) return;
     const esc = window.CS.escapeHtml;
+    const fmt = window.CS.formatMath;
     const page = document.body.getAttribute("data-page");
 
     if (page === "quick-glance") {
@@ -28,7 +29,7 @@
             '</div>' +
             '<div class="grid-2" style="margin-top:8px">' +
               uData.units.map(function (u) {
-                return '<div class="glance-box"><h4>' + esc(u.title) + '</h4><ul>' + u.quickGlance.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join("") + '</ul></div>';
+                return '<div class="glance-box"><h4>' + esc(u.title) + '</h4><ul>' + u.quickGlance.map(function (g) { return '<li>' + fmt(g, c.code) + '</li>'; }).join("") + '</ul></div>';
               }).join("") +
             '</div>' +
           '</section>';
@@ -90,8 +91,8 @@
               '</div>' +
               '<h3>' + esc(s.title) + '</h3>' +
               '<p class="muted" style="font-size:0.875rem">Duration: ' + esc(s.duration) + ' · Max Marks: ' + esc(s.maxMarks) + '</p>' +
-              '<div><strong>Part A (Short Answer):</strong><ol class="concept-list" style="margin-top:6px">' + s.partA.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join("") + '</ol></div>' +
-              '<div><strong>Part B (Long Answer / Numericals):</strong><ol class="concept-list" style="margin-top:6px">' + s.partB.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join("") + '</ol></div>' +
+              '<div><strong>Part A (Short Answer):</strong><ol class="concept-list" style="margin-top:6px">' + s.partA.map(function (q) { return '<li>' + fmt(q, s.course) + '</li>'; }).join("") + '</ol></div>' +
+              '<div><strong>Part B (Long Answer / Numericals):</strong><ol class="concept-list" style="margin-top:6px">' + s.partB.map(function (q) { return '<li>' + fmt(q, s.course) + '</li>'; }).join("") + '</ol></div>' +
             '</article>';
           }).join("");
         }
