@@ -1,0 +1,190 @@
+{
+  "course": "26MEC02",
+  "isLab": true,
+  "units": [
+    {
+      "unit": 1,
+      "title": "Module 1: AutoCAD Basics, Conics, Points, Lines & Planes (Exps 1-6)",
+      "syllabusTopics": "Exps 1-6: AutoCAD settings/draw/modify/dimensioning, Conic sections by general method, Orthographic projection principles & points, Straight lines (simple, inclined to one plane, inclined to both planes without traces/mid-point), Perpendicular planes.",
+      "summary": "Covers CAD drafting workflow, general eccentricity construction of conics, BIS First-Angle orthographic projection conventions, true vs apparent line lengths, and perpendicular plane projections.",
+      "keyConcepts": [
+        "Conic Sections Eccentricity e = distance from focus / distance from directrix: e < 1 (Ellipse), e = 1 (Parabola), e > 1 (Hyperbola).",
+        "First-Angle Projection (BIS standard in India): Object lies between observer and plane; Top View is below Front View, Left Side View is on the Right.",
+        "Point in 1st Quadrant (above HP, in front of VP): FV (a') above XY, TV (a) below XY.",
+        "Line inclined to both planes: theta + phi <= 90 deg; apparent angles alpha > theta and beta > phi."
+      ],
+      "workedExample": "A point P is 30 mm above HP and 20 mm in front of VP. In First-Angle projection, p' (FV) is 30 mm above XY and p (TV) is 20 mm below XY on the same vertical projector.",
+      "quickGlance": [
+        "Indian engineering drawing standard (BIS SP 46) uses First-Angle Projection.",
+        "Conic eccentricity: Ellipse e < 1, Parabola e = 1, Hyperbola e > 1.",
+        "AutoCAD relative polar syntax: @distance<angle (e.g., @50<30).",
+        "A line parallel to HP shows True Length in the Top View; parallel to VP shows True Length in the Front View.",
+        "In 1st quadrant, Front View (a') is above XY and Top View (a) is below XY.",
+        "AutoCAD OSNAP (F3) ensures geometric precision for endpoints, midpoints, centers, and tangents."
+      ],
+      "questionBank": [
+        {
+          "id": "26MEC02-QB-M1-01",
+          "unit": 1,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "Differentiate between First-Angle and Third-Angle orthographic projection.",
+          "hint": "First-angle: object between observer and plane (TV below FV); Third-angle: plane between observer and object (TV above FV)."
+        },
+        {
+          "id": "26MEC02-QB-M1-02",
+          "unit": 1,
+          "type": "Numerical",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "Outline the steps to construct an ellipse of eccentricity 2/3 when focus is 50 mm from the directrix.",
+          "hint": "Divide 50 mm in ratio 2:3 -> VF=20 mm, VA=30 mm; erect verticals and cut arcs from F."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Module 2: Solids, Inclined Axes, Sections & Isometric Projections (Exps 7-10)",
+      "syllabusTopics": "Exps 7-10: Projection of solids in simple positions, Prisms & Pyramids with axis inclined to one plane, Sections of Prisms & Pyramids in simple position, Isometric projections of solids.",
+      "summary": "Covers 3D solid visualization in multi-view orthographic projection, two-stage tilting for inclined axes, section planes with 45-degree hatching and true shape projection, and 3D isometric projections.",
+      "keyConcepts": [
+        "Polyhedra: Prisms have two parallel identical bases and rectangular lateral faces; Pyramids have one base and triangular faces meeting at an apex.",
+        "Visibility Rule: Outer boundary of any solid projection is always visible (continuous thick line); edges closer to the observer are visible, farthest behind are dashed (hidden).",
+        "Sectioning: Cutting plane line is chain-thin with thick ends; cut interior is hatched with thin continuous lines at 45 deg; True Shape is projected parallel to the section plane.",
+        "Isometric Projection: Three principal axes at 120 deg (horizontal lines drawn at 30 deg above horizontal); Isometric length = 0.816 * True length (sqrt(2/3)). Circles project as ellipses."
+      ],
+      "workedExample": "Find the isometric length of a 60 mm cube edge. Solution: Isometric length = 60 * 0.8165 = 48.99 mm (~49 mm). (In an isometric VIEW, true 60 mm is used directly).",
+      "quickGlance": [
+        "Isometric axes are spaced 120 deg apart (left/right at 30 deg to horizontal, vertical at 90 deg).",
+        "Isometric scale factor = cos(45)/cos(30) = sqrt(2/3) ~ 0.8165.",
+        "Isometric VIEW uses true scale (1:1); Isometric PROJECTION uses isometric scale (0.816).",
+        "Section hatching lines are drawn uniformly at 45 deg to the principal axis.",
+        "In AutoCAD, use ISOPLANE (F5) and ELLIPSE -> Isocircle for isometric circles.",
+        "A cone cut parallel to its base yields a circle; cut parallel to a generator yields a parabola."
+      ],
+      "questionBank": [
+        {
+          "id": "26MEC02-QB-M2-01",
+          "unit": 2,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "Differentiate between Isometric View and Isometric Projection.",
+          "hint": "Isometric view uses true dimensions (1:1); isometric projection scales all isometric lines by 0.8165."
+        },
+        {
+          "id": "26MEC02-QB-M2-02",
+          "unit": 2,
+          "type": "Short Answer",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "State the visibility rules used when projecting an inclined prism or pyramid.",
+          "hint": "Outer perimeter is always visible; base/apex facing the observer determines visible vs hidden interior edges."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "no": "1",
+      "title": "Introduction to AutoCAD package: Settings, draw, modify tools, dimensioning, documentation and practice exercises",
+      "procedure": "Configure UNITS (mm), LIMITS (A4 297x210), OSNAP, ORTHO, layers, title block, and practice LINE, CIRCLE, TRIM, OFFSET, FILLET, ARRAY, and DIMLINEAR.",
+      "viva": [
+        "Difference between absolute, relative, and polar coordinates in AutoCAD?",
+        "What does OSNAP do?"
+      ],
+      "observationTemplate": "Command | Shortcut | Purpose | Practice Drawing Checked"
+    },
+    {
+      "no": "2",
+      "title": "Construction of Conic Sections by General method",
+      "procedure": "Draw directrix and axis, mark focus F and vertex V using eccentricity e = VF/VA (e<1 Ellipse, e=1 Parabola, e>1 Hyperbola), plot locus points via arcs, and fit smooth SPLINE.",
+      "viva": [
+        "Define eccentricity.",
+        "What is the eccentricity of an ellipse, parabola, and hyperbola?"
+      ],
+      "observationTemplate": "Conic Type | Eccentricity (e) | Focus-Directrix Distance | Tangent/Normal Drawn?"
+    },
+    {
+      "no": "3",
+      "title": "Orthographic projection: Principles, conventions, Projection of points",
+      "procedure": "Set up XY reference line using First-Angle Projection (Front View above XY, Top View below XY for 1st quadrant); plot points in all 4 quadrants.",
+      "viva": [
+        "Where do FV and TV lie in First-Angle Projection for a point in the 1st quadrant?",
+        "Why is 2nd/4th quadrant avoided in engineering drawings?"
+      ],
+      "observationTemplate": "Point | Quadrant | Distance from HP (mm) | Distance from VP (mm) | FV / TV Position"
+    },
+    {
+      "no": "4",
+      "title": "Projection of straight lines in simple position and inclined to one plane",
+      "procedure": "Draw Front View (a'b') and Top View (ab) for lines parallel to both planes, perpendicular to one plane, and inclined to HP or VP.",
+      "viva": [
+        "When does a view show True Length?",
+        "What is the view of a line perpendicular to VP?"
+      ],
+      "observationTemplate": "Line Case | True Length (mm) | Angle with HP (theta) | Angle with VP (phi) | Apparent Lengths"
+    },
+    {
+      "no": "5",
+      "title": "Projection of straight lines inclined to both the reference planes (without traces and mid-point)",
+      "procedure": "Use the rotating line method: draw locus lines of ends, rotate true-length projections to find apparent lengths and apparent inclinations (alpha, beta).",
+      "viva": [
+        "Why are both FV and TV foreshortened when a line is inclined to both planes?",
+        "Distinguish theta/phi from alpha/beta."
+      ],
+      "observationTemplate": "TL | theta | phi | FV Length | TV Length | alpha | beta"
+    },
+    {
+      "no": "6",
+      "title": "Projection of Perpendicular Planes",
+      "procedure": "Draw two-stage or three-stage orthographic projections of regular laminas (triangle, square, pentagon, hexagon, circle) perpendicular to one reference plane and inclined to the other.",
+      "viva": [
+        "When does a plane appear as an edge view (straight line)?",
+        "What is a change-of-position method?"
+      ],
+      "observationTemplate": "Plane Shape | Side/Dia (mm) | Surface Inclination | Edge View Location"
+    },
+    {
+      "no": "7",
+      "title": "Projection of solids in simple positions",
+      "procedure": "Draw FV and TV of prisms, pyramids, cylinders, and cones resting on HP/VP with axis perpendicular to one reference plane.",
+      "viva": [
+        "Distinguish between a prism and a pyramid.",
+        "Which view shows true base shape when axis is perpendicular to HP?"
+      ],
+      "observationTemplate": "Solid Type | Base Edge (mm) | Axis Height (mm) | Resting Plane | Hidden Edges Checked"
+    },
+    {
+      "no": "8",
+      "title": "Projection of Prisms and Pyramids with axis inclined to one plane",
+      "procedure": "Stage 1: Assume simple position (axis perpendicular to HP/VP). Stage 2: Tilt the view to the required axis angle and project the final view with visible/hidden edge rules.",
+      "viva": [
+        "How do you identify hidden edges in the final projection?",
+        "How is axis inclination related to base inclination?"
+      ],
+      "observationTemplate": "Solid | Base & Axis (mm) | Axis Angle | Visible vs Hidden Edges"
+    },
+    {
+      "no": "9",
+      "title": "Sections of Prisms and Pyramids in simple position",
+      "procedure": "Draw simple position views, place Auxiliary Inclined Plane (AIP) or Auxiliary Vertical Plane (AVP) cutting line, project section points, hatch cut surface at 45 deg, and project True Shape of Section.",
+      "viva": [
+        "Why do we draw sectional views?",
+        "At what angle are standard section hatching lines drawn?"
+      ],
+      "observationTemplate": "Solid | Cutting Plane Angle | Section Cut Points | True Shape Geometry"
+    },
+    {
+      "no": "10",
+      "title": "Isometric projections of solids",
+      "procedure": "Construct isometric axes at 30 deg / 90 deg / 30 deg; distinguish isometric view (true scale) vs isometric projection (isometric scale 0.816); use 4-center method for isometric ellipses of circles.",
+      "viva": [
+        "What is the isometric scale factor?",
+        "How is a circle drawn in an isometric view?"
+      ],
+      "observationTemplate": "Solid | Scale Used (1:1 or 0.816) | Isometric Axes | 4-Center Ellipse Applied?"
+    }
+  ]
+}

@@ -1,0 +1,1788 @@
+{
+  "portalName": "Chaitanya Saraswati",
+  "institution": "Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad",
+  "regulation": "R26 (Inline with AICTE Model Curriculum, w.e.f. AY 2026-27)",
+  "semester": "BE / B.Tech — Semester-1",
+  "summary": {
+    "totalCourses": 10,
+    "theoryCourses": 5,
+    "practicalCourses": 5,
+    "totalCredits": 20.5,
+    "theoryCredits": 14.0,
+    "practicalCredits": 6.5,
+    "totalHours": 27,
+    "lectureHours": 14,
+    "practicalDrawingHours": 13
+  },
+  "branches": [
+    {
+      "id": "IT",
+      "name": "Information Technology",
+      "short": "IT",
+      "status": "loaded",
+      "statusLabel": "R26 Scheme Loaded",
+      "note": "Official CBIT R26 Scheme & Syllabi (AY 2026-27) loaded from BE-IT-R26-Scheme-Syllabi-10.09.26-Final.docx.pdf."
+    },
+    {
+      "id": "CSE",
+      "name": "Computer Science & Engineering",
+      "short": "CSE",
+      "status": "pending",
+      "statusLabel": "Scheme pending upload",
+      "note": "Dedicated CSE R26 PDF not attached. Core Sem-1 courses listed as common to CSE on IT R26 syllabus pages are shown below."
+    },
+    {
+      "id": "CIC",
+      "name": "CSE (IoT & Cyber Security incl. BCT)",
+      "short": "CIC",
+      "status": "pending",
+      "statusLabel": "Scheme pending upload",
+      "note": "Dedicated CIC R26 PDF not attached. Core Sem-1 courses listed as common to CIC / IoT-CS-BCT are shown below."
+    },
+    {
+      "id": "CSM",
+      "name": "CSE (AI & Machine Learning)",
+      "short": "CSM",
+      "status": "pending",
+      "statusLabel": "Scheme pending upload",
+      "note": "Dedicated CSM R26 PDF not attached. Core Sem-1 courses listed as common to CSE (AI&ML) are shown below."
+    },
+    {
+      "id": "CSE-IoT",
+      "name": "CSE — Internet of Things",
+      "short": "CSE-IoT",
+      "status": "pending",
+      "statusLabel": "Scheme pending upload",
+      "note": "Dedicated CSE-IoT R26 PDF not attached. Shared Sem-1 R26 core curriculum is shown for reference."
+    },
+    {
+      "id": "AI&DS",
+      "name": "Artificial Intelligence & Data Science",
+      "short": "AI&DS",
+      "status": "pending",
+      "statusLabel": "Scheme pending upload",
+      "note": "Dedicated AI&DS R26 PDF not attached. Core Sem-1 courses listed as common to AI&DS are shown below."
+    }
+  ],
+  "courses": [
+    {
+      "code": "26MTC01",
+      "title": "Calculus and Numerical Methods",
+      "pageTitle": "CALCULUS & NUMERICAL METHODS",
+      "type": "Theory",
+      "L": 3,
+      "T": 0,
+      "P": 0,
+      "D": 0,
+      "hours": 3,
+      "seeDuration": "3 Hours",
+      "cie": 40,
+      "see": 60,
+      "credits": 3.0,
+      "branches": [
+        "IT",
+        "CSE",
+        "CIC",
+        "CSM",
+        "CSE-IoT",
+        "AI&DS"
+      ],
+      "prerequisite": "Not specified in R26 syllabus PDF.",
+      "sourceNote": "Scheme table (pp. 5, 20) uses 'Calculus and Numerical Methods'; syllabus page (p. 21) uses 'CALCULUS & NUMERICAL METHODS' and omits CSE in the branch header typo.",
+      "objectives": [
+        "To explain mean value theorems and their geometrical interpretations.",
+        "To develop understanding of partial derivatives and methods for finding extreme values of functions of two variables.",
+        "To develop skills in solving differential equations using appropriate methods.",
+        "To present numerical methods for solving algebraic and transcendental equations.",
+        "To explain interpolation techniques and numerical differentiation for analyzing data."
+      ],
+      "outcomes": [
+        "CO1: Interpret and analyze mean value theorems and their geometrical significance, including curvature.",
+        "CO2: Determine and analyze extreme values of functions of two variables using partial derivatives.",
+        "CO3: Solve differential equations using standard techniques.",
+        "CO4: Apply numerical methods to solve algebraic and transcendental equations.",
+        "CO5: Apply interpolation and numerical differentiation techniques to estimate and analyze given data."
+      ],
+      "copo": {
+        "headers": [
+          "PO1",
+          "PO2",
+          "PO3",
+          "PO4",
+          "PO5",
+          "PO6",
+          "PO7",
+          "PO8",
+          "PO9",
+          "PO10",
+          "PO11",
+          "PSO1",
+          "PSO2",
+          "PSO3"
+        ],
+        "rows": [
+          {
+            "co": "CO1",
+            "vals": [
+              3,
+              3,
+              1,
+              2,
+              1,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              2,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO2",
+            "vals": [
+              3,
+              2,
+              1,
+              1,
+              2,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO3",
+            "vals": [
+              3,
+              3,
+              2,
+              2,
+              1,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO4",
+            "vals": [
+              3,
+              3,
+              2,
+              2,
+              3,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              2,
+              3,
+              2,
+              2
+            ]
+          },
+          {
+            "co": "CO5",
+            "vals": [
+              3,
+              3,
+              2,
+              2,
+              3,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              2,
+              3,
+              2,
+              2
+            ]
+          }
+        ]
+      },
+      "textbooks": [
+        "B.S. Grewal, Higher Engineering Mathematics, 44th Edition, Khanna Publishers, 2017.",
+        "Erwin Kreyszig, Advanced Engineering Mathematics, 10th Edition, John Wiley & Sons, 2011."
+      ],
+      "suggestedReading": [
+        "R.K. Jain, S.R.K. Iyengar, Advanced Engineering Mathematics, 5th Edition, Narosa Publications, 2016.",
+        "Ramana B.V., Higher Engineering Mathematics, 11th Reprint, Tata McGraw Hill New Delhi, 2010.",
+        "M.K. Jain, S.R.K. Iyengar and R.K. Jain, Numerical Methods for Scientific and Engineering Computation, New Age International Publications, 2008."
+      ],
+      "onlineResources": [
+        {
+          "label": "NPTEL Course 111105160 (Unit-I: Week-1; Unit-II: Week-2,3&4; Unit-III: Week-5&6)",
+          "url": "https://nptel.ac.in/courses/111105160"
+        },
+        {
+          "label": "NPTEL noc26_ma20 Preview (Unit-IV: Week-6&11; Unit-V: Week-8)",
+          "url": "https://onlinecourses.nptel.ac.in/noc26_ma20/preview"
+        }
+      ]
+    },
+    {
+      "code": "26PYC01",
+      "title": "Optics and Quantum Technologies",
+      "pageTitle": "OPTICS AND QUANTUM TECHNOLOGIES",
+      "type": "Theory",
+      "L": 3,
+      "T": 0,
+      "P": 0,
+      "D": 0,
+      "hours": 3,
+      "seeDuration": "3 Hours",
+      "cie": 40,
+      "see": 60,
+      "credits": 3.0,
+      "branches": [
+        "IT",
+        "CSE",
+        "CIC",
+        "CSM",
+        "CSE-IoT",
+        "AI&DS"
+      ],
+      "prerequisite": "Not specified in R26 syllabus PDF.",
+      "sourceNote": "PDF p. 23 spells 'Mach-Zander interferometer' (standard spelling: Mach-Zehnder) and labels Unit III as 'Unit-III'. Online resources on p. 24 list platform names without URLs.",
+      "objectives": [
+        "Understand the fundamentals of wave nature of light.",
+        "Acquire knowledge of lasers and fiber optics.",
+        "Acquaint with quantum mechanics.",
+        "Learn the fundamental concepts of solids.",
+        "Introduce the concepts of quantum computing."
+      ],
+      "outcomes": [
+        "CO1: Demonstrate the physical properties of light.",
+        "CO2: Understand the properties and applications of laser and fiber optics in everyday life.",
+        "CO3: Prove the quantization of energy.",
+        "CO4: Categorize semiconductors for possible applications.",
+        "CO5: Assess the advantages of quantum computing over classical computing."
+      ],
+      "copo": {
+        "headers": [
+          "PO1",
+          "PO2",
+          "PO3",
+          "PO4",
+          "PO5",
+          "PO6",
+          "PO7",
+          "PO8",
+          "PO9",
+          "PO10",
+          "PO11",
+          "PSO1",
+          "PSO2",
+          "PSO3"
+        ],
+        "rows": [
+          {
+            "co": "CO1",
+            "vals": [
+              2,
+              2,
+              1,
+              2,
+              1,
+              1,
+              "-",
+              "-",
+              2,
+              "-",
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "co": "CO2",
+            "vals": [
+              3,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              3,
+              3
+            ]
+          },
+          {
+            "co": "CO3",
+            "vals": [
+              3,
+              3,
+              1,
+              2,
+              2,
+              1,
+              1,
+              1,
+              2,
+              1,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "co": "CO4",
+            "vals": [
+              3,
+              2,
+              2,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              0,
+              3
+            ]
+          },
+          {
+            "co": "CO5",
+            "vals": [
+              2,
+              2,
+              1,
+              1,
+              3,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "textbooks": [
+        "Arthur Beiser, Concepts of Modern Physics, 7th Edition, McGraw-Hill Higher Education, 2002.",
+        "John Morrison, Modern Physics: for Scientists and Engineers, 1st Edition, Academic Press, 2009.",
+        "M.N. Avadhanulu and P.G. Kshirsagar, A Text Book of Engineering Physics, 10th Edition, S. Chand Publications, 2014.",
+        "S.L. Gupta and Sanjeev Gupta, Modern Engineering Physics, 2011 Edition, Dhanpat Rai Publications, 2011.",
+        "Michael A. Nielsen and Isaac Chuang, Quantum Computation and Quantum Information, 10th Edition, Cambridge University Press, 2010."
+      ],
+      "suggestedReading": [
+        "R. Murugeshan and Kiruthiga Sivaprasath, Modern Physics, 18th Edition, S. Chand Publications, 2014.",
+        "V. Rajendran, Engineering Physics, McGraw-Hill Education Publications, 2013.",
+        "P.K. Palanisamy, Engineering Physics, 2nd Edition, Scitech Publications, 2010.",
+        "V. Raghavan, Materials Science and Engineering, Prentice Hall India Learning Private Limited, 6th Edition, 2015.",
+        "Eleanor Rieffel and Wolfgang Polak, Quantum Computing: A Gentle Introduction, Illustrated Edition, The MIT Press Cambridge, 2011.",
+        "Phillip Kaye, Raymond Laflamme and Michele Mosca, An Introduction to Quantum Computing, 1st Edition (ISBN-13: 9780198570493)."
+      ],
+      "onlineResources": [
+        {
+          "label": "NPTEL Physics courses on wave optics, optical communications, and Quantum computing courses (URL not specified in PDF)",
+          "url": ""
+        },
+        {
+          "label": "PhET Interactive Simulations (URL not specified in PDF)",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "code": "26CSC01",
+      "title": "Problem Solving and Programming using C",
+      "pageTitle": "PROBLEM SOLVING AND PROGRAMMING USING C",
+      "type": "Theory",
+      "L": 3,
+      "T": 0,
+      "P": 0,
+      "D": 0,
+      "hours": 3,
+      "seeDuration": "3 Hours",
+      "cie": 40,
+      "see": 60,
+      "credits": 3.0,
+      "branches": [
+        "IT",
+        "CSE",
+        "CIC",
+        "CSM",
+        "CSE-IoT",
+        "AI&DS"
+      ],
+      "prerequisite": "Not specified in R26 syllabus PDF.",
+      "sourceNote": "CO-PO matrix (p. 25) assigns identical ratings across CO1-CO5. Note CO5 mentions multi-file programs and make utilities, while Unit V syllabus specifies Structures, Union, Enum, Files, and C Preprocessor Directives.",
+      "objectives": [
+        "Understanding the steps in problem solving and formulation of algorithms to problems.",
+        "Develop programming skills as a means of implementing an algorithmic solution with appropriate control and data structures.",
+        "Develop intuition to enable students to come up with creative approaches to problems."
+      ],
+      "outcomes": [
+        "CO1: List and outline the steps to develop algorithmic solutions and identify flowchart symbols.",
+        "CO2: Illustrate programming concepts such as variables, data types, conditionals, loops, print statements, and functions.",
+        "CO3: Develop algorithms using recursion and iteration techniques.",
+        "CO4: Analyze the use of arrays, pointers, initialization, and dynamic memory allocation.",
+        "CO5: Evaluate and develop large-scale programs using multiple files, header files, and make utilities."
+      ],
+      "copo": {
+        "headers": [
+          "PO1",
+          "PO2",
+          "PO3",
+          "PO4",
+          "PO5",
+          "PO6",
+          "PO7",
+          "PO8",
+          "PO9",
+          "PO10",
+          "PO11",
+          "PSO1",
+          "PSO2",
+          "PSO3"
+        ],
+        "rows": [
+          {
+            "co": "CO1",
+            "vals": [
+              3,
+              1,
+              1,
+              "-",
+              1,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              2,
+              1,
+              "-"
+            ]
+          },
+          {
+            "co": "CO2",
+            "vals": [
+              3,
+              1,
+              1,
+              "-",
+              1,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              2,
+              1,
+              "-"
+            ]
+          },
+          {
+            "co": "CO3",
+            "vals": [
+              3,
+              1,
+              1,
+              "-",
+              1,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              2,
+              1,
+              "-"
+            ]
+          },
+          {
+            "co": "CO4",
+            "vals": [
+              3,
+              1,
+              1,
+              "-",
+              1,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              2,
+              1,
+              "-"
+            ]
+          },
+          {
+            "co": "CO5",
+            "vals": [
+              3,
+              1,
+              1,
+              "-",
+              1,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              2,
+              1,
+              "-"
+            ]
+          }
+        ]
+      },
+      "textbooks": [
+        "Pradip Dey and Manas Ghosh, Programming in C 2/e, 2nd Edition, Oxford University Press, 2012.",
+        "B. W. Kernighan and D.M. Ritchie, The 'C' Programming Language, 2nd Edition (Paperback), Prentice Hall India, 2018."
+      ],
+      "suggestedReading": [
+        "B.A. Forouzan and Hassan Afyouni, A Structured Programming Approach in C, 4th Edition, Cengage Learning, 2024.",
+        "E. Balaguruswamy, Programming in ANSI C, 9th Edition, Tata McGraw-Hill, 2024.",
+        "Paul Deitel and Harvey Deitel, C: How to Program, 9th Edition, Pearson, 2022."
+      ],
+      "onlineResources": [
+        {
+          "label": "NPTEL noc22_cs40 Preview",
+          "url": "https://onlinecourses.nptel.ac.in/noc22_cs40/preview"
+        },
+        {
+          "label": "NPTEL Archive Course 106105171",
+          "url": "https://archive.nptel.ac.in/courses/106/105/106105171/"
+        }
+      ]
+    },
+    {
+      "code": "26EGC01",
+      "title": "Communicative English",
+      "pageTitle": "COMMUNICATIVE ENGLISH",
+      "type": "Theory",
+      "L": 2,
+      "T": 0,
+      "P": 0,
+      "D": 0,
+      "hours": 2,
+      "seeDuration": "3 Hours",
+      "cie": 40,
+      "see": 60,
+      "credits": 2.0,
+      "branches": [
+        "IT",
+        "CSE",
+        "CIC",
+        "CSM",
+        "CSE-IoT",
+        "AI&DS"
+      ],
+      "prerequisite": "Basic knowledge of English grammar and vocabulary and communicative abilities.",
+      "sourceNote": "PDF p. 28 labels both Unit IV and Unit V reading tasks as 'Reading Task IV' (duplicate numbering), spells 'Chetan Bhagath', and lists '2018th Edition' for Textbook 2. No online resources listed in PDF.",
+      "objectives": [
+        "Improve their understanding of communication skills to apply in real life situations.",
+        "Equip themselves with Reading Comprehension strategies and texts and textuality.",
+        "Enhance their writing skills through paragraphs, precis and essays by using cohesive devices for structural coherence.",
+        "Build tone and tonality for professional use through meaningful sentences.",
+        "Demonstrate knowledge of drafting formal reports to define, describe and classify the processes by following a proper structure."
+      ],
+      "outcomes": [
+        "CO1: Create the awareness of communication skills in life and use in real life situations.",
+        "CO2: Apply effective reading techniques through critical reading exercises to reading comprehension and to support lifelong learning.",
+        "CO3: Develop; independently write well-structured coherent paragraphs through precis writing.",
+        "CO4: Construct sentences clearly and comprehensively to write effective business letters and draft emails for a better professional communication.",
+        "CO5: Distinguish formal and informal reports and draft formal reports."
+      ],
+      "copo": {
+        "headers": [
+          "PO1",
+          "PO2",
+          "PO3",
+          "PO4",
+          "PO5",
+          "PO6",
+          "PO7",
+          "PO8",
+          "PO9",
+          "PO10",
+          "PO11",
+          "PSO1",
+          "PSO2",
+          "PSO3"
+        ],
+        "rows": [
+          {
+            "co": "CO1",
+            "vals": [
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO2",
+            "vals": [
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              2,
+              2,
+              1,
+              1,
+              2,
+              2,
+              1,
+              1,
+              2
+            ]
+          },
+          {
+            "co": "CO3",
+            "vals": [
+              "-",
+              1,
+              "-",
+              "-",
+              "-",
+              2,
+              2,
+              1,
+              1,
+              2,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO4",
+            "vals": [
+              "-",
+              1,
+              "-",
+              "-",
+              "-",
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "co": "CO5",
+            "vals": [
+              "-",
+              1,
+              "-",
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              1,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      "textbooks": [
+        "Sanjay Kumar & PushpLata, English Language and Communication Skills for Engineers, Oxford University Press, 2018.",
+        "Language and Life: A Skills Approach, Board of Editors, 2018 Edition (printed as 2018th Edition in PDF), Orient Black Swan, 2018."
+      ],
+      "suggestedReading": [
+        "Ashraf M. Rizvi, Effective Technical Communication, Tata McGraw-Hill, 2006.",
+        "Michael Swan, Practical English Usage, Oxford University Press, 4th Edition, 2016.",
+        "Meenakshi Raman and Sangeetha Sharma, Technical Communication: Principles and Practice, 3rd Edition, Oxford University Press, 2015.",
+        "Dr. B. Vijaya, Communicative English and Employability Skills, Orient Blackswan, 2026."
+      ],
+      "onlineResources": []
+    },
+    {
+      "code": "26ECC40",
+      "title": "Basic Electronics and Sensors",
+      "pageTitle": "BASIC ELECTRONICS AND SENSORS",
+      "type": "Theory",
+      "L": 3,
+      "T": 0,
+      "P": 0,
+      "D": 0,
+      "hours": 3,
+      "seeDuration": "3 Hours",
+      "cie": 40,
+      "see": 60,
+      "credits": 3.0,
+      "branches": [
+        "IT",
+        "CSE",
+        "CIC",
+        "CSM",
+        "CSE-IoT",
+        "AI&DS"
+      ],
+      "prerequisite": "Concepts of Semiconductor Physics and Applied Physics.",
+      "sourceNote": "PDF p. 29 writes 'Co5' in the CO-PO matrix and mixes 'my RIO' / 'My Rio' in Unit V. Official R26 IT PDF includes CRO Display Systems in Unit I. No historical CBIT PYQs exist in the uploaded archive.",
+      "objectives": [
+        "Describe semiconductor device's principles and understand the characteristics of junction diode and transistors.",
+        "Understand the working principle of Op-Amp circuits and Sensors.",
+        "Understand Interfacing of various modules with myRIO."
+      ],
+      "outcomes": [
+        "CO1: Understand semiconductor devices and rectifier circuits.",
+        "CO2: Analyze BJT and FET characteristics.",
+        "CO3: Apply Op-Amp circuits and data converters.",
+        "CO4: Classify and apply different types of sensors in measurement and automation applications.",
+        "CO5: Implement sensor interfacing using LabVIEW and myRIO."
+      ],
+      "copo": {
+        "headers": [
+          "PO1",
+          "PO2",
+          "PO3",
+          "PO4",
+          "PO5",
+          "PO6",
+          "PO7",
+          "PO8",
+          "PO9",
+          "PO10",
+          "PO11",
+          "PSO1",
+          "PSO2",
+          "PSO3"
+        ],
+        "rows": [
+          {
+            "co": "CO1",
+            "vals": [
+              3,
+              2,
+              1,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              1,
+              1,
+              "-"
+            ]
+          },
+          {
+            "co": "CO2",
+            "vals": [
+              3,
+              3,
+              2,
+              1,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO3",
+            "vals": [
+              3,
+              2,
+              3,
+              1,
+              2,
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO4",
+            "vals": [
+              2,
+              2,
+              2,
+              1,
+              1,
+              1,
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO5",
+            "vals": [
+              2,
+              2,
+              3,
+              2,
+              3,
+              "-",
+              "-",
+              "-",
+              1,
+              1,
+              2,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "textbooks": [
+        "R. L. Boylestad and L. Nashelsky, Electronic Devices and Circuit Theory, 12th ed., Pearson, 2022.",
+        "D. Patranabis, Sensors and Transducers, PHI, 2nd Edition, 2013.",
+        "Ed Doering, NI myRIO Project Essentials Guide, Feb. 2016."
+      ],
+      "suggestedReading": [
+        "K. Maini, Analog Electronics, New Delhi, India: Khanna Publishers, 2022.",
+        "T. Karvinen and K. Karvinen, Make: Sensors: A Hands-On Primer for Monitoring the Real World, 2nd ed., Maker Media, 2014.",
+        "National Instruments, Learning LabVIEW with myRIO: Lab Manual / Workbooks, National Instruments, 2020."
+      ],
+      "onlineResources": [
+        {
+          "label": "Basic Electronics, IIT Bombay (NPTEL 108101091)",
+          "url": "https://nptel.ac.in/courses/108101091"
+        },
+        {
+          "label": "Sensor Technologies: Physics, Fabrication, and Circuits, IISER Bhopal (NPTEL 108106193)",
+          "url": "https://nptel.ac.in/courses/108106193"
+        },
+        {
+          "label": "Basic Electronics and Lab, IIT Madras (NPTEL 122106025)",
+          "url": "https://nptel.ac.in/courses/122106025"
+        }
+      ]
+    },
+    {
+      "code": "26PYC02",
+      "title": "Optics and Quantum Technologies Lab",
+      "pageTitle": "OPTICS AND QUANTUM TECHNOLOGIES LAB",
+      "type": "Practical",
+      "L": 0,
+      "T": 0,
+      "P": 3,
+      "D": 0,
+      "hours": 3,
+      "seeDuration": "3 Hours (syllabus p. 31; '-' in scheme table)",
+      "cie": 50,
+      "see": 50,
+      "credits": 1.5,
+      "minExperiments": "A minimum of TWELVE (12) experiments should be done out of 15 listed.",
+      "branches": [
+        "IT",
+        "CSE",
+        "CIC",
+        "CSM",
+        "CSE-IoT",
+        "AI&DS"
+      ],
+      "prerequisite": "Not specified in R26 syllabus PDF.",
+      "sourceNote": "Scheme table lists SEE duration as '-', while p. 31 specifies 3 Hours. Minimum of 12 experiments required out of 15.",
+      "objectives": [
+        "Apply theoretical physics knowledge in doing experiments.",
+        "Understand the behaviour of the light experimentally.",
+        "Acquire knowledge of the classification of solids.",
+        "Analyse the use of semiconductors for industrial application.",
+        "Understand the working of optoelectronic devices."
+      ],
+      "outcomes": [
+        "CO1: Interpret the errors in the results of an experiment.",
+        "CO2: Demonstrate physical properties of light experimentally.",
+        "CO3: Realize the classification of solids experimentally based on band gap.",
+        "CO4: Comprehend the role of semiconductors for device applications.",
+        "CO5: Analyse V-I characteristics of some optoelectronic and semiconductor devices."
+      ],
+      "copo": {
+        "headers": [
+          "PO1",
+          "PO2",
+          "PO3",
+          "PO4",
+          "PO5",
+          "PO6",
+          "PO7",
+          "PO8",
+          "PO9",
+          "PO10",
+          "PO11",
+          "PSO1",
+          "PSO2",
+          "PSO3"
+        ],
+        "rows": [
+          {
+            "co": "CO1",
+            "vals": [
+              3,
+              2,
+              2,
+              3,
+              1,
+              3,
+              3,
+              3,
+              "-",
+              1,
+              2,
+              1,
+              0,
+              2
+            ]
+          },
+          {
+            "co": "CO2",
+            "vals": [
+              3,
+              3,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3,
+              "-",
+              1,
+              3,
+              0,
+              0,
+              2
+            ]
+          },
+          {
+            "co": "CO3",
+            "vals": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              1,
+              3,
+              3,
+              "-",
+              1,
+              2,
+              2,
+              0,
+              2
+            ]
+          },
+          {
+            "co": "CO4",
+            "vals": [
+              3,
+              3,
+              3,
+              2,
+              2,
+              1,
+              3,
+              3,
+              "-",
+              1,
+              3,
+              3,
+              0,
+              3
+            ]
+          },
+          {
+            "co": "CO5",
+            "vals": [
+              3,
+              2,
+              2,
+              3,
+              2,
+              1,
+              3,
+              3,
+              "-",
+              1,
+              2,
+              3,
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "textbooks": [
+        "S. K. Srivastava and R. A. Yadav, Engineering Physics: Theory and Experiments, 12th Edition, New Age Publication, 2019."
+      ],
+      "suggestedReading": [
+        "D. B. Sirdeshmukh and K. G. Subhadra, Experiments in Solid State Physics, 2nd Edition, South Asian Publishers, 2008."
+      ],
+      "onlineResources": [
+        {
+          "label": "NPTEL Experimental Physics course (URL not specified in PDF)",
+          "url": ""
+        },
+        {
+          "label": "PhET interactive simulations (URL not specified in PDF)",
+          "url": ""
+        },
+        {
+          "label": "oPhysics: Interactive Physics Simulations (URL not specified in PDF)",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "code": "26EGC02",
+      "title": "Communication Skills Lab",
+      "pageTitle": "COMMUNICATION SKILLS LAB",
+      "type": "Practical",
+      "L": 0,
+      "T": 0,
+      "P": 2,
+      "D": 0,
+      "hours": 2,
+      "seeDuration": "3 Hours (syllabus p. 33; '-' in scheme table)",
+      "cie": 50,
+      "see": 50,
+      "credits": 1.0,
+      "minExperiments": "10 structured exercises (5 CALL Lab + 5 Interactive Communication Skills Lab).",
+      "branches": [
+        "IT",
+        "CSE",
+        "CIC",
+        "CSM",
+        "CSE-IoT",
+        "AI&DS"
+      ],
+      "prerequisite": "Basic Knowledge of English Communication.",
+      "sourceNote": "Scheme table lists SEE duration as '-', while p. 33 specifies 3 Hours. Suggested software listed on p. 34: K-VAN Multi-Media Language Lab, TOEFL & GRE, Digital All, Orell Digital Language Lab.",
+      "objectives": [
+        "To nuances of Phonetics and give them sufficient practice in correct pronunciation through computer-aided multi-media instruction.",
+        "To the significance and application of word stress and intonation.",
+        "To sufficient practice in listening to English spoken by educated English speakers in different socio-cultural and professional settings.",
+        "To activities enabling them overcome their inhibitions while speaking in English with the focus being on fluency rather than accuracy.",
+        "To team work, role behaviour while developing their ability to use language appropriately, to discuss in groups and make presentations."
+      ],
+      "outcomes": [
+        "CO1: Define the speech sounds in English and understand the nuances of pronunciation in English.",
+        "CO2: Produce speech with clarity and confidence using correct word stress, and intonation.",
+        "CO3: Achieve improved ability to listen, understand, analyse, and respond to English spoken in various settings.",
+        "CO4: Determine the context and speak appropriately in various situations.",
+        "CO5: Design effective posters collaboratively through creative decisions, give presentations, and efficiently participate in Group discussions."
+      ],
+      "copo": {
+        "headers": [
+          "PO1",
+          "PO2",
+          "PO3",
+          "PO4",
+          "PO5",
+          "PO6",
+          "PO7",
+          "PO8",
+          "PO9",
+          "PO10",
+          "PO11",
+          "PSO1",
+          "PSO2",
+          "PSO3"
+        ],
+        "rows": [
+          {
+            "co": "CO1",
+            "vals": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              1,
+              "-",
+              1,
+              "-",
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO2",
+            "vals": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              "-",
+              1,
+              2,
+              "-",
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO3",
+            "vals": [
+              "-",
+              "-",
+              "-",
+              "-",
+              "-",
+              1,
+              1,
+              1,
+              2,
+              "-",
+              1,
+              1,
+              "-",
+              1
+            ]
+          },
+          {
+            "co": "CO4",
+            "vals": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              "-",
+              1,
+              1,
+              1,
+              "-"
+            ]
+          },
+          {
+            "co": "CO5",
+            "vals": [
+              "-",
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              3,
+              1,
+              2,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "textbooks": [
+        "T. Balasubramanian, A Textbook of English Phonetics for Indian Students, Macmillan, 2nd Edition, 2017.",
+        "J. Sethi et al., A Practical Course in English Pronunciation (with CD), Prentice Hall India, 2005.",
+        "Priyadarshi Patnaik, Group Discussions and Interview Skills, Cambridge University Press Pvt. Ltd., 2nd Edition, 2023.",
+        "Aruna Koneru, Professional Speaking Skills, Oxford University Press, 2018."
+      ],
+      "suggestedReading": [
+        "English Language Communication Skills - Lab Manual cum Workbook, Cengage Learning India Pvt. Ltd., 2022.",
+        "KN Shoba & J. Lourdes Javani Rayen, Communicative English - A workbook, Cambridge University Press, 2019.",
+        "Sanjay Kumar & Pushp Lata, Communication Skills: A Workbook, Oxford University Press, 2019.",
+        "Veerendra Mishra et al., English Language Skills: A Practical Approach, Cambridge University Press, 2020."
+      ],
+      "onlineResources": [
+        {
+          "label": "Suggested Software: K-VAN Multi-Media Language Lab; TOEFL & GRE (KAPLAN, AARCO & BARRONS, Cracking GRE by CLIFFS); Digital All; Orell Digital Language Lab (Licensed Version)",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "code": "26CSC02",
+      "title": "Problem Solving and Programming using C Lab",
+      "pageTitle": "PROBLEM SOLVING AND PROGRAMMING USING C LAB",
+      "type": "Practical",
+      "L": 0,
+      "T": 0,
+      "P": 3,
+      "D": 0,
+      "hours": 3,
+      "seeDuration": "3 Hours (syllabus p. 35; '-' in scheme table)",
+      "cie": 50,
+      "see": 50,
+      "credits": 1.5,
+      "minExperiments": "11 laboratory experiments listed in R26 syllabus (no minimum subset note stated).",
+      "branches": [
+        "IT",
+        "CSE",
+        "CIC",
+        "CSM",
+        "CSE-IoT",
+        "AI&DS"
+      ],
+      "prerequisite": "Basic high school mathematics.",
+      "sourceNote": "Scheme table lists SEE duration as '-', while p. 35 specifies 3 Hours.",
+      "objectives": [
+        "Setting up programming environment.",
+        "Develop Programming skills to solve problems.",
+        "Use of appropriate C programming constructs to implement algorithms."
+      ],
+      "outcomes": [
+        "CO1: Identify and setup program development environment.",
+        "CO2: Implement the algorithms using C programming language constructs.",
+        "CO3: Analyze programs using arrays, structures and pointers.",
+        "CO4: Evaluate problems in a modular approach using functions.",
+        "CO5: Develop file operations with simple text data."
+      ],
+      "copo": {
+        "headers": [
+          "PO1",
+          "PO2",
+          "PO3",
+          "PO4",
+          "PO5",
+          "PO6",
+          "PO7",
+          "PO8",
+          "PO9",
+          "PO10",
+          "PO11",
+          "PSO1",
+          "PSO2",
+          "PSO3"
+        ],
+        "rows": [
+          {
+            "co": "CO1",
+            "vals": [
+              3,
+              2,
+              2,
+              1,
+              "-",
+              2,
+              "-",
+              "-",
+              "-",
+              "-",
+              2,
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "co": "CO2",
+            "vals": [
+              3,
+              3,
+              2,
+              2,
+              "-",
+              2,
+              "-",
+              "-",
+              "-",
+              "-",
+              2,
+              "-",
+              "-",
+              2
+            ]
+          },
+          {
+            "co": "CO3",
+            "vals": [
+              3,
+              2,
+              2,
+              2,
+              "-",
+              2,
+              "-",
+              "-",
+              "-",
+              "-",
+              2,
+              "-",
+              "-",
+              2
+            ]
+          },
+          {
+            "co": "CO4",
+            "vals": [
+              3,
+              2,
+              2,
+              2,
+              "-",
+              2,
+              "-",
+              "-",
+              "-",
+              "-",
+              2,
+              "-",
+              "-",
+              "-"
+            ]
+          },
+          {
+            "co": "CO5",
+            "vals": [
+              3,
+              2,
+              3,
+              2,
+              "-",
+              2,
+              "-",
+              "-",
+              "-",
+              "-",
+              2,
+              "-",
+              "-",
+              2
+            ]
+          }
+        ]
+      },
+      "textbooks": [
+        "Pradip Dey and Manas Ghosh, Programming in C 2/e, 2nd Edition, Oxford University Press, 2012.",
+        "B. W. Kernighan and D.M. Ritchie, The 'C' Programming Language, 2nd Edition (Paperback), Prentice Hall India, 2018."
+      ],
+      "suggestedReading": [
+        "B.A. Forouzan and Hassan Afyouni, A Structured Programming Approach in C, 4th Edition, Cengage Learning, 2024.",
+        "E. Balaguruswamy, Programming in ANSI C, 9th Edition, Tata McGraw-Hill, 2024.",
+        "Paul Deitel and Harvey Deitel, C: How to Program, 9th Edition, Pearson, 2022."
+      ],
+      "onlineResources": [
+        {
+          "label": "NPTEL noc22_cs40 Preview",
+          "url": "https://onlinecourses.nptel.ac.in/noc22_cs40/preview"
+        },
+        {
+          "label": "NPTEL Archive Course 106105171",
+          "url": "https://archive.nptel.ac.in/courses/106/105/106105171/"
+        }
+      ]
+    },
+    {
+      "code": "26MEC02",
+      "title": "Computer Aided Engineering Drawing",
+      "pageTitle": "COMPUTER AIDED ENGINEERING DRAWING",
+      "type": "Practical",
+      "L": 0,
+      "T": 0,
+      "P": 0,
+      "D": 3,
+      "hours": 3,
+      "seeDuration": "3 Hours (syllabus p. 37; '-' in scheme table)",
+      "cie": 50,
+      "see": 50,
+      "credits": 1.5,
+      "minExperiments": "10 CAD drafting exercises listed in R26 syllabus (3D Hours/week).",
+      "branches": [
+        "IT",
+        "CSE",
+        "CIC",
+        "CSM",
+        "CSE-IoT",
+        "AI&DS"
+      ],
+      "prerequisite": "Not specified in R26 syllabus PDF.",
+      "sourceNote": "Scheme table lists SEE duration as '-', while p. 37 specifies 3 Hours. PSO1-PSO3 cells are left blank in the PDF CO-PO matrix (p. 37). No online resources listed in PDF.",
+      "objectives": [
+        "Get exposure to a CAD package and its utility.",
+        "Understand orthographic projections.",
+        "Visualize different solids and their sections in orthographic projection.",
+        "Prepare the student to communicate effectively by using isometric projection.",
+        "Prepare the student to use the techniques, skills, and modern tools necessary for practice."
+      ],
+      "outcomes": [
+        "CO1: Become conversant with appropriate use of CAD software for drafting and able to draw conic sections.",
+        "CO2: Understand orthographic projections of points and straight lines.",
+        "CO3: Draw the projections of planes.",
+        "CO4: Draw and analyze the internal details of solids through sectional views.",
+        "CO5: Create isometric projections and views."
+      ],
+      "copo": {
+        "headers": [
+          "PO1",
+          "PO2",
+          "PO3",
+          "PO4",
+          "PO5",
+          "PO6",
+          "PO7",
+          "PO8",
+          "PO9",
+          "PO10",
+          "PO11",
+          "PSO1",
+          "PSO2",
+          "PSO3"
+        ],
+        "rows": [
+          {
+            "co": "CO1",
+            "vals": [
+              3,
+              2,
+              2,
+              2,
+              3,
+              "-",
+              "-",
+              1,
+              1,
+              1,
+              1,
+              "",
+              "",
+              ""
+            ]
+          },
+          {
+            "co": "CO2",
+            "vals": [
+              3,
+              2,
+              1,
+              1,
+              2,
+              "-",
+              "-",
+              1,
+              1,
+              1,
+              1,
+              "",
+              "",
+              ""
+            ]
+          },
+          {
+            "co": "CO3",
+            "vals": [
+              3,
+              2,
+              1,
+              1,
+              2,
+              "-",
+              "-",
+              1,
+              1,
+              1,
+              1,
+              "",
+              "",
+              ""
+            ]
+          },
+          {
+            "co": "CO4",
+            "vals": [
+              3,
+              3,
+              2,
+              2,
+              2,
+              3,
+              "-",
+              1,
+              1,
+              1,
+              1,
+              "",
+              "",
+              ""
+            ]
+          },
+          {
+            "co": "CO5",
+            "vals": [
+              3,
+              2,
+              2,
+              1,
+              2,
+              2,
+              "-",
+              1,
+              1,
+              1,
+              1,
+              "",
+              "",
+              ""
+            ]
+          }
+        ]
+      },
+      "textbooks": [
+        "N.D. Bhatt, Elementary Engineering Drawing, Charotar Publishers, 2012.",
+        "K. Venugopal, Engineering Drawing and Graphics + AutoCAD, New Age International Pvt. Ltd, 2011.",
+        "Basanth Agrawal and C M Agrawal, Engineering Drawing, 2/e, McGraw-Hill Education (India) Pvt. Ltd."
+      ],
+      "suggestedReading": [
+        "Shaw M.B. and Rana B.C., Engineering Drawing, 2/e, Pearson, 2009.",
+        "K.L. Narayana and P.K. Kannaiah, Text Book of Engineering Drawing, Scitech Publications, 2011."
+      ],
+      "onlineResources": []
+    },
+    {
+      "code": "26ECC41",
+      "title": "Basic Electronics and Sensors Lab",
+      "pageTitle": "BASIC ELECTRONICS AND SENSORS LAB",
+      "type": "Practical",
+      "L": 0,
+      "T": 0,
+      "P": 2,
+      "D": 0,
+      "hours": 2,
+      "seeDuration": "3 Hours (syllabus p. 39; '-' in scheme table)",
+      "cie": 50,
+      "see": 50,
+      "credits": 1.0,
+      "minExperiments": "At least 10 experiments are to be performed (12 numbered experiments listed — two numbered 11 — plus 1 Structured Enquiry and 1 Open-ended Enquiry).",
+      "branches": [
+        "IT",
+        "CSE",
+        "CIC",
+        "CSM",
+        "CSE-IoT",
+        "AI&DS"
+      ],
+      "prerequisite": "Students should have prior knowledge of Applied Physics and Semiconductor Physics.",
+      "sourceNote": "PDF p. 39 contains two different experiments both numbered '11' (Thermistor/Photo Cell and Bluetooth module with myRIO) and spells 'Thermister'. Scheme table lists SEE duration as '-', while p. 39 specifies 3 Hours.",
+      "objectives": [
+        "Learn about various electronic components and devices.",
+        "Study the transistor characteristics in different modes.",
+        "Familiarize to use customizable software and modular measurement hardware to create user-defined measurement systems."
+      ],
+      "outcomes": [
+        "CO1: Familiarize with basic electronic components, and devices.",
+        "CO2: Demonstrate the characteristic behaviour of PN junction diode and Zener diode and their applications.",
+        "CO3: Examine the characteristics of BJT and FET in various configurations.",
+        "CO4: Formulate the research problems associate with Transistor or Op-amp circuits.",
+        "CO5: Examine the Interfacing of myRIO with various sensors/transducers."
+      ],
+      "copo": {
+        "headers": [
+          "PO1",
+          "PO2",
+          "PO3",
+          "PO4",
+          "PO5",
+          "PO6",
+          "PO7",
+          "PO8",
+          "PO9",
+          "PO10",
+          "PO11",
+          "PSO1",
+          "PSO2",
+          "PSO3"
+        ],
+        "rows": [
+          {
+            "co": "CO1",
+            "vals": [
+              3,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1,
+              3,
+              1,
+              3,
+              2,
+              1,
+              1,
+              "-"
+            ]
+          },
+          {
+            "co": "CO2",
+            "vals": [
+              3,
+              3,
+              3,
+              3,
+              1,
+              2,
+              1,
+              3,
+              1,
+              3,
+              3,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO3",
+            "vals": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              3,
+              2,
+              2,
+              3,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO4",
+            "vals": [
+              1,
+              2,
+              3,
+              3,
+              3,
+              2,
+              3,
+              3,
+              2,
+              3,
+              2,
+              "-",
+              1,
+              1
+            ]
+          },
+          {
+            "co": "CO5",
+            "vals": [
+              1,
+              2,
+              3,
+              3,
+              3,
+              2,
+              3,
+              3,
+              2,
+              3,
+              2,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "textbooks": [],
+      "suggestedReading": [
+        "Paul B. Zbar, Albert P. Malvino, Michael A. Miller, Basic Electronics, a Text-Lab Manual, 7th Edition, TMH, 1994.",
+        "Paul B. Zbar, Industrial Electronics, a Text-Lab Manual, 4th Edition, 2008.",
+        "Jeffrey Travis and Jim Kring, LabVIEW for Everyone: Graphical Programming Made Easy and Fun, 3rd Edition, Prentice Hall, 2007.",
+        "Ed Doering, NI myRIO Project Essentials Guide, Feb. 2016."
+      ],
+      "onlineResources": [
+        {
+          "label": "IIT Kharagpur Basic Electronics Virtual Lab",
+          "url": "https://be-iitkgp.vlabs.ac.in/List%20of%20experiments.html"
+        },
+        {
+          "label": "IIT Kharagpur Microelectronics & VLSI Virtual Lab",
+          "url": "https://mevlsi-iitkgp.vlabs.ac.in/List%20of%20experiments.html"
+        }
+      ]
+    }
+  ]
+}

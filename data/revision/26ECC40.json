@@ -1,0 +1,407 @@
+{
+  "course": "26ECC40",
+  "title": "26ECC40 Full-Syllabus Revision Test",
+  "durationMinutes": 30,
+  "questions": [
+    {
+      "id": "26ECC40-U1-Q01",
+      "unit": 1,
+      "topic": "P-N Diode",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The approximate forward cut-in (knee) voltage of a Silicon P-N junction diode is:",
+      "options": [
+        "0.1 V",
+        "0.3 V",
+        "0.7 V",
+        "1.5 V"
+      ],
+      "answer": 2,
+      "explanation": "Silicon has a barrier potential of ~0.7 V (Germanium is ~0.3 V)."
+    },
+    {
+      "id": "26ECC40-U1-Q02",
+      "unit": 1,
+      "topic": "Diode Equation",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In the diode current equation I = I_0(e^(V/(eta V_T)) - 1), the thermal voltage V_T at room temperature (300 K) is approximately:",
+      "options": [
+        "2.6 mV",
+        "26 mV",
+        "260 mV",
+        "0.7 V"
+      ],
+      "answer": 1,
+      "explanation": "V_T = kT/q = (1.38e-23 * 300)/(1.6e-19) ~ 25.85 mV ~ 26 mV."
+    },
+    {
+      "id": "26ECC40-U1-Q03",
+      "unit": 1,
+      "topic": "Zener Diode",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "For voltage regulation, a Zener diode is always operated in the:",
+      "options": [
+        "Forward bias region",
+        "Reverse breakdown region",
+        "Cutoff region",
+        "Zero-bias state"
+      ],
+      "answer": 1,
+      "explanation": "Zener breakdown maintains a nearly constant voltage V_Z across a wide range of reverse currents."
+    },
+    {
+      "id": "26ECC40-U1-Q04",
+      "unit": 1,
+      "topic": "Rectifiers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The maximum theoretical rectification efficiency of a Half-Wave Rectifier is:",
+      "options": [
+        "25%",
+        "40.6%",
+        "81.2%",
+        "100%"
+      ],
+      "answer": 1,
+      "explanation": "Half-wave rectifier max efficiency is 4/pi^2 ~ 40.6%."
+    },
+    {
+      "id": "26ECC40-U1-Q05",
+      "unit": 1,
+      "topic": "Rectifiers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The maximum theoretical efficiency of a Full-Wave (Center-tap or Bridge) Rectifier is:",
+      "options": [
+        "40.6%",
+        "50%",
+        "81.2%",
+        "95%"
+      ],
+      "answer": 2,
+      "explanation": "Full-wave max efficiency is 8/pi^2 ~ 81.2%."
+    },
+    {
+      "id": "26ECC40-U2-Q01",
+      "unit": 2,
+      "topic": "BJT",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In a BJT, which region is most heavily doped?",
+      "options": [
+        "Emitter",
+        "Base",
+        "Collector",
+        "All equally"
+      ],
+      "answer": 0,
+      "explanation": "The emitter is heavily doped to inject a large supply of majority carriers into the thin, lightly doped base."
+    },
+    {
+      "id": "26ECC40-U2-Q02",
+      "unit": 2,
+      "topic": "BJT",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "For a BJT to operate as an amplifier in the active region:",
+      "options": [
+        "Both junctions are forward biased",
+        "EB is forward biased and CB is reverse biased",
+        "Both junctions are reverse biased",
+        "EB is reverse biased and CB is forward biased"
+      ],
+      "answer": 1,
+      "explanation": "Active amplification requires forward-biased emitter-base and reverse-biased collector-base junctions."
+    },
+    {
+      "id": "26ECC40-U2-Q03",
+      "unit": 2,
+      "topic": "BJT",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If a BJT has alpha = 0.99, its current gain beta is:",
+      "options": [
+        "0.99",
+        "99",
+        "100",
+        "50"
+      ],
+      "answer": 1,
+      "explanation": "beta = alpha / (1 - alpha) = 0.99 / 0.01 = 99."
+    },
+    {
+      "id": "26ECC40-U2-Q04",
+      "unit": 2,
+      "topic": "BJT Configurations",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which BJT configuration provides a 180-degree phase shift between input and output?",
+      "options": [
+        "Common Base (CB)",
+        "Common Emitter (CE)",
+        "Common Collector (CC)",
+        "All configurations"
+      ],
+      "answer": 1,
+      "explanation": "CE amplifier inverts the input signal by 180 degrees while giving high voltage and current gain."
+    },
+    {
+      "id": "26ECC40-U2-Q05",
+      "unit": 2,
+      "topic": "BJT Configurations",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The current gain alpha of a Common Base (CB) configuration is always:",
+      "options": [
+        "Greater than 100",
+        "Slightly less than 1",
+        "Equal to 0",
+        "Negative"
+      ],
+      "answer": 1,
+      "explanation": "alpha = I_C / I_E is typically 0.95 to 0.995, always slightly less than 1."
+    },
+    {
+      "id": "26ECC40-U3-Q01",
+      "unit": 3,
+      "topic": "Op-Amp",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which of the following is an IDEAL characteristic of an Operational Amplifier?",
+      "options": [
+        "Zero input impedance",
+        "Infinite input impedance and zero output impedance",
+        "Low open-loop gain",
+        "Zero CMRR"
+      ],
+      "answer": 1,
+      "explanation": "Ideal Op-Amp has infinite A_OL, infinite R_in, zero R_out, infinite bandwidth, and infinite CMRR."
+    },
+    {
+      "id": "26ECC40-U3-Q02",
+      "unit": 3,
+      "topic": "Op-Amp",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The voltage gain of an Op-Amp Voltage Follower (Buffer) is:",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "Infinity"
+      ],
+      "answer": 1,
+      "explanation": "A voltage follower feeds V_out directly back to V-, giving A_v = 1 with high R_in and low R_out."
+    },
+    {
+      "id": "26ECC40-U3-Q03",
+      "unit": 3,
+      "topic": "Op-Amp",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "What is the closed-loop voltage gain of an inverting amplifier with R_in = 10 k-ohm and R_f = 50 k-ohm?",
+      "options": [
+        "5",
+        "-5",
+        "6",
+        "-6"
+      ],
+      "answer": 1,
+      "explanation": "A_v = -R_f / R_in = -50k / 10k = -5."
+    },
+    {
+      "id": "26ECC40-U3-Q04",
+      "unit": 3,
+      "topic": "Op-Amp",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In an Op-Amp Integrator circuit, the feedback element is a:",
+      "options": [
+        "Resistor",
+        "Capacitor",
+        "Inductor",
+        "Zener diode"
+      ],
+      "answer": 1,
+      "explanation": "A capacitor in the feedback path integrates the input current: V_out = -(1/RC) int V_in dt."
+    },
+    {
+      "id": "26ECC40-U3-Q05",
+      "unit": 3,
+      "topic": "Op-Amp",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "If a square wave is applied to an ideal Op-Amp Integrator, the output waveform is a:",
+      "options": [
+        "Sine wave",
+        "Triangular wave",
+        "Impulse train",
+        "Constant zero"
+      ],
+      "answer": 1,
+      "explanation": "Integrating a constant positive/negative level produces linear positive/negative ramps (triangular wave)."
+    },
+    {
+      "id": "26ECC40-U4-Q01",
+      "unit": 4,
+      "topic": "Proximity Sensors",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "An Inductive Proximity Sensor can reliably detect:",
+      "options": [
+        "Only plastic objects",
+        "Metallic objects (especially ferrous metals)",
+        "Water and glass only",
+        "Sound waves"
+      ],
+      "answer": 1,
+      "explanation": "Inductive sensors rely on eddy currents induced in conductive metallic targets."
+    },
+    {
+      "id": "26ECC40-U4-Q02",
+      "unit": 4,
+      "topic": "Proximity Sensors",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which proximity sensor can detect BOTH metallic and non-metallic objects (such as plastics and liquids)?",
+      "options": [
+        "Inductive proximity sensor",
+        "Capacitive proximity sensor",
+        "Hall sensor",
+        "Thermocouple"
+      ],
+      "answer": 1,
+      "explanation": "Capacitive sensors respond to changes in dielectric constant, detecting metals, plastics, wood, and liquids."
+    },
+    {
+      "id": "26ECC40-U4-Q03",
+      "unit": 4,
+      "topic": "Velocity Sensors",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "A tachogenerator converts rotational speed (RPM) into:",
+      "options": [
+        "A proportional electrical voltage",
+        "Light intensity",
+        "Pressure",
+        "Resistance"
+      ],
+      "answer": 0,
+      "explanation": "A tachogenerator is a small generator whose induced EMF is proportional to shaft angular velocity."
+    },
+    {
+      "id": "26ECC40-U4-Q04",
+      "unit": 4,
+      "topic": "Motion Sensors",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "An optical encoder measures shaft position or speed using:",
+      "options": [
+        "A strain gauge bridge",
+        "A slotted/coded disc between an LED and photodetector",
+        "A heating coil",
+        "A piezoelectric crystal"
+      ],
+      "answer": 1,
+      "explanation": "Light passes through rotating slots/patterns onto a photodetector to produce digital pulses."
+    },
+    {
+      "id": "26ECC40-U4-Q05",
+      "unit": 4,
+      "topic": "Force Sensors",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "A metallic strain gauge works on the principle that mechanical strain changes the gauge's:",
+      "options": [
+        "Capacitance",
+        "Electrical resistance",
+        "Magnetic flux",
+        "Optical wavelength"
+      ],
+      "answer": 1,
+      "explanation": "Stretching a conductor increases length and reduces cross-sectional area, increasing resistance R = rho L/A."
+    },
+    {
+      "id": "26ECC40-U5-Q01",
+      "unit": 5,
+      "topic": "LabVIEW",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In LabVIEW, a program file is called a:",
+      "options": [
+        "Script (.py)",
+        "Virtual Instrument (.vi)",
+        "Sketch (.ino)",
+        "Binary (.exe)"
+      ],
+      "answer": 1,
+      "explanation": "LabVIEW programs are Virtual Instruments (.vi) mimicking physical bench instruments."
+    },
+    {
+      "id": "26ECC40-U5-Q02",
+      "unit": 5,
+      "topic": "LabVIEW",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The two primary windows of a LabVIEW VI are:",
+      "options": [
+        "Editor and Terminal",
+        "Front Panel and Block Diagram",
+        "Console and Heap",
+        "Header and Source"
+      ],
+      "answer": 1,
+      "explanation": "The Front Panel is the user interface (controls/indicators); the Block Diagram holds graphical G-code."
+    },
+    {
+      "id": "26ECC40-U5-Q03",
+      "unit": 5,
+      "topic": "LabVIEW",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "LabVIEW executes nodes on the Block Diagram according to which paradigm?",
+      "options": [
+        "Line-number sequence",
+        "Dataflow programming (a node runs once all its inputs are available)",
+        "Object inheritance only",
+        "Random scheduling"
+      ],
+      "answer": 1,
+      "explanation": "Dataflow determines execution order based on data availability along wires."
+    },
+    {
+      "id": "26ECC40-U5-Q04",
+      "unit": 5,
+      "topic": "myRIO",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The NI myRIO-1900 hardware platform combines an ARM processor with a:",
+      "options": [
+        "Vacuum tube",
+        "Xilinx FPGA",
+        "8085 microprocessor",
+        "Mechanical relay bank"
+      ],
+      "answer": 1,
+      "explanation": "myRIO is built on the Xilinx Zynq-7010 SoC (dual-core ARM Cortex-A9 + FPGA)."
+    },
+    {
+      "id": "26ECC40-U5-Q05",
+      "unit": 5,
+      "topic": "myRIO",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "How many expansion I/O connectors (MXP and MSP) are available on NI myRIO?",
+      "options": [
+        "1",
+        "2",
+        "3 (MXP A, MXP B, and MSP C)",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "myRIO provides two 34-pin MXP connectors (A & B) and one 20-pin MSP connector (C)."
+    }
+  ]
+}
