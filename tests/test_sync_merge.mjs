@@ -3,6 +3,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { mergeProgress as serverMerge } from "../api/_lib/merge.js";
+import { mergeProgress as moduleMerge } from "../js/logic/conflict-diff.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -11,7 +12,9 @@ function assert(cond, msg) {
 }
 
 function loadClientMerge() {
-  const code = fs.readFileSync(path.join(ROOT, "js", "cloud-sync.js"), "utf8");
+  const bundlePath = path.join(ROOT, "build", "js", "cloud-sync.js");
+  if (!fs.existsSync(bundlePath)) return moduleMerge;
+  const code = fs.readFileSync(bundlePath, "utf8");
   const ctx = {
     window: {},
     document: { addEventListener: () => {}, querySelector: () => null, getElementById: () => null },
