@@ -1,6 +1,6 @@
 {
   "name": "chaitanya-saraswati",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -18,6 +18,8 @@
     "test:all": "npm run build:web && python3 tests/check_links.py && python3 tests/check_mcq.py && python3 tests/check_syllabus.py && python3 tests/check_taste.py && python3 tests/check_contrast.py && python3 tests/check_bundle.py && python3 tests/check_schemas_and_seo.py && python3 tests/check_security.py && npm test && node tests/check_feature_visibility.mjs && node tests/crawl_all_pages.mjs && node tests/test_dom.mjs && node tests/test_mobile.mjs && node tests/test_conflict_ui.mjs"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",

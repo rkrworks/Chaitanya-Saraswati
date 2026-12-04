@@ -35,6 +35,16 @@ export default [
     }
   },
   {
+    files: ["commitlint.config.cjs"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "commonjs",
+      globals: {
+        ...globals.node
+      }
+    }
+  },
+  {
     files: ["api/**/*.js", "scripts/**/*.mjs", "tests/**/*.mjs", "vitest.config.mjs", "eslint.config.mjs"],
     languageOptions: {
       ecmaVersion: 2022,

@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.7.0] - 2026-12-04
+### Changed & Refactored
+- **Single Source of Truth & Deduplication**: Eliminated `gemini-neon-export/`, `gemini-neon-export.zip`, duplicate `packages/shared-data/`, duplicate `packages/web-core/{js,css}` source copies, and duplicate Android launcher assets so canonical root directories (`data/`, `js/`, `css/`) own all sources while platform targets (`packages/web-core/`, `apps/*/`) are assembled cleanly at build time and gitignored.
+- **Modular ES Modules (`js/`)**: Refactored the 7 largest client monoliths (`common.js`, `simulators.js`, `study-tools.js`, `cloud-sync.js`, `home.js`, `pages.js`, `subject.js`) into focused ES modules (`js/core/`, `js/logic/`, `js/storage/`, `js/render/`, `js/ui/`, `js/features/`) all under 500 lines, bundled into `build/js/*.js` via `esbuild` (`scripts/build-web.mjs`) so HTTP lazy loading and offline `file://` mode both work without code duplication.
+- **Type Safety (`tsconfig.json`, `js/types.d.ts`)**: Added strict JSDoc annotations and DOM narrowing across client, serverless API, and platform-bridge modules so `npm run typecheck` (`tsc --project tsconfig.json`) passes with zero errors.
+
+### Added
+- **Vitest Unit & Dataset Suite (`vitest.config.mjs`, `tests/unit/`)**: Added 41 behavioural tests covering streak progression, Leitner flashcard scheduling, Mistake Vault spaced repetition, CSP math parsing, search fuzzy scoring, XSS escaping, analytics/SGPA/attendance math, weak-unit auto-drill & quiz scoring, sync merge/conflict choices, API request validation/account deletion, and R26 dataset invariants.
+- **ESLint, Prettier & Commitlint**: Added `eslint.config.mjs` (`npm run lint`), `.prettierrc` (`npm run format:check`), and `commitlint.config.cjs` enforcing clean ES2022 rules, code formatting, and Conventional Commits without rule suppressions.
+- **Documentation & Environment Hygiene (`.env.example`, `README.md`, `CONTRIBUTING.md`)**: Documented all server, test-runner, and Android keystore environment variables, added troubleshooting guides (`file://`, cloud sync, Service Worker cache, build order), and added a contributor guide.
+- **Lockfiles, Node Pin & Dependabot**: Committed deterministic `package-lock.json` lockfiles across root and workspace subpackages, pinned Node `22` via `.nvmrc` and `engines`, and added `.github/dependabot.yml`.
+- **CI/CD & Playwright Chromium Integration (`.github/workflows/ci.yml`, `build-mobile.yml`, `build-desktop.yml`, `tests/find_browser.mjs`)**: Ordered CI through lint, typecheck, full Python/Vitest/Playwright suite (`320px`/`390px`/`768px`/`1440px` + `file://`), build, `npm audit`/`pip-audit`, and canonical drift checks; gated release workflows via `needs: ci`.
+
+### Security
+- **Shared API Request Schema Validation (`api/_lib/validate.js`)**: Enforced allowlist request body and query parameter validation rejecting unknown fields across `api/progress/sync.js`, `api/account/{delete,profile,export}.js`, and `api/config.js`, alongside tightened CSP and security header assertions in `tests/check_security.py`.
+
 ## [3.6.0] - 2026-12-04
 ### Fixed
 - **Cloud Sync Lost-Update Race (`api/progress/sync.js`, `js/cloud-sync.js`, `tests/test_sync_race.mjs`)**: Added conditional `revision=eq.<expected>` `PATCH` checks, bounded 3-attempt insert (`23505`) and conflict (`409`) retry, and client-side deterministic merge-and-retry on HTTP 409.
