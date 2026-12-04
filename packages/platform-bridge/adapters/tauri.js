@@ -9,12 +9,12 @@
       const t = tauriObj();
       if (t && t.core && typeof t.core.invoke === "function") {
         return t.core.invoke("read_app_kv", { key: key }).catch(function () {
-          try { return typeof localStorage !== "undefined" ? localStorage.getItem(key) : null; } catch (e) { return null; }
+          try { return typeof localStorage !== "undefined" ? localStorage.getItem(key) : null; } catch { return null; }
         });
       }
       try {
         return Promise.resolve(typeof localStorage !== "undefined" ? localStorage.getItem(key) : null);
-      } catch (e) {
+      } catch {
         return Promise.resolve(null);
       }
     },

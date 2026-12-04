@@ -89,7 +89,7 @@ async function run() {
     }
 
     {
-      let serverRow = {
+      const serverRow = {
         user_id: "user-race-2",
         schema_version: 3,
         revision: 4,

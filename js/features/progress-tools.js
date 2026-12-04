@@ -31,7 +31,7 @@ export function renderMarksAndAttendance(data) {
     ];
     const minSeePass = Math.ceil(maxSee * 0.35);
     const attStats = computeAttendanceTarget(clsHeld, clsAttended);
-    let attHtml = "";
+    let attHtml;
     if (attStats.pct >= 75) {
       attHtml = '<div class="callout callout--ok"><strong>Safe Zone: ' + attStats.pct.toFixed(1) + '% Attendance</strong><br>You can safely miss up to <strong>' + attStats.safeBunk + ' consecutive class(es)</strong> and stay &ge; 75%.</div>';
     } else {

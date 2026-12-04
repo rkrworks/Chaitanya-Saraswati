@@ -63,7 +63,6 @@ export default async function handler(req, res) {
       const current = Array.isArray(existingRes.data) ? existingRes.data[0] : null;
 
       if (current) {
-        lastRemote = current;
         let finalPayload = workingPayload;
         if (Number(current.revision) > baseRevision || merged) {
           finalPayload = mergeProgress(workingPayload, current.payload);

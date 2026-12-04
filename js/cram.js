@@ -44,7 +44,7 @@
           const u = entry.unitObj;
           const priority = rIdx < 2 ? "High Priority (Weakest)" : "Quick Refresh";
           (u.keyConcepts || []).forEach(function (k, ki) {
-            if (/[=<>\/^]|sqrt|lambda|theta|ohm|Rule|Theorem|Law/i.test(k)) {
+            if (/[=<>/^]|sqrt|lambda|theta|ohm|Rule|Theorem|Law/i.test(k)) {
               out.push({
                 id: "CRAM-F-" + u.unit + "-" + ki,
                 course: selectedCourse,

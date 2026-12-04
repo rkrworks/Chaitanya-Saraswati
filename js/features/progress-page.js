@@ -277,7 +277,7 @@ export function renderProgressPage(data) {
           }
           renderProgress();
           window.CS.toast("Progress imported (" + mode + ")");
-        } catch (e) {
+        } catch {
           window.CS.toast("Malformed JSON file rejected");
         }
       };

@@ -258,7 +258,7 @@
   function getSavedCourseMap() {
     try {
       return JSON.parse(localStorage.getItem(SAVED_COURSES_KEY) || "{}") || {};
-    } catch (e) {
+    } catch {
       return {};
     }
   }

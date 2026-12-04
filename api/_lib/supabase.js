@@ -55,10 +55,10 @@ export async function restRequest(cfg, token, pathAndQuery, options = {}) {
     body: options.body ? JSON.stringify(options.body) : undefined
   });
   const text = await res.text();
-  let data = null;
+  let data;
   try {
     data = text ? JSON.parse(text) : null;
-  } catch (e) {
+  } catch {
     data = text;
   }
   return { ok: res.ok, status: res.status, data };
@@ -88,7 +88,7 @@ export function readJsonBody(req, maxBytes = 524288) {
       try {
         const raw = Buffer.concat(chunks).toString("utf8");
         resolve({ data: raw ? JSON.parse(raw) : {} });
-      } catch (e) {
+      } catch {
         resolve({ error: "Malformed JSON body", status: 400 });
       }
     });
@@ -130,7 +130,7 @@ export async function checkRateLimit(key, limit = 60, windowMs = 60000) {
           durable: true
         };
       }
-    } catch (e) {
+    } catch {
       return checkMemoryRateLimit(key, limit, windowMs);
     }
   }

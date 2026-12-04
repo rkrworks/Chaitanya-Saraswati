@@ -321,9 +321,9 @@ async function run() {
     client.close();
     console.log(`Mobile emulation tests passed across all ${htmlFiles.length} pages on 320px, 360px, 390px, and 430px (PDF canvas, swipe flashcards, exam sticky bar).`);
   } finally {
-    try { proc.kill("SIGKILL"); } catch {}
+    try { proc.kill("SIGKILL"); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
     server.close();
-    try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch {}
+    try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
   }
 }
 

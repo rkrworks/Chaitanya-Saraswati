@@ -72,7 +72,7 @@ export function getResumeState(code) {
   try {
     const raw = localStorage.getItem("cs_resume_reading_" + code);
     return raw ? JSON.parse(raw) : null;
-  } catch (e) {
+  } catch {
     return null;
   }
 }

@@ -50,7 +50,7 @@ export function formatMath(str, courseCode) {
   s = s.replace(/\bAl2O3\b/g, 'Al<sub class="m-sub">2</sub>O<sub class="m-sub">3</sub>');
   s = s.replace(/\bSiO2\b/g, 'SiO<sub class="m-sub">2</sub>');
   s = s.replace(/&lt;(psi|phi)\|/g, '<span class="math-expr">&langle;$1|</span>');
-  s = s.replace(/\|(psi|phi|00|01|10|11|0|1|\+)\&gt;/g, '<span class="math-expr">|$1&rangle;</span>');
+  s = s.replace(/\|(psi|phi|00|01|10|11|0|1|\+)&gt;/g, '<span class="math-expr">|$1&rangle;</span>');
   s = s.replace(/\bU\^dagger\b/g, '<span class="math-expr"><i>U</i><sup class="m-sup">&dagger;</sup></span>');
   s = s.replace(/\bx_bar\b/g, '<span class="math-bar">x</span>');
   s = s.replace(/\by_bar\b/g, '<span class="math-bar">y</span>');

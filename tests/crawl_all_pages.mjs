@@ -114,7 +114,7 @@ class CDPClient {
     return res.result ? res.result.value : undefined;
   }
   close() {
-    try { this.ws.close(); } catch { }
+    try { this.ws.close(); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
   }
 }
 
@@ -260,7 +260,7 @@ async function run() {
   proc.kill("SIGKILL");
   if (server.closeAllConnections) server.closeAllConnections();
   server.close();
-  try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch { }
+  try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
 
   if (failures.length) {
     console.error("Crawl failures (" + failures.length + "):\n" + failures.join("\n"));

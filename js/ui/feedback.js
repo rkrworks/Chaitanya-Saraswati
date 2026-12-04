@@ -86,7 +86,7 @@ function fallbackCopy(text, label) {
   try {
     document.execCommand("copy");
     toast((label || "Text") + " copied");
-  } catch (_e) {
+  } catch {
     toast("Copy failed — select manually");
   }
   document.body.removeChild(ta);

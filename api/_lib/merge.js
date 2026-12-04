@@ -24,8 +24,13 @@ export const ALLOWED_PROGRESS_KEYS = [
 
 export function stripUnsafeText(val, maxLen = 16000) {
   const s = String(val == null ? "" : val);
-  return s
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+  let cleaned = "";
+  for (let i = 0; i < s.length; i++) {
+    const code = s.charCodeAt(i);
+    const keep = code === 9 || code === 10 || code === 13 || (code >= 32 && code !== 127);
+    if (keep) cleaned += s[i];
+  }
+  return cleaned
     .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, "")
     .replace(/<\/?script[^>]*>/gi, "")
     .slice(0, maxLen);

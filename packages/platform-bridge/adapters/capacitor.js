@@ -14,7 +14,7 @@
       }
       try {
         return Promise.resolve(typeof localStorage !== "undefined" ? localStorage.getItem(key) : null);
-      } catch (e) {
+      } catch {
         return Promise.resolve(null);
       }
     },

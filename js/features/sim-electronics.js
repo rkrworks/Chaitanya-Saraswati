@@ -25,7 +25,7 @@ export function renderElectronicsExplorer(host, code) {
         '<button type="button" class="btn btn--sm ' + (mode === "sensor" ? "btn--primary" : "btn--secondary") + '" data-em="sensor">Sensor Characteristics</button>' +
       "</div>";
 
-    let bodyHtml = "";
+    let bodyHtml;
     if (mode === "rectifier") {
       const drop = rectType === "full" ? 2 * vd : vd;
       const vPeakOut = Math.max(0, vm - drop);

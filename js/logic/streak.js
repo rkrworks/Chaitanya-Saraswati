@@ -85,7 +85,7 @@ export function computeCourseReadiness(courseCode, progress, csData) {
   const avgQuiz = quizzes.length ? Math.round(quizzes.reduce(function (s, a) { return s + a.pct; }, 0) / quizzes.length) : 0;
   const bestRev = revs.length ? Math.max.apply(null, revs.map(function (a) { return a.pct; })) : 0;
   const score = Math.round(comp.pct * 0.4 + avgQuiz * 0.35 + bestRev * 0.25);
-  let nextAction = "Study Unit 1 notes";
+  let nextAction;
   if (comp.done < comp.total) nextAction = "Complete remaining " + (comp.total - comp.done) + " unit(s)";
   else if (!quizzes.length) nextAction = "Take a Unit MCQ Quiz";
   else if (!revs.length) nextAction = "Attempt Full-Syllabus Revision Test";

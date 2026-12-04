@@ -394,9 +394,9 @@ async function run() {
     client.close();
     console.log(`Headless DOM & 4-breakpoint viewport tests passed across all ${htmlFiles.length} pages + file:// mode.`);
   } finally {
-    try { proc.kill("SIGKILL"); } catch {}
+    try { proc.kill("SIGKILL"); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
     server.close();
-    try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch {}
+    try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
   }
 }
 

@@ -91,7 +91,7 @@ class CDPClient {
     return res.result ? res.result.value : undefined;
   }
   close() {
-    try { this.ws.close(); } catch { }
+    try { this.ws.close(); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
   }
 }
 
@@ -206,7 +206,7 @@ async function run() {
               return false;
             })()`);
           }, 2500);
-        } catch (err) {
+        } catch {
           errors.push(vp.name + " · " + feat.id + " (" + pagePath + " -> " + sel + "): not visible/enabled");
         }
       }
@@ -239,7 +239,7 @@ async function run() {
   proc.kill("SIGKILL");
   if (server.closeAllConnections) server.closeAllConnections();
   server.close();
-  try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch { }
+  try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
 
   if (errors.length) {
     console.error("Feature visibility failures (" + errors.length + "):\n" + errors.join("\n"));

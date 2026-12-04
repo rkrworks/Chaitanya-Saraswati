@@ -1,0 +1,10 @@
+node_modules/
+build/
+data/
+assets/vendor/
+apps/
+packages/web-core/js/
+packages/web-core/css/
+docs/
+coverage/
+package-lock.json

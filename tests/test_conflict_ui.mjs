@@ -163,9 +163,9 @@ async function run() {
     client.close();
     console.log("Sync Conflict Review modal UI tests passed (Keep this device, Keep cloud, Keep both, Escape).");
   } finally {
-    try { proc.kill("SIGKILL"); } catch {}
+    try { proc.kill("SIGKILL"); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
     server.close();
-    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch {}
+    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
   }
 }
 
