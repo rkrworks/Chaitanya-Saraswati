@@ -14,10 +14,11 @@ def main():
         errors.append("Missing vercel.json")
     else:
         vdata = json.load(open(vercel_path, encoding="utf-8"))
-        headers_found = set()
+        headers_found = {}
         for rule in vdata.get("headers", []):
-            for h in rule.get("headers", []):
-                headers_found.add(h.get("key", ""))
+            if rule.get("source") == "/(.*)":
+                for h in rule.get("headers", []):
+                    headers_found[h.get("key", "")] = h.get("value", "")
         req_headers = {
             "Content-Security-Policy",
             "Strict-Transport-Security",
@@ -26,9 +27,35 @@ def main():
             "Referrer-Policy",
             "Permissions-Policy",
         }
-        missing = sorted(req_headers - headers_found)
+        missing = sorted(req_headers - set(headers_found.keys()))
         if missing:
             errors.append(f"vercel.json missing security headers: {missing}")
+        else:
+            csp = headers_found.get("Content-Security-Policy", "")
+            for directive in (
+                "default-src 'self'",
+                "script-src 'self'",
+                "object-src 'none'",
+                "base-uri 'self'",
+                "frame-ancestors 'self'",
+                "form-action 'self'",
+            ):
+                if directive not in csp:
+                    errors.append(f"vercel.json CSP missing directive '{directive}'")
+            if "'unsafe-eval'" in csp:
+                errors.append("vercel.json CSP must not allow 'unsafe-eval'")
+            if "script-src 'self' 'unsafe-inline'" in csp:
+                errors.append("vercel.json CSP must not allow 'unsafe-inline' in script-src")
+            if headers_found.get("X-Content-Type-Options") != "nosniff":
+                errors.append("vercel.json X-Content-Type-Options must be 'nosniff'")
+            if headers_found.get("X-Frame-Options") not in ("SAMEORIGIN", "DENY"):
+                errors.append("vercel.json X-Frame-Options must be 'SAMEORIGIN' or 'DENY'")
+            if headers_found.get("Referrer-Policy") != "strict-origin-when-cross-origin":
+                errors.append("vercel.json Referrer-Policy must be 'strict-origin-when-cross-origin'")
+            if "max-age=" not in headers_found.get("Strict-Transport-Security", ""):
+                errors.append("vercel.json Strict-Transport-Security missing max-age")
+            if "camera=()" not in headers_found.get("Permissions-Policy", ""):
+                errors.append("vercel.json Permissions-Policy must disable camera=()")
 
     env_ex = os.path.join(ROOT, ".env.example")
     if not os.path.exists(env_ex):
