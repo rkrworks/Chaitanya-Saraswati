@@ -53,7 +53,7 @@ def copy_dist(dest_dir, include_heavy=True):
         src = os.path.join(ROOT, top)
         if os.path.exists(src):
             shutil.copy2(src, os.path.join(dest_dir, top))
-    folders = ["css", "js", "pages", "data", "assets", "legal"]
+    folders = ["css", "js", "build", "pages", "data", "assets", "legal"]
     if include_heavy:
         folders.extend(["materials", "pyq"])
     for fld in folders:

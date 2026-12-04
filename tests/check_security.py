@@ -55,10 +55,10 @@ def main():
         os.path.join(ROOT, "css", "styles.css"),
     ]
     for folder in ("pages", "js"):
-        d = os.path.join(ROOT, folder)
-        for fn in sorted(os.listdir(d)):
-            if fn.endswith((".html", ".js")):
-                client_files.append(os.path.join(d, fn))
+        for r, _, fns in os.walk(os.path.join(ROOT, folder)):
+            for fn in sorted(fns):
+                if fn.endswith((".html", ".js")):
+                    client_files.append(os.path.join(r, fn))
 
     jwt_rx = re.compile(r"\beyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}\b")
     for cf in client_files:
