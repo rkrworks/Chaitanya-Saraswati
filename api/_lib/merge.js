@@ -17,6 +17,8 @@ export const ALLOWED_PROGRESS_KEYS = [
   "examDates",
   "studyPlan",
   "studentProfile",
+  "mistakeVault",
+  "daily5",
   "lastBackupAt"
 ];
 
@@ -61,6 +63,8 @@ export function sanitizeProgressPayload(raw) {
       name: stripUnsafeText(raw.studentProfile && raw.studentProfile.name ? raw.studentProfile.name : "", 80).trim(),
       roll: stripUnsafeText(raw.studentProfile && raw.studentProfile.roll ? raw.studentProfile.roll : "", 24).trim()
     },
+    mistakeVault: raw.mistakeVault && typeof raw.mistakeVault === "object" && !Array.isArray(raw.mistakeVault) ? raw.mistakeVault : {},
+    daily5: raw.daily5 && typeof raw.daily5 === "object" && !Array.isArray(raw.daily5) ? raw.daily5 : {},
     lastBackupAt: typeof raw.lastBackupAt === "string" ? raw.lastBackupAt.slice(0, 40) : ""
   };
 
@@ -224,6 +228,8 @@ export function mergeProgress(localRaw, remoteRaw) {
       name: (local.studentProfile && local.studentProfile.name) || (remote.studentProfile && remote.studentProfile.name) || "",
       roll: (local.studentProfile && local.studentProfile.roll) || (remote.studentProfile && remote.studentProfile.roll) || ""
     },
+    mistakeVault: mergeTimestampMaps(remote.mistakeVault, local.mistakeVault),
+    daily5: Object.assign({}, remote.daily5 || {}, local.daily5 || {}),
     lastBackupAt: String(local.lastBackupAt || "") > String(remote.lastBackupAt || "") ? local.lastBackupAt : remote.lastBackupAt
   };
 }

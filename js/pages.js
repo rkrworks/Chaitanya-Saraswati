@@ -44,8 +44,12 @@
         return '<section class="card" style="margin-bottom:24px">' +
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px">' +
             '<div><span class="mono badge badge--accent">' + esc(c.code) + '</span> <h2 style="display:inline;margin-left:8px;font-size:1.35rem">' + esc(c.title) + '</h2></div>' +
-            '<a class="btn btn--sm btn--secondary no-print" href="' + esc(c.code) + '.html">Open full subject</a>' +
+            '<div class="row-wrap no-print">' +
+              '<button type="button" class="btn btn--sm btn--secondary" data-qg-share="' + esc(c.code) + '">Share PNG</button>' +
+              '<a class="btn btn--sm btn--secondary" href="' + esc(c.code) + '.html">Open full subject</a>' +
+            '</div>' +
           '</div>' +
+          '<div id="qgAudio-' + esc(c.code) + '" class="no-print" style="margin-top:8px"></div>' +
           '<div class="grid-2" style="margin-top:8px">' +
             uData.units.map(function (u) {
               return '<div class="glance-box"><h4>' + esc(u.title) + '</h4><ul>' + u.quickGlance.map(function (g) { return '<li>' + fmt(g, c.code) + '</li>'; }).join("") + '</ul></div>';
@@ -53,6 +57,33 @@
           '</div>' +
         '</section>';
       }).join("");
+      list.forEach(function (c) {
+        const uData = data.units[c.code];
+        const aHost = document.getElementById("qgAudio-" + c.code);
+        if (aHost && uData && window.CS_TOOLS && window.CS_TOOLS.renderAudioBar) {
+          const segs = [];
+          uData.units.forEach(function (u) {
+            segs.push(u.title + ". " + (u.quickGlance || []).join(". "));
+          });
+          window.CS_TOOLS.renderAudioBar(aHost, segs, { label: "Listen " + c.code });
+        }
+      });
+      container.querySelectorAll("[data-qg-share]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const cc = btn.getAttribute("data-qg-share");
+          const cObj = data.courses.courses.find(function (x) { return x.code === cc; });
+          const uData = data.units[cc];
+          if (!cObj || !uData || !window.CS_TOOLS || !window.CS_TOOLS.shareStudyCard) return;
+          const pts = uData.units.map(function (u) { return "U" + u.unit + ": " + ((u.quickGlance && u.quickGlance[0]) || u.title); });
+          window.CS_TOOLS.shareStudyCard({
+            badge: cc + " QUICK GLANCE",
+            title: cObj.title,
+            lines: pts.slice(0, 6),
+            url: location.href.split("?")[0].replace("quick-glance.html", cc + ".html"),
+            filename: cc + "-quick-glance"
+          });
+        });
+      });
     }
     renderQg();
   }
@@ -747,6 +778,195 @@
       });
     }
     renderOfflineCacheBox();
+
+    function renderMarksAndAttendance() {
+      const maHost = document.getElementById("marksAttHost");
+      if (!maHost) return;
+      const courses = data.courses.courses;
+      let selCode = courses[0].code;
+      let cieVal = 30;
+      let clsHeld = 40;
+      let clsAttended = 32;
+
+      function drawMA() {
+        const c = courses.find(function (x) { return x.code === selCode; }) || courses[0];
+        const maxCie = c.cie || (c.type === "Practical" ? 50 : 40);
+        const maxSee = c.see || (c.type === "Practical" ? 50 : 60);
+        const curCie = Math.max(0, Math.min(maxCie, Number(cieVal) || 0));
+        const targets = [
+          { grade: "S (Outstanding · GP 10)", minTotal: 90 },
+          { grade: "A (Excellent · GP 9)", minTotal: 80 },
+          { grade: "B (Very Good · GP 8)", minTotal: 70 },
+          { grade: "C (Good · GP 7)", minTotal: 60 },
+          { grade: "D (Average · GP 6)", minTotal: 50 },
+          { grade: "P (Pass · GP 4)", minTotal: 40 }
+        ];
+        const minSeePass = Math.ceil(maxSee * 0.35);
+
+        const held = Math.max(1, Number(clsHeld) || 1);
+        const att = Math.max(0, Math.min(held, Number(clsAttended) || 0));
+        const attPct = (att / held) * 100;
+        let attHtml = "";
+        if (attPct >= 75) {
+          const safeBunk = Math.max(0, Math.floor(att / 0.75 - held));
+          attHtml = '<div class="callout callout--ok"><strong>Safe Zone: ' + attPct.toFixed(1) + '% Attendance</strong><br>You can safely miss up to <strong>' + safeBunk + ' consecutive class(es)</strong> and stay &ge; 75%.</div>';
+        } else {
+          const need75 = Math.max(0, Math.ceil((0.75 * held - att) / 0.25));
+          const need65 = attPct >= 65 ? 0 : Math.max(0, Math.ceil((0.65 * held - att) / 0.35));
+          attHtml = '<div class="callout ' + (attPct >= 65 ? "callout--warn" : "callout--err") + '"><strong>' + attPct.toFixed(1) + '% Attendance (Below 75%)</strong><br>' +
+            'Attend <strong>' + need75 + ' consecutive class(es)</strong> with zero misses to reach 75%.' +
+            (need65 > 0 ? '<br>Need <strong>' + need65 + ' class(es)</strong> to cross the 65% medical condonation line.' : '<br>Above 65% condonation threshold.') +
+          '</div>';
+        }
+
+        maHost.innerHTML =
+          '<div class="grid-2">' +
+            '<div class="stack">' +
+              '<h3>R26 Grade Target Calculator (' + esc(c.code) + ': ' + maxCie + ' CIE + ' + maxSee + ' SEE)</h3>' +
+              '<div class="grid-2">' +
+                '<div><label for="maCourseSel" class="muted" style="font-size:0.8125rem">Course</label>' +
+                  '<select id="maCourseSel" class="select-input" style="width:100%">' +
+                    courses.map(function (x) { return '<option value="' + esc(x.code) + '"' + (x.code === selCode ? " selected" : "") + '>' + esc(x.code) + ' (' + x.cie + '+' + x.see + ')</option>'; }).join("") +
+                  '</select></div>' +
+                '<div><label for="maCieInput" class="muted" style="font-size:0.8125rem">Current CIE Marks (0–' + maxCie + ')</label>' +
+                  '<input id="maCieInput" type="number" min="0" max="' + maxCie + '" value="' + curCie + '" class="text-input mono"></div>' +
+              '</div>' +
+              '<div class="table-wrap"><table><caption>SEE Marks Required Out of ' + maxSee + '</caption><thead><tr><th scope="col">Target Grade</th><th scope="col" class="num">Min Total</th><th scope="col" class="num">Needed in SEE</th></tr></thead><tbody>' +
+                targets.map(function (t) {
+                  const req = Math.max(t.minTotal === 40 ? minSeePass : 0, t.minTotal - curCie);
+                  const txt = req > maxSee ? ("Max Possible (" + (curCie + maxSee) + ")") : (req <= 0 ? "Secured" : (req + " / " + maxSee));
+                  return '<tr><td>' + esc(t.grade) + '</td><td class="num">' + t.minTotal + '</td><td class="num">' + esc(txt) + '</td></tr>';
+                }).join("") +
+              '</tbody></table></div>' +
+            '</div>' +
+            '<div class="stack">' +
+              '<h3>75% Attendance Safe-Zone Calculator</h3>' +
+              '<div class="grid-2">' +
+                '<div><label for="attHeldInp" class="muted" style="font-size:0.8125rem">Classes Held</label>' +
+                  '<input id="attHeldInp" type="number" min="1" max="500" value="' + held + '" class="text-input mono"></div>' +
+                '<div><label for="attAttInp" class="muted" style="font-size:0.8125rem">Classes Attended</label>' +
+                  '<input id="attAttInp" type="number" min="0" max="' + held + '" value="' + att + '" class="text-input mono"></div>' +
+              '</div>' +
+              attHtml +
+            '</div>' +
+          '</div>';
+
+        document.getElementById("maCourseSel").addEventListener("change", function (e) { selCode = e.target.value; drawMA(); });
+        document.getElementById("maCieInput").addEventListener("input", function (e) { cieVal = e.target.value; drawMA(); });
+        document.getElementById("attHeldInp").addEventListener("input", function (e) { clsHeld = e.target.value; drawMA(); });
+        document.getElementById("attAttInp").addEventListener("input", function (e) { clsAttended = e.target.value; drawMA(); });
+      }
+      drawMA();
+    }
+
+    function renderMistakeVault() {
+      const vHost = document.getElementById("mistakeVaultHost");
+      if (!vHost) return;
+      let tagFilter = "all";
+      let intervalChoice = 3;
+      let retestIdx = -1;
+
+      function drawVault() {
+        const pr = window.CS.getProgress();
+        const items = Object.values(pr.mistakeVault || {});
+        const now = Date.now();
+        const filtered = items.filter(function (it) { return tagFilter === "all" || it.tag === tagFilter; });
+        const dueItems = filtered.filter(function (it) { return (it.nextDueTs || 0) <= now; });
+
+        if (!items.length) {
+          vHost.innerHTML = '<div class="callout">Your Mistake Vault is empty. Any missed question from MCQ Quizzes, Revision Tests, or Daily 5 automatically lands here with 1d/3d/7d spaced re-testing.</div>';
+          return;
+        }
+
+        if (retestIdx >= 0 && retestIdx < filtered.length) {
+          const cur = filtered[retestIdx];
+          vHost.innerHTML =
+            '<div class="stack">' +
+              '<div class="row-wrap" style="justify-content:space-between">' +
+                '<span class="badge badge--accent mono">Vault Re-Test ' + (retestIdx + 1) + '/' + filtered.length + ' · Streak ' + (cur.streak || 0) + '/2 to Graduate</span>' +
+                '<button type="button" id="mvExitRetestBtn" class="btn btn--sm btn--secondary">Back to Vault List</button>' +
+              '</div>' +
+              '<div class="quiz-card" style="margin-bottom:0">' +
+                '<div class="mono muted" style="font-size:0.8125rem;margin-bottom:6px">' + esc(cur.course) + ' · U' + esc(cur.unit) + ' · Tag: ' + esc(cur.tag) + '</div>' +
+                '<p style="font-weight:600">' + window.CS.formatMath(cur.question, cur.course) + '</p>' +
+                '<div class="quiz-options">' +
+                  (cur.options || []).map(function (opt, oi) {
+                    return '<label class="quiz-opt"><input type="radio" name="mv_ans" value="' + oi + '"><span>' + window.CS.formatMath(opt, cur.course) + '</span></label>';
+                  }).join("") +
+                '</div>' +
+                '<div class="row-wrap" style="margin-top:12px">' +
+                  '<button type="button" id="mvSubmitRetestBtn" class="btn btn--sm btn--primary">Check Answer</button>' +
+                '</div>' +
+                '<div id="mvRetestFeedback" class="quiz-exp" hidden></div>' +
+              '</div>' +
+            '</div>';
+          document.getElementById("mvExitRetestBtn").addEventListener("click", function () { retestIdx = -1; drawVault(); });
+          document.getElementById("mvSubmitRetestBtn").addEventListener("click", function () {
+            const sel = vHost.querySelector('input[name="mv_ans"]:checked');
+            if (!sel) return;
+            const correct = Number(sel.value) === Number(cur.answer);
+            const res = window.CS.reviewMistake(cur.id, correct, intervalChoice);
+            const fb = document.getElementById("mvRetestFeedback");
+            fb.hidden = false;
+            fb.innerHTML = correct
+              ? ('<strong style="color:var(--ok)">' + (res.graduated ? "2x Correct — Graduated from Vault!" : "Correct (Streak 1/2)! Rescheduled.") + '</strong> ' + window.CS.formatMath(cur.explanation, cur.course))
+              : ('<strong style="color:var(--err)">Missed again — reset to 1-day interval.</strong> ' + window.CS.formatMath(cur.explanation, cur.course));
+            setTimeout(function () {
+              if (res.graduated || retestIdx + 1 >= filtered.length) retestIdx = -1;
+              else retestIdx++;
+              drawVault();
+            }, 900);
+          });
+          return;
+        }
+
+        vHost.innerHTML =
+          '<div class="filter-bar" style="justify-content:space-between;margin-bottom:12px">' +
+            '<div class="row-wrap">' +
+              '<select id="mvTagFilter" class="select-input" aria-label="Filter mistake vault by tag">' +
+                '<option value="all"' + (tagFilter === "all" ? " selected" : "") + '>All Tags (' + items.length + ')</option>' +
+                '<option value="Formula"' + (tagFilter === "Formula" ? " selected" : "") + '>Formula</option>' +
+                '<option value="Concept"' + (tagFilter === "Concept" ? " selected" : "") + '>Concept</option>' +
+                '<option value="Silly Mistake"' + (tagFilter === "Silly Mistake" ? " selected" : "") + '>Silly Mistake</option>' +
+              '</select>' +
+              '<select id="mvScheduleSel" class="select-input" aria-label="Re-test interval on pass">' +
+                '<option value="1"' + (intervalChoice === 1 ? " selected" : "") + '>Next Re-Test: 1-Day</option>' +
+                '<option value="3"' + (intervalChoice === 3 ? " selected" : "") + '>Next Re-Test: 3-Day</option>' +
+                '<option value="7"' + (intervalChoice === 7 ? " selected" : "") + '>Next Re-Test: 7-Day</option>' +
+              '</select>' +
+            '</div>' +
+            '<button type="button" id="mvStartRetestBtn" class="btn btn--sm btn--primary"' + (filtered.length ? "" : " disabled") + '>Start Re-Test (' + dueItems.length + ' due / ' + filtered.length + ' total)</button>' +
+          '</div>' +
+          '<div class="stack">' +
+            filtered.slice(0, 12).map(function (it) {
+              const dueInDays = Math.max(0, Math.ceil(((it.nextDueTs || now) - now) / 86400000));
+              return '<div class="glance-box">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">' +
+                  '<div class="row-wrap"><span class="mono badge badge--accent">' + esc(it.course) + ' U' + esc(it.unit) + '</span><span class="badge badge--warn">Streak ' + (it.streak || 0) + '/2</span><span class="badge badge--neutral">' + (dueInDays === 0 ? "Due Now" : ("Due in " + dueInDays + "d")) + '</span></div>' +
+                  '<select class="select-input mv-item-tag" data-mv-id="' + esc(it.id) + '" aria-label="Tag mistake">' +
+                    ["Concept", "Formula", "Silly Mistake"].map(function (t) { return '<option value="' + t + '"' + (it.tag === t ? " selected" : "") + '>' + t + '</option>'; }).join("") +
+                  '</select>' +
+                '</div>' +
+                '<p style="font-weight:500">' + window.CS.formatMath(it.question, it.course) + '</p>' +
+              '</div>';
+            }).join("") +
+          '</div>';
+
+        document.getElementById("mvTagFilter").addEventListener("change", function (e) { tagFilter = e.target.value; drawVault(); });
+        document.getElementById("mvScheduleSel").addEventListener("change", function (e) { intervalChoice = Number(e.target.value); });
+        document.getElementById("mvStartRetestBtn").addEventListener("click", function () { retestIdx = 0; drawVault(); });
+        vHost.querySelectorAll(".mv-item-tag").forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            window.CS.tagMistake(sel.getAttribute("data-mv-id"), sel.value);
+            window.CS.toast("Updated mistake tag");
+          });
+        });
+      }
+      drawVault();
+    }
+
+    renderMarksAndAttendance();
+    renderMistakeVault();
     renderProgress();
   }
 

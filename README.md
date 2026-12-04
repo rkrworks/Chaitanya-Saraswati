@@ -4,6 +4,16 @@
 
 Offline-capable static & optional cloud-synced study portal for **Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad** — BE/B.Tech Semester-1 students (CSE / IT / CIC / CSM / CSE-IoT / AI&DS), grounded directly in the official **R26 Scheme of Instruction & Syllabi (AY 2026–27)**.
 
+## What Is Included (v3.2.0 — 10 High-Impact Interactive Study Features)
+- **Exam-Eve "Panic Mode" Sprint (`pages/cram.html`)**: Time-budgeted (`30m` / `60m` / `3h`) swipeable cram feed prioritizing weakest units from `cs_progress_v1`, formulas, Quick Glance recall points, and Question Bank items with a live countdown timer.
+- **Course Interactive Workbenches (`js/simulators.js`)**:
+  - **Numerical Methods Stepper (`26MTC01`)**: Safe CSP-compliant Bisection, Regula-Falsi, Newton-Raphson, Trapezoidal, and Simpson's 1/3 & 3/8 step-by-step solver + inline SVG plots.
+  - **C Memory & Dry-Run Visualizer (`26CSC01`, `26CSC02`)**: Step-through call-stack, pointer address, and console tracer for 6 R26 C programs.
+  - **Quantum Gate & Qubit Simulator (`26PYC01`)**: 1/2-qubit `H/X/Y/Z/CNOT` circuit sandbox with Dirac ket state, measurement probability bars, and SVG Bloch sphere.
+  - **Electronics & Sensor Explorer (`26ECC40`, `26ECC41`)**: Interactive rectifier waveforms (`V_dc`, `V_rms`, `γ`, `PIV`, `η`) and NTC Thermistor, Strain Gauge, LVDT, and Photodiode transfer curves.
+- **Smart Mistake Vault, R26 Grade Target & 75% Attendance Safe-Zone (`pages/progress.html`)**: Auto-captured missed MCQs with `"Formula"` / `"Concept"` / `"Silly Mistake"` tags, `1d/3d/7d` spaced re-testing with 2-in-a-row auto-graduation, Theory/Practical SEE grade targets, and safe-bunk / 65% condonation calculators.
+- **Shareable PNG Study Cards, Audio Revision & Daily 5 (`index.html`, `js/study-tools.js`)**: Pure HTML5 Canvas `1080×1350` Taste-Skill study/score card generator with Web Share API fallback, hands-free Web Speech audio bar across Quick Glance, Units, and Lab Viva drills, and a date-seeded cross-subject **Daily 5** challenge with WhatsApp emoji grid export.
+
 ## What Is Included (v3.1.0 — Mobile-First Reading & PWA Perfection)
 - **Thumb-First Mobile Navigation & Zero-Overflow Layout**:
   - Automatic sticky 5-destination Mobile Bottom Tab Bar (`<= 720px`) with `env(safe-area-inset-*)` support, compact `56px` header (`Search`, `Aa`, `Menu` + enriched mobile drawer), and single-row horizontal scroll-snap `.tabs` / `.unit-toc` rails.

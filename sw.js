@@ -1,4 +1,4 @@
-const CACHE_NAME = "cs-r26-v3.1.0";
+const CACHE_NAME = "cs-r26-v3.2.0";
 const OFFLINE_PACK_CACHE = "cs-offline-materials-v1";
 const CORE_ASSETS = [
   "./",
@@ -20,11 +20,14 @@ const CORE_ASSETS = [
   "./js/home.js",
   "./js/subject.js",
   "./js/study-tools.js",
+  "./js/simulators.js",
+  "./js/cram.js",
   "./js/pages.js",
   "./data/courses.json",
   "./data/pyq/index.json",
   "./data/materials/index.json",
   "./data/search-index.json",
+  "./pages/cram.html",
   "./pages/26MTC01.html",
   "./pages/26PYC01.html",
   "./pages/26CSC01.html",
@@ -76,6 +79,22 @@ self.addEventListener("fetch", function (event) {
   }
 
   if (url.origin !== self.location.origin) return;
+
+  const isNetworkFirst = event.request.mode === "navigate" || /\.(json|html|js|css)$/i.test(url.pathname) || url.pathname === "/";
+  if (isNetworkFirst) {
+    event.respondWith(
+      fetch(event.request).then(function (resp) {
+        if (resp && resp.status === 200) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
+        }
+        return resp;
+      }).catch(function () {
+        return caches.match(event.request);
+      })
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then(function (anyCached) {

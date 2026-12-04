@@ -149,6 +149,8 @@
       examDates: {},
       studyPlan: { days: 7, created: "", items: [] },
       studentProfile: { name: "", roll: "" },
+      mistakeVault: {},
+      daily5: {},
       lastBackupAt: ""
     };
   }
@@ -175,6 +177,8 @@
     merged.examDates = parsed.examDates && typeof parsed.examDates === "object" ? parsed.examDates : {};
     merged.studyPlan = Object.assign({ days: 7, created: "", items: [] }, parsed.studyPlan || {});
     merged.studentProfile = Object.assign({ name: "", roll: "" }, parsed.studentProfile || {});
+    merged.mistakeVault = parsed.mistakeVault && typeof parsed.mistakeVault === "object" ? parsed.mistakeVault : {};
+    merged.daily5 = parsed.daily5 && typeof parsed.daily5 === "object" ? parsed.daily5 : {};
     merged.lastBackupAt = parsed.lastBackupAt || "";
     return merged;
   }
@@ -307,6 +311,67 @@
     if (p.revisionAttempts.length > 60) p.revisionAttempts.length = 60;
     recordActivity(p);
     saveProgress(p);
+  }
+
+  function recordMistake(item) {
+    if (!item || !item.id) return;
+    const p = getProgress();
+    const cur = p.mistakeVault[item.id] || {};
+    const now = Date.now();
+    p.mistakeVault[item.id] = {
+      id: item.id,
+      course: item.course || cur.course || "",
+      unit: Number(item.unit || cur.unit || 1),
+      topic: item.topic || cur.topic || "",
+      question: item.question || cur.question || "",
+      options: Array.isArray(item.options) ? item.options.slice(0, 4) : (cur.options || []),
+      answer: typeof item.answer === "number" ? item.answer : (cur.answer || 0),
+      explanation: item.explanation || cur.explanation || "",
+      tag: cur.tag || "Concept",
+      streak: 0,
+      misses: (cur.misses || 0) + 1,
+      intervalDays: 1,
+      nextDueTs: now + 86400000,
+      lastMissedAt: new Date(now).toISOString()
+    };
+    saveProgress(p);
+  }
+
+  function tagMistake(qid, tag) {
+    const valid = tag === "Formula" || tag === "Concept" || tag === "Silly Mistake" ? tag : "Concept";
+    const p = getProgress();
+    if (!p.mistakeVault[qid]) return;
+    p.mistakeVault[qid].tag = valid;
+    saveProgress(p);
+  }
+
+  function reviewMistake(qid, correct, nextDays) {
+    const p = getProgress();
+    const cur = p.mistakeVault[qid];
+    if (!cur) return { graduated: false };
+    const now = Date.now();
+    if (correct) {
+      cur.streak = (cur.streak || 0) + 1;
+      if (cur.streak >= 2) {
+        delete p.mistakeVault[qid];
+        recordActivity(p);
+        saveProgress(p);
+        toast("Graduated " + qid + " out of Mistake Vault!");
+        return { graduated: true };
+      }
+      const days = nextDays || 3;
+      cur.intervalDays = days;
+      cur.nextDueTs = now + days * 86400000;
+    } else {
+      cur.streak = 0;
+      cur.misses = (cur.misses || 0) + 1;
+      cur.intervalDays = 1;
+      cur.nextDueTs = now + 86400000;
+      cur.lastMissedAt = new Date(now).toISOString();
+    }
+    recordActivity(p);
+    saveProgress(p);
+    return { graduated: false, entry: cur };
   }
 
   function toggleBookmark(key) {
@@ -649,7 +714,7 @@
     }
 
     dataPromise = Promise.all(jobs).then(function () {
-      if (page === "quick-glance" || page === "studio") {
+      if (page === "quick-glance" || page === "studio" || page === "cram") {
         const list = window.CS_DATA.courses.courses;
         return Promise.all(list.map(function (c) {
           const p1 = fetchJson(root + "data/units/" + c.code + ".json").then(function (d) { window.CS_DATA.units[c.code] = d; });
@@ -670,6 +735,18 @@
     const root = getRootPrefix();
     return fetchJson(root + "data/units/" + code + ".json").then(function (d) {
       window.CS_DATA.units[code] = d;
+      return d;
+    });
+  }
+
+  function ensureMcqLoaded(code) {
+    if (window.CS_DATA && window.CS_DATA.mcq && window.CS_DATA.mcq[code]) {
+      return Promise.resolve(window.CS_DATA.mcq[code]);
+    }
+    const root = getRootPrefix();
+    return fetchJson(root + "data/mcq/" + code + ".json").then(function (d) {
+      if (!window.CS_DATA) window.CS_DATA = { courses: null, pyq: null, materials: null, units: {}, mcq: {}, revision: {} };
+      window.CS_DATA.mcq[code] = d;
       return d;
     });
   }
@@ -1107,6 +1184,7 @@
     if (q.length < 2) {
       const quick = [
         { k: "Page", c: "Home", t: "Semester-1 Course Directory", h: "index.html#courses" },
+        { k: "Tool", c: "Cram", t: "Panic Mode Exam-Eve Sprint", h: "pages/cram.html" },
         { k: "Tool", c: "QG", t: "Quick Glance Revision Sheets", h: "pages/quick-glance.html" },
         { k: "Tool", c: "PYQ", t: "Previous Year Papers & R26 Samples", h: "pages/pyq.html" },
         { k: "Tool", c: "Prog", t: "Progress Dashboard & SGPA Predictor", h: "pages/progress.html" },
@@ -1462,6 +1540,9 @@
     isMaterialRead: isMaterialRead,
     recordQuizAttempt: recordQuizAttempt,
     recordRevisionAttempt: recordRevisionAttempt,
+    recordMistake: recordMistake,
+    tagMistake: tagMistake,
+    reviewMistake: reviewMistake,
     toggleBookmark: toggleBookmark,
     isBookmarked: isBookmarked,
     getCourseCompletion: getCourseCompletion,
@@ -1473,6 +1554,7 @@
     highlightMatch: highlightMatch,
     whenReady: whenReady,
     ensureUnitLoaded: ensureUnitLoaded,
+    ensureMcqLoaded: ensureMcqLoaded,
     ensureSearchIndex: ensureSearchIndex,
     toast: toast,
     announce: announce,

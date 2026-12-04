@@ -297,6 +297,50 @@ async function run() {
     const matMarked = await client.evalExpr("Object.keys(JSON.parse(localStorage.getItem('cs_progress_v1')).readMaterials || {}).length > 0");
     assert(matMarked, "Unit material Mark Read did not persist to localStorage");
 
+    const nmRows = await client.evalExpr("document.querySelectorAll('#nmTableHost tbody tr').length");
+    assert(nmRows >= 6, `Expected Numerical Methods stepper rows, got ${nmRows}`);
+    const nmSvg = await client.evalExpr("document.querySelector('#nmPlotHost svg') !== null");
+    assert(nmSvg, "Numerical Methods SVG plot missing");
+    const canvasOk = await client.evalExpr("(function(){ var c = window.CS_TOOLS.renderCardCanvas({ badge: 'TEST', title: 'Canvas Test', lines: ['Formula 1'] }); return c.width === 1080 && c.height === 1350; })()");
+    assert(canvasOk, "Shareable Canvas card generator dimensions invalid");
+
+    await goto(`${baseUrl}/pages/26CSC01.html#units`);
+    await waitFor(() => client.evalExpr("document.getElementById('cVisNext') !== null"));
+    await client.evalExpr("document.getElementById('cVisNext').click()");
+    const cStepTxt = await client.evalExpr("document.getElementById('simMount').textContent");
+    assert(cStepTxt.indexOf("Step 2 /") !== -1, "C Memory visualizer did not advance step");
+
+    await goto(`${baseUrl}/pages/26PYC01.html#units`);
+    await waitFor(() => client.evalExpr("document.getElementById('qBellBtn') !== null"));
+    await client.evalExpr("document.getElementById('qBellBtn').click()");
+    const bellTxt = await client.evalExpr("document.getElementById('simMount').textContent");
+    assert(bellTxt.indexOf("Bell State") !== -1 && bellTxt.indexOf("50.0%") !== -1, "Quantum simulator Bell State failed");
+
+    await goto(`${baseUrl}/pages/26ECC40.html#units`);
+    await waitFor(() => client.evalExpr("document.querySelector('[data-em=\"sensor\"]') !== null"));
+    await client.evalExpr("document.querySelector('[data-em=\"sensor\"]').click()");
+    const sensOk = await client.evalExpr("document.querySelector('#simMount svg') !== null && document.getElementById('simMount').textContent.indexOf('NTC Thermistor') !== -1");
+    assert(sensOk, "Electronics & Sensor curve explorer failed");
+
+    await goto(`${baseUrl}/pages/cram.html`);
+    await waitFor(() => client.evalExpr("document.getElementById('cramCardBox') !== null"));
+    await client.evalExpr("document.getElementById('cramGotItBtn').click()");
+    const cramTxt = await client.evalExpr("document.getElementById('cramMount').textContent");
+    assert(cramTxt.indexOf("1 / ") !== -1, "Panic Mode Cram Sprint checkoff failed");
+
+    await goto(`${baseUrl}/index.html`);
+    await waitFor(() => client.evalExpr("document.getElementById('daily5Form') !== null"));
+    await client.evalExpr("document.querySelectorAll('#daily5Form .quiz-card input[type=\"radio\"][value=\"0\"]').forEach(function(r){ r.checked = true; })");
+    await client.evalExpr("document.getElementById('daily5Form').requestSubmit()");
+    await waitFor(() => client.evalExpr("document.getElementById('d5ShareLiveBtn') !== null"));
+
+    await goto(`${baseUrl}/pages/progress.html`);
+    await waitFor(() => client.evalExpr("document.getElementById('marksAttHost') !== null && document.getElementById('mistakeVaultHost') !== null"));
+    const attText = await client.evalExpr("document.getElementById('marksAttHost').textContent");
+    assert(attText.indexOf("Safe Zone") !== -1, "Attendance Safe Zone calculator did not render");
+    const vaultHasBtn = await client.evalExpr("document.getElementById('mvStartRetestBtn') !== null");
+    assert(vaultHasBtn, "Mistake Vault did not populate from missed quiz items");
+
     await goto(`${baseUrl}/pages/account.html`);
     await waitFor(() => client.evalExpr("document.getElementById('accountHost') && document.getElementById('accountHost').textContent.indexOf('100% Offline Local Mode Active') !== -1"));
 
