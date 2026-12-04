@@ -7,7 +7,9 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) return JSON.parse(raw) || {};
-    } catch (e) {}
+    } catch (e) {
+      if (window.CS && window.CS.reportError) window.CS.reportError("storage:read-egc-flashcards", e);
+    }
     const prog = window.CS && window.CS.getProgress ? window.CS.getProgress() : null;
     const out = {};
     if (prog && prog.flashcards) {
@@ -21,7 +23,12 @@
   }
 
   function saveStatusMap(map) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {
+      if (window.CS && window.CS.reportError) window.CS.reportError("storage:save-egc-flashcards", e);
+      if (window.CS && window.CS.showStorageWarning) window.CS.showStorageWarning("Could not save Communicative English flashcard mastery to browser storage.");
+    }
   }
 
   function syncCardToProgress(cardId, state) {
@@ -290,4 +297,14 @@
   window.CS_EGC_FLASHCARDS = {
     render: render
   };
+
+  if (window.CSFeatures) {
+    window.CSFeatures.register({
+      id: "egc-flashcards",
+      title: "Communicative English 3D Flashcards (Units III-V)",
+      pages: ["subject"],
+      priority: 31,
+      mount: function () { return !!document.getElementById("panel-flashcards"); }
+    });
+  }
 })();

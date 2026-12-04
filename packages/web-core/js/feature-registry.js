@@ -1,6 +1,7 @@
 (function (root) {
   const registry = [];
   const mounted = {};
+  const failures = [];
 
   function resolvePlatform() {
     if (root.CSPlatform) {
@@ -35,6 +36,7 @@
       const sorted = registry.slice().sort(function (a, b) { return a.priority - b.priority; });
       const results = [];
       sorted.forEach(function (f) {
+        if (mounted[f.id] && !(ctx && ctx.remount)) return;
         const matchPlatform = f.platforms.indexOf("all") !== -1 || f.platforms.indexOf(env.runtime) !== -1 || f.platforms.indexOf(env.os) !== -1;
         const matchPage = f.pages.indexOf("all") !== -1 || f.pages.indexOf(page) !== -1;
         if (!matchPlatform || !matchPage) return;
@@ -42,7 +44,20 @@
           const out = f.mount(Object.assign({ platform: env.runtime, os: env.os, page: page }, ctx || {}));
           mounted[f.id] = { feature: f, instance: out };
           results.push(f.id);
-        } catch (err) {}
+        } catch (err) {
+          const msg = err && err.message ? String(err.message) : String(err || "Mount failed");
+          failures.push({
+            id: f.id,
+            title: f.title,
+            message: msg,
+            page: page,
+            ts: new Date().toISOString()
+          });
+          if (failures.length > 50) failures.shift();
+          if (root.CS && typeof root.CS.reportError === "function") {
+            root.CS.reportError("feature:" + f.id, err);
+          }
+        }
       });
       return results;
     },
@@ -50,15 +65,33 @@
       Object.keys(mounted).forEach(function (id) {
         const rec = mounted[id];
         if (rec && rec.feature && rec.feature.teardown) {
-          try { rec.feature.teardown(rec.instance); } catch (e) {}
+          try {
+            rec.feature.teardown(rec.instance);
+          } catch (e) {
+            if (root.CS && typeof root.CS.reportError === "function") {
+              root.CS.reportError("feature-teardown:" + id, e);
+            }
+          }
         }
         delete mounted[id];
       });
     },
     list: function () {
       return registry.map(function (f) {
-        return { id: f.id, title: f.title, platforms: f.platforms.slice(), pages: f.pages.slice(), mounted: !!mounted[f.id] };
+        const fail = failures.find(function (x) { return x.id === f.id; }) || null;
+        return {
+          id: f.id,
+          title: f.title,
+          platforms: f.platforms.slice(),
+          pages: f.pages.slice(),
+          priority: f.priority,
+          mounted: !!mounted[f.id],
+          failure: fail
+        };
       });
+    },
+    failures: function () {
+      return failures.slice();
     },
     isMounted: function (id) {
       return !!mounted[id];

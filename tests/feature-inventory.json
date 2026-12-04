@@ -1,0 +1,230 @@
+{
+  "version": "3.6.0",
+  "features": [
+    {
+      "id": "cmd-palette",
+      "name": "Global Command Palette (Ctrl+K)",
+      "since": "2.0.0",
+      "page": "index.html",
+      "selectorDesktop": "#cmdkTrigger",
+      "selectorMobile": "#cmdkTrigger",
+      "commandQuery": "command palette"
+    },
+    {
+      "id": "pomodoro-timer",
+      "name": "Header Pomodoro Study Timer",
+      "since": "2.0.0",
+      "page": "index.html",
+      "selectorDesktop": "#pomoTrigger",
+      "selectorMobile": "#navToggle",
+      "commandQuery": "Weekly Study Report"
+    },
+    {
+      "id": "theme-switcher",
+      "name": "Light / Dark / High-Contrast Theme Switcher",
+      "since": "2.0.0",
+      "page": "index.html",
+      "selectorDesktop": "#themeToggle",
+      "selectorMobile": "#displayTrigger",
+      "commandQuery": "theme dark"
+    },
+    {
+      "id": "global-search",
+      "name": "Global Fuzzy Search",
+      "since": "2.0.0",
+      "page": "index.html",
+      "selectorDesktop": "#globalSearch",
+      "selectorMobile": "#globalSearch",
+      "commandQuery": "Courses"
+    },
+    {
+      "id": "daily-review-queue",
+      "name": "NEW-1: Unified Daily Review Queue (Today's Review)",
+      "since": "3.6.0",
+      "page": "index.html",
+      "selectorDesktop": "#startDailyReviewBtn",
+      "selectorMobile": "#startDailyReviewBtn",
+      "commandQuery": "Start today's review"
+    },
+    {
+      "id": "daily-5",
+      "name": "Daily 5 Cross-Subject Micro-Challenge",
+      "since": "3.2.0",
+      "page": "index.html",
+      "selectorDesktop": "#daily5Host button",
+      "selectorMobile": "#daily5Host button",
+      "commandQuery": "Daily 5"
+    },
+    {
+      "id": "study-streaks",
+      "name": "Study Streaks & Exam Countdown",
+      "since": "2.0.0",
+      "page": "index.html",
+      "selectorDesktop": "#examDateForm button[type=\"submit\"]",
+      "selectorMobile": "#examDateForm button[type=\"submit\"]",
+      "commandQuery": "Study Streaks"
+    },
+    {
+      "id": "cram-mode",
+      "name": "Exam-Eve Panic Mode Sprint",
+      "since": "3.2.0",
+      "page": "pages/cram.html",
+      "selectorDesktop": "#cramMount button",
+      "selectorMobile": "#cramMount button",
+      "commandQuery": "Panic Mode"
+    },
+    {
+      "id": "app-downloads",
+      "name": "PC & Mobile App Downloads Hub",
+      "since": "3.4.0",
+      "page": "pages/downloads.html",
+      "selectorDesktop": "#downloadPlatformGrid a, #downloadPlatformGrid button",
+      "selectorMobile": "#downloadPlatformGrid a, #downloadPlatformGrid button",
+      "commandQuery": "Download"
+    },
+    {
+      "id": "materials-library",
+      "name": "Study Materials Library & Offline Packs",
+      "since": "3.0.0",
+      "page": "pages/materials.html",
+      "selectorDesktop": "#matSubjectFilter",
+      "selectorMobile": "#matSubjectFilter",
+      "commandQuery": "Study Materials"
+    },
+    {
+      "id": "quick-glance",
+      "name": "Quick Glance Recall Sheet",
+      "since": "1.0.0",
+      "page": "pages/quick-glance.html",
+      "selectorDesktop": "#qgPrintBtn",
+      "selectorMobile": "#qgPrintBtn",
+      "commandQuery": "Quick Glance"
+    },
+    {
+      "id": "pyq-viewer",
+      "name": "PYQ Archive & Sample Papers",
+      "since": "2.0.0",
+      "page": "pages/pyq.html",
+      "selectorDesktop": "#pyqSubjectFilter",
+      "selectorMobile": "#pyqSubjectFilter",
+      "commandQuery": "PYQ"
+    },
+    {
+      "id": "weekly-study-report",
+      "name": "NEW-4: Weekly Study Report Card",
+      "since": "3.6.0",
+      "page": "pages/progress.html",
+      "selectorDesktop": "#saveWeeklyReportPngBtn",
+      "selectorMobile": "#saveWeeklyReportPngBtn",
+      "commandQuery": "Weekly Study Report"
+    },
+    {
+      "id": "mistake-vault",
+      "name": "Smart Mistake Vault & SGPA Estimator",
+      "since": "3.2.0",
+      "page": "pages/progress.html",
+      "selectorDesktop": "#genPlan7Btn",
+      "selectorMobile": "#genPlan7Btn",
+      "commandQuery": "Mistake Vault"
+    },
+    {
+      "id": "cloud-sync",
+      "name": "Student Account & Cloud Sync",
+      "since": "3.0.0",
+      "page": "pages/account.html",
+      "selectorDesktop": "#accountHost",
+      "selectorMobile": "#accountHost",
+      "commandQuery": "Student Account"
+    },
+    {
+      "id": "sync-conflict-review",
+      "name": "NEW-5: Sync Conflict Review Modal",
+      "since": "3.6.0",
+      "page": "pages/account.html",
+      "selectorDesktop": "#openConflictPreviewBtn, #csConflictModal, #accountHost",
+      "selectorMobile": "#openConflictPreviewBtn, #csConflictModal, #accountHost",
+      "commandQuery": "Resolve Sync Conflicts"
+    },
+    {
+      "id": "content-studio",
+      "name": "Local Content Authoring Studio",
+      "since": "2.0.0",
+      "page": "pages/studio.html",
+      "selectorDesktop": "#stGenerateBtn",
+      "selectorMobile": "#stGenerateBtn",
+      "commandQuery": "Content Authoring Studio"
+    },
+    {
+      "id": "feature-status",
+      "name": "About Page Feature Status Diagnostics",
+      "since": "3.6.0",
+      "page": "pages/about.html",
+      "selectorDesktop": "#featureStatusHost table",
+      "selectorMobile": "#featureStatusHost table",
+      "commandQuery": "Feature Status"
+    },
+    {
+      "id": "numerical-stepper",
+      "name": "Interactive Numerical Methods Stepper",
+      "since": "3.2.0",
+      "page": "pages/26MTC01.html#units",
+      "selectorDesktop": "#simMount button",
+      "selectorMobile": "#simMount button",
+      "commandQuery": "Numerical Methods Stepper"
+    },
+    {
+      "id": "c-memory-visualizer",
+      "name": "Interactive C Memory & Dry-Run Visualizer",
+      "since": "3.2.0",
+      "page": "pages/26CSC01.html#units",
+      "selectorDesktop": "#simMount button",
+      "selectorMobile": "#simMount button",
+      "commandQuery": "C Memory Visualizer"
+    },
+    {
+      "id": "quantum-simulator",
+      "name": "Quantum Gate & Qubit Bloch Simulator",
+      "since": "3.2.0",
+      "page": "pages/26PYC01.html#units",
+      "selectorDesktop": "#simMount button",
+      "selectorMobile": "#simMount button",
+      "commandQuery": "Quantum Simulator"
+    },
+    {
+      "id": "electronics-explorer",
+      "name": "Electronics Rectifier & Sensor Curve Explorer",
+      "since": "3.2.0",
+      "page": "pages/26ECC40.html#units",
+      "selectorDesktop": "#simMount button",
+      "selectorMobile": "#simMount button",
+      "commandQuery": "Electronics Circuit Explorer"
+    },
+    {
+      "id": "egc-flashcards",
+      "name": "Communicative English 3D Flashcards (Units III-V)",
+      "since": "3.5.0",
+      "page": "pages/26EGC01.html#flashcards",
+      "selectorDesktop": "#egcFcCardTap",
+      "selectorMobile": "#egcFcCardTap",
+      "commandQuery": "English 3D Flashcards"
+    },
+    {
+      "id": "weak-topic-autodrill",
+      "name": "NEW-2: Weak-Topic Auto-Drill",
+      "since": "3.6.0",
+      "page": "pages/26MTC01.html#mcq",
+      "selectorDesktop": "#autoDrillTopBtn",
+      "selectorMobile": "#autoDrillTopBtn",
+      "commandQuery": "Drill weakest 3 units"
+    },
+    {
+      "id": "lab-logbook",
+      "name": "NEW-3: Practical Lab Logbook with A4/CSV Export",
+      "since": "3.6.0",
+      "page": "pages/26PYC02.html#logbook",
+      "selectorDesktop": "#printLogbookBtn",
+      "selectorMobile": "#printLogbookBtn",
+      "commandQuery": "Open Lab Logbook"
+    }
+  ]
+}

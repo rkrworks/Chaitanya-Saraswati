@@ -76,6 +76,12 @@ for (const full of files) {
   if (hasLineCommentOutsideStrings(src)) {
     errors.push(`${fn}: contains // comment`);
   }
+  if (/\bcatch\s*(\([^)]*\))?\s*\{\s*\}/.test(src)) {
+    errors.push(`${fn}: contains empty catch block`);
+  }
+  if (/\.catch\s*\(\s*(function\s*\([^)]*\)|(\([^)]*\)|[a-zA-Z_$][\w$]*)\s*=>)\s*\{\s*\}\s*\)/.test(src)) {
+    errors.push(`${fn}: contains empty .catch() handler`);
+  }
 }
 
 if (errors.length) {
