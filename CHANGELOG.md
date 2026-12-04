@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.0] - 2026-12-04
+### Added
+- **Exam-Eve "Panic Mode" Sprint (`pages/cram.html`, `js/cram.js`)**: Timed 30m/60m/3h swipeable cram feed ranked dynamically by weakest R26 units, formulas, Quick Glance recall points, and Question Bank hints.
+- **Interactive STEM Simulators (`js/simulators.js`)**: Added CSP-safe Numerical Methods Stepper (`26MTC01`: Bisection, Regula-Falsi, Newton-Raphson, Trapezoidal, Simpson's 1/3 & 3/8), C Memory & Call-Stack Visualizer (`26CSC01`/`26CSC02`: 6 R26 traces), Quantum Gate & Qubit Bloch Simulator (`26PYC01`), and Rectifier/Sensor Curve Explorer (`26ECC40`/`26ECC41`).
+- **Smart Mistake Vault & CBIT R26 Grade/Attendance Calculators (`js/common.js`, `js/pages.js`, `pages/progress.html`)**: Automatic missed-question capture with `"Formula"`/`"Concept"`/`"Silly Mistake"` tags, `1d/3d/7d` re-tests that auto-graduate after 2 consecutive passes, CIE+SEE grade target table, and 75%/65% attendance calculator.
+- **Shareable Canvas Cards, Speech Audio & Daily 5 (`js/study-tools.js`, `js/home.js`, `sw.js`, `sitemap.xml`)**: Added 1080x1350 Canvas PNG study/score cards, Web Speech hands-free readout bars on Quick Glance/Units/Viva drills, date-seeded cross-subject Daily 5 with WhatsApp copy format, and bumped `sw.js` (`cs-r26-v3.2.0`) to Network-First for `.json`/`.html`/`.js`/`.css`.
+
 ## [3.1.0] - 2026-12-04
 ### Added
 - **Mobile Layout, Overflow & iOS Zoom Fixes (`css/styles.css`, `pages/materials.html`)**: Added `.span-2-desktop` responsive filter grid class, enforced `max(16px, 1rem)` input/select/textarea font sizes below 768px to stop iOS auto-zoom, added `overflow-wrap: anywhere`, smooth horizontal container scroll hints, `100dvh` modals/drawers, and full `env(safe-area-inset-*)` support.

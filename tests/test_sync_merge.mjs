@@ -56,6 +56,8 @@ for (const [label, mergeFn] of [["server", serverMerge], ["client", clientMerge]
     examDates: { "26MTC01": "2026-12-20" },
     studyPlan: { days: 7, created: "", items: [] },
     studentProfile: { name: "Ananya", roll: "" },
+    mistakeVault: { "M1": { id: "M1", tag: "Formula", lastMissedAt: "2026-12-04T08:00:00Z" } },
+    daily5: { "2026-12-04": { score: 4, total: 5 } },
     lastBackupAt: ""
   };
 
@@ -81,6 +83,8 @@ for (const [label, mergeFn] of [["server", serverMerge], ["client", clientMerge]
     examDates: { "26PYC01": "2026-12-22" },
     studyPlan: { days: 7, created: "", items: [] },
     studentProfile: { name: "", roll: "160126737001" },
+    mistakeVault: { "M2": { id: "M2", tag: "Concept", lastMissedAt: "2026-12-03T10:00:00Z" } },
+    daily5: {},
     lastBackupAt: ""
   };
 
@@ -91,6 +95,8 @@ for (const [label, mergeFn] of [["server", serverMerge], ["client", clientMerge]
   assert(merged.completedUnits["26PYC01-U2"] === "2026-12-03T12:00:00Z", `${label}: remote unit retained`);
   assert(merged.completedExperiments["26PYC02-E1"] && merged.completedExperiments["26ECC41-E2"], `${label}: experiments unioned`);
   assert(merged.readMaterials["mat-001"] && merged.readMaterials["mat-002"], `${label}: readMaterials unioned`);
+  assert(merged.mistakeVault["M1"] && merged.mistakeVault["M2"], `${label}: mistakeVault unioned`);
+  assert(merged.daily5["2026-12-04"] && merged.daily5["2026-12-04"].score === 4, `${label}: daily5 preserved`);
   assert(merged.quizAttempts.length === 2, `${label}: duplicate quiz attempt deduplicated (got ${merged.quizAttempts.length})`);
   assert(merged.quizAttempts[0].course === "26MTC01", `${label}: quiz attempts sorted newest first`);
   assert(merged.notes["26MTC01-U1"].includes("Rolle's theorem local note") && merged.notes["26MTC01-U1"].includes("Cauchy MVT cloud note") && merged.notes["26MTC01-U1"].includes("--- Synced Note"), `${label}: conflicting notes preserved`);

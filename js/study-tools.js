@@ -521,7 +521,14 @@
             )) +
             '<button type="button" id="vivaNextBtn" class="btn btn--sm btn--secondary">Next Question</button>' +
           '</div>' +
+          '<div id="vivaAudioMount" style="margin-top:8px"></div>' +
         '</div>';
+
+      const audioMount = document.getElementById("vivaAudioMount");
+      if (audioMount) {
+        const speechLines = [it.q + (revealed ? ". Expected points: " + it.points : "")];
+        renderAudioBar(audioMount, speechLines, { label: "Read Viva Q" });
+      }
 
       const revBtn = document.getElementById("vivaRevealBtn");
       if (revBtn) revBtn.addEventListener("click", function () { revealed = true; draw(); });
@@ -602,6 +609,206 @@
     });
   }
 
+  function wrapCanvasLines(ctx, text, maxWidth) {
+    const words = String(text || "").split(/\s+/);
+    const lines = [];
+    let cur = "";
+    words.forEach(function (w) {
+      const test = cur ? (cur + " " + w) : w;
+      if (ctx.measureText(test).width > maxWidth && cur) {
+        lines.push(cur);
+        cur = w;
+      } else {
+        cur = test;
+      }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function renderCardCanvas(opts) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#111518";
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    ctx.strokeStyle = "#2aa6b5";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(36, 36, 1008, 1278);
+
+    ctx.fillStyle = "#171d21";
+    ctx.fillRect(64, 64, 952, 1222);
+
+    ctx.fillStyle = "#2aa6b5";
+    ctx.font = "600 28px sans-serif";
+    ctx.fillText("CHAITANYA SARASWATI · CBIT R26", 104, 136);
+
+    if (opts.badge) {
+      ctx.fillStyle = "rgba(42, 166, 181, 0.16)";
+      ctx.fillRect(104, 168, 420, 48);
+      ctx.fillStyle = "#2aa6b5";
+      ctx.font = "600 24px monospace";
+      ctx.fillText(String(opts.badge).slice(0, 32), 122, 200);
+    }
+
+    ctx.fillStyle = "#eef2f4";
+    ctx.font = "700 44px sans-serif";
+    let y = 286;
+    wrapCanvasLines(ctx, opts.title || "Study Card", 870).slice(0, 3).forEach(function (ln) {
+      ctx.fillText(ln, 104, y);
+      y += 56;
+    });
+
+    if (opts.highlight) {
+      y += 14;
+      ctx.fillStyle = "#2aa6b5";
+      ctx.font = "700 58px monospace";
+      ctx.fillText(String(opts.highlight).slice(0, 26), 104, y);
+      y += 66;
+    } else {
+      y += 20;
+    }
+
+    ctx.strokeStyle = "rgba(238, 242, 244, 0.18)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(104, y);
+    ctx.lineTo(976, y);
+    ctx.stroke();
+    y += 46;
+
+    ctx.fillStyle = "#eef2f4";
+    ctx.font = "400 29px sans-serif";
+    const items = Array.isArray(opts.lines) ? opts.lines : [];
+    for (let i = 0; i < items.length && y < 1140; i++) {
+      const wrapped = wrapCanvasLines(ctx, "• " + String(items[i]), 860);
+      for (let j = 0; j < wrapped.length && y < 1140; j++) {
+        ctx.fillText(wrapped[j], 104, y);
+        y += 40;
+      }
+      y += 12;
+    }
+
+    ctx.fillStyle = "#9aaab3";
+    ctx.font = "500 24px monospace";
+    const deepUrl = opts.url || location.href;
+    ctx.fillText(String(deepUrl).slice(0, 68), 104, 1236);
+    return canvas;
+  }
+
+  function shareStudyCard(opts) {
+    const canvas = renderCardCanvas(opts || {});
+    const filename = (opts && opts.filename ? opts.filename : "chaitanya-saraswati-card") + ".png";
+    const deepUrl = (opts && opts.url) || location.href;
+    canvas.toBlob(function (blob) {
+      if (!blob) return;
+      const shareText = (opts && opts.title ? opts.title + " — " : "") + deepUrl;
+      if (navigator.share && typeof File === "function") {
+        const file = new File([blob], filename, { type: "image/png" });
+        if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+          navigator.share({ title: opts.title || "Chaitanya Saraswati", text: shareText, url: deepUrl, files: [file] })
+            .catch(function () { downloadCanvasBlob(blob, filename, deepUrl); });
+          return;
+        }
+      }
+      downloadCanvasBlob(blob, filename, deepUrl);
+    }, "image/png");
+  }
+
+  function downloadCanvasBlob(blob, filename, deepUrl) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    if (window.CS && window.CS.copyText) {
+      window.CS.copyText(deepUrl, "PNG saved · Deep link");
+    }
+  }
+
+  function renderAudioBar(host, segments, opts) {
+    if (!host) return;
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance !== "function") {
+      host.innerHTML = "";
+      return;
+    }
+    const list = (Array.isArray(segments) ? segments : [String(segments || "")]).filter(function (s) { return String(s).trim().length > 0; });
+    if (!list.length) return;
+    const label = (opts && opts.label) || "Listen";
+    const speeds = [0.85, 1, 1.25, 1.5];
+    let idx = 0;
+    let rate = 1;
+    let active = false;
+    let paused = false;
+
+    function speakIdx(i) {
+      window.speechSynthesis.cancel();
+      if (i >= list.length) {
+        active = false;
+        paused = false;
+        draw();
+        return;
+      }
+      idx = i;
+      const utt = new SpeechSynthesisUtterance(list[i]);
+      utt.rate = rate;
+      utt.onend = function () {
+        if (active && !paused) speakIdx(idx + 1);
+      };
+      active = true;
+      paused = false;
+      window.speechSynthesis.speak(utt);
+      draw();
+    }
+
+    function draw() {
+      host.innerHTML =
+        '<div class="row-wrap no-print" role="region" aria-label="Audio revision controls" style="padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface)">' +
+          '<button type="button" class="btn btn--sm btn--secondary audio-play-btn">' + (active && !paused ? "Pause" : (paused ? "Resume" : label)) + '</button>' +
+          '<button type="button" class="btn btn--sm btn--secondary audio-next-btn"' + (list.length <= 1 ? " disabled" : "") + '>Next</button>' +
+          '<select class="select-input audio-speed-sel" aria-label="Speech speed">' +
+            speeds.map(function (sp) { return '<option value="' + sp + '"' + (rate === sp ? " selected" : "") + '>' + sp + 'x</option>'; }).join("") +
+          '</select>' +
+          (active ? '<button type="button" class="btn btn--sm btn--secondary audio-stop-btn">Stop</button><span class="mono muted" style="font-size:0.8125rem">' + (idx + 1) + '/' + list.length + '</span>' : '') +
+        '</div>';
+
+      host.querySelector(".audio-play-btn").addEventListener("click", function () {
+        if (!active) {
+          speakIdx(0);
+        } else if (paused) {
+          paused = false;
+          window.speechSynthesis.resume();
+          draw();
+        } else {
+          paused = true;
+          window.speechSynthesis.pause();
+          draw();
+        }
+      });
+      const nBtn = host.querySelector(".audio-next-btn");
+      if (nBtn) {
+        nBtn.addEventListener("click", function () { speakIdx((idx + 1) % list.length); });
+      }
+      host.querySelector(".audio-speed-sel").addEventListener("change", function (e) {
+        rate = parseFloat(e.target.value) || 1;
+        if (active && !paused) speakIdx(idx);
+      });
+      const stBtn = host.querySelector(".audio-stop-btn");
+      if (stBtn) {
+        stBtn.addEventListener("click", function () {
+          window.speechSynthesis.cancel();
+          active = false;
+          paused = false;
+          draw();
+        });
+      }
+    }
+    draw();
+  }
+
   window.CS_TOOLS = {
     highlightCCode: highlightCCode,
     decodeResistor: decodeResistor,
@@ -613,6 +820,9 @@
     renderWpmTimer: renderWpmTimer,
     renderVivaDrill: renderVivaDrill,
     renderObservationSheetHtml: renderObservationSheetHtml,
-    wireObservationSheets: wireObservationSheets
+    wireObservationSheets: wireObservationSheets,
+    renderCardCanvas: renderCardCanvas,
+    shareStudyCard: shareStudyCard,
+    renderAudioBar: renderAudioBar
   };
 })();

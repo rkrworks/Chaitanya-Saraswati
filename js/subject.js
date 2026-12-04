@@ -289,6 +289,7 @@
         if (code === "26EGC01") {
           html += '<div id="wpmMount"></div>';
         }
+        html += '<div id="simMount"></div>';
 
         unitData.units.forEach(function (u) {
           const done = window.CS.isUnitComplete(code, u.unit);
@@ -301,10 +302,12 @@
             '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">' +
               '<h3>' + esc(u.title) + '</h3>' +
               '<div class="row-wrap no-print">' +
+                '<button type="button" class="btn btn--sm btn--secondary" data-share-unit="' + u.unit + '">Share Card</button>' +
                 '<button type="button" class="btn btn--sm btn--secondary" data-bm="' + esc(bmKey) + '" aria-pressed="' + (bmed ? "true" : "false") + '">' + (bmed ? "Starred" : "Star") + '</button>' +
                 '<button type="button" class="btn btn--sm ' + (done ? "btn--primary" : "btn--secondary") + '" data-complete-unit="' + u.unit + '">' + (done ? "Completed" : "Mark Unit Complete") + '</button>' +
               '</div>' +
             '</div>' +
+            '<div id="unitAudioMount-' + u.unit + '" class="no-print"></div>' +
             '<p class="muted" style="font-size:0.9375rem"><strong>Syllabus topics:</strong> ' + fmt(u.syllabusTopics) + '</p>' +
             '<p class="measure">' + fmt(u.summary) + '</p>' +
             '<div><h4 style="margin-bottom:8px">Key Concepts &amp; Formulas</h4><ul class="concept-list">' + u.keyConcepts.map(function (k) { return '<li>' + fmt(k) + '</li>'; }).join("") + '</ul></div>' +
@@ -381,6 +384,34 @@
         window.CS_TOOLS.renderElectronicsCalc(document.getElementById("elecCalcMount"), code);
         window.CS_TOOLS.renderWpmTimer(document.getElementById("wpmMount"), code);
         window.CS_TOOLS.renderVivaDrill(document.getElementById("vivaDrillMount"), code, unitData);
+        if (window.CS_SIMS) {
+          const simMount = document.getElementById("simMount");
+          window.CS_SIMS.renderNumericalStepper(simMount, code);
+          window.CS_SIMS.renderCMemoryVisualizer(simMount, code);
+          window.CS_SIMS.renderQuantumSimulator(simMount, code);
+          window.CS_SIMS.renderElectronicsExplorer(simMount, code);
+        }
+        unitData.units.forEach(function (u) {
+          const aHost = document.getElementById("unitAudioMount-" + u.unit);
+          if (aHost && window.CS_TOOLS.renderAudioBar) {
+            window.CS_TOOLS.renderAudioBar(aHost, [u.title + ". " + u.summary].concat(u.quickGlance || []), { label: "Listen Unit" });
+          }
+        });
+        unitsPanel.querySelectorAll("[data-share-unit]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            const uNum = Number(b.getAttribute("data-share-unit"));
+            const uObj = unitData.units.find(function (x) { return Number(x.unit) === uNum; });
+            if (uObj && window.CS_TOOLS.shareStudyCard) {
+              window.CS_TOOLS.shareStudyCard({
+                badge: code + " · Unit " + uObj.unit,
+                title: uObj.title,
+                lines: (uObj.quickGlance || []).slice(0, 6),
+                url: location.href.split("#")[0] + "#unit-" + uObj.unit,
+                filename: code + "-unit-" + uObj.unit
+              });
+            }
+          });
+        });
         if (unitData.isLab && unitData.experiments) {
           window.CS_TOOLS.wireObservationSheets(unitsPanel, code, unitData.experiments);
         }
@@ -934,7 +965,10 @@
                   expEl.innerHTML = '<span style="color:var(--ok)">' + CHECK_SVG + '</span><div><strong style="color:var(--ok)">Correct.</strong> ' + fmt(q.explanation) + '</div>';
                 } else {
                   const orig = mcqData.questions.find(function (m) { return m.id === q.id; });
-                  if (orig) wrongOriginals.push(orig);
+                  if (orig) {
+                    wrongOriginals.push(orig);
+                    if (window.CS.recordMistake) window.CS.recordMistake(Object.assign({ course: code }, orig));
+                  }
                   if (confidenceMode && conf === "sure") confidentMistakes.push(q.topic);
                   expEl.innerHTML = '<span style="color:var(--err)">' + CROSS_SVG + '</span><div><strong style="color:var(--err)">Incorrect.</strong> Correct answer: <strong>' + fmt(q.options[q.answer]) + '</strong>. ' + fmt(q.explanation) + '</div>';
                 }
@@ -959,8 +993,27 @@
                 '<div class="callout ' + (pct >= 70 ? "callout--ok" : "callout--warn") + '">' +
                   '<h3>Score: ' + score + ' / ' + qs.length + ' (' + pct + '%) · Time: ' + window.CS.formatDuration(elapsed) + '</h3>' +
                   (confidenceMode ? '<p style="margin-top:8px">Confidence breakdown: <strong>' + confidentMistakes.length + ' Confident Mistakes</strong> · <strong>' + luckyGuesses.length + ' Lucky Guesses</strong>.</p>' : '') +
-                  (wrongOriginals.length ? '<div style="margin-top:10px"><button type="button" id="retryMissedMcqBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + wrongOriginals.length + ')</button></div>' : '<p style="margin-top:8px">All answers correct. Saved to Progress Dashboard.</p>') +
+                  '<div class="row-wrap" style="margin-top:10px">' +
+                    (wrongOriginals.length ? '<button type="button" id="retryMissedMcqBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + wrongOriginals.length + ')</button>' : '<span>All answers correct. Saved to Progress Dashboard.</span>') +
+                    '<button type="button" id="shareMcqCardBtn" class="btn btn--sm btn--secondary">Share Score Card</button>' +
+                  '</div>' +
                 '</div>';
+              const shareMcqBtn = document.getElementById("shareMcqCardBtn");
+              if (shareMcqBtn && window.CS_TOOLS && window.CS_TOOLS.shareStudyCard) {
+                shareMcqBtn.addEventListener("click", function () {
+                  window.CS_TOOLS.shareStudyCard({
+                    badge: code + " MCQ QUIZ",
+                    title: course.title,
+                    highlight: score + "/" + qs.length + " (" + pct + "%)",
+                    lines: [
+                      "Duration: " + window.CS.formatDuration(elapsed),
+                      wrongOriginals.length ? ("Mistake Vault updated: " + wrongOriginals.length + " item(s)") : "Zero mistakes recorded!"
+                    ],
+                    url: location.href,
+                    filename: code + "-mcq-score"
+                  });
+                });
+              }
 
               const retryBtn = document.getElementById("retryMissedMcqBtn");
               if (retryBtn) {
@@ -1145,6 +1198,7 @@
                 expEl.innerHTML = '<span style="color:var(--ok)">' + CHECK_SVG + '</span><div><strong style="color:var(--ok)">Correct.</strong> ' + fmt(q.explanation) + '</div>';
               } else {
                 missedQs.push(q);
+                if (window.CS.recordMistake) window.CS.recordMistake(Object.assign({ course: code }, q));
                 const key = "Unit " + q.unit + ": " + q.topic;
                 topicMiss[key] = (topicMiss[key] || 0) + 1;
                 expEl.innerHTML = '<span style="color:var(--err)">' + CROSS_SVG + '</span><div><strong style="color:var(--err)">Incorrect.</strong> Correct: <strong>' + fmt(q.options[q.answer]) + '</strong>. ' + fmt(q.explanation) + '</div>';
@@ -1167,8 +1221,24 @@
               '<div class="callout ' + (pct >= 70 ? "callout--ok" : "callout--warn") + '">' +
                 '<h3>Revision Test Score: ' + score + ' / ' + qs.length + ' (' + pct + '%) · Time: ' + window.CS.formatDuration(elapsed) + '</h3>' +
                 (reviseTopics.length ? '<div style="margin-top:12px"><strong>Topics to Revise:</strong><ul class="concept-list" style="margin-top:6px">' + reviseTopics.map(function (t) { return '<li>' + esc(t) + ' (' + topicMiss[t] + ' missed)</li>'; }).join("") + '</ul></div>' : '<p style="margin-top:8px">Zero weak topics detected — strong full-syllabus command.</p>') +
-                (missedQs.length ? '<div style="margin-top:12px"><button type="button" id="retryRevMissedBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + missedQs.length + ')</button></div>' : '') +
+                '<div class="row-wrap" style="margin-top:12px">' +
+                  (missedQs.length ? '<button type="button" id="retryRevMissedBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + missedQs.length + ')</button>' : '') +
+                  '<button type="button" id="shareRevCardBtn" class="btn btn--sm btn--secondary">Share Score Card</button>' +
+                '</div>' +
               '</div>';
+            const shareRevBtn = document.getElementById("shareRevCardBtn");
+            if (shareRevBtn && window.CS_TOOLS && window.CS_TOOLS.shareStudyCard) {
+              shareRevBtn.addEventListener("click", function () {
+                window.CS_TOOLS.shareStudyCard({
+                  badge: code + " REVISION TEST",
+                  title: revData.title,
+                  highlight: score + "/" + qs.length + " (" + pct + "%)",
+                  lines: ["Duration: " + window.CS.formatDuration(elapsed)].concat(reviseTopics.slice(0, 4)),
+                  url: location.href,
+                  filename: code + "-revision-score"
+                });
+              });
+            }
             const rBtn = document.getElementById("retryRevMissedBtn");
             if (rBtn) {
               rBtn.addEventListener("click", function () {

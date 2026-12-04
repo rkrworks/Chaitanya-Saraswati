@@ -82,7 +82,7 @@
       pomodoro: { totalMinutes: 0, byCourse: {}, sessions: [] },
       streak: { current: 0, longest: 0, lastDate: "", dailyGoal: 2, dailyLog: {} },
       recentHistory: [], examDates: {}, studyPlan: { days: 7, created: "", items: [] },
-      studentProfile: { name: "", roll: "" }, lastBackupAt: ""
+      studentProfile: { name: "", roll: "" }, mistakeVault: {}, daily5: {}, lastBackupAt: ""
     }, localRaw || {});
     const r = Object.assign({
       completedUnits: {}, completedExperiments: {}, readMaterials: {},
@@ -91,7 +91,7 @@
       pomodoro: { totalMinutes: 0, byCourse: {}, sessions: [] },
       streak: { current: 0, longest: 0, lastDate: "", dailyGoal: 2, dailyLog: {} },
       recentHistory: [], examDates: {}, studyPlan: { days: 7, created: "", items: [] },
-      studentProfile: { name: "", roll: "" }, lastBackupAt: ""
+      studentProfile: { name: "", roll: "" }, mistakeVault: {}, daily5: {}, lastBackupAt: ""
     }, remoteRaw || {});
 
     const mergedNotes = Object.assign({}, r.notes || {});
@@ -188,6 +188,8 @@
         name: (l.studentProfile && l.studentProfile.name) || (r.studentProfile && r.studentProfile.name) || "",
         roll: (l.studentProfile && l.studentProfile.roll) || (r.studentProfile && r.studentProfile.roll) || ""
       },
+      mistakeVault: mergeTimestampMaps(r.mistakeVault, l.mistakeVault),
+      daily5: Object.assign({}, r.daily5 || {}, l.daily5 || {}),
       lastBackupAt: String(l.lastBackupAt || "") > String(r.lastBackupAt || "") ? l.lastBackupAt : r.lastBackupAt
     };
   }
