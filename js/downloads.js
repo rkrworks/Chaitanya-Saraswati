@@ -199,7 +199,7 @@
       });
     }
 
-    const checkBtn = document.getElementById("checkReleaseBtn");
+    const checkBtn = /** @type {HTMLButtonElement|null} */ (document.getElementById("checkReleaseBtn"));
     if (checkBtn) {
       checkBtn.addEventListener("click", function () {
         checkBtn.disabled = true;
@@ -259,7 +259,7 @@
       );
     }).join("");
 
-    const relLink = document.getElementById("allReleasesLink");
+    const relLink = /** @type {HTMLAnchorElement|null} */ (document.getElementById("allReleasesLink"));
     if (relLink) {
       relLink.href = ALL_RELEASES_PAGE;
     }

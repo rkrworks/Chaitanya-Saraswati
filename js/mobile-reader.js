@@ -148,8 +148,8 @@
     const lbl = document.getElementById("mrPageLabel");
     if (!stage || !lbl) return;
     lbl.textContent = "Page " + pageNum + " / " + currentPdfDoc.numPages;
-    document.getElementById("mrPrevPage").disabled = pageNum <= 1;
-    document.getElementById("mrNextPage").disabled = pageNum >= currentPdfDoc.numPages;
+    (/** @type {HTMLButtonElement} */ (document.getElementById("mrPrevPage"))).disabled = pageNum <= 1;
+    (/** @type {HTMLButtonElement} */ (document.getElementById("mrNextPage"))).disabled = pageNum >= currentPdfDoc.numPages;
 
     currentPdfDoc.getPage(pageNum).then(function (page) {
       const baseVp = page.getViewport({ scale: 1 });
@@ -179,8 +179,8 @@
     if (!stage) return;
     const lbl = document.getElementById("mrPageLabel");
     if (lbl) lbl.textContent = "Native Frame";
-    document.getElementById("mrPrevPage").disabled = true;
-    document.getElementById("mrNextPage").disabled = true;
+    (/** @type {HTMLButtonElement} */ (document.getElementById("mrPrevPage"))).disabled = true;
+    (/** @type {HTMLButtonElement} */ (document.getElementById("mrNextPage"))).disabled = true;
     stage.innerHTML = '<iframe class="pyq-frame" style="flex:1;width:100%;height:100%;min-height:420px;border:none" title="' +
       (window.CS ? window.CS.escapeHtml(currentOpts.title) : "Document") +
       '" src="' + encodeURI(currentOpts.url) + '"></iframe>';
@@ -197,10 +197,10 @@
     nightInvert = isDark;
 
     document.getElementById("mrTitle").textContent = opts.title || "Document";
-    const dlLink = document.getElementById("mrDownloadLink");
+    const dlLink = /** @type {HTMLAnchorElement} */ (document.getElementById("mrDownloadLink"));
     dlLink.href = opts.downloadUrl || opts.url;
     dlLink.setAttribute("download", opts.fileName || "document.pdf");
-    const extLink = document.getElementById("mrExternalLink");
+    const extLink = /** @type {HTMLAnchorElement} */ (document.getElementById("mrExternalLink"));
     extLink.href = opts.url;
 
     const readBtn = document.getElementById("mrReadToggle");
@@ -233,8 +233,8 @@
     const isImg = /\.(jpe?g|png|webp)$/i.test(opts.url);
     if (isImg) {
       document.getElementById("mrPageLabel").textContent = "Image 1 / 1";
-      document.getElementById("mrPrevPage").disabled = true;
-      document.getElementById("mrNextPage").disabled = true;
+      (/** @type {HTMLButtonElement} */ (document.getElementById("mrPrevPage"))).disabled = true;
+      (/** @type {HTMLButtonElement} */ (document.getElementById("mrNextPage"))).disabled = true;
       stage.innerHTML = "";
       const img = document.createElement("img");
       img.src = opts.url;

@@ -168,11 +168,11 @@
           ) : '');
 
         document.getElementById("cramCourseSel").addEventListener("change", function (e) {
-          selectedCourse = e.target.value;
+          selectedCourse = (/** @type {HTMLSelectElement} */ (e.target)).value;
           buildFeed();
         });
         document.getElementById("cramBudgetSel").addEventListener("change", function (e) {
-          budgetMinutes = Number(e.target.value);
+          budgetMinutes = Number((/** @type {HTMLSelectElement} */ (e.target)).value);
           buildFeed();
         });
         document.getElementById("cramStartBtn").addEventListener("click", buildFeed);

@@ -216,7 +216,8 @@
       }
       if (cardTap) {
         cardTap.addEventListener("click", function (e) {
-          if (e.target && e.target.closest("[data-fc-rate]")) return;
+          const tgt = /** @type {Element|null} */ (e.target);
+          if (tgt && tgt.closest("[data-fc-rate]")) return;
           toggleFlip();
         });
       }
@@ -264,7 +265,7 @@
         keyWired = true;
         document.addEventListener("keydown", function (e) {
           if (host.hidden) return;
-          const t = e.target;
+          const t = /** @type {Element|null} */ (e.target);
           if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) return;
           if (t && t.closest && t.closest('[role="tab"]')) return;
           const openModal = document.querySelector(".modal-backdrop.open, .reader-backdrop.open");

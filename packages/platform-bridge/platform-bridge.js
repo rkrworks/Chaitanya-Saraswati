@@ -14,7 +14,7 @@
       const p = String(root.Capacitor.getPlatform() || "").toLowerCase();
       if (p === "ios" || p === "android") return p;
     }
-    const nav = root.navigator || {};
+    const nav = /** @type {{ userAgent?: string, platform?: string }} */ (root.navigator || {});
     const ua = String(nav.userAgent || "").toLowerCase();
     const plat = String(nav.platform || "").toLowerCase();
     if (/iphone|ipad|ipod/.test(ua)) return "ios";

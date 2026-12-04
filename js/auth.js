@@ -88,7 +88,8 @@
         '</div>';
       document.getElementById("resetPwForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        const pw = document.getElementById("newPwInput").value;
+        const pwEl = /** @type {HTMLInputElement} */ (document.getElementById("newPwInput"));
+        const pw = pwEl.value;
         const sess = window.CS_SYNC.getSession();
         fetch(cfg.supabaseUrl + "/auth/v1/user", {
           method: "PUT",
@@ -157,7 +158,7 @@
         document.getElementById("tabSignUp").addEventListener("click", function () { mode = "signup"; draw(); });
 
         if (mode === "signin") {
-          const pwInp = document.getElementById("siPass");
+          const pwInp = /** @type {HTMLInputElement} */ (document.getElementById("siPass"));
           const tgl = document.getElementById("toggleSiPw");
           tgl.addEventListener("click", function () {
             const vis = pwInp.type === "text";
@@ -167,7 +168,7 @@
 
           document.getElementById("signInForm").addEventListener("submit", function (e) {
             e.preventDefault();
-            const email = document.getElementById("siEmail").value.trim();
+            const email = (/** @type {HTMLInputElement} */ (document.getElementById("siEmail"))).value.trim();
             const password = pwInp.value;
             setMsg("authFeedback", "Signing in...", "warn");
             fetch(cfg.supabaseUrl + "/auth/v1/token?grant_type=password", {
@@ -197,7 +198,7 @@
           });
 
           document.getElementById("forgotPwBtn").addEventListener("click", function () {
-            const email = document.getElementById("siEmail").value.trim();
+            const email = (/** @type {HTMLInputElement} */ (document.getElementById("siEmail"))).value.trim();
             if (!email) {
               setMsg("authFeedback", "Enter your email address first, then click Forgot Password.", "warn");
               return;
@@ -215,7 +216,7 @@
           });
 
           document.getElementById("resendVerBtn").addEventListener("click", function () {
-            const email = document.getElementById("siEmail").value.trim();
+            const email = (/** @type {HTMLInputElement} */ (document.getElementById("siEmail"))).value.trim();
             if (!email) {
               setMsg("authFeedback", "Enter your email address first to resend verification.", "warn");
               return;
@@ -232,7 +233,7 @@
             });
           });
         } else {
-          const pwInp = document.getElementById("suPass");
+          const pwInp = /** @type {HTMLInputElement} */ (document.getElementById("suPass"));
           const strBadge = document.getElementById("pwStrengthBadge");
           const tgl = document.getElementById("toggleSuPw");
           tgl.addEventListener("click", function () {
@@ -248,11 +249,11 @@
 
           document.getElementById("signUpForm").addEventListener("submit", function (e) {
             e.preventDefault();
-            const fullName = document.getElementById("suName").value.trim();
-            const branch = document.getElementById("suBranch").value;
-            const section = document.getElementById("suSection").value.trim();
-            const roll = document.getElementById("suRoll").value.trim();
-            const email = document.getElementById("suEmail").value.trim();
+            const fullName = (/** @type {HTMLInputElement} */ (document.getElementById("suName"))).value.trim();
+            const branch = (/** @type {HTMLSelectElement} */ (document.getElementById("suBranch"))).value;
+            const section = (/** @type {HTMLInputElement} */ (document.getElementById("suSection"))).value.trim();
+            const roll = (/** @type {HTMLInputElement} */ (document.getElementById("suRoll"))).value.trim();
+            const email = (/** @type {HTMLInputElement} */ (document.getElementById("suEmail"))).value.trim();
             const password = pwInp.value;
 
             setMsg("authFeedback", "Creating account...", "warn");
@@ -364,10 +365,10 @@
         headers: { Authorization: "Bearer " + sess.access_token }
       }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
         if (data && data.profile) {
-          document.getElementById("pfName").value = data.profile.full_name || "";
-          document.getElementById("pfBranch").value = data.profile.branch || "IT";
-          document.getElementById("pfSection").value = data.profile.section || "";
-          document.getElementById("pfRoll").value = data.profile.roll_no || "";
+          (/** @type {HTMLInputElement} */ (document.getElementById("pfName"))).value = data.profile.full_name || "";
+          (/** @type {HTMLSelectElement} */ (document.getElementById("pfBranch"))).value = data.profile.branch || "IT";
+          (/** @type {HTMLInputElement} */ (document.getElementById("pfSection"))).value = data.profile.section || "";
+          (/** @type {HTMLInputElement} */ (document.getElementById("pfRoll"))).value = data.profile.roll_no || "";
         }
       }).catch(function (err) {
         if (window.CS && window.CS.reportError) window.CS.reportError("account-profile-load", err);
@@ -386,10 +387,10 @@
 
       document.getElementById("profileForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        const fullName = document.getElementById("pfName").value.trim();
-        const branch = document.getElementById("pfBranch").value;
-        const section = document.getElementById("pfSection").value.trim();
-        const roll = document.getElementById("pfRoll").value.trim();
+        const fullName = (/** @type {HTMLInputElement} */ (document.getElementById("pfName"))).value.trim();
+        const branch = (/** @type {HTMLSelectElement} */ (document.getElementById("pfBranch"))).value;
+        const section = (/** @type {HTMLInputElement} */ (document.getElementById("pfSection"))).value.trim();
+        const roll = (/** @type {HTMLInputElement} */ (document.getElementById("pfRoll"))).value.trim();
 
         const p = window.CS.getProgress();
         p.studentProfile = { name: fullName, roll: roll };
@@ -436,7 +437,7 @@
       });
 
       document.getElementById("signOutBtn").addEventListener("click", function () {
-        const clearLocal = document.getElementById("clearLocalOnSignOut").checked;
+        const clearLocal = (/** @type {HTMLInputElement} */ (document.getElementById("clearLocalOnSignOut"))).checked;
         fetch(cfg.supabaseUrl + "/auth/v1/logout", {
           method: "POST",
           headers: { apikey: cfg.supabaseAnonKey, Authorization: "Bearer " + sess.access_token }
@@ -451,7 +452,7 @@
       });
 
       document.getElementById("deleteAccBtn").addEventListener("click", function () {
-        const txt = document.getElementById("delConfirmInput").value.trim();
+        const txt = (/** @type {HTMLInputElement} */ (document.getElementById("delConfirmInput"))).value.trim();
         if (txt !== "DELETE MY ACCOUNT") {
           setMsg("dashMsg", "Type DELETE MY ACCOUNT exactly to confirm permanent deletion.", "err");
           return;
