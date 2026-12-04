@@ -15,7 +15,7 @@
     "typecheck": "tsc --project tsconfig.json",
     "test:unit": "vitest run",
     "test": "npm run test:unit && node tests/check_js.mjs && node tests/test_sync_merge.mjs && node tests/test_sync_race.mjs && node tests/test_platform_bridge.mjs",
-    "test:all": "python3 tests/check_links.py && python3 tests/check_mcq.py && python3 tests/check_syllabus.py && python3 tests/check_taste.py && python3 tests/check_contrast.py && python3 tests/check_bundle.py && python3 tests/check_schemas_and_seo.py && python3 tests/check_security.py && npm test && node tests/check_feature_visibility.mjs && node tests/crawl_all_pages.mjs && node tests/test_dom.mjs && node tests/test_mobile.mjs && node tests/test_conflict_ui.mjs"
+    "test:all": "npm run build:web && python3 tests/check_links.py && python3 tests/check_mcq.py && python3 tests/check_syllabus.py && python3 tests/check_taste.py && python3 tests/check_contrast.py && python3 tests/check_bundle.py && python3 tests/check_schemas_and_seo.py && python3 tests/check_security.py && npm test && node tests/check_feature_visibility.mjs && node tests/crawl_all_pages.mjs && node tests/test_dom.mjs && node tests/test_mobile.mjs && node tests/test_conflict_ui.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -23,6 +23,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
+    "playwright": "^1.65.2",
     "prettier": "^3.10.2",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
