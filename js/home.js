@@ -36,7 +36,9 @@
               resumeBtnHtml = '<a class="btn btn--sm btn--primary" href="pages/' + esc(rObj.course) + '.html?resume=1">Resume ' + esc(rObj.course) + ' · ' + esc(rLbl) + '</a>';
             }
           }
-        } catch (e) {}
+        } catch (e) {
+          if (window.CS && window.CS.reportError) window.CS.reportError("home:resume-read", e);
+        }
 
         const recentHtml = (recent.length || resumeBtnHtml) ? (
           '<div class="card">' +
@@ -386,7 +388,9 @@
             });
             renderContinueStrip();
           });
-        }).catch(function () {});
+        }).catch(function (err) {
+          if (window.CS && window.CS.reportError) window.CS.reportError("home:daily5-load", err);
+        });
       }
 
       function renderDownloadStrip() {
@@ -415,12 +419,431 @@
           '</div>';
       }
 
+      function getReviewQueueStorageKey() {
+        return "cs_review_queue_v1";
+      }
+
+      function readSavedReviewSession() {
+        try {
+          const raw = localStorage.getItem(getReviewQueueStorageKey());
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || parsed.schema_version !== 1 || parsed.date !== getTodayKey()) return null;
+          return parsed;
+        } catch (err) {
+          if (window.CS && window.CS.reportError) window.CS.reportError("review-queue:read", err);
+          return null;
+        }
+      }
+
+      function saveReviewSession(sess) {
+        try {
+          if (!sess) localStorage.removeItem(getReviewQueueStorageKey());
+          else localStorage.setItem(getReviewQueueStorageKey(), JSON.stringify(sess));
+        } catch (err) {
+          if (window.CS && window.CS.reportError) window.CS.reportError("review-queue:save", err);
+          if (window.CS && window.CS.showStorageWarning) window.CS.showStorageWarning("Could not save daily review session state.");
+        }
+      }
+
+      function buildDailyReviewPlan() {
+        const prog = window.CS.getProgress();
+        const now = Date.now();
+        const theoryCourses = data.courses.courses.filter(function (c) { return c.type === "Theory"; });
+
+        const rankedUnits = [];
+        theoryCourses.forEach(function (c) {
+          const uData = data.units[c.code];
+          if (!uData || !uData.units) return;
+          uData.units.forEach(function (u) {
+            const done = !!(prog.completedUnits && prog.completedUnits[c.code + "-U" + u.unit]);
+            const attempts = (prog.quizAttempts || []).filter(function (a) {
+              return a.course === c.code && Number(a.unit) === Number(u.unit);
+            });
+            const avg = attempts.length ? Math.round(attempts.reduce(function (s, a) { return s + a.pct; }, 0) / attempts.length) : null;
+            let risk = 0;
+            if (avg !== null && avg < 70) risk += (100 - avg);
+            else if (avg === null) risk += 35;
+            if (!done) risk += 25;
+            rankedUnits.push({ course: c.code, unitObj: u, avg: avg, done: done, risk: risk });
+          });
+        });
+        rankedUnits.sort(function (a, b) { return b.risk - a.risk; });
+
+        const queue = [];
+        const vaultAll = Object.values(prog.mistakeVault || {});
+        vaultAll.sort(function (a, b) { return (a.nextDueTs || 0) - (b.nextDueTs || 0); });
+        vaultAll.slice(0, 5).forEach(function (m) {
+          queue.push({
+            uid: "mv-" + m.id,
+            source: "Mistake Vault",
+            sourceId: m.id,
+            kind: Array.isArray(m.options) && m.options.length ? "mcq" : "card",
+            course: m.course,
+            unit: m.unit,
+            prompt: m.question,
+            options: m.options || [],
+            answer: typeof m.answer === "number" ? m.answer : 0,
+            explanation: m.explanation || "",
+            back: m.explanation || "Review core concept for Unit " + m.unit
+          });
+        });
+
+        const flashDue = [];
+        const flashState = prog.flashcards || {};
+        rankedUnits.forEach(function (ru) {
+          const u = ru.unitObj;
+          (u.quickGlance || []).slice(0, 2).forEach(function (g, i) {
+            const fid = ru.course + "-U" + u.unit + "-QG-" + i;
+            const st = flashState[fid];
+            if (!st || !st.due || st.due <= now) {
+              flashDue.push({
+                uid: "fc-" + fid,
+                source: "Leitner Flashcard",
+                sourceId: fid,
+                kind: "card",
+                course: ru.course,
+                unit: u.unit,
+                prompt: ru.course + " · Unit " + u.unit + " Recall Point #" + (i + 1),
+                back: g
+              });
+            }
+          });
+        });
+        flashDue.slice(0, 5).forEach(function (c) { queue.push(c); });
+
+        rankedUnits.slice(0, 3).forEach(function (ru) {
+          const kc = (ru.unitObj.keyConcepts || [])[0];
+          if (kc) {
+            const splitIdx = kc.indexOf(":");
+            const front = splitIdx > 0 && splitIdx < 48 ? kc.slice(0, splitIdx) : (ru.course + " Unit " + ru.unit + " Key Concept");
+            const back = splitIdx > 0 && splitIdx < 48 ? kc.slice(splitIdx + 1).trim() : kc;
+            queue.push({
+              uid: "wu-" + ru.course + "-U" + ru.unit,
+              source: ru.avg !== null ? ("Weak Unit (" + ru.avg + "%)") : "Priority Unit",
+              sourceId: ru.course + "-U" + ru.unit + "-KC-0",
+              kind: "card",
+              course: ru.course,
+              unit: ru.unit,
+              prompt: front,
+              back: back
+            });
+          }
+        });
+
+        const topWeakCodes = [];
+        rankedUnits.slice(0, 6).forEach(function (ru) {
+          if (topWeakCodes.indexOf(ru.course) === -1) topWeakCodes.push(ru.course);
+        });
+        const coursesToLoad = topWeakCodes.slice(0, 3);
+        return Promise.all(coursesToLoad.map(function (c) { return window.CS.ensureMcqLoaded(c); })).then(function (pools) {
+          pools.forEach(function (pool, idx) {
+            const code = coursesToLoad[idx];
+            const qs = (pool && pool.questions) || [];
+            if (!qs.length) return;
+            const targetUnit = rankedUnits.find(function (r) { return r.course === code; });
+            const matched = qs.filter(function (q) { return !targetUnit || Number(q.unit) === Number(targetUnit.unitObj.unit); });
+            const pickList = matched.length ? matched : qs;
+            pickList.slice(0, 2).forEach(function (q) {
+              if (queue.some(function (x) { return x.sourceId === q.id; })) return;
+              queue.push({
+                uid: "mcq-" + q.id,
+                source: "Weak-Unit Practice",
+                sourceId: q.id,
+                kind: "mcq",
+                course: code,
+                unit: q.unit,
+                prompt: q.question,
+                options: q.options || [],
+                answer: q.answer,
+                explanation: q.explanation || ""
+              });
+            });
+          });
+          const counts = {
+            mistakes: vaultAll.length,
+            flashcards: flashDue.length,
+            weakUnits: rankedUnits.filter(function (r) { return r.avg !== null && r.avg < 70; }).length
+          };
+          return { queue: queue.slice(0, 14), counts: counts };
+        });
+      }
+
+      let reviewTimerId = null;
+
+      function renderDailyReviewQueue() {
+        const host = document.getElementById("dailyReviewHost");
+        if (!host) return;
+        buildDailyReviewPlan().then(function (plan) {
+          const saved = readSavedReviewSession();
+          if (saved && saved.active && !saved.completed) {
+            renderActiveReviewRunner(host, saved);
+            return;
+          }
+          const isDoneToday = !!(saved && saved.completed);
+          const qLen = plan.queue.length;
+          const statusMsg = plan.counts.mistakes === 0 && plan.counts.weakUnits === 0
+            ? "Starter review pack ready (" + qLen + " curated cards and questions across Semester-1)."
+            : (plan.counts.mistakes + " Mistake Vault · " + Math.min(plan.counts.flashcards, 5) + " Due Flashcards · " + plan.counts.weakUnits + " Weak Units below 70%.");
+
+          host.innerHTML =
+            '<div class="card" aria-label="Today\'s Unified Review Queue">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">' +
+                '<div class="stack" style="gap:4px">' +
+                  '<div class="row-wrap"><span class="badge badge--accent">Today\'s Review</span><span class="mono muted" style="font-size:0.875rem">' + esc(getTodayKey()) + ' · ' + qLen + ' items queued</span></div>' +
+                  '<h3>Unified Daily Review Session</h3>' +
+                  '<p class="muted" style="font-size:0.9375rem">' + esc(statusMsg) + '</p>' +
+                '</div>' +
+                '<div class="row-wrap">' +
+                  '<button type="button" id="startDailyReviewBtn" class="btn btn--primary">' + (isDoneToday ? "Restart 20-minute session" : "Start 20-minute session") + '</button>' +
+                  '<a class="btn btn--secondary" href="#daily5Host">Jump to Daily 5</a>' +
+                '</div>' +
+              '</div>' +
+              (isDoneToday ? '<div class="callout callout--ok" style="margin-top:12px"><strong>Today\'s review completed (' + saved.correctCount + '/' + saved.queue.length + ' confident).</strong> Your Mistake Vault and Flashcard boxes are updated.</div>' : '') +
+            '</div>';
+
+          const startBtn = document.getElementById("startDailyReviewBtn");
+          if (startBtn) {
+            startBtn.addEventListener("click", function () {
+              const newSess = {
+                schema_version: 1,
+                date: getTodayKey(),
+                active: true,
+                completed: false,
+                index: 0,
+                correctCount: 0,
+                remainingSec: 20 * 60,
+                queue: plan.queue
+              };
+              saveReviewSession(newSess);
+              renderActiveReviewRunner(host, newSess);
+            });
+          }
+        }).catch(function (err) {
+          if (window.CS && window.CS.reportError) window.CS.reportError("home:daily-review", err);
+        });
+      }
+
+      function renderActiveReviewRunner(host, sess) {
+        if (reviewTimerId) {
+          clearInterval(reviewTimerId);
+          reviewTimerId = null;
+        }
+        let revealed = false;
+        let answered = false;
+
+        function formatClock(sec) {
+          const s = Math.max(0, sec);
+          return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+        }
+
+        function drawItem() {
+          if (sess.index >= sess.queue.length || sess.remainingSec <= 0) {
+            if (reviewTimerId) {
+              clearInterval(reviewTimerId);
+              reviewTimerId = null;
+            }
+            sess.active = false;
+            sess.completed = true;
+            saveReviewSession(sess);
+            host.innerHTML =
+              '<div class="card">' +
+                '<div class="callout callout--ok">' +
+                  '<h3>Review Session Complete</h3>' +
+                  '<p style="margin-top:6px">Completed ' + sess.index + ' of ' + sess.queue.length + ' items (' + sess.correctCount + ' marked known).</p>' +
+                  '<div class="row-wrap" style="margin-top:12px">' +
+                    '<button type="button" id="closeDailyReviewDoneBtn" class="btn btn--primary">Back to Overview</button>' +
+                    '<a class="btn btn--secondary" href="pages/progress.html">View Progress Report</a>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+            document.getElementById("closeDailyReviewDoneBtn").addEventListener("click", function () {
+              renderDailyReviewQueue();
+            });
+            return;
+          }
+
+          const item = sess.queue[sess.index];
+          const pct = Math.round(((sess.index + 1) / Math.max(1, sess.queue.length)) * 100);
+          host.innerHTML =
+            '<div class="card" role="region" aria-label="Active Daily Review Session">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+                '<div class="row-wrap">' +
+                  '<span class="badge badge--accent">' + esc(item.source) + '</span>' +
+                  '<span class="mono muted" style="font-size:0.875rem">' + esc(item.course) + ' · Unit ' + esc(item.unit) + ' · Item ' + (sess.index + 1) + ' of ' + sess.queue.length + '</span>' +
+                '</div>' +
+                '<div class="row-wrap">' +
+                  '<span id="dailyReviewClock" class="badge badge--neutral mono" aria-live="off">' + formatClock(sess.remainingSec) + '</span>' +
+                  '<button type="button" id="exitDailyReviewBtn" class="btn btn--sm btn--secondary">Save &amp; Exit</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="progress-track" style="margin-top:10px"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+              '<div class="stack" style="margin-top:14px">' +
+                '<p style="font-size:1.0625rem;font-weight:600">' + window.CS.formatMath(item.prompt, item.course) + '</p>' +
+                (item.kind === "mcq" && item.options.length ? (
+                  '<div id="drMcqOpts" class="quiz-options">' +
+                    item.options.map(function (opt, oi) {
+                      return '<label class="quiz-opt"><input type="radio" name="drOpt" value="' + oi + '"><span>' + window.CS.formatMath(opt, item.course) + '</span></label>';
+                    }).join("") +
+                  '</div>' +
+                  '<div id="drMcqFeedback" class="quiz-exp" hidden></div>' +
+                  '<div class="row-wrap">' +
+                    '<button type="button" id="drCheckMcqBtn" class="btn btn--primary">Check Answer</button>' +
+                    '<button type="button" id="drNextBtn" class="btn btn--secondary" disabled>Next Item</button>' +
+                  '</div>'
+                ) : (
+                  (revealed ? (
+                    '<div class="callout callout--accent"><p>' + window.CS.formatMath(item.back, item.course) + '</p></div>' +
+                    '<div class="row-wrap">' +
+                      '<button type="button" id="drAgainBtn" class="btn btn--secondary">Needs Review</button>' +
+                      '<button type="button" id="drKnownBtn" class="btn btn--primary">Got It</button>' +
+                    '</div>'
+                  ) : (
+                    '<div class="row-wrap">' +
+                      '<button type="button" id="drRevealBtn" class="btn btn--primary">Show Answer</button>' +
+                      '<button type="button" id="drSkipCardBtn" class="btn btn--secondary">Skip</button>' +
+                    '</div>'
+                  ))
+                )) +
+              '</div>' +
+            '</div>';
+
+          document.getElementById("exitDailyReviewBtn").addEventListener("click", function () {
+            if (reviewTimerId) {
+              clearInterval(reviewTimerId);
+              reviewTimerId = null;
+            }
+            sess.active = false;
+            saveReviewSession(sess);
+            renderDailyReviewQueue();
+          });
+
+          if (item.kind === "mcq" && item.options.length) {
+            document.getElementById("drCheckMcqBtn").addEventListener("click", function () {
+              if (answered) return;
+              const checked = host.querySelector('input[name="drOpt"]:checked');
+              if (!checked) {
+                window.CS.toast("Select an option first.");
+                return;
+              }
+              answered = true;
+              const chosen = Number(checked.value);
+              const ok = chosen === item.answer;
+              if (ok) sess.correctCount += 1;
+              if (item.source === "Mistake Vault" && window.CS.reviewMistake) {
+                window.CS.reviewMistake(item.sourceId, ok);
+              } else if (!ok && window.CS.recordMistake) {
+                window.CS.recordMistake({
+                  id: item.sourceId,
+                  course: item.course,
+                  unit: item.unit,
+                  question: item.prompt,
+                  options: item.options,
+                  answer: item.answer,
+                  explanation: item.explanation
+                });
+              }
+              const fb = document.getElementById("drMcqFeedback");
+              fb.hidden = false;
+              fb.innerHTML = ok
+                ? '<strong style="color:var(--ok)">Correct.</strong> ' + window.CS.formatMath(item.explanation, item.course)
+                : '<strong style="color:var(--err)">Incorrect.</strong> Answer: <strong>' + window.CS.formatMath(item.options[item.answer], item.course) + '</strong>. ' + window.CS.formatMath(item.explanation, item.course);
+              document.getElementById("drCheckMcqBtn").disabled = true;
+              document.getElementById("drNextBtn").disabled = false;
+              saveReviewSession(sess);
+            });
+            document.getElementById("drNextBtn").addEventListener("click", function () {
+              sess.index += 1;
+              revealed = false;
+              answered = false;
+              saveReviewSession(sess);
+              drawItem();
+            });
+          } else {
+            const revBtn = document.getElementById("drRevealBtn");
+            if (revBtn) {
+              revBtn.addEventListener("click", function () {
+                revealed = true;
+                drawItem();
+              });
+            }
+            const skipBtn = document.getElementById("drSkipCardBtn");
+            if (skipBtn) {
+              skipBtn.addEventListener("click", function () {
+                sess.index += 1;
+                revealed = false;
+                saveReviewSession(sess);
+                drawItem();
+              });
+            }
+            const knownBtn = document.getElementById("drKnownBtn");
+            const againBtn = document.getElementById("drAgainBtn");
+            function rateCard(known) {
+              if (known) sess.correctCount += 1;
+              const p = window.CS.getProgress();
+              const curBox = (p.flashcards[item.sourceId] && p.flashcards[item.sourceId].box) || 1;
+              const nextBox = known ? Math.min(5, curBox + 1) : 1;
+              const hours = [0, 0.02, 12, 48, 120, 240][nextBox];
+              p.flashcards[item.sourceId] = { box: nextBox, due: Date.now() + hours * 3600000 };
+              window.CS.saveProgress(p);
+              sess.index += 1;
+              revealed = false;
+              saveReviewSession(sess);
+              drawItem();
+            }
+            if (knownBtn) knownBtn.addEventListener("click", function () { rateCard(true); });
+            if (againBtn) againBtn.addEventListener("click", function () { rateCard(false); });
+          }
+        }
+
+        drawItem();
+        reviewTimerId = setInterval(function () {
+          if (sess.remainingSec <= 0) {
+            drawItem();
+            return;
+          }
+          sess.remainingSec -= 1;
+          const clk = document.getElementById("dailyReviewClock");
+          if (clk) clk.textContent = formatClock(sess.remainingSec);
+          if (sess.remainingSec % 15 === 0) saveReviewSession(sess);
+        }, 1000);
+      }
+
+      if (window.CSFeatures) {
+        window.CSFeatures.register({
+          id: "daily-review-queue",
+          title: "Unified Daily Review Queue",
+          pages: ["home"],
+          priority: 20,
+          mount: function () { return !!document.getElementById("dailyReviewHost"); }
+        });
+        window.CSFeatures.register({
+          id: "daily-5",
+          title: "Daily 5 Cross-Subject Micro-Challenge",
+          pages: ["home"],
+          priority: 22,
+          mount: function () { return !!document.getElementById("daily5Host"); }
+        });
+        window.CSFeatures.register({
+          id: "study-streaks",
+          title: "Study Streaks & Exam Countdown",
+          pages: ["home"],
+          priority: 24,
+          mount: function () { return !!document.getElementById("homeWidgetsHost"); }
+        });
+      }
+
       renderDownloadStrip();
+      renderDailyReviewQueue();
       renderDaily5();
       renderContinueStrip();
       renderBranches();
       renderCourses();
       renderPyqPreview();
+
+      if (window.CSFeatures && typeof window.CSFeatures.mountAll === "function") {
+        window.CSFeatures.mountAll({ page: "home" });
+      }
 
       window.addEventListener("cs:storage-sync", function () {
         renderContinueStrip();

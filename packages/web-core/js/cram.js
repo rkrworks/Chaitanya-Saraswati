@@ -215,6 +215,18 @@
       }
 
       buildFeed();
+      if (window.CSFeatures) {
+        window.CSFeatures.register({
+          id: "cram-mode",
+          title: "Exam-Eve Panic Mode Sprint",
+          pages: ["cram"],
+          priority: 20,
+          mount: function () { return !!document.getElementById("cramMount"); }
+        });
+        if (typeof window.CSFeatures.mountAll === "function") {
+          window.CSFeatures.mountAll({ page: "cram" });
+        }
+      }
     });
   }
 

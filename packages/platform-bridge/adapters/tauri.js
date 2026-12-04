@@ -21,7 +21,9 @@
     setStorageItem: function (key, val) {
       try {
         if (typeof localStorage !== "undefined") localStorage.setItem(key, val);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("tauri-storage:set", e);
+      }
       const t = tauriObj();
       if (t && t.core && typeof t.core.invoke === "function") {
         return t.core.invoke("write_app_kv_backup", { key: key, value: String(val) }).then(function () {
@@ -33,7 +35,9 @@
     removeStorageItem: function (key) {
       try {
         if (typeof localStorage !== "undefined") localStorage.removeItem(key);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("tauri-storage:remove", e);
+      }
       const t = tauriObj();
       if (t && t.core && typeof t.core.invoke === "function") {
         return t.core.invoke("remove_app_kv", { key: key }).then(function () { return true; }).catch(function () { return false; });
@@ -69,7 +73,10 @@
             body: (opts && opts.body) || "Time for your next R26 study sprint."
           });
           return Promise.resolve(true);
-        } catch (e) {}
+        } catch (e) {
+          if (root.CS && root.CS.reportError) root.CS.reportError("tauri-notify:send", e);
+          return Promise.resolve(false);
+        }
       }
       return Promise.resolve(false);
     },

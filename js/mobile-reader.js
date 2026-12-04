@@ -225,7 +225,9 @@
       try {
         history.pushState({ csReaderModal: true }, "");
         historyPushed = true;
-      } catch (e) {}
+      } catch (e) {
+        if (window.CS && window.CS.reportError) window.CS.reportError("reader:history-state", e);
+      }
     }
 
     const isImg = /\.(jpe?g|png|webp)$/i.test(opts.url);
@@ -262,7 +264,12 @@
   }
 
   function saveCourseMap(map) {
-    try { localStorage.setItem(SAVED_COURSES_KEY, JSON.stringify(map)); } catch (e) {}
+    try {
+      localStorage.setItem(SAVED_COURSES_KEY, JSON.stringify(map));
+    } catch (e) {
+      if (window.CS && window.CS.reportError) window.CS.reportError("storage:offline-packs", e);
+      if (window.CS && window.CS.showStorageWarning) window.CS.showStorageWarning("Could not update offline pack index in browser storage.");
+    }
   }
 
   function getCourseAssetUrls(code) {

@@ -5,7 +5,7 @@
   const ALL_RELEASES_PAGE = "https://github.com/rkrworks/Chaitanya-Saraswati/releases";
   const SOURCE_ARCHIVE_URL = "https://github.com/rkrworks/Chaitanya-Saraswati/archive/refs/heads/main.zip";
   const RELEASE_API = "https://api.github.com/repos/rkrworks/Chaitanya-Saraswati/releases/latest";
-  const DEFAULT_VERSION = "v3.4.0";
+  const DEFAULT_VERSION = "v3.6.0";
 
   let deferredInstallPrompt = null;
 
@@ -285,6 +285,18 @@
   }
 
   function init() {
+    if (window.CSFeatures) {
+      window.CSFeatures.register({
+        id: "app-downloads",
+        title: "Desktop & Mobile App Downloads",
+        pages: ["downloads"],
+        priority: 20,
+        mount: function () { return !!document.getElementById("platformBannerMount") || !!document.getElementById("downloadsGrid"); }
+      });
+      if (typeof window.CSFeatures.mountAll === "function") {
+        window.CSFeatures.mountAll({ page: "downloads" });
+      }
+    }
     const detectedId = detectVisitorOS();
     renderBanner(detectedId, null);
     renderGrid(detectedId, null);

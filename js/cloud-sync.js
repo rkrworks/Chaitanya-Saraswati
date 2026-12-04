@@ -6,19 +6,28 @@
     try {
       const raw = localStorage.getItem(SYNC_META_KEY);
       if (raw) return Object.assign({ baseRevision: 0, pendingSync: false, lastSyncedAt: "", status: "local" }, JSON.parse(raw));
-    } catch (e) {}
+    } catch (e) {
+      if (window.CS && window.CS.reportError) window.CS.reportError("storage:read-sync-meta", e);
+    }
     return { baseRevision: 0, pendingSync: false, lastSyncedAt: "", status: "local" };
   }
 
   function saveSyncMeta(meta) {
-    try { localStorage.setItem(SYNC_META_KEY, JSON.stringify(meta)); } catch (e) {}
+    try {
+      localStorage.setItem(SYNC_META_KEY, JSON.stringify(meta));
+    } catch (e) {
+      if (window.CS && window.CS.reportError) window.CS.reportError("storage:save-sync-meta", e);
+      if (window.CS && window.CS.showStorageWarning) window.CS.showStorageWarning("Could not save cloud sync metadata to browser storage.");
+    }
   }
 
   function getSession() {
     try {
       const raw = localStorage.getItem(AUTH_KEY);
       if (raw) return JSON.parse(raw);
-    } catch (e) {}
+    } catch (e) {
+      if (window.CS && window.CS.reportError) window.CS.reportError("storage:read-session", e);
+    }
     return null;
   }
 
@@ -26,7 +35,10 @@
     try {
       if (!sess) localStorage.removeItem(AUTH_KEY);
       else localStorage.setItem(AUTH_KEY, JSON.stringify(sess));
-    } catch (e) {}
+    } catch (e) {
+      if (window.CS && window.CS.reportError) window.CS.reportError("storage:save-session", e);
+      if (window.CS && window.CS.showStorageWarning) window.CS.showStorageWarning("Could not save sign-in session to browser storage.");
+    }
   }
 
   function mergeTimestampMaps(a, b) {
@@ -202,7 +214,221 @@
   function notify() {
     const st = getSyncMeta();
     updatePill(st);
-    listeners.forEach(function (fn) { try { fn(st); } catch (e) {} });
+    listeners.forEach(function (fn) {
+      try {
+        fn(st);
+      } catch (e) {
+        if (window.CS && window.CS.reportError) window.CS.reportError("sync:listener", e);
+      }
+    });
+  }
+
+  function detectSyncConflicts(localRaw, remoteRaw) {
+    const l = localRaw || {};
+    const r = remoteRaw || {};
+    const conflicts = [];
+
+    const lNotes = l.notes || {};
+    const rNotes = r.notes || {};
+    Object.keys(rNotes).forEach(function (k) {
+      const lv = String(lNotes[k] || "").trim();
+      const rv = String(rNotes[k] || "").trim();
+      if (lv && rv && lv !== rv && lv.indexOf(rv) === -1 && rv.indexOf(lv) === -1) {
+        conflicts.push({
+          id: "note:" + k,
+          kind: "note",
+          fieldKey: k,
+          label: "Unit Notes (" + k + ")",
+          localVal: lv,
+          cloudVal: rv,
+          canKeepBoth: true
+        });
+      }
+    });
+
+    if (l.selectedBranch && r.selectedBranch && l.selectedBranch !== r.selectedBranch) {
+      conflicts.push({
+        id: "selectedBranch",
+        kind: "selectedBranch",
+        fieldKey: "selectedBranch",
+        label: "Selected Branch",
+        localVal: l.selectedBranch,
+        cloudVal: r.selectedBranch,
+        canKeepBoth: false
+      });
+    }
+
+    const lp = l.studentProfile || {};
+    const rp = r.studentProfile || {};
+    if ((lp.name && rp.name && lp.name !== rp.name) || (lp.roll && rp.roll && lp.roll !== rp.roll)) {
+      conflicts.push({
+        id: "studentProfile",
+        kind: "studentProfile",
+        fieldKey: "studentProfile",
+        label: "Student Profile (Name / Roll No.)",
+        localVal: (lp.name || "—") + " · " + (lp.roll || "—"),
+        cloudVal: (rp.name || "—") + " · " + (rp.roll || "—"),
+        canKeepBoth: false
+      });
+    }
+
+    const lDates = l.examDates || {};
+    const rDates = r.examDates || {};
+    Object.keys(rDates).forEach(function (code) {
+      if (lDates[code] && rDates[code] && lDates[code] !== rDates[code]) {
+        conflicts.push({
+          id: "examDate:" + code,
+          kind: "examDate",
+          fieldKey: code,
+          label: "Exam Countdown (" + code + ")",
+          localVal: lDates[code],
+          cloudVal: rDates[code],
+          canKeepBoth: false
+        });
+      }
+    });
+
+    return conflicts;
+  }
+
+  function applyConflictChoices(localRaw, remoteRaw, choices) {
+    const merged = mergeProgress(localRaw, remoteRaw);
+    const l = localRaw || {};
+    const r = remoteRaw || {};
+    const pickMap = choices || {};
+
+    Object.keys(pickMap).forEach(function (id) {
+      const choice = pickMap[id];
+      if (id.indexOf("note:") === 0) {
+        const key = id.slice(5);
+        const lv = (l.notes && l.notes[key]) || "";
+        const rv = (r.notes && r.notes[key]) || "";
+        if (choice === "local") merged.notes[key] = lv;
+        else if (choice === "cloud") merged.notes[key] = rv;
+        else if (choice === "both") {
+          const stamp = new Date().toISOString().slice(0, 10);
+          merged.notes[key] = String(lv).trim() + "\n\n--- Cloud Note (" + stamp + ") ---\n" + String(rv).trim();
+        }
+      } else if (id === "selectedBranch") {
+        merged.selectedBranch = choice === "cloud" ? (r.selectedBranch || merged.selectedBranch) : (l.selectedBranch || merged.selectedBranch);
+      } else if (id === "studentProfile") {
+        const src = choice === "cloud" ? (r.studentProfile || {}) : (l.studentProfile || {});
+        merged.studentProfile = { name: src.name || "", roll: src.roll || "" };
+      } else if (id.indexOf("examDate:") === 0) {
+        const c = id.slice(9);
+        if (!merged.examDates) merged.examDates = {};
+        merged.examDates[c] = choice === "cloud" ? (r.examDates && r.examDates[c]) : (l.examDates && l.examDates[c]);
+      }
+    });
+    return merged;
+  }
+
+  function openConflictReview(localRaw, remoteRaw, conflicts, onResolved) {
+    const list = Array.isArray(conflicts) && conflicts.length ? conflicts : detectSyncConflicts(localRaw, remoteRaw);
+    if (!list.length || typeof document === "undefined") {
+      const mergedFallback = mergeProgress(localRaw, remoteRaw);
+      if (typeof onResolved === "function") onResolved(mergedFallback);
+      return Promise.resolve(mergedFallback);
+    }
+
+    return new Promise(function (resolve) {
+      const esc = window.CS ? window.CS.escapeHtml : function (s) { return String(s || ""); };
+      let modal = document.getElementById("csConflictModal");
+      if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "csConflictModal";
+        modal.className = "modal-backdrop no-print";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-labelledby", "csConflictTitle");
+        document.body.appendChild(modal);
+      }
+
+      const prevFocus = document.activeElement;
+      const itemsHtml = list.map(function (c, idx) {
+        const name = "cs_conflict_" + idx;
+        return '<div class="card" style="padding:14px">' +
+          '<strong>' + esc(c.label) + '</strong>' +
+          '<div class="grid-2" style="gap:10px">' +
+            '<div class="glance-box"><strong>This device</strong><p class="muted" style="font-size:0.875rem;margin-top:4px">' + esc(c.localVal) + '</p></div>' +
+            '<div class="glance-box"><strong>Cloud</strong><p class="muted" style="font-size:0.875rem;margin-top:4px">' + esc(c.cloudVal) + '</p></div>' +
+          '</div>' +
+          '<div class="row-wrap" role="radiogroup" aria-label="Resolution for ' + esc(c.label) + '">' +
+            '<label class="btn btn--sm btn--secondary"><input type="radio" name="' + esc(name) + '" value="local" checked> Keep this device</label>' +
+            '<label class="btn btn--sm btn--secondary"><input type="radio" name="' + esc(name) + '" value="cloud"> Keep cloud</label>' +
+            (c.canKeepBoth ? '<label class="btn btn--sm btn--secondary"><input type="radio" name="' + esc(name) + '" value="both"> Keep both</label>' : '') +
+          '</div>' +
+        '</div>';
+      }).join("");
+
+      modal.innerHTML =
+        '<div class="modal-dialog">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">' +
+            '<h2 id="csConflictTitle" style="font-size:1.25rem">Review sync changes</h2>' +
+            '<button type="button" id="csConflictCloseBtn" class="btn btn--sm btn--secondary" aria-label="Cancel sync conflict review">Esc</button>' +
+          '</div>' +
+          '<p class="muted" style="font-size:0.9375rem">Another device updated the same items while offline. Choose which version to keep before saving.</p>' +
+          '<div class="stack" id="csConflictList">' + itemsHtml + '</div>' +
+          '<div class="row-wrap" style="justify-content:flex-end">' +
+            '<button type="button" id="csConflictCancelBtn" class="btn btn--secondary">Keep Merged Defaults</button>' +
+            '<button type="button" id="csConflictApplyBtn" class="btn btn--primary">Apply Choices &amp; Save</button>' +
+          '</div>' +
+        '</div>';
+
+      function finish(resolvedPayload) {
+        modal.classList.remove("open");
+        document.removeEventListener("keydown", onKey);
+        if (prevFocus && typeof prevFocus.focus === "function") prevFocus.focus();
+        if (typeof onResolved === "function") onResolved(resolvedPayload);
+        resolve(resolvedPayload);
+      }
+
+      function onKey(e) {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          finish(mergeProgress(localRaw, remoteRaw));
+          return;
+        }
+        if (e.key === "Tab") {
+          const focusables = Array.from(modal.querySelectorAll('button, input, [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+            return !el.disabled && el.offsetParent !== null;
+          });
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+
+      document.addEventListener("keydown", onKey);
+      modal.classList.add("open");
+
+      document.getElementById("csConflictCloseBtn").addEventListener("click", function () {
+        finish(mergeProgress(localRaw, remoteRaw));
+      });
+      document.getElementById("csConflictCancelBtn").addEventListener("click", function () {
+        finish(mergeProgress(localRaw, remoteRaw));
+      });
+      document.getElementById("csConflictApplyBtn").addEventListener("click", function () {
+        const choices = {};
+        list.forEach(function (c, idx) {
+          const sel = modal.querySelector('input[name="cs_conflict_' + idx + '"]:checked');
+          choices[c.id] = sel ? sel.value : "local";
+        });
+        finish(applyConflictChoices(localRaw, remoteRaw, choices));
+      });
+      setTimeout(function () {
+        const applyBtn = document.getElementById("csConflictApplyBtn");
+        if (applyBtn) applyBtn.focus();
+      }, 20);
+    });
   }
 
   function updatePill(st) {
@@ -284,9 +510,10 @@
     });
   }
 
-  function pushSync(keepalive) {
+  function pushSync(keepalive, conflictDepth) {
     const sess = getSession();
     if (!sess || !sess.access_token || location.protocol === "file:") return Promise.resolve(false);
+    const depth = Number(conflictDepth || 0);
     if (!navigator.onLine) {
       const m = getSyncMeta();
       m.pendingSync = true;
@@ -321,7 +548,29 @@
               notify();
               return false;
             }
-            return pushSync(keepalive);
+            return pushSync(keepalive, depth);
+          });
+        }
+        if (r.status === 409 && depth < 3) {
+          return r.json().then(function (conflict) {
+            const remotePayload = conflict && conflict.payload ? conflict.payload : {};
+            const remoteRev = Number((conflict && conflict.revision) || meta.baseRevision || 0);
+            const conflicts = detectSyncConflicts(payload, remotePayload);
+            const nextStep = function (resolved) {
+              if (window.CS) window.CS.saveProgress(resolved, true);
+              saveSyncMeta({
+                baseRevision: remoteRev,
+                pendingSync: true,
+                lastSyncedAt: (conflict && conflict.updatedAt) || meta.lastSyncedAt || "",
+                status: "saving"
+              });
+              notify();
+              return pushSync(keepalive, depth + 1);
+            };
+            if (conflicts.length && !keepalive) {
+              return openConflictReview(payload, remotePayload, conflicts, nextStep).then(function (ok) { return ok; });
+            }
+            return nextStep(mergeProgress(payload, remotePayload));
           });
         }
         if (!r.ok) throw new Error("Sync HTTP " + r.status);
@@ -339,7 +588,8 @@
           notify();
           return true;
         });
-      }).catch(function () {
+      }).catch(function (err) {
+        if (window.CS && window.CS.reportError) window.CS.reportError("cloud-sync:push", err);
         const failed = getSyncMeta();
         failed.pendingSync = true;
         failed.status = "error";
@@ -348,7 +598,7 @@
         const delays = [2000, 5000, 15000];
         if (retryAttempt < delays.length && !keepalive) {
           const wait = delays[retryAttempt++];
-          setTimeout(function () { pushSync(false); }, wait);
+          setTimeout(function () { pushSync(false, 0); }, wait);
         }
         return false;
       });
@@ -379,18 +629,31 @@
         if (!r.ok) return false;
         return r.json().then(function (remote) {
           const local = window.CS ? window.CS.getProgress() : {};
-          const merged = remote && remote.payload ? mergeProgress(local, remote.payload) : local;
-          if (window.CS) window.CS.saveProgress(merged, true);
-          saveSyncMeta({
-            baseRevision: Number(remote.revision || 0),
-            pendingSync: false,
-            lastSyncedAt: remote.updatedAt || new Date().toISOString(),
-            status: "synced"
-          });
-          notify();
-          return pushSync(false);
+          const remotePayload = remote && remote.payload ? remote.payload : null;
+          const finishPull = function (resolved) {
+            if (window.CS) window.CS.saveProgress(resolved, true);
+            saveSyncMeta({
+              baseRevision: Number(remote.revision || 0),
+              pendingSync: false,
+              lastSyncedAt: remote.updatedAt || new Date().toISOString(),
+              status: "synced"
+            });
+            notify();
+            return pushSync(false, 0);
+          };
+          if (remotePayload) {
+            const conflicts = detectSyncConflicts(local, remotePayload);
+            if (conflicts.length) {
+              return openConflictReview(local, remotePayload, conflicts, finishPull).then(function (ok) { return ok; });
+            }
+            return finishPull(mergeProgress(local, remotePayload));
+          }
+          return finishPull(local);
         });
-      }).catch(function () { return false; });
+      }).catch(function (err) {
+        if (window.CS && window.CS.reportError) window.CS.reportError("cloud-sync:pull", err);
+        return false;
+      });
     });
   }
 
@@ -444,6 +707,9 @@
 
   window.CS_SYNC = {
     mergeProgress: mergeProgress,
+    detectConflicts: detectSyncConflicts,
+    applyConflictChoices: applyConflictChoices,
+    openConflictReview: openConflictReview,
     flushSync: pushSync,
     pullAndMerge: pullAndMergeOnStartup,
     loadConfig: loadConfig,
@@ -454,6 +720,25 @@
     refreshTokenIfNeeded: refreshTokenIfNeeded,
     onStateChange: function (fn) { listeners.push(fn); }
   };
+
+  if (typeof window !== "undefined" && window.CSFeatures) {
+    window.CSFeatures.register({
+      id: "cloud-sync",
+      title: "Student Cloud Autosave Pill",
+      pages: ["all"],
+      platforms: ["all"],
+      priority: 20,
+      mount: function () { return !!document.getElementById("cloudSyncPill"); }
+    });
+    window.CSFeatures.register({
+      id: "sync-conflict-review",
+      title: "Sync Conflict Review Dialog (NEW-5)",
+      pages: ["all"],
+      platforms: ["all"],
+      priority: 22,
+      mount: function () { return typeof window.CS_SYNC.openConflictReview === "function"; }
+    });
+  }
 
   if (typeof document !== "undefined") {
     document.addEventListener("DOMContentLoaded", initSync);

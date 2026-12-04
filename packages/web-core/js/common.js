@@ -187,8 +187,33 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) return migrateProgress(JSON.parse(raw));
-    } catch (e) {}
+    } catch (e) {
+      reportError("storage:read-progress", e);
+    }
     return defaultProgress();
+  }
+
+  const diagErrors = [];
+  const diagNotified = {};
+  if (typeof window !== "undefined") {
+    window.CSDiagnostics = {
+      errors: diagErrors,
+      maxEntries: 50,
+      clear: function () { diagErrors.length = 0; }
+    };
+  }
+
+  function reportError(scope, err) {
+    const sc = String(scope || "runtime");
+    const msg = err && err.message ? String(err.message) : String(err || "Unexpected error");
+    if (diagErrors.length >= 50) diagErrors.shift();
+    diagErrors.push({ scope: sc, message: msg, ts: new Date().toISOString() });
+    if (!diagNotified[sc]) {
+      diagNotified[sc] = true;
+      if (typeof document !== "undefined" && document.body) {
+        toast("Notice (" + sc + "): " + msg);
+      }
+    }
   }
 
   function showStorageWarning(msg) {
@@ -221,8 +246,11 @@
       }
       return true;
     } catch (e) {
+      reportError("storage:save-progress", e);
       if (e && (e.name === "QuotaExceededError" || e.code === 22)) {
         showStorageWarning("Browser storage quota exceeded. Please export your progress JSON and clear old quiz history.");
+      } else {
+        showStorageWarning("Could not write study progress to browser storage.");
       }
       return false;
     }
@@ -476,7 +504,12 @@
   function applyTheme(theme) {
     const valid = theme === "dark" || theme === "high-contrast" ? theme : "light";
     document.documentElement.setAttribute("data-theme", valid);
-    try { localStorage.setItem(THEME_KEY, valid); } catch (e) {}
+    try {
+      localStorage.setItem(THEME_KEY, valid);
+    } catch (e) {
+      reportError("storage:theme", e);
+      showStorageWarning("Could not save theme preference to browser storage.");
+    }
     const btn = document.getElementById("themeToggle");
     if (btn) {
       const next = valid === "light" ? "dark" : (valid === "dark" ? "high-contrast" : "light");
@@ -485,7 +518,7 @@
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", valid === "dark" ? "#120e10" : "#ffffff");
+      metaTheme.setAttribute("content", valid === "dark" ? "#12191c" : "#faf7f2");
     }
     if (window.CSPlatform && window.CSPlatform.syncStatusBar) {
       window.CSPlatform.syncStatusBar(valid);
@@ -497,7 +530,9 @@
     try {
       const s = localStorage.getItem(THEME_KEY);
       if (s === "dark" || s === "light" || s === "high-contrast") saved = s;
-    } catch (e) {}
+    } catch (e) {
+      reportError("storage:read-theme", e);
+    }
     if (!saved) {
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       saved = prefersDark ? "dark" : "light";
@@ -510,7 +545,9 @@
     try {
       const raw = localStorage.getItem(PREFS_KEY);
       if (raw) return Object.assign({ fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable", focusMode: false }, JSON.parse(raw));
-    } catch (e) {}
+    } catch (e) {
+      reportError("storage:read-prefs", e);
+    }
     return { fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable", focusMode: false };
   }
 
@@ -521,7 +558,12 @@
     document.documentElement.setAttribute("data-reduce-motion", p.reduceMotion ? "true" : "false");
     document.documentElement.setAttribute("data-density", p.density);
     document.documentElement.setAttribute("data-focus-mode", p.focusMode ? "true" : "false");
-    try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch (e) {}
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(p));
+    } catch (e) {
+      reportError("storage:prefs", e);
+      showStorageWarning("Could not save reading preferences to browser storage.");
+    }
     const focusChk = document.getElementById("prefFocusMode");
     if (focusChk) focusChk.checked = !!p.focusMode;
   }
@@ -715,7 +757,10 @@
       jobs.push(fetchJson(root + "data/units/" + courseCode + ".json").then(function (d) { window.CS_DATA.units[courseCode] = d; }));
       jobs.push(fetchJson(root + "data/mcq/" + courseCode + ".json").then(function (d) { window.CS_DATA.mcq[courseCode] = d; }));
       jobs.push(fetchJson(root + "data/revision/" + courseCode + ".json").then(function (d) { window.CS_DATA.revision[courseCode] = d; }));
-      jobs.push(fetchJson(root + "data/materials/index.json").then(function (d) { window.CS_DATA.materials = d; }).catch(function () {}));
+      jobs.push(fetchJson(root + "data/materials/index.json").then(function (d) { window.CS_DATA.materials = d; }).catch(function (err) {
+        window.CS_DATA.materials = { totalFiles: 0, materials: [] };
+        reportError("data:materials", err);
+      }));
     } else if (page === "home" || page === "pyq" || page === "progress") {
       jobs.push(fetchJson(root + "data/pyq/index.json").then(function (d) { window.CS_DATA.pyq = d; }));
     } else if (page === "materials") {
@@ -828,12 +873,19 @@
     try {
       const raw = localStorage.getItem(POMO_KEY);
       if (raw) return Object.assign({ mode: "focus", running: false, endTs: 0, remainingSec: 1500, course: "26MTC01" }, JSON.parse(raw));
-    } catch (e) {}
+    } catch (e) {
+      reportError("storage:read-pomodoro", e);
+    }
     return { mode: "focus", running: false, endTs: 0, remainingSec: 1500, course: document.body.getAttribute("data-course") || "26MTC01" };
   }
 
   function savePomoState(st) {
-    try { localStorage.setItem(POMO_KEY, JSON.stringify(st)); } catch (e) {}
+    try {
+      localStorage.setItem(POMO_KEY, JSON.stringify(st));
+    } catch (e) {
+      reportError("storage:pomodoro", e);
+      showStorageWarning("Could not save Pomodoro timer state to browser storage.");
+    }
   }
 
   let pomoTick = null;
@@ -871,7 +923,10 @@
         deferredInstallPrompt.userChoice.then(function () {
           deferredInstallPrompt = null;
           renderInstallContainers();
-        }).catch(function () {});
+        }).catch(function (err) {
+          deferredInstallPrompt = null;
+          reportError("pwa:install", err);
+        });
       });
     });
     document.querySelectorAll("[data-dismiss-pwa-install]").forEach(function (btn) {
@@ -1195,6 +1250,29 @@
     if (items[cmdkActiveIdx]) items[cmdkActiveIdx].scrollIntoView({ block: "nearest" });
   }
 
+  const FEATURE_COMMANDS = [
+    { k: "Tool", c: "Review", t: "Start today's review (20m Unified Queue)", x: "start todays review daily queue flashcards mistake vault bookmarks", h: "index.html#dailyReviewHost" },
+    { k: "Tool", c: "Drill", t: "Drill weakest 3 units (<60% Auto-Drill)", x: "drill weakest 3 units auto drill quiz builder", h: "pages/26MTC01.html#mcq" },
+    { k: "Tool", c: "Logbook", t: "Practical Lab Logbook & A4 Export", x: "open lab logbook practical observations export pdf csv", h: "pages/26CSC02.html#logbook" },
+    { k: "Tool", c: "Analytics", t: "View weekly study report & charts", x: "view weekly study report this week analytics pomodoro minutes", h: "pages/progress.html#weeklyReportHost" },
+    { k: "Tool", c: "Sync", t: "Review sync changes / Student Account", x: "review sync changes cloud conflict account autosave", h: "pages/account.html" },
+    { k: "Tool", c: "Cram", t: "Panic Mode Exam-Eve Sprint", x: "panic mode cram exam eve sprint weakest units", h: "pages/cram.html" },
+    { k: "Tool", c: "Cards", t: "Leitner Spaced-Repetition Flashcards", x: "flashcards leitner spaced repetition recall", h: "pages/26MTC01.html#units" },
+    { k: "Tool", c: "Cards", t: "26EGC01 3D Interactive Flashcards (45 Cards)", x: "26egc01 communicative english flashcards units iii iv v", h: "pages/26EGC01.html#flashcards" },
+    { k: "Tool", c: "Formula", t: "Formula Sheet Drawer", x: "formula sheet drawer equations copy 26mtc01 26pyc01 26ecc40", h: "pages/26MTC01.html#units" },
+    { k: "Tool", c: "Sims", t: "Interactive STEM Simulators & Explorers", x: "simulators numerical methods c memory quantum rectifier sensor", h: "pages/26MTC01.html#units" },
+    { k: "Tool", c: "Quiz", t: "Custom Multi-Unit Quiz Builder & Strict Exam Mode", x: "custom quiz builder strict exam mode timer palette", h: "pages/26CSC01.html#mcq" },
+    { k: "Tool", c: "Vault", t: "Smart Mistake Vault & R26 Calculators", x: "mistake vault retest sgpa attendance grade calculator", h: "pages/progress.html" },
+    { k: "Tool", c: "Daily 5", t: "Daily 5 Cross-Subject Micro-Challenge", x: "daily 5 cross subject challenge streak", h: "index.html#daily5Host" },
+    { k: "Tool", c: "Library", t: "Study Materials & PDF Reader", x: "study materials pdf ppt reader library", h: "pages/materials.html" },
+    { k: "Tool", c: "Apps", t: "Download PC & Mobile Offline Apps", x: "download apps windows macos linux android ios apk dmg", h: "pages/downloads.html" },
+    { k: "Tool", c: "QG", t: "Quick Glance Revision Sheets", x: "quick glance revision sheets audio", h: "pages/quick-glance.html" },
+    { k: "Tool", c: "PYQ", t: "Previous Year Papers & Split Viewer", x: "previous year papers pyq split viewer sample paper", h: "pages/pyq.html" },
+    { k: "Tool", c: "Rev", t: "Timed Revision Test", x: "revision test timed 26pyc01", h: "pages/26PYC01.html#revision" },
+    { k: "Tool", c: "About", t: "Feature Status & Syllabus Audit", x: "feature status about syllabus audit diagnostics", h: "pages/about.html#featureStatusHost" },
+    { k: "Tool", c: "Studio", t: "Content Authoring Studio", x: "content authoring studio json csv mcq converter", h: "pages/studio.html" }
+  ];
+
   function renderCmdkResults(query) {
     const listEl = document.getElementById("cmdkResults");
     const statusEl = document.getElementById("cmdkStatus");
@@ -1202,15 +1280,8 @@
     const root = getRootPrefix();
     const q = query.trim();
     if (q.length < 2) {
-      const quick = [
-        { k: "Page", c: "Home", t: "Semester-1 Course Directory", h: "index.html#courses" },
-        { k: "Tool", c: "Cram", t: "Panic Mode Exam-Eve Sprint", h: "pages/cram.html" },
-        { k: "Tool", c: "QG", t: "Quick Glance Revision Sheets", h: "pages/quick-glance.html" },
-        { k: "Tool", c: "PYQ", t: "Previous Year Papers & R26 Samples", h: "pages/pyq.html" },
-        { k: "Tool", c: "Prog", t: "Progress Dashboard & SGPA Predictor", h: "pages/progress.html" },
-        { k: "Tool", c: "Studio", t: "Content Authoring Studio", h: "pages/studio.html" }
-      ];
-      statusEl.textContent = "Quick Jumps";
+      const quick = FEATURE_COMMANDS.slice(0, 10);
+      statusEl.textContent = "Quick Jumps & Feature Shortcuts (type 2+ chars to search all items)";
       cmdkActiveIdx = 0;
       listEl.innerHTML = quick.map(function (it, idx) {
         return '<a class="cmdk-item' + (idx === 0 ? " is-active" : "") + '" href="' + root + it.h + '"><span><strong>' + escapeHtml(it.c) + '</strong> · ' + escapeHtml(it.t) + '</span><span class="badge badge--neutral">' + escapeHtml(it.k) + '</span></a>';
@@ -1220,9 +1291,10 @@
 
     ensureSearchIndex().then(function (index) {
       const scored = [];
-      for (let i = 0; i < index.length; i++) {
-        const sc = fuzzyScore(index[i].x, q);
-        if (sc > 0) scored.push({ item: index[i], score: sc });
+      const fullList = FEATURE_COMMANDS.concat(index || []);
+      for (let i = 0; i < fullList.length; i++) {
+        const sc = fuzzyScore(fullList[i].x, q);
+        if (sc > 0) scored.push({ item: fullList[i], score: sc });
       }
       scored.sort(function (a, b) { return b.score - a.score; });
       const top = scored.slice(0, 15);
@@ -1359,7 +1431,7 @@
     window.addEventListener("storage", function (e) {
       if (e.key === THEME_KEY && e.newValue) applyTheme(e.newValue);
       if (e.key === PREFS_KEY && e.newValue) {
-        try { applyPrefs(JSON.parse(e.newValue)); } catch (err) {}
+        try { applyPrefs(JSON.parse(e.newValue)); } catch (err) { reportError("storage:sync-prefs", err); }
       }
       if (e.key === STORAGE_KEY) {
         window.dispatchEvent(new CustomEvent("cs:storage-sync"));
@@ -1377,7 +1449,9 @@
 
   function registerServiceWorker() {
     if ((location.protocol === "http:" || location.protocol === "https:") && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register(getRootPrefix() + "sw.js").catch(function () {});
+      navigator.serviceWorker.register(getRootPrefix() + "sw.js").catch(function (err) {
+        reportError("sw:register", err);
+      });
     }
   }
 
@@ -1572,8 +1646,26 @@
         return false;
       });
     }
-    if (window.CSFeatures && typeof window.CSFeatures.mountAll === "function") {
-      window.CSFeatures.mountAll({ page: document.body.getAttribute("data-page") || "" });
+    if (window.CSFeatures) {
+      window.CSFeatures.register({
+        id: "cmd-palette",
+        title: "Global Command Palette (Ctrl+K)",
+        pages: ["all"],
+        platforms: ["all"],
+        priority: 10,
+        mount: function () { return !!document.getElementById("cmdOpenBtn"); }
+      });
+      window.CSFeatures.register({
+        id: "pomodoro",
+        title: "Header Pomodoro Study Timer",
+        pages: ["all"],
+        platforms: ["all"],
+        priority: 15,
+        mount: function () { return !!document.getElementById("pomoToggleBtn"); }
+      });
+      if (typeof window.CSFeatures.mountAll === "function") {
+        window.CSFeatures.mountAll({ page: document.body.getAttribute("data-page") || "" });
+      }
     }
     registerServiceWorker();
   }
@@ -1610,6 +1702,8 @@
     ensureSearchIndex: ensureSearchIndex,
     toast: toast,
     announce: announce,
+    reportError: reportError,
+    showStorageWarning: showStorageWarning,
     copyText: copyText,
     applyTheme: applyTheme,
     getPrefs: getPrefs,

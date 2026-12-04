@@ -1,0 +1,28 @@
+=== python3 tests/check_links.py ===
+Link & asset integrity passed across 21 HTML files, 14 PYQ PDFs, and 186 study materials.
+=== python3 tests/check_mcq.py ===
+MCQ & Revision integrity passed (400 MCQs, 225 revision Qs) in 3.4ms.
+=== python3 tests/check_syllabus.py ===
+Syllabus credits (20.5), hours (27), counts (5+5=10), and CO-PO matrix invariants passed.
+=== python3 tests/check_taste.py ===
+Taste Skill CSS linter passed: zero violet/lavender, >= 16px body, >= 44px tap targets.
+=== python3 tests/check_contrast.py ===
+WCAG contrast verifier passed across Light, Dark, and High-Contrast themes.
+=== python3 tests/check_bundle.py ===
+Bundle and search-index are in sync.
+=== python3 tests/check_schemas_and_seo.py ===
+Schemas, duplicate MCQ scan (400 Qs), zero-CDN, SEO meta (21 pages), sitemap, and SVG size gate passed.
+=== python3 tests/check_security.py ===
+Security gate passed (OWASP headers, .gitignore, zero client secrets across 37 files, RLS enforced on 4 tables).
+=== node tests/check_js.mjs ===
+JS syntax & clean-code linter passed across 38 files (api/_lib/merge.js, api/_lib/supabase.js, api/account/delete.js, api/account/export.js, api/account/profile.js, api/config.js, api/progress/sync.js, js/auth.js, js/cloud-sync.js, js/common.js, js/cram.js, js/downloads.js, js/egc-flashcards.js, js/feature-registry.js, js/home.js, js/mobile-reader.js, js/pages.js, js/platform-bridge.js, js/simulators.js, js/study-tools.js, js/subject.js, packages/platform-bridge/adapters/capacitor.js, packages/platform-bridge/adapters/tauri.js, packages/platform-bridge/adapters/web.js, packages/platform-bridge/platform-bridge.js, packages/web-core/js/auth.js, packages/web-core/js/cloud-sync.js, packages/web-core/js/common.js, packages/web-core/js/cram.js, packages/web-core/js/downloads.js, packages/web-core/js/egc-flashcards.js, packages/web-core/js/feature-registry.js, packages/web-core/js/home.js, packages/web-core/js/mobile-reader.js, packages/web-core/js/pages.js, packages/web-core/js/simulators.js, packages/web-core/js/study-tools.js, packages/web-core/js/subject.js).
+=== node tests/test_sync_merge.mjs ===
+Cloud sync deterministic merge tests passed (both server api/_lib/merge.js and browser js/cloud-sync.js).
+=== node tests/test_platform_bridge.mjs ===
+Cross-platform CSPlatform bridge (Web, Capacitor iOS/Android, Tauri Desktop) & CSFeatures registry tests passed.
+=== node tests/test_dom.mjs ===
+Headless DOM & 4-breakpoint viewport tests passed across all 21 pages + file:// mode.
+=== node tests/test_mobile.mjs ===
+Mobile emulation tests passed across all 21 pages on 320px, 360px, 390px, and 430px (PDF canvas, swipe flashcards, exam sticky bar).
+=== python3 scripts/sync-bundle.py --check ===
+Bundle and search-index are in sync.

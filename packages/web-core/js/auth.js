@@ -56,8 +56,8 @@
             '<h2>100% Offline Local Mode Active</h2>' +
             '<p class="muted measure">Cloud sync is currently unavailable (you are viewing over <code>file://</code> or Supabase environment variables are not configured on this host). All unit completions, notes, flashcards, quiz attempts, and Pomodoro minutes are safely stored locally in your browser.</p>' +
             '<div class="row-wrap">' +
-              '<a class="btn btn--primary" href="progress.html">Open Progress &amp; CS1 Sync Code</a>' +
-              '<a class="btn btn--secondary" href="../index.html#courses">Browse Courses</a>' +
+              '<a class="btn btn--primary" href="' + root + 'pages/progress.html">Open Progress &amp; CS1 Sync Code</a>' +
+              '<a class="btn btn--secondary" href="' + root + 'index.html#courses">Browse Courses</a>' +
             '</div>' +
           '</div>';
         return;
@@ -369,7 +369,9 @@
           document.getElementById("pfSection").value = data.profile.section || "";
           document.getElementById("pfRoll").value = data.profile.roll_no || "";
         }
-      }).catch(function () {});
+      }).catch(function (err) {
+        if (window.CS && window.CS.reportError) window.CS.reportError("account-profile-load", err);
+      });
 
       window.CS_SYNC.onStateChange(function (st) {
         const sLbl = document.getElementById("syncStateLbl");
@@ -438,7 +440,9 @@
         fetch(cfg.supabaseUrl + "/auth/v1/logout", {
           method: "POST",
           headers: { apikey: cfg.supabaseAnonKey, Authorization: "Bearer " + sess.access_token }
-        }).catch(function () {}).finally(function () {
+        }).catch(function (err) {
+          if (window.CS && window.CS.reportError) window.CS.reportError("account-logout", err);
+        }).finally(function () {
           window.CS_SYNC.saveSession(null);
           window.CS_SYNC.saveSyncMeta({ baseRevision: 0, pendingSync: false, lastSyncedAt: "", status: "local" });
           if (clearLocal) localStorage.removeItem(window.CS.STORAGE_KEY);

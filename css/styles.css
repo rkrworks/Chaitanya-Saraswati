@@ -1575,9 +1575,30 @@ tr:last-child td { border-bottom: none; }
   .print-only { display: block !important; }
   body.printing-sample-paper #main > *:not(#samplePrintHost) { display: none !important; }
   body.printing-sample-paper #samplePrintHost { display: block !important; }
+  body.printing-logbook #main > *:not(#logbookPrintHost) { display: none !important; }
+  body.printing-logbook #logbookPrintHost { display: block !important; }
 }
 .print-only { display: none; }
 #samplePrintHost { display: none; }
+#logbookPrintHost { display: none; }
+
+.cs-report-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.cs-report-svg text {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.cs-report-svg .cs-bar-bg { fill: var(--surface); stroke: var(--line); }
+.cs-report-svg .cs-bar-fill { fill: var(--action); }
+.cs-report-svg .cs-bar-empty { fill: var(--line-strong); }
+.cs-report-svg .cs-line-axis { stroke: var(--line-strong); stroke-width: 1; }
+.cs-report-svg .cs-line-path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cs-report-svg .cs-line-dot { fill: var(--action); stroke: var(--surface-elevated); stroke-width: 2; }
 
 .download-strip {
   display: flex;

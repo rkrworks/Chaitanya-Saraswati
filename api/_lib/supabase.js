@@ -98,18 +98,43 @@ export function readJsonBody(req, maxBytes = 524288) {
 
 const rateBuckets = new Map();
 
-export function checkRateLimit(key, limit = 60, windowMs = 60000) {
+function checkMemoryRateLimit(key, limit = 60, windowMs = 60000) {
   const now = Date.now();
   const cutoff = now - windowMs;
   const list = (rateBuckets.get(key) || []).filter((ts) => ts > cutoff);
   if (list.length >= limit) {
     const retrySec = Math.max(1, Math.ceil((list[0] + windowMs - now) / 1000));
     rateBuckets.set(key, list);
-    return { allowed: false, retryAfter: retrySec };
+    return { allowed: false, retryAfter: retrySec, durable: false };
   }
   list.push(now);
   rateBuckets.set(key, list);
-  return { allowed: true, retryAfter: 0 };
+  return { allowed: true, retryAfter: 0, durable: false };
+}
+
+export async function checkRateLimit(key, limit = 60, windowMs = 60000) {
+  const cfg = getPublicConfig();
+  const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+  if (cfg.cloudEnabled && serviceKey) {
+    try {
+      const rpcRes = await restRequest(cfg, serviceKey, "rpc/consume_rate_limit", {
+        method: "POST",
+        serviceRoleKey: serviceKey,
+        body: { p_key: String(key), p_limit: Number(limit), p_window_ms: Number(windowMs) }
+      });
+      const row = Array.isArray(rpcRes.data) ? rpcRes.data[0] : rpcRes.data;
+      if (rpcRes.ok && row && typeof row.allowed === "boolean") {
+        return {
+          allowed: row.allowed,
+          retryAfter: Number(row.retry_after || 0),
+          durable: true
+        };
+      }
+    } catch (e) {
+      return checkMemoryRateLimit(key, limit, windowMs);
+    }
+  }
+  return checkMemoryRateLimit(key, limit, windowMs);
 }
 
 export function sendJson(res, status, body, extraHeaders = {}) {

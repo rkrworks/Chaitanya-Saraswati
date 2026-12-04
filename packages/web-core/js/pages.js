@@ -480,6 +480,166 @@
         '<div class="card"><div class="stat-val">' + (p.streak ? p.streak.current : 0) + 'd</div><div class="stat-label">Streak (Best: ' + (p.streak ? p.streak.longest : 0) + 'd)</div></div>' +
         '<div class="card"><div class="stat-val">' + pomoMins + 'm</div><div class="stat-label">Pomodoro Focus Minutes</div></div>';
 
+      const weeklyHost = document.getElementById("weeklyReportHost");
+      if (weeklyHost) {
+        const now = new Date();
+        const cutoffMs = now.getTime() - 6 * 86400000;
+        const days = [];
+        for (let di = 6; di >= 0; di--) {
+          const dt = new Date(now.getTime() - di * 86400000);
+          const iso = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+          const shortLbl = dt.toLocaleDateString("en-US", { weekday: "short" });
+          days.push({ iso: iso, shortLabel: shortLbl, scores: [], minutes: 0 });
+        }
+        const dayMap = {};
+        days.forEach(function (d) { dayMap[d.iso] = d; });
+
+        const courseMins = {};
+        courses.forEach(function (c) { courseMins[c.code] = 0; });
+        const sessions = (p.pomodoro && Array.isArray(p.pomodoro.sessions)) ? p.pomodoro.sessions : [];
+        let weekMinutesTotal = 0;
+        sessions.forEach(function (s) {
+          if (!s || !s.date) return;
+          const t = Date.parse(s.date);
+          if (!isNaN(t) && t >= cutoffMs - 86400000) {
+            const m = Number(s.minutes) || 0;
+            weekMinutesTotal += m;
+            if (s.course) courseMins[s.course] = (courseMins[s.course] || 0) + m;
+            const k = String(s.date).slice(0, 10);
+            if (dayMap[k]) dayMap[k].minutes += m;
+          }
+        });
+        if (weekMinutesTotal === 0 && pomoMins > 0 && p.pomodoro && p.pomodoro.byCourse) {
+          Object.keys(p.pomodoro.byCourse).forEach(function (cCode) {
+            const m = Number(p.pomodoro.byCourse[cCode]) || 0;
+            courseMins[cCode] = (courseMins[cCode] || 0) + m;
+            weekMinutesTotal += m;
+          });
+        }
+
+        const allAttempts = (p.quizAttempts || []).concat(p.revisionAttempts || []);
+        let weekQuizCount = 0;
+        let weekScoreSum = 0;
+        allAttempts.forEach(function (a) {
+          if (!a || !a.date) return;
+          const k = String(a.date).slice(0, 10);
+          if (dayMap[k]) {
+            dayMap[k].scores.push(Number(a.pct) || 0);
+            weekQuizCount += 1;
+            weekScoreSum += Number(a.pct) || 0;
+          }
+        });
+        days.forEach(function (d) {
+          d.accuracy = d.scores.length ? Math.round(d.scores.reduce(function (x, y) { return x + y; }, 0) / d.scores.length) : null;
+        });
+        const weekAvgAcc = weekQuizCount ? Math.round(weekScoreSum / weekQuizCount) : null;
+
+        const barList = courses.map(function (c) {
+          return { code: c.code, title: c.title, minutes: courseMins[c.code] || 0 };
+        }).sort(function (a, b) { return b.minutes - a.minutes; }).slice(0, 6);
+        const maxBar = Math.max(10, barList.reduce(function (m, b) { return Math.max(m, b.minutes); }, 0));
+
+        const barSvgRows = barList.map(function (b, idx) {
+          const y = 16 + idx * 32;
+          const barW = b.minutes > 0 ? Math.max(10, Math.round((b.minutes / maxBar) * 260)) : 4;
+          return '<g>' +
+            '<text x="0" y="' + (y + 14) + '">' + esc(b.code) + '</text>' +
+            '<rect class="cs-bar-bg" x="88" y="' + y + '" width="260" height="18" rx="4"></rect>' +
+            '<rect class="' + (b.minutes > 0 ? "cs-bar-fill" : "cs-bar-empty") + '" x="88" y="' + y + '" width="' + barW + '" height="18" rx="4"></rect>' +
+            '<text x="358" y="' + (y + 14) + '">' + b.minutes + 'm</text>' +
+          '</g>';
+        }).join("");
+
+        const pts = [];
+        const dotEls = [];
+        const dayLabels = [];
+        days.forEach(function (d, i) {
+          const px = 34 + i * 58;
+          dayLabels.push('<text x="' + (px - 12) + '" y="146">' + esc(d.shortLabel) + '</text>');
+          if (d.accuracy !== null) {
+            const py = 114 - Math.round((d.accuracy / 100) * 92);
+            pts.push(px + "," + py);
+            dotEls.push('<circle class="cs-line-dot" cx="' + px + '" cy="' + py + '" r="4.5"></circle>');
+            dotEls.push('<text x="' + (px - 10) + '" y="' + Math.max(12, py - 9) + '">' + d.accuracy + '%</text>');
+          }
+        });
+        const lineSvg =
+          '<svg class="cs-report-svg" viewBox="0 0 420 156" role="img" aria-label="7-day quiz accuracy line chart">' +
+            '<line class="cs-line-axis" x1="24" y1="22" x2="24" y2="120"></line>' +
+            '<line class="cs-line-axis" x1="24" y1="120" x2="396" y2="120"></line>' +
+            '<text x="0" y="26">100%</text>' +
+            '<text x="4" y="122">0%</text>' +
+            (pts.length > 1 ? '<polyline class="cs-line-path" points="' + pts.join(" ") + '"></polyline>' : '') +
+            dotEls.join("") +
+            dayLabels.join("") +
+          '</svg>';
+
+        const activeDaysCount = days.filter(function (d) { return d.minutes > 0 || d.scores.length > 0; }).length;
+        const reportTextSummary = [
+          "Chaitanya Saraswati — This Week (" + days[0].iso + " to " + days[6].iso + ")",
+          "Focus time: " + weekMinutesTotal + " min across " + activeDaysCount + "/7 active days",
+          "Quizzes completed: " + weekQuizCount + (weekAvgAcc !== null ? " (Avg accuracy: " + weekAvgAcc + "%)" : ""),
+          "Streak: " + (p.streak ? p.streak.current : 0) + "d current (Best: " + (p.streak ? p.streak.longest : 0) + "d)",
+          "Top courses: " + barList.slice(0, 4).map(function (b) { return b.code + " " + b.minutes + "m"; }).join(", ")
+        ].join("\n");
+
+        weeklyHost.innerHTML =
+          '<article class="card" aria-labelledby="weeklyReportHeading">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">' +
+              '<div>' +
+                '<span class="badge badge--accent mono">' + esc(days[0].iso) + ' &ndash; ' + esc(days[6].iso) + '</span>' +
+                '<h2 id="weeklyReportHeading" style="margin-top:6px">This week</h2>' +
+                '<p class="muted" style="font-size:0.9375rem">' +
+                  weekMinutesTotal + ' focus mins · ' + weekQuizCount + ' quizzes (' + (weekAvgAcc !== null ? weekAvgAcc + '% avg accuracy' : 'no quizzes logged yet') + ') · Streak ' + (p.streak ? p.streak.current : 0) + 'd (' + activeDaysCount + '/7 days active)' +
+                '</p>' +
+              '</div>' +
+              '<div class="row-wrap no-print">' +
+                '<button type="button" id="copyWeeklyReportBtn" class="btn btn--sm btn--secondary">Copy as text</button>' +
+                '<button type="button" id="saveWeeklyReportPngBtn" class="btn btn--sm btn--primary">Save as PNG</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid-2" style="margin-top:14px">' +
+              '<div class="card" style="padding:14px">' +
+                '<h3 style="font-size:1rem;margin-bottom:8px">Study Time per Course (min)</h3>' +
+                '<svg class="cs-report-svg" viewBox="0 0 420 ' + (24 + barList.length * 32) + '" role="img" aria-label="Study minutes per course bar chart">' + barSvgRows + '</svg>' +
+              '</div>' +
+              '<div class="card" style="padding:14px">' +
+                '<h3 style="font-size:1rem;margin-bottom:8px">7-Day Quiz Accuracy Trend</h3>' +
+                lineSvg +
+              '</div>' +
+            '</div>' +
+            '<table class="sr-only"><caption>Weekly Study Report Data</caption>' +
+              '<thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead>' +
+              '<tbody>' +
+                barList.map(function (b) { return '<tr><th scope="row">' + esc(b.code) + ' Focus Minutes</th><td>' + b.minutes + ' min</td></tr>'; }).join("") +
+                days.map(function (d) { return '<tr><th scope="row">' + esc(d.iso) + ' Accuracy</th><td>' + (d.accuracy !== null ? d.accuracy + '%' : 'No quizzes') + '</td></tr>'; }).join("") +
+              '</tbody>' +
+            '</table>' +
+          '</article>';
+
+        document.getElementById("copyWeeklyReportBtn").addEventListener("click", function () {
+          window.CS.copyText(reportTextSummary, "Weekly report");
+        });
+        document.getElementById("saveWeeklyReportPngBtn").addEventListener("click", function () {
+          if (window.CS_TOOLS && window.CS_TOOLS.renderStudyReportPng) {
+            window.CS_TOOLS.renderStudyReportPng({
+              title: "This week at a glance",
+              subtitle: days[0].iso + " to " + days[6].iso + " · CBIT R26",
+              kpis: [
+                { value: weekMinutesTotal + "m", label: "Focus Minutes" },
+                { value: weekAvgAcc !== null ? weekAvgAcc + "%" : "—", label: "7-Day Accuracy" },
+                { value: ((p.streak && p.streak.current) || 0) + "d", label: "Current Streak" }
+              ],
+              bars: barList,
+              days: days,
+              footer: location.href
+            });
+          } else {
+            window.CS.copyText(reportTextSummary, "Weekly report");
+          }
+        });
+      }
+
       document.getElementById("progCourses").innerHTML = courses.map(function (c) {
         const comp = window.CS.getCourseCompletion(c.code);
         const ready = window.CS.getCourseReadiness(c.code);
@@ -971,6 +1131,27 @@
   }
 
   function renderAboutPage(esc) {
+    const statusHost = document.getElementById("featureStatusHost");
+    if (statusHost && window.CSFeatures) {
+      const feats = window.CSFeatures.list();
+      const fails = window.CSFeatures.failures();
+      const errs = window.CSDiagnostics && window.CSDiagnostics.getErrors ? window.CSDiagnostics.getErrors() : [];
+      statusHost.innerHTML =
+        '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+            '<h3>Feature Status &amp; Runtime Diagnostics</h3>' +
+            '<span class="badge ' + (fails.length === 0 ? "badge--ok" : "badge--warn") + ' mono">' + feats.length + ' modules · ' + fails.length + ' mount failures · ' + errs.length + ' diagnostics</span>' +
+          '</div>' +
+          (feats.length ? '<div class="table-wrap"><table><caption>Registered Client Feature Modules</caption><thead><tr><th scope="col">Module</th><th scope="col">Pages</th><th scope="col">Status</th></tr></thead><tbody>' +
+            feats.map(function (f) {
+              const stCls = f.failure ? "badge--err" : (f.mounted ? "badge--ok" : "badge--neutral");
+              const stLbl = f.failure ? "Failed" : (f.mounted ? "Active" : "Standby");
+              return '<tr><th scope="row">' + esc(f.title) + ' <span class="mono muted" style="font-size:0.8125rem">(' + esc(f.id) + ')</span></th><td class="mono">' + esc(f.pages.join(", ")) + '</td><td><span class="badge ' + stCls + '">' + stLbl + '</span></td></tr>';
+            }).join("") +
+          '</tbody></table></div>' : '<p class="muted">Modules initialize dynamically per visited route.</p>') +
+        '</div>';
+    }
+
     const host = document.getElementById("sourceGapTracker");
     if (!host) return;
     if (!document.getElementById("aboutInstallSlot")) {
@@ -1440,12 +1621,69 @@
       const esc = window.CS.escapeHtml;
       const fmt = window.CS.formatMath;
       const page = document.body.getAttribute("data-page");
+      if (window.CSFeatures) {
+        window.CSFeatures.register({
+          id: "quick-glance",
+          title: "Quick Glance Exam Sheet & Print Filter",
+          pages: ["quick-glance"],
+          priority: 20,
+          mount: function () { return !!document.getElementById("qgMount"); }
+        });
+        window.CSFeatures.register({
+          id: "pyq-viewer",
+          title: "Previous Year Papers & Printable Samples",
+          pages: ["pyq"],
+          priority: 20,
+          mount: function () { return !!document.getElementById("pyqMount"); }
+        });
+        window.CSFeatures.register({
+          id: "weekly-study-report",
+          title: "Weekly Study Report Card & PNG Export",
+          pages: ["progress"],
+          priority: 20,
+          mount: function () { return !!document.getElementById("weeklyReportHost"); }
+        });
+        window.CSFeatures.register({
+          id: "mistake-vault",
+          title: "Mistake Vault Spaced Repetition & SGPA Estimator",
+          pages: ["progress"],
+          priority: 21,
+          mount: function () { return !!document.getElementById("mistakeVaultHost"); }
+        });
+        window.CSFeatures.register({
+          id: "materials-library",
+          title: "Study Materials Library & Offline Packs",
+          pages: ["materials"],
+          priority: 20,
+          mount: function () { return !!document.getElementById("materialsMount"); }
+        });
+        window.CSFeatures.register({
+          id: "content-studio",
+          title: "Local Authoring Studio",
+          pages: ["studio"],
+          priority: 20,
+          mount: function () { return !!document.getElementById("stGenerateBtn"); }
+        });
+        window.CSFeatures.register({
+          id: "feature-status",
+          title: "About & Feature Status Diagnostics",
+          pages: ["about"],
+          priority: 20,
+          mount: function () { return !!document.getElementById("featureStatusHost"); }
+        });
+        if (typeof window.CSFeatures.mountAll === "function") {
+          window.CSFeatures.mountAll({ page: page || "" });
+        }
+      }
       if (page === "quick-glance") renderQuickGlance(data, esc, fmt);
       else if (page === "pyq") renderPyqPage(data, esc, fmt);
       else if (page === "progress") renderProgressPage(data, esc);
       else if (page === "about") renderAboutPage(esc);
       else if (page === "studio") renderStudioPage(data, esc);
       else if (page === "materials") renderMaterialsPage(data, esc);
+      if (window.CSFeatures && typeof window.CSFeatures.mountAll === "function") {
+        window.CSFeatures.mountAll({ page: page || "", remount: false });
+      }
     });
   }
 
