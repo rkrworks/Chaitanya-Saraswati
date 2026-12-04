@@ -24,7 +24,12 @@ jobs:
           node-version: "22"
 
       - name: Install Python test dependencies
-        run: pip install jsonschema
+        run: pip install -r requirements-dev.txt
+
+      - name: Verify packages/web-core matches root css and js
+        run: |
+          python3 scripts/build-platforms.py --target root
+          git diff --exit-code packages/web-core/css packages/web-core/js
 
       - name: Run Python checks (links, MCQ, syllabus, taste, contrast, bundle, schemas, SEO & security)
         run: |
@@ -37,21 +42,28 @@ jobs:
           python3 tests/check_schemas_and_seo.py
           python3 tests/check_security.py
 
-      - name: Run JS syntax, clean-code linter, sync merge & platform bridge unit tests
+      - name: Run JS syntax, clean-code linter, sync merge, sync race, conflict UI & platform bridge unit tests
         run: |
           node tests/check_js.mjs
           node tests/test_sync_merge.mjs
+          node tests/test_sync_race.mjs
           node tests/test_platform_bridge.mjs
 
-      - name: Setup Chrome for headless DOM & mobile tests
+      - name: Setup Chrome for headless DOM, crawler, feature visibility & mobile tests
         id: chrome
         uses: browser-actions/setup-chrome@v1
         with:
           chrome-version: stable
 
-      - name: Run headless Chromium DOM, desktop & mobile viewport tests
+      - name: Install Playwright (uses system Chrome if present)
+        run: npm install --no-save playwright && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright install-deps chromium || true
+
+      - name: Run headless Chromium DOM, feature visibility, crawler, conflict UI & mobile viewport tests
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: |
           node tests/test_dom.mjs
           node tests/test_mobile.mjs
+          node tests/test_conflict_ui.mjs
+          node tests/check_feature_visibility.mjs
+          node tests/crawl_all_pages.mjs

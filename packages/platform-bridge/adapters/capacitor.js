@@ -21,11 +21,15 @@
     setStorageItem: function (key, val) {
       try {
         if (typeof localStorage !== "undefined") localStorage.setItem(key, val);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("cap-storage:set", e);
+      }
       const pl = capPlugins();
       const tasks = [];
       if (pl.Preferences && typeof pl.Preferences.set === "function") {
-        tasks.push(pl.Preferences.set({ key: key, value: String(val) }).catch(function () {}));
+        tasks.push(pl.Preferences.set({ key: key, value: String(val) }).catch(function (err) {
+          if (root.CS && root.CS.reportError) root.CS.reportError("cap-prefs:set", err);
+        }));
       }
       if (pl.CapacitorSQLite && typeof pl.CapacitorSQLite.execute === "function") {
         const escapedKey = String(key).replace(/'/g, "''");
@@ -34,7 +38,9 @@
           pl.CapacitorSQLite.execute({
             database: "cs_local",
             statements: "INSERT OR REPLACE INTO cs_kv (k, v) VALUES ('" + escapedKey + "', '" + escapedVal + "');"
-          }).catch(function () {})
+          }).catch(function (err) {
+            if (root.CS && root.CS.reportError) root.CS.reportError("cap-sqlite:set", err);
+          })
         );
       }
       return Promise.all(tasks).then(function () { return true; });
@@ -42,7 +48,9 @@
     removeStorageItem: function (key) {
       try {
         if (typeof localStorage !== "undefined") localStorage.removeItem(key);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("cap-storage:remove", e);
+      }
       const pl = capPlugins();
       if (pl.Preferences && typeof pl.Preferences.remove === "function") {
         return pl.Preferences.remove({ key: key }).then(function () { return true; }).catch(function () { return false; });
@@ -73,10 +81,14 @@
       const isDark = theme === "dark";
       const jobs = [];
       if (typeof pl.StatusBar.setStyle === "function") {
-        jobs.push(pl.StatusBar.setStyle({ style: isDark ? "DARK" : "LIGHT" }).catch(function () {}));
+        jobs.push(pl.StatusBar.setStyle({ style: isDark ? "DARK" : "LIGHT" }).catch(function (err) {
+          if (root.CS && root.CS.reportError) root.CS.reportError("cap-statusbar:style", err);
+        }));
       }
       if (typeof pl.StatusBar.setBackgroundColor === "function") {
-        jobs.push(pl.StatusBar.setBackgroundColor({ color: isDark ? "#120e10" : "#ffffff" }).catch(function () {}));
+        jobs.push(pl.StatusBar.setBackgroundColor({ color: isDark ? "#12191c" : "#faf7f2" }).catch(function (err) {
+          if (root.CS && root.CS.reportError) root.CS.reportError("cap-statusbar:bg", err);
+        }));
       }
       return Promise.all(jobs).then(function () { return true; });
     },

@@ -1,5 +1,21 @@
 # Changelog
 
+## [3.6.0] - 2026-12-04
+### Fixed
+- **Cloud Sync Lost-Update Race (`api/progress/sync.js`, `js/cloud-sync.js`, `tests/test_sync_race.mjs`)**: Added conditional `revision=eq.<expected>` `PATCH` checks, bounded 3-attempt insert (`23505`) and conflict (`409`) retry, and client-side deterministic merge-and-retry on HTTP 409.
+- **Durable Sync Rate Limiting (`supabase/migrations/002_rate_limits.sql`, `api/_lib/supabase.js`)**: Added PostgreSQL `sync_rate_limits` table with strict `FORCE ROW LEVEL SECURITY` and `consume_rate_limit` RPC backed by `SUPABASE_SERVICE_ROLE_KEY`, with automatic warm-instance in-memory fallback when unconfigured.
+- **Zero Silent Failures & Error Diagnostics (`js/common.js`, `js/feature-registry.js`, `tests/check_js.mjs`)**: Replaced all empty `catch` blocks and empty `.catch()` handlers across `js/` and `packages/`, added `CS.reportError` + `window.CSDiagnostics` ring buffer + `CS.showStorageWarning` toasts, upgraded `CSFeatures.failures()`, and enforced zero-empty-catch checks in `tests/check_js.mjs`.
+- **Broken Auth Redirect & Asset Sync (`js/auth.js`, `scripts/build-platforms.py`, `.github/workflows/ci.yml`)**: Fixed bare `progress.html` href in `js/auth.js` using `CS.getRootPrefix()`, synchronized `packages/web-core/` and `js/platform-bridge.js`, added `requirements-dev.txt`, and wired drift checks, visibility checks, and full-page crawls into CI.
+- **Palette Consistency (`js/study-tools.js`, `js/common.js`, `packages/platform-bridge/adapters/capacitor.js`)**: Removed leftover rose/magenta Canvas card and `<meta name="theme-color">` hex values in favor of Warm Paper + Ink-Teal + Ochre tokens.
+
+### Added
+- **NEW-1: Unified Daily Review Queue (`index.html`, `js/home.js`)**: `"Today's Review"` card combining Mistake Vault items, due Leitner flashcards, weak units, and Daily 5 shortcuts into an interactive 20-minute review runner with timer and persistent `cs_review_queue_v1` session state.
+- **NEW-2: Weak-Topic Auto-Drill (`js/subject.js`)**: Detects units scoring below `60%` after MCQ Quizzes and Revision Tests and launches a targeted 10-question drill via `"Drill your weakest 3 units"` (and `#autodrill` Command Palette jump).
+- **NEW-3: Practical Lab Logbook with Export (`pages/26{MEC02,PYC02,CSC02,ECC41,EGC02}.html`, `js/subject.js`, `css/styles.css`)**: Added `Logbook` tab saving per-experiment dates, observations, results, and conclusions in `cs_logbook_v1`, with student name/roll A4 print sheets and CSV export.
+- **NEW-4: Weekly Study Report Card (`pages/progress.html`, `js/pages.js`, `js/study-tools.js`)**: `"This week"` summary displaying an inline SVG course-minutes bar chart, 7-day accuracy line chart, streak summary, accessible table, plain-text clipboard copy, and `1080×1350` PNG export.
+- **NEW-5: Sync Conflict Review Panel (`js/cloud-sync.js`, `tests/test_conflict_ui.mjs`)**: Accessible `#csConflictModal` letting signed-in students compare and resolve device vs. cloud divergences (`Keep this device`, `Keep cloud`, `Keep both`).
+- **Verification Gates (`tests/feature-inventory.json`, `tests/check_feature_visibility.mjs`, `tests/crawl_all_pages.mjs`)**: Added inventory-driven responsive visibility + Command Palette reachability test (`390px` & `1440px`) and full multi-theme online/offline Service Worker page crawler.
+
 ## [3.5.1] - 2026-12-04
 ### Changed
 - **Visual refresh: warm paper + ink-teal + ochre palette** (`css/styles.css`, `CHANGELOG.md`, `README.md`):

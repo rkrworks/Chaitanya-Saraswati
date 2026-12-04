@@ -85,7 +85,9 @@
       };
       localStorage.setItem("cs_resume_reading_v1", JSON.stringify(payload));
       localStorage.setItem("cs_resume_reading_" + code, JSON.stringify(payload));
-    } catch (e) {}
+    } catch (e) {
+      if (window.CS && window.CS.reportError) window.CS.reportError("storage:resume-reading", e);
+    }
   }
 
   function getResumeState(code) {
@@ -749,6 +751,62 @@
         renderQb();
       }
 
+      function computeWeakUnits() {
+        const p = window.CS.getProgress();
+        const byUnit = {};
+        unitData.units.forEach(function (u) {
+          byUnit[String(u.unit)] = { unit: Number(u.unit), title: u.title, scores: [] };
+        });
+        (p.quizAttempts || []).forEach(function (a) {
+          if (a.course !== code || !a.unitBreakdown) return;
+          Object.keys(a.unitBreakdown).forEach(function (uKey) {
+            const b = a.unitBreakdown[uKey];
+            if (b && b.total > 0 && byUnit[String(uKey)]) {
+              byUnit[String(uKey)].scores.push(Math.round((b.correct / b.total) * 100));
+            }
+          });
+        });
+        (p.revisionAttempts || []).forEach(function (r) {
+          if (r.course !== code || !r.unitBreakdown) return;
+          Object.keys(r.unitBreakdown).forEach(function (uKey) {
+            const b = r.unitBreakdown[uKey];
+            if (b && b.total > 0 && byUnit[String(uKey)]) {
+              byUnit[String(uKey)].scores.push(Math.round((b.correct / b.total) * 100));
+            }
+          });
+        });
+        const weak = Object.values(byUnit).map(function (entry) {
+          if (!entry.scores.length) return null;
+          const avg = Math.round(entry.scores.reduce(function (s, v) { return s + v; }, 0) / entry.scores.length);
+          return { unit: entry.unit, title: entry.title, avg: avg, attempts: entry.scores.length };
+        }).filter(function (x) { return x && x.avg < 60; });
+        weak.sort(function (a, b) { return a.avg - b.avg || a.unit - b.unit; });
+        return weak.slice(0, 3);
+      }
+
+      function buildAutoDrillPool(weakList) {
+        if (!mcqData || !mcqData.questions || !mcqData.questions.length) return [];
+        const unitSet = {};
+        weakList.forEach(function (w) { unitSet[String(w.unit)] = true; });
+        const pool = mcqData.questions.filter(function (q) { return unitSet[String(q.unit)]; });
+        const chosen = pool.length ? pool.slice() : mcqData.questions.slice();
+        return shuffleArray(chosen).slice(0, 10);
+      }
+
+      function renderWeakDrillCalloutHtml() {
+        const weak = computeWeakUnits();
+        if (!weak.length) return "";
+        const summary = weak.map(function (w) { return "Unit " + w.unit + " (" + w.avg + "%)"; }).join(" · ");
+        return '<div class="callout callout--warn" style="margin-top:12px">' +
+          '<strong>Weak Units Below 60%: ' + esc(summary) + '</strong>' +
+          '<p style="margin-top:4px;font-size:0.9375rem">Targeted 10-question quiz assembled from your lowest-scoring units.</p>' +
+          '<div class="row-wrap" style="margin-top:8px">' +
+            '<button type="button" class="btn btn--sm btn--primary" data-launch-autodrill="1">Drill your weakest 3 units</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      let launchAutoDrill = null;
       const mcqPanel = document.getElementById("panel-mcq");
       if (mcqPanel && mcqData) {
         let selectedUnit = String(unitData.units[0].unit);
@@ -759,6 +817,19 @@
         let customLabel = "";
         let kbFocusIdx = 0;
         let quizStart = Date.now();
+
+        launchAutoDrill = function () {
+          const weak = computeWeakUnits();
+          const targets = weak.length ? weak : unitData.units.slice(0, 3).map(function (u) {
+            return { unit: u.unit, title: u.title, avg: 0 };
+          });
+          customPool = buildAutoDrillPool(targets);
+          customLabel = weak.length
+            ? ("Weak-Unit Auto-Drill: " + weak.map(function (w) { return "U" + w.unit + " (" + w.avg + "%)"; }).join(", "))
+            : "Starter Auto-Drill (10 MCQs)";
+          onlyBookmarked = false;
+          renderQuiz();
+        };
 
         function buildDisplayQuestions() {
           let base = customPool ? customPool.slice() : mcqData.questions.filter(function (q) {
@@ -803,6 +874,7 @@
               '<div class="filter-bar" style="margin-bottom:0">' +
                 unitButtons +
                 '<button type="button" id="mcqStarBtn" class="btn btn--sm ' + (onlyBookmarked && !customPool ? "btn--primary" : "btn--secondary") + '">Bookmarked</button>' +
+                '<button type="button" id="autoDrillTopBtn" class="btn btn--sm btn--secondary">Drill Weakest Units</button>' +
                 '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="mcqShuffleChk"' + (shuffleMode ? " checked" : "") + '><span>Shuffle Qs &amp; Options</span></label>' +
                 '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="mcqConfChk"' + (confidenceMode ? " checked" : "") + '><span>Confidence Mode (Sure/Guess)</span></label>' +
                 '<span class="muted mono" style="font-size:0.875rem">' + (customLabel ? esc(customLabel) + " · " : "") + qs.length + ' MCQs</span>' +
@@ -878,6 +950,11 @@
 
           const exitCustom = document.getElementById("exitCustomQuizBtn");
           if (exitCustom) exitCustom.addEventListener("click", function () { customPool = null; customLabel = ""; renderQuiz(); });
+
+          const topAutoBtn = document.getElementById("autoDrillTopBtn");
+          if (topAutoBtn && launchAutoDrill) {
+            topAutoBtn.addEventListener("click", function () { launchAutoDrill(); });
+          }
 
           document.getElementById("buildCustomQuizBtn").addEventListener("click", function () {
             const units = Array.from(mcqPanel.querySelectorAll('input[name="cbUnit"]:checked')).map(function (c) { return Number(c.value); });
@@ -1011,7 +1088,15 @@
                     (wrongOriginals.length ? '<button type="button" id="retryMissedMcqBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + wrongOriginals.length + ')</button>' : '<span>All answers correct. Saved to Progress Dashboard.</span>') +
                     '<button type="button" id="shareMcqCardBtn" class="btn btn--sm btn--secondary">Share Score Card</button>' +
                   '</div>' +
-                '</div>';
+                '</div>' +
+                renderWeakDrillCalloutHtml();
+              const autoBtn = resEl.querySelector("[data-launch-autodrill]");
+              if (autoBtn && launchAutoDrill) {
+                autoBtn.addEventListener("click", function () {
+                  launchAutoDrill();
+                  mcqPanel.scrollIntoView({ behavior: "smooth" });
+                });
+              }
               const shareMcqBtn = document.getElementById("shareMcqCardBtn");
               if (shareMcqBtn && window.CS_TOOLS && window.CS_TOOLS.shareStudyCard) {
                 shareMcqBtn.addEventListener("click", function () {
@@ -1195,11 +1280,15 @@
             let score = 0;
             const topicMiss = {};
             const missedQs = [];
+            const unitBreakdownRev = {};
             qs.forEach(function (q, idx) {
               const card = revPanel.querySelector('[data-rqid="' + q.id + '"]');
               card.hidden = false;
               const checked = card.querySelector('input[name="rq_' + idx + '"]:checked');
               const chosen = checked ? Number(checked.value) : -1;
+              const uKey = String(q.unit || 1);
+              if (!unitBreakdownRev[uKey]) unitBreakdownRev[uKey] = { correct: 0, total: 0 };
+              unitBreakdownRev[uKey].total += 1;
               card.querySelectorAll(".quiz-opt").forEach(function (l, oi) {
                 l.classList.remove("is-correct", "is-wrong");
                 if (oi === q.answer) l.classList.add("is-correct");
@@ -1209,6 +1298,7 @@
               expEl.hidden = false;
               if (chosen === q.answer) {
                 score++;
+                unitBreakdownRev[uKey].correct += 1;
                 expEl.innerHTML = '<span style="color:var(--ok)">' + CHECK_SVG + '</span><div><strong style="color:var(--ok)">Correct.</strong> ' + fmt(q.explanation) + '</div>';
               } else {
                 missedQs.push(q);
@@ -1226,6 +1316,7 @@
               total: qs.length,
               pct: pct,
               seconds: elapsed,
+              unitBreakdown: unitBreakdownRev,
               weakTopics: reviseTopics,
               date: new Date().toISOString()
             });
@@ -1239,7 +1330,15 @@
                   (missedQs.length ? '<button type="button" id="retryRevMissedBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + missedQs.length + ')</button>' : '') +
                   '<button type="button" id="shareRevCardBtn" class="btn btn--sm btn--secondary">Share Score Card</button>' +
                 '</div>' +
-              '</div>';
+              '</div>' +
+              renderWeakDrillCalloutHtml();
+            const revAutoBtn = resEl.querySelector("[data-launch-autodrill]");
+            if (revAutoBtn && launchAutoDrill) {
+              revAutoBtn.addEventListener("click", function () {
+                launchAutoDrill();
+                if (typeof activateTab === "function") activateTab("mcq", true);
+              });
+            }
             const shareRevBtn = document.getElementById("shareRevCardBtn");
             if (shareRevBtn && window.CS_TOOLS && window.CS_TOOLS.shareStudyCard) {
               shareRevBtn.addEventListener("click", function () {
@@ -1278,6 +1377,245 @@
         }
         renderRevisionIntro();
       }
+
+      const logbookPanel = document.getElementById("panel-logbook");
+      function readLogbookStore() {
+        const empty = { schema_version: 1, studentName: "", studentRoll: "", courses: {} };
+        try {
+          const raw = localStorage.getItem("cs_logbook_v1");
+          if (!raw) return empty;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return empty;
+          return {
+            schema_version: 1,
+            studentName: String(parsed.studentName || ""),
+            studentRoll: String(parsed.studentRoll || ""),
+            courses: parsed.courses && typeof parsed.courses === "object" ? parsed.courses : {}
+          };
+        } catch (err) {
+          if (window.CS && window.CS.reportError) window.CS.reportError("logbook:read", err);
+          return empty;
+        }
+      }
+
+      function saveLogbookStore(store) {
+        try {
+          localStorage.setItem("cs_logbook_v1", JSON.stringify(store));
+          return true;
+        } catch (err) {
+          if (window.CS && window.CS.reportError) window.CS.reportError("logbook:save", err);
+          if (window.CS && window.CS.showStorageWarning) window.CS.showStorageWarning("Could not save Lab Logbook entry to browser storage.");
+          return false;
+        }
+      }
+
+      function renderLabLogbook() {
+        if (!logbookPanel || !unitData.isLab || !Array.isArray(unitData.experiments)) return;
+        const store = readLogbookStore();
+        const courseMap = store.courses[code] || {};
+        const exps = unitData.experiments;
+        const filledCount = exps.filter(function (ex) {
+          const rec = courseMap[String(ex.no)];
+          return rec && (String(rec.observations || "").trim() || String(rec.result || "").trim());
+        }).length;
+
+        let defaultName = store.studentName;
+        let defaultRoll = store.studentRoll;
+        if (!defaultName && !defaultRoll) {
+          try {
+            const sessRaw = localStorage.getItem("cs_auth_session_v1");
+            if (sessRaw) {
+              const sess = JSON.parse(sessRaw);
+              if (sess && sess.name) defaultName = String(sess.name);
+              if (sess && sess.rollNo) defaultRoll = String(sess.rollNo);
+            }
+          } catch (err) {
+            if (window.CS && window.CS.reportError) window.CS.reportError("logbook:read-auth", err);
+          }
+        }
+
+        const todayIso = new Date().toISOString().slice(0, 10);
+        logbookPanel.innerHTML =
+          '<div class="stack-lg">' +
+            '<div class="card">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">' +
+                '<div class="stack" style="gap:4px">' +
+                  '<div class="row-wrap"><span class="badge badge--accent mono">' + esc(code) + ' Logbook</span><span class="mono muted" style="font-size:0.875rem">' + filledCount + ' / ' + exps.length + ' experiments recorded</span></div>' +
+                  '<h3>Practical Lab Logbook &amp; Record Export</h3>' +
+                  '<p class="muted" style="font-size:0.9375rem">Record lab dates, observations, results, and conclusions offline. Export an A4 print-ready record sheet or CSV archive anytime.</p>' +
+                '</div>' +
+                '<div class="row-wrap no-print">' +
+                  '<button type="button" id="printLogbookBtn" class="btn btn--sm btn--primary">Export A4 Record (Print / PDF)</button>' +
+                  '<button type="button" id="exportLogbookCsvBtn" class="btn btn--sm btn--secondary">Export Observations (CSV)</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="grid-2 no-print" style="margin-top:12px">' +
+                '<div class="stack" style="gap:4px"><label for="lbStudentName" class="muted" style="font-size:0.875rem">Student Name (Print Header)</label><input id="lbStudentName" type="text" class="select-input" style="width:100%" value="' + esc(defaultName) + '" placeholder="e.g., Ananya Rao"></div>' +
+                '<div class="stack" style="gap:4px"><label for="lbStudentRoll" class="muted" style="font-size:0.875rem">Roll Number (Print Header)</label><input id="lbStudentRoll" type="text" class="select-input" style="width:100%" value="' + esc(defaultRoll) + '" placeholder="e.g., 160126737001"></div>' +
+              '</div>' +
+            '</div>' +
+            exps.map(function (ex) {
+              const rec = courseMap[String(ex.no)] || {};
+              const dt = rec.date || "";
+              const obs = rec.observations || "";
+              const res = rec.result || "";
+              const conc = rec.conclusion || "";
+              const hasData = !!(dt || obs.trim() || res.trim() || conc.trim());
+              return '<article class="card" id="exp-log-' + esc(ex.no) + '" data-lb-exp="' + esc(ex.no) + '">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+                  '<div style="display:flex;gap:10px;align-items:baseline"><span class="badge badge--accent mono">Exp ' + esc(ex.no) + '</span><h4>' + fmt(ex.title) + '</h4></div>' +
+                  '<span class="badge ' + (hasData ? "badge--ok" : "badge--neutral") + '" data-lb-status="' + esc(ex.no) + '">' + (hasData ? "Saved" : "Not Recorded") + '</span>' +
+                '</div>' +
+                '<div class="grid-2" style="margin-top:10px">' +
+                  '<div class="stack" style="gap:4px"><label for="lbDate-' + esc(ex.no) + '" class="muted" style="font-size:0.875rem">Date Performed</label><input id="lbDate-' + esc(ex.no) + '" type="date" class="select-input" style="width:100%" value="' + esc(dt || todayIso) + '"></div>' +
+                  '<div class="stack" style="gap:4px"><label for="lbResult-' + esc(ex.no) + '" class="muted" style="font-size:0.875rem">Result / Measured Value</label><input id="lbResult-' + esc(ex.no) + '" type="text" class="select-input" style="width:100%" value="' + esc(res) + '" placeholder="Summary result verified"></div>' +
+                '</div>' +
+                '<div class="stack" style="gap:4px;margin-top:10px">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+                    '<label for="lbObs-' + esc(ex.no) + '" class="muted" style="font-size:0.875rem">Observations &amp; Readings</label>' +
+                    '<button type="button" class="btn btn--sm btn--secondary no-print" data-lb-prefill="' + esc(ex.no) + '">Insert Columns Template</button>' +
+                  '</div>' +
+                  '<textarea id="lbObs-' + esc(ex.no) + '" class="textarea-input" style="min-height:92px" placeholder="' + esc(ex.observationTemplate || "Readings, trial values, circuit/sample measurements...") + '">' + esc(obs) + '</textarea>' +
+                '</div>' +
+                '<div class="stack" style="gap:4px;margin-top:10px">' +
+                  '<label for="lbConc-' + esc(ex.no) + '" class="muted" style="font-size:0.875rem">Conclusion / Inference</label>' +
+                  '<textarea id="lbConc-' + esc(ex.no) + '" class="textarea-input" style="min-height:72px" placeholder="Error analysis, key takeaway, or viva note...">' + esc(conc) + '</textarea>' +
+                '</div>' +
+                '<div class="row-wrap no-print" style="margin-top:10px">' +
+                  '<button type="button" class="btn btn--sm btn--primary" data-lb-save="' + esc(ex.no) + '">Save Entry</button>' +
+                '</div>' +
+              '</article>';
+            }).join("") +
+          '</div>';
+
+        function saveHeaderMeta() {
+          const st = readLogbookStore();
+          const nmEl = document.getElementById("lbStudentName");
+          const rlEl = document.getElementById("lbStudentRoll");
+          st.studentName = nmEl ? nmEl.value.trim() : "";
+          st.studentRoll = rlEl ? rlEl.value.trim() : "";
+          saveLogbookStore(st);
+        }
+
+        function saveExpEntry(expNo, notify) {
+          saveHeaderMeta();
+          const st = readLogbookStore();
+          if (!st.courses[code]) st.courses[code] = {};
+          const dEl = document.getElementById("lbDate-" + expNo);
+          const rEl = document.getElementById("lbResult-" + expNo);
+          const oEl = document.getElementById("lbObs-" + expNo);
+          const cEl = document.getElementById("lbConc-" + expNo);
+          st.courses[code][String(expNo)] = {
+            date: dEl ? dEl.value : todayIso,
+            observations: oEl ? oEl.value : "",
+            result: rEl ? rEl.value : "",
+            conclusion: cEl ? cEl.value : "",
+            updatedAt: new Date().toISOString()
+          };
+          if (saveLogbookStore(st)) {
+            const badge = logbookPanel.querySelector('[data-lb-status="' + expNo + '"]');
+            if (badge) {
+              badge.className = "badge badge--ok";
+              badge.textContent = "Saved";
+            }
+            if (notify) window.CS.toast("Saved Exp " + expNo + " logbook entry");
+          }
+        }
+
+        const nmInp = document.getElementById("lbStudentName");
+        const rlInp = document.getElementById("lbStudentRoll");
+        if (nmInp) nmInp.addEventListener("change", saveHeaderMeta);
+        if (rlInp) rlInp.addEventListener("change", saveHeaderMeta);
+
+        logbookPanel.querySelectorAll("[data-lb-prefill]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            const no = b.getAttribute("data-lb-prefill");
+            const ex = exps.find(function (x) { return String(x.no) === no; });
+            const oEl = document.getElementById("lbObs-" + no);
+            if (oEl && ex && ex.observationTemplate) {
+              oEl.value = (oEl.value ? oEl.value + "\n" : "") + ex.observationTemplate + "\nTrial 1: \nTrial 2: ";
+              saveExpEntry(no, false);
+            }
+          });
+        });
+
+        logbookPanel.querySelectorAll("[data-lb-save]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            saveExpEntry(b.getAttribute("data-lb-save"), true);
+          });
+        });
+
+        const printBtn = document.getElementById("printLogbookBtn");
+        if (printBtn) {
+          printBtn.addEventListener("click", function () {
+            exps.forEach(function (ex) { saveExpEntry(ex.no, false); });
+            const st = readLogbookStore();
+            const map = st.courses[code] || {};
+            const mainEl = document.getElementById("main");
+            if (!mainEl) return;
+            let host = document.getElementById("logbookPrintHost");
+            if (!host) {
+              host = document.createElement("div");
+              host.id = "logbookPrintHost";
+              mainEl.appendChild(host);
+            }
+            const rowsHtml = exps.map(function (ex) {
+              const rec = map[String(ex.no)] || {};
+              return '<div class="card" style="margin-bottom:14px;padding:14px">' +
+                '<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px">' +
+                  '<strong>Exp ' + esc(ex.no) + ': ' + esc(ex.title) + '</strong>' +
+                  '<span class="mono">Date: ' + esc(rec.date || "________") + '</span>' +
+                '</div>' +
+                '<p><strong>Observations:</strong> ' + esc(rec.observations || "—") + '</p>' +
+                '<p style="margin-top:4px"><strong>Result:</strong> ' + esc(rec.result || "—") + '</p>' +
+                '<p style="margin-top:4px"><strong>Conclusion:</strong> ' + esc(rec.conclusion || "—") + '</p>' +
+              '</div>';
+            }).join("");
+            host.innerHTML =
+              '<div class="wrap stack" style="padding:20px">' +
+                '<h1>Chaitanya Bharathi Institute of Technology · R26 Practical Record</h1>' +
+                '<p class="mono">' + esc(code) + ' — ' + esc(course.title) + '</p>' +
+                '<p><strong>Student Name:</strong> ' + esc(st.studentName || "____________________") + ' &nbsp;&nbsp; <strong>Roll No:</strong> ' + esc(st.studentRoll || "______________") + ' &nbsp;&nbsp; <strong>Printed:</strong> ' + esc(todayIso) + '</p>' +
+                rowsHtml +
+                '<p style="margin-top:24px;display:flex;justify-content:space-between"><span>Signature of Student</span><span>Signature of Lab Faculty</span></p>' +
+              '</div>';
+            function cleanupPrint() {
+              document.body.classList.remove("printing-logbook");
+              window.removeEventListener("afterprint", cleanupPrint);
+            }
+            window.addEventListener("afterprint", cleanupPrint);
+            document.body.classList.add("printing-logbook");
+            window.print();
+            setTimeout(cleanupPrint, 1200);
+          });
+        }
+
+        const csvBtn = document.getElementById("exportLogbookCsvBtn");
+        if (csvBtn) {
+          csvBtn.addEventListener("click", function () {
+            exps.forEach(function (ex) { saveExpEntry(ex.no, false); });
+            const st = readLogbookStore();
+            const map = st.courses[code] || {};
+            function qCsv(val) {
+              return '"' + String(val || "").replace(/"/g, '""') + '"';
+            }
+            const lines = ["Course,ExpNo,Title,Date,Observations,Result,Conclusion"];
+            exps.forEach(function (ex) {
+              const rec = map[String(ex.no)] || {};
+              lines.push([code, ex.no, ex.title, rec.date || "", rec.observations || "", rec.result || "", rec.conclusion || ""].map(qCsv).join(","));
+            });
+            const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "CS-Logbook-" + code + "-" + todayIso + ".csv";
+            a.click();
+            URL.revokeObjectURL(url);
+            window.CS.toast("Exported " + code + " Logbook CSV");
+          });
+        }
+      }
+      renderLabLogbook();
 
       const mainWrap = document.querySelector("#panel-revision") ? document.querySelector("#panel-revision").parentNode : null;
       if (mainWrap && cIdx !== -1 && !document.getElementById("coursePager")) {
@@ -1342,11 +1680,15 @@
         const validTabs = tabBtns.map(function (b) { return b.getAttribute("data-tab"); });
         if (!rawHash) {
           activateTab("overview", false);
+        } else if (rawHash === "autodrill" && launchAutoDrill) {
+          activateTab("mcq", true);
+          launchAutoDrill();
         } else if (validTabs.indexOf(rawHash) !== -1) {
           activateTab(rawHash, false);
         } else {
           let targetTab = "overview";
           if (rawHash.indexOf("unit-") === 0 || rawHash.indexOf("exp-") === 0) targetTab = "units";
+          else if (rawHash.indexOf("exp-log-") === 0) targetTab = "logbook";
           else if (rawHash.indexOf("qb-") === 0) targetTab = "qb";
           else if (rawHash.indexOf("mcq-") === 0) targetTab = "mcq";
           activateTab(targetTab, true);
@@ -1411,6 +1753,56 @@
         renderUnits();
         renderResources();
       });
+
+      if (window.CSFeatures) {
+        window.CSFeatures.register({
+          id: "quiz-builder",
+          title: "Custom Multi-Unit Quiz Builder",
+          pages: ["subject"],
+          priority: 25,
+          mount: function () { return !!mcqPanel; }
+        });
+        window.CSFeatures.register({
+          id: "revision-test",
+          title: "Timed Revision Test & Strict Exam Mode",
+          pages: ["subject"],
+          priority: 26,
+          mount: function () { return !!revPanel; }
+        });
+        window.CSFeatures.register({
+          id: "weak-topic-autodrill",
+          title: "Weak-Topic Auto-Drill (<60%)",
+          pages: ["subject"],
+          priority: 27,
+          mount: function () { return !!mcqPanel; }
+        });
+        window.CSFeatures.register({
+          id: "simulators",
+          title: "Interactive Math, C Memory, Quantum & Electronics Simulators",
+          pages: ["subject"],
+          priority: 28,
+          mount: function () { return !!document.getElementById("simMount"); }
+        });
+        window.CSFeatures.register({
+          id: "materials-reader",
+          title: "Unit Study Materials & In-App Reader",
+          pages: ["subject", "materials"],
+          priority: 29,
+          mount: function () { return !!resPanel; }
+        });
+        if (logbookPanel) {
+          window.CSFeatures.register({
+            id: "lab-logbook",
+            title: "Practical Lab Logbook with A4 Print & CSV Export",
+            pages: ["subject"],
+            priority: 30,
+            mount: function () { return !!logbookPanel; }
+          });
+        }
+        if (typeof window.CSFeatures.mountAll === "function") {
+          window.CSFeatures.mountAll({ page: "subject" });
+        }
+      }
     });
   }
 

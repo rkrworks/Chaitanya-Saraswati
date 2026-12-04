@@ -4,6 +4,13 @@
 
 Offline-capable static & optional cloud-synced study portal for **Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad** — BE/B.Tech Semester-1 students (CSE / IT / CIC / CSM / CSE-IoT / AI&DS), grounded directly in the official **R26 Scheme of Instruction & Syllabi (AY 2026–27)**.
 
+## What Is Included (v3.6.0 — Stability, Sync Conflict Review & Active Study Tools)
+- **Sync Integrity & Durable Rate Limiting**: Conditional `revision` compare-and-set (`409` conflict payload + `23505` insert-race retry) in `api/progress/sync.js`, client-side **Sync Conflict Review** modal (`js/cloud-sync.js`) for resolving device vs. cloud divergences, and PostgreSQL RPC rate limiting (`supabase/migrations/002_rate_limits.sql` with documented warm-instance fallback when `SUPABASE_SERVICE_ROLE_KEY` is unconfigured).
+- **Zero Silent Failures & Feature Visibility**: Eliminated empty `catch` blocks across client/bridge code via `CS.reportError` + `window.CSDiagnostics`, upgraded `CSFeatures` registry diagnostics rendered live in `pages/about.html`, fixed broken `progress.html` relative links in `js/auth.js`, and ensured every feature is reachable from the Command Palette (`Ctrl+K`).
+- **Unified Daily Review Queue (`index.html`)**: Combines due Leitner flashcards, active Mistake Vault items, weak-unit picks, and Daily 5 links into a 20-minute guided runner.
+- **Weak-Topic Auto-Drill & Practical Lab Logbook (`js/subject.js`)**: Launches targeted 10-question quizzes on units scoring below `60%`, plus persistent `cs_logbook_v1` lab logbook forms with A4 print sheets and CSV export across all 5 lab courses (`26MEC02`, `26PYC02`, `26CSC02`, `26ECC41`, `26EGC02`).
+- **Weekly Study Report Card (`pages/progress.html`)**: 7-day SVG bar & accuracy charts with accessible data table, plain-text copy, and PNG export (`1080×1350`) styled strictly in the Warm Paper + Ink-Teal + Ochre palette.
+
 ## What Is Included (v3.5.1 — Warm Paper + Ink-Teal + Ochre Palette + Multi-Platform Apps)
 - **Warm Paper & Ink-Teal Taste-Skill Identity**: Warm paper (`#faf7f2`) & oat surface (`#f1ece3`) paired with deep charcoal ink (`#1c2b30`), Ink-Teal primary controls (`#1f5f5b`), Warm Ochre highlight/progress/focus accents (`#b7791f` / `#8a5a12`), Obsidian Ink-Teal Dark Mode (`#12191c` / `#5cc2b5`), and AAA High-Contrast Mode (`#004c54`).
 - **OS-Aware Download Center (`pages/downloads.html`)**: Automatically detects the visitor's OS (Windows `.exe`/`.msi`, macOS Universal `.dmg`, Linux `.AppImage`/`.deb`/`.rpm`, Android `.apk`/`.aab`, iOS/PWA, or Portable Offline ZIP) and surfaces recommended installers across top navigation, mobile drawer, Home banner, and footer.
@@ -56,11 +63,11 @@ Offline-capable static & optional cloud-synced study portal for **Chaitanya Bhar
   - Strict Supabase Row-Level Security (`supabase/migrations/001_student_accounts_and_progress.sql`), CSP/HSTS/OWASP security headers (`vercel.json`), GDPR-style JSON data export (`api/account/export.js`), and server-verified permanent account deletion (`api/account/delete.js`).
 
 ## Vercel + Supabase Deployment (3-Step Setup)
-1. Create a Supabase project and execute `supabase/migrations/001_student_accounts_and_progress.sql` in the Supabase SQL Editor.
+1. Create a Supabase project and execute `supabase/migrations/001_student_accounts_and_progress.sql` and `supabase/migrations/002_rate_limits.sql` in the Supabase SQL Editor.
 2. In your Vercel project **Settings -> Environment Variables**, add:
    - `SUPABASE_URL` (your Supabase Project URL, e.g. `https://<ref>.supabase.co`)
    - `SUPABASE_ANON_KEY` (your Supabase public anon key)
-   - `SUPABASE_SERVICE_ROLE_KEY` (server-only secret, used exclusively by `/api/account/delete` — never exposed client-side)
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-only secret, used by `/api/account/delete` and durable `/api/progress/sync` rate limits — never exposed client-side; when omitted, `/api/progress/sync` falls back to per-instance in-memory rate limiting)
 3. Deploy (or push to `main`). All static pages, 183 materials, 14 PYQs, and `/api/*` serverless routes go live immediately. Without these environment variables, the portal automatically runs in **100% Offline Local Mode**.
 
 ## What Is Included (v2.0.0 — 100-Feature Upgrade)
