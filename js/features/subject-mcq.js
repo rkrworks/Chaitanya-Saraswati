@@ -1,33 +1,8 @@
 import { buildAutoDrillPool, computeWeakUnits, scoreQuizSubmission, shuffleArray } from "../logic/quiz-engine.js";
+import { buildDisplayQuestions, renderMcqResultPanel, renderWeakDrillCalloutHtml } from "./mcq-results.js";
 import { CHECK_SVG, CROSS_SVG } from "./subject-overview.js";
 
-/**
- * Render the Weak-Unit Auto-Drill callout banner when any unit averages below 60%.
- * @param {string} code
- * @param {Record<string, any>} unitData
- * @returns {string}
- */
-export function renderWeakDrillCalloutHtml(code, unitData) {
-  const esc = window.CS.escapeHtml;
-  const weak = computeWeakUnits(code, unitData.units, window.CS.getProgress());
-  if (!weak.length) return "";
-  const summary = weak
-    .map(function (w) {
-      return "Unit " + w.unit + " (" + w.avg + "%)";
-    })
-    .join(" · ");
-  return (
-    '<div class="callout callout--warn" style="margin-top:12px">' +
-    "<strong>Weak Units Below 60%: " +
-    esc(summary) +
-    "</strong>" +
-    '<p style="margin-top:4px;font-size:0.9375rem">Targeted 10-question quiz assembled from your lowest-scoring units.</p>' +
-    '<div class="row-wrap" style="margin-top:8px">' +
-    '<button type="button" class="btn btn--sm btn--primary" data-launch-autodrill="1">Drill your weakest 3 units</button>' +
-    "</div>" +
-    "</div>"
-  );
-}
+export { renderWeakDrillCalloutHtml };
 
 /**
  * Mount the interactive MCQ Quiz tab (unit selector, custom builder, keyboard nav,
@@ -78,39 +53,8 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
     renderQuiz();
   }
 
-  function buildDisplayQuestions() {
-    let base = customPool
-      ? customPool.slice()
-      : dataObj.questions.filter(function (/** @type {Record<string, any>} */ q) {
-          if (onlyBookmarked) return window.CS.isBookmarked("mcq:" + q.id);
-          return String(q.unit) === selectedUnit;
-        });
-    if (shuffleMode) base = shuffleArray(base);
-    return base.map(function (/** @type {Record<string, any>} */ q) {
-      const indexed = q.options.map(function (/** @type {string} */ text, /** @type {number} */ origIdx) {
-        return { text: text, isAns: origIdx === q.answer };
-      });
-      const opts = shuffleMode ? shuffleArray(indexed) : indexed;
-      const trueIdx = opts.findIndex(function (/** @type {{ isAns: boolean }} */ o) {
-        return o.isAns;
-      });
-      return {
-        id: q.id,
-        unit: Number(q.unit),
-        topic: q.topic,
-        difficulty: q.difficulty,
-        question: q.question,
-        options: opts.map(function (/** @type {{ text: string }} */ o) {
-          return o.text;
-        }),
-        answer: trueIdx,
-        explanation: q.explanation
-      };
-    });
-  }
-
   function renderQuiz() {
-    const qs = buildDisplayQuestions();
+    const qs = buildDisplayQuestions(dataObj.questions, customPool, onlyBookmarked, selectedUnit, shuffleMode);
     quizStart = Date.now();
     kbFocusIdx = 0;
     const p = window.CS.getProgress();
@@ -468,74 +412,24 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
           window.CSPlatform.haptic("success");
         }
 
-        const resEl = document.getElementById("mcqResult");
-        if (resEl) {
-          resEl.innerHTML =
-            '<div class="callout ' +
-            (scored.pct >= 70 ? "callout--ok" : "callout--warn") +
-            '">' +
-            "<h3>Score: " +
-            scored.score +
-            " / " +
-            qs.length +
-            " (" +
-            scored.pct +
-            "%) · Time: " +
-            window.CS.formatDuration(elapsed) +
-            "</h3>" +
-            (confidenceMode
-              ? '<p style="margin-top:8px">Confidence breakdown: <strong>' +
-                scored.confidentMistakes.length +
-                " Confident Mistakes</strong> · <strong>" +
-                scored.luckyGuesses.length +
-                " Lucky Guesses</strong>.</p>"
-              : "") +
-            '<div class="row-wrap" style="margin-top:10px">' +
-            (wrongOriginals.length
-              ? '<button type="button" id="retryMissedMcqBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' +
-                wrongOriginals.length +
-                ")</button>"
-              : "<span>All answers correct. Saved to Progress Dashboard.</span>") +
-            '<button type="button" id="shareMcqCardBtn" class="btn btn--sm btn--secondary">Share Score Card</button>' +
-            "</div>" +
-            "</div>" +
-            renderWeakDrillCalloutHtml(code, unitData);
-
-          const autoBtn = resEl.querySelector("[data-launch-autodrill]");
-          if (autoBtn) {
-            autoBtn.addEventListener("click", function () {
-              launchAutoDrill();
-              panelEl.scrollIntoView({ behavior: "smooth" });
-            });
+        renderMcqResultPanel({
+          resEl: document.getElementById("mcqResult"),
+          panelEl: panelEl,
+          code: code,
+          course: course,
+          unitData: unitData,
+          scored: scored,
+          qsLen: qs.length,
+          elapsed: elapsed,
+          confidenceMode: confidenceMode,
+          wrongOriginals: wrongOriginals,
+          onAutoDrill: launchAutoDrill,
+          onRetryWrong: function (wrong) {
+            customPool = wrong;
+            customLabel = "Missed Questions Retake";
+            renderQuiz();
           }
-          const shareMcqBtn = document.getElementById("shareMcqCardBtn");
-          if (shareMcqBtn && window.CS_TOOLS && window.CS_TOOLS.shareStudyCard) {
-            shareMcqBtn.addEventListener("click", function () {
-              window.CS_TOOLS.shareStudyCard({
-                badge: code + " MCQ QUIZ",
-                title: course.title,
-                highlight: scored.score + "/" + qs.length + " (" + scored.pct + "%)",
-                lines: [
-                  "Duration: " + window.CS.formatDuration(elapsed),
-                  wrongOriginals.length
-                    ? "Mistake Vault updated: " + wrongOriginals.length + " item(s)"
-                    : "Zero mistakes recorded!"
-                ],
-                url: location.href,
-                filename: code + "-mcq-score"
-              });
-            });
-          }
-          const retryBtn = document.getElementById("retryMissedMcqBtn");
-          if (retryBtn) {
-            retryBtn.addEventListener("click", function () {
-              customPool = wrongOriginals;
-              customLabel = "Missed Questions Retake";
-              renderQuiz();
-            });
-          }
-          resEl.scrollIntoView({ behavior: "smooth" });
-        }
+        });
       });
     }
   }

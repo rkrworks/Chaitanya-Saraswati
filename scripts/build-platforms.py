@@ -17,10 +17,9 @@ def sync_bridge_and_registry():
         os.path.join(BRIDGE_DIR, "adapters", "tauri.js"),
         os.path.join(BRIDGE_DIR, "platform-bridge.js"),
     ]
-    bundle_src = "\n".join(open(p, encoding="utf-8").read().strip() for p in parts) + "\n"
-    out_bridge = os.path.join(ROOT, "js", "platform-bridge.js")
-    with open(out_bridge, "w", encoding="utf-8") as f:
-        f.write(bundle_src)
+    for part in parts:
+        if not os.path.isfile(part):
+            raise FileNotFoundError(f"Missing platform-bridge module: {part}")
 
     core_css_dir = os.path.join(CORE_DIR, "css")
     core_js_dir = os.path.join(CORE_DIR, "js")
