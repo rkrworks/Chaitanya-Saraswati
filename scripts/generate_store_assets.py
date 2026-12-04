@@ -9,10 +9,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def draw_mark(size, maskable=False, rounded=True):
     scale = 4
     S = size * scale
-    bg = (22, 20, 15, 255)
-    light = (250, 249, 245, 255)
-    gold = (244, 180, 0, 255)
-    img = Image.new("RGBA", (S, S), (22, 20, 15, 0 if rounded else 255))
+    bg = (24, 17, 21, 255)
+    light = (255, 255, 255, 255)
+    magenta = (255, 77, 151, 255)
+    img = Image.new("RGBA", (S, S), (24, 17, 21, 0 if rounded else 255))
     draw = ImageDraw.Draw(img)
     if rounded and not maskable:
         r = int(S * 7 / 32)
@@ -29,9 +29,9 @@ def draw_mark(size, maskable=False, rounded=True):
             r2 = sw // 2
             draw.ellipse([x - r2, y - r2, x + r2, y + r2], fill=color)
     rpoly([(px(8), px(22)), (px(8), px(10.5)), (px(15.5), px(10.5)), (px(15.5), px(22))], light)
-    rpoly([(px(24), px(22)), (px(24), px(10.5)), (px(16.5), px(10.5)), (px(16.5), px(22))], gold)
+    rpoly([(px(24), px(22)), (px(24), px(10.5)), (px(16.5), px(10.5)), (px(16.5), px(22))], magenta)
     cx, cy, cr = px(16), px(7), (1.9 / 32.0) * (1 - 2 * pad) * S
-    draw.ellipse([cx - cr, cy - cr, cx + cr, cy + cr], fill=gold)
+    draw.ellipse([cx - cr, cy - cr, cx + cr, cy + cr], fill=magenta)
     return img.resize((size, size), Image.Resampling.LANCZOS)
 
 
@@ -68,7 +68,7 @@ def main():
     splash.paste(center_icon, ((2732 - 512) // 2, (2732 - 512) // 2), center_icon)
     splash.save(os.path.join(ROOT, "store-assets", "splash-2732x2732.png"))
 
-    fg = Image.new("RGBA", (1024, 500), (22, 20, 15, 255))
+    fg = Image.new("RGBA", (1024, 500), (18, 14, 16, 255))
     fg.paste(center_icon.resize((240, 240), Image.Resampling.LANCZOS), (392, 130), center_icon.resize((240, 240), Image.Resampling.LANCZOS))
     fg.save(os.path.join(store_android, "feature-graphic-1024x500.png"))
 

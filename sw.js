@@ -1,4 +1,4 @@
-const CACHE_NAME = "cs-r26-v3.4.0";
+const CACHE_NAME = "cs-r26-v3.5.0";
 const OFFLINE_PACK_CACHE = "cs-offline-materials-v1";
 const CORE_ASSETS = [
   "./",

@@ -642,7 +642,7 @@
               '<line x1="16" y1="80" x2="' + (W - 16) + '" y2="80" stroke="currentColor" stroke-opacity="0.3"/>' +
               '<path d="' + inPts.join(" ") + '" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="4 3" stroke-width="1.5"/>' +
               '<path d="' + outPts.join(" ") + '" fill="none" stroke="var(--action)" stroke-width="2.5"/>' +
-              '<text x="16" y="16" font-size="11" fill="currentColor">Dashed: V_in | Gold Solid: V_out</text>' +
+              '<text x="16" y="16" font-size="11" fill="currentColor">Dashed: V_in | Magenta Solid: V_out</text>' +
             '</svg></div>' +
             '<div class="callout callout--ok">' +
               '<strong>V_dc:</strong> <span class="mono">' + vdc.toFixed(2) + ' V</span><br>' +
