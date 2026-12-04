@@ -367,9 +367,9 @@ async function run() {
     client.close();
     console.log(`Headless DOM & 4-breakpoint viewport tests passed across all ${htmlFiles.length} pages + file:// mode.`);
   } finally {
-    proc.kill("SIGKILL");
+    try { proc.kill("SIGKILL"); } catch {}
     server.close();
-    fs.rmSync(userDataDir, { recursive: true, force: true });
+    try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch {}
   }
 }
 

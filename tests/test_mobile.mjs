@@ -321,9 +321,9 @@ async function run() {
     client.close();
     console.log(`Mobile emulation tests passed across all ${htmlFiles.length} pages on 320px, 360px, 390px, and 430px (PDF canvas, swipe flashcards, exam sticky bar).`);
   } finally {
-    proc.kill("SIGKILL");
+    try { proc.kill("SIGKILL"); } catch {}
     server.close();
-    fs.rmSync(userDataDir, { recursive: true, force: true });
+    try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch {}
   }
 }
 
