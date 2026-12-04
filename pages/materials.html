@@ -13,6 +13,9 @@
   <meta name="twitter:card" content="summary">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body data-page="materials">
@@ -89,7 +92,7 @@
             <option value="read">Read Only</option>
           </select>
         </div>
-        <div>
+        <div class="span-2-desktop">
           <label for="matSearchInput" class="muted" style="font-size:0.875rem">Search by Topic, Title, or Filename</label>
           <input id="matSearchInput" type="search" class="search-input" placeholder="e.g., evolute, quantum, pointers...">
         </div>
@@ -150,6 +153,7 @@
 </footer>
 <script src="../js/common.js"></script>
 <script src="../js/cloud-sync.js"></script>
+<script src="../js/mobile-reader.js" defer></script>
 <script src="../js/pages.js"></script>
 </body>
 </html>

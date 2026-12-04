@@ -199,7 +199,7 @@
           '<div class="card">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
               '<h3>Side-by-Side Viewer: ' + esc(paper.title) + '</h3>' +
-              '<div class="row-wrap"><a class="btn btn--sm btn--secondary" href="../' + esc(paper.file) + '" target="_blank" rel="noopener">Open Native PDF</a><button type="button" id="closeSplitBtn" class="btn btn--sm btn--secondary">Close Viewer</button></div>' +
+              '<div class="row-wrap"><button type="button" id="pyqMobReaderBtn" class="btn btn--sm btn--primary">Full-Screen Reader</button><a class="btn btn--sm btn--secondary" href="../' + esc(paper.file) + '" target="_blank" rel="noopener">Open Native PDF</a><button type="button" id="closeSplitBtn" class="btn btn--sm btn--secondary">Close Viewer</button></div>' +
             '</div>' +
             '<div class="pyq-split">' +
               '<iframe class="pyq-frame" title="' + esc(paper.title) + '" src="../' + esc(paper.file) + '"></iframe>' +
@@ -209,6 +209,17 @@
               '</div>' +
             '</div>' +
           '</div>';
+        const pmBtn = document.getElementById("pyqMobReaderBtn");
+        if (pmBtn && window.CS_READER) {
+          pmBtn.addEventListener("click", function () {
+            window.CS_READER.open({
+              url: "../" + paper.file,
+              downloadUrl: "../" + paper.file,
+              fileName: paper.file.split("/").pop() || "pyq.pdf",
+              title: paper.title
+            });
+          });
+        }
         document.getElementById("closeSplitBtn").addEventListener("click", function () { host.hidden = true; host.innerHTML = ""; });
         host.scrollIntoView({ behavior: "smooth" });
       });
@@ -325,7 +336,17 @@
             btn.addEventListener("click", function () {
               const id = btn.getAttribute("data-view-pyq");
               const found = pyq.officialPapers.find(function (x) { return x.id === id; });
-              if (found) openSplitViewer(found);
+              if (!found) return;
+              if (window.CS_READER && window.innerWidth <= 900) {
+                window.CS_READER.open({
+                  url: "../" + found.file,
+                  downloadUrl: "../" + found.file,
+                  fileName: found.file.split("/").pop() || "pyq.pdf",
+                  title: found.title
+                });
+              } else {
+                openSplitViewer(found);
+              }
             });
           });
         }
@@ -699,12 +720,47 @@
     });
 
     window.addEventListener("cs:storage-sync", renderProgress);
+    const goalInpEl = document.getElementById("dailyGoalInput");
+    const backupCard = goalInpEl ? goalInpEl.closest(".card") : null;
+    if (backupCard && !document.getElementById("offlineCacheHost")) {
+      const offDiv = document.createElement("div");
+      offDiv.id = "offlineCacheHost";
+      offDiv.className = "row-wrap";
+      offDiv.style.borderTop = "1px solid var(--line)";
+      offDiv.style.paddingTop = "10px";
+      offDiv.style.justifyContent = "space-between";
+      backupCard.appendChild(offDiv);
+    }
+    function renderOfflineCacheBox() {
+      const box = document.getElementById("offlineCacheHost");
+      if (!box || !window.CS_OFFLINE) return;
+      const sum = window.CS_OFFLINE.getOfflineSummary();
+      const mb = (sum.bytes / 1048576).toFixed(1);
+      box.innerHTML =
+        '<span class="muted" style="font-size:0.875rem"><strong>Offline Course Packs:</strong> ' + (sum.courses.length ? (sum.courses.length + " course(s), " + sum.files + " files · " + mb + " MB") : "None saved yet") + '</span>' +
+        '<button type="button" id="clearOfflinePacksBtn" class="btn btn--sm btn--secondary"' + (sum.courses.length ? "" : " disabled") + '>Clear Cached PDFs</button>';
+      document.getElementById("clearOfflinePacksBtn").addEventListener("click", function () {
+        window.CS_OFFLINE.clearOfflinePacks().then(function () {
+          renderOfflineCacheBox();
+          window.CS.toast("Cleared cached offline course PDFs");
+        });
+      });
+    }
+    renderOfflineCacheBox();
     renderProgress();
   }
 
   function renderAboutPage(esc) {
     const host = document.getElementById("sourceGapTracker");
     if (!host) return;
+    if (!document.getElementById("aboutInstallSlot")) {
+      const installDiv = document.createElement("div");
+      installDiv.id = "aboutInstallSlot";
+      installDiv.setAttribute("data-install-slot", "about");
+      installDiv.hidden = true;
+      host.parentNode.insertBefore(installDiv, host);
+      if (window.CS && window.CS.renderInstallContainers) window.CS.renderInstallContainers();
+    }
     const gaps = [
       { course: "26MTC01", item: "Units IV & V (Numerical Methods, Interpolation): Partial coverage — [Source needed] for official R26 PYQs & lecture notes", status: "Partial" },
       { course: "26PYC01", item: "Unit V (Quantum Computing): Partial coverage — [Source needed] for official R26 PYQs", status: "Partial" },
@@ -959,6 +1015,16 @@
 
     function openReader(item) {
       if (!readerHost || !item) return;
+      if (window.CS_READER && window.innerWidth <= 900 && item.previewFile) {
+        window.CS_READER.open({
+          url: "../" + item.previewFile,
+          downloadUrl: "../" + item.file,
+          fileName: item.fileName,
+          title: item.title,
+          matId: item.id
+        });
+        return;
+      }
       readerHost.hidden = false;
       const isImg = item.previewFile && /\.(jpe?g|png|webp)$/i.test(item.previewFile);
       const viewer = !item.previewFile
@@ -976,6 +1042,7 @@
               '<p class="muted" style="font-size:0.875rem">Topic: ' + esc(item.topic) + '</p>' +
             '</div>' +
             '<div class="row-wrap">' +
+              (item.previewFile ? '<button type="button" id="openMobileCanvasReaderBtn" class="btn btn--sm btn--secondary">Night / Mobile Reader</button>' : '') +
               '<a class="btn btn--sm btn--primary" href="../' + esc(item.file) + '" download="' + esc(item.fileName) + '">Download Original (' + esc(item.format) + ')</a>' +
               (item.previewFile ? '<a class="btn btn--sm btn--secondary" href="../' + esc(item.previewFile) + '" target="_blank" rel="noopener">Open Full Tab</a>' : '') +
               '<button type="button" id="closeMatReaderBtn" class="btn btn--sm btn--secondary">Close Reader</button>' +
@@ -983,6 +1050,18 @@
           '</div>' +
           viewer +
         '</div>';
+      const canvasBtn = document.getElementById("openMobileCanvasReaderBtn");
+      if (canvasBtn && window.CS_READER && item.previewFile) {
+        canvasBtn.addEventListener("click", function () {
+          window.CS_READER.open({
+            url: "../" + item.previewFile,
+            downloadUrl: "../" + item.file,
+            fileName: item.fileName,
+            title: item.title,
+            matId: item.id
+          });
+        });
+      }
       document.getElementById("closeMatReaderBtn").addEventListener("click", function () {
         readerHost.hidden = true;
         readerHost.innerHTML = "";
@@ -1081,6 +1160,39 @@
     });
 
     drawList();
+    window.addEventListener("cs:material-read-changed", function () {
+      drawSummaryAndCoverage();
+      drawList();
+    });
+    const resetBtn = document.getElementById("matResetBtn");
+    if (resetBtn && resetBtn.parentNode && !document.getElementById("matSaveOfflineBtn")) {
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.id = "matSaveOfflineBtn";
+      saveBtn.className = "btn btn--sm btn--primary";
+      saveBtn.textContent = "Save Selected Course Offline";
+      saveBtn.hidden = subjSel.value === "all" || subjSel.value === "GENERAL";
+      resetBtn.parentNode.insertBefore(saveBtn, resetBtn);
+      subjSel.addEventListener("change", function () {
+        saveBtn.hidden = subjSel.value === "all" || subjSel.value === "GENERAL";
+      });
+      saveBtn.addEventListener("click", function () {
+        const cCode = subjSel.value;
+        if (!window.CS_OFFLINE || cCode === "all" || cCode === "GENERAL") return;
+        saveBtn.disabled = true;
+        window.CS_OFFLINE.saveCoursePack(cCode, function (prog) {
+          saveBtn.textContent = "Caching " + prog.done + "/" + prog.total + "...";
+        }).then(function (res) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Saved Offline (" + res.files + " files)";
+          window.CS.toast("Saved " + cCode + " for offline reading");
+        }).catch(function () {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Save Selected Course Offline";
+          window.CS.toast("Offline Cache Storage unavailable over file://");
+        });
+      });
+    }
     const targetId = params.get("id");
     if (targetId) {
       const found = all.find(function (x) { return x.id === targetId; });

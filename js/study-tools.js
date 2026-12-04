@@ -115,9 +115,68 @@
         draw();
       });
 
+      function rateActiveCard(rate) {
+        const p = window.CS.getProgress();
+        const curBox = (p.flashcards[card.id] && p.flashcards[card.id].box) || 1;
+        const nextBox = rate === "again" ? 1 : (rate === "good" ? Math.min(5, curBox + 1) : Math.min(5, curBox + 2));
+        const hours = [0, 0.02, 12, 48, 120, 240][nextBox];
+        p.flashcards[card.id] = { box: nextBox, due: Date.now() + hours * 3600000 };
+        window.CS.saveProgress(p);
+        flipped = false;
+        currentIdx = (currentIdx + 1) % Math.max(1, pool.length);
+        window.CS.toast("Card moved to Box " + nextBox);
+        draw();
+      }
+
       const fcBtn = document.getElementById("fcCardBtn");
       if (fcBtn) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let lastDx = 0;
+        let swiped = false;
+        const reduceMotion = document.documentElement.getAttribute("data-reduce-motion") === "true";
+
+        fcBtn.addEventListener("touchstart", function (e) {
+          if (!e.touches || !e.touches[0]) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          lastDx = 0;
+          swiped = false;
+        }, { passive: true });
+
+        fcBtn.addEventListener("touchmove", function (e) {
+          if (!e.touches || !e.touches[0]) return;
+          const dx = e.touches[0].clientX - touchStartX;
+          const dy = e.touches[0].clientY - touchStartY;
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 12) {
+            lastDx = dx;
+            fcBtn.classList.toggle("is-swiping-right", dx >= 60);
+            fcBtn.classList.toggle("is-swiping-left", dx <= -60);
+            if (!reduceMotion) {
+              const clamp = Math.max(-90, Math.min(90, dx * 0.45));
+              fcBtn.style.transform = "translateX(" + clamp + "px) rotate(" + (clamp * 0.05).toFixed(2) + "deg)";
+            }
+          }
+        }, { passive: true });
+
+        fcBtn.addEventListener("touchend", function () {
+          fcBtn.classList.remove("is-swiping-right", "is-swiping-left");
+          fcBtn.style.transform = "";
+          if (lastDx >= 60) {
+            swiped = true;
+            rateActiveCard("good");
+          } else if (lastDx <= -60) {
+            swiped = true;
+            rateActiveCard("again");
+          }
+          lastDx = 0;
+        });
+
         fcBtn.addEventListener("click", function () {
+          if (swiped) {
+            swiped = false;
+            return;
+          }
           flipped = !flipped;
           draw();
         });
@@ -141,17 +200,7 @@
 
       host.querySelectorAll("[data-rate]").forEach(function (b) {
         b.addEventListener("click", function () {
-          const rate = b.getAttribute("data-rate");
-          const p = window.CS.getProgress();
-          const curBox = (p.flashcards[card.id] && p.flashcards[card.id].box) || 1;
-          const nextBox = rate === "again" ? 1 : (rate === "good" ? Math.min(5, curBox + 1) : Math.min(5, curBox + 2));
-          const hours = [0, 0.02, 12, 48, 120, 240][nextBox];
-          p.flashcards[card.id] = { box: nextBox, due: Date.now() + hours * 3600000 };
-          window.CS.saveProgress(p);
-          flipped = false;
-          currentIdx = (currentIdx + 1) % Math.max(1, pool.length);
-          window.CS.toast("Card moved to Box " + nextBox);
-          draw();
+          rateActiveCard(b.getAttribute("data-rate"));
         });
       });
     }
@@ -489,7 +538,7 @@
     const cols = ex.observationTemplate.split("|").map(function (c) { return c.trim(); });
     const rows = [1, 2, 3].map(function (r) {
       return '<tr>' + cols.map(function (_, ci) {
-        return '<td><input type="text" class="text-input obs-cell" data-exp-idx="' + idx + '" data-row="' + r + '" data-col="' + ci + '" aria-label="Trial ' + r + ' ' + window.CS.escapeHtml(cols[ci]) + '" style="min-height:44px;padding:6px 8px"></td>';
+        return '<td><input type="text" inputmode="decimal" class="text-input obs-cell" data-exp-idx="' + idx + '" data-row="' + r + '" data-col="' + ci + '" aria-label="Trial ' + r + ' ' + window.CS.escapeHtml(cols[ci]) + '" style="min-height:44px;padding:6px 8px"></td>';
       }).join("") + '</tr>';
     }).join("");
     return '<details style="margin-top:8px">' +

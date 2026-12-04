@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.0] - 2026-12-04
+### Added
+- **Mobile Layout, Overflow & iOS Zoom Fixes (`css/styles.css`, `pages/materials.html`)**: Added `.span-2-desktop` responsive filter grid class, enforced `max(16px, 1rem)` input/select/textarea font sizes below 768px to stop iOS auto-zoom, added `overflow-wrap: anywhere`, smooth horizontal container scroll hints, `100dvh` modals/drawers, and full `env(safe-area-inset-*)` support.
+- **Thumb-First Mobile Navigation & Scroll Rails (`js/common.js`, `js/subject.js`)**: Injected sticky 5-tab `.mobile-bottom-nav` (`Home`, `Materials`, `Glance`, `Progress`, `Account`), compacted header on `<= 720px` (short brand title `< 380px`, tools in `#mobileDrawer`), converted `.tabs` and `.unit-toc` into single-row scroll-snap rails, and elevated `.toast-container` / `.back-to-top` cleanly above the bottom bar.
+- **Mobile-Native PDF Reader & Reading Comfort (`js/mobile-reader.js`, `assets/vendor/pdfjs/`)**: Vendored offline `pdf.min.mjs` + `pdf.worker.min.mjs`, built `100dvh` full-screen canvas reader with Fit/Zoom/Paging, Night Reader invert toggle, hardware Back button closing, top scroll progress indicator, Focus Reading Mode, and debounced Auto-Resume (`cs_resume_reading_v1`).
+- **Quiz, Flashcard & PWA Offline Packs (`js/study-tools.js`, `js/subject.js`, `js/pages.js`, `sw.js`, `manifest.webmanifest`)**: Added touch swipe gestures on Leitner flashcards (`60px` threshold), Exam Simulation sticky bar + slide-up Question Palette bottom sheet, `inputmode="decimal"` on lab observation cells, Pillow-generated PNG PWA icons (`192`, `512`, maskable `512`, `180` apple-touch), polite install banners, per-course `cs-offline-materials-v1` offline saving + storage manager, and `tests/test_mobile.mjs` across `320px`–`430px` in CI.
+
 ## [3.0.0] - 2026-12-04
 ### Added
 - **Unit-Wise Materials Audit & Reclassification (`scripts/classify_scans.py`)**: Audited all 183 study materials against R26 Semester-1 syllabi, relocated 9 misclassified files out of `materials/26MTC01/` into `26ECC40`, `26CSC01`, `26CSC02`, `26PYC01`, and `26PYC02`, fixed unit/title metadata (`sensor_interfacing.pptx` -> `Unit V`, `BES_Unit_-_2.pdf`, `22ECC36_2`/`3`, `Reading_task_I-V_material.pdf`, `CBIT_CT1_Units_I_II_Study_Guide_2.pdf`, `BE-B.Tech-I-Sem-Main-R26-December-2026.pdf`), and visually inspected & categorized all 16 generic scan PDFs and WhatsApp images.

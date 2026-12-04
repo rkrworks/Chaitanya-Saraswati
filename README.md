@@ -4,6 +4,14 @@
 
 Offline-capable static & optional cloud-synced study portal for **Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad** — BE/B.Tech Semester-1 students (CSE / IT / CIC / CSM / CSE-IoT / AI&DS), grounded directly in the official **R26 Scheme of Instruction & Syllabi (AY 2026–27)**.
 
+## What Is Included (v3.1.0 — Mobile-First Reading & PWA Perfection)
+- **Thumb-First Mobile Navigation & Zero-Overflow Layout**:
+  - Automatic sticky 5-destination Mobile Bottom Tab Bar (`<= 720px`) with `env(safe-area-inset-*)` support, compact `56px` header (`Search`, `Aa`, `Menu` + enriched mobile drawer), and single-row horizontal scroll-snap `.tabs` / `.unit-toc` rails.
+  - Zero horizontal overflow down to `320px`, `>= 16px` mobile inputs preventing iOS Safari auto-zoom, and `.span-2-desktop` responsive filter bar on `pages/materials.html`.
+- **Mobile-Native PDF & Slide Reader (`js/mobile-reader.js` + vendored `assets/vendor/pdfjs/`)**:
+  - Full-screen `100dvh` canvas PDF reader with Fit-Width scaling, `- / Fit / +` zoom, Prev/Next page navigation, dark-mode **Night Reader** (`invert(0.92) hue-rotate(180deg)`), inline Mark Read toggle, and native fallback button — 100% offline with zero external CDNs.
+  - Top reading progress bar, **Focus Reading Mode** toggle, debounced **Auto-Resume** (`cs_resume_reading_v1`), **Swipeable Leitner Flashcards**, mobile **Exam Simulation Sticky Action Bar + Palette Bottom Sheet**, crisp PNG PWA icons (`assets/icon-192.png`, `assets/icon-512.png`, `assets/icon-maskable-512.png`, `assets/apple-touch-icon.png`), polite Install prompt, and per-course **Save Offline** packs.
+
 ## What Is Included (v3.0.0 — Unit-Wise Materials Audit, Student Accounts & Cloud Sync)
 - **Audited 183-File Study Materials Archive**: Every Drive PDF, PPTX, lab manual, solution set, and scanned sheet verified against R26 unit syllabi, relocated into exact course folders (`materials/<CODE>/`), embedded directly inside `#unit-1`..`#unit-5` drawers on course pages, sorted in canonical R26 order, and tracked with persistent Read/Unread progress (`schemaVersion: 3`).
 - **Optional Full-Stack Student Accounts & Cloud Autosave (Supabase + Vercel)**:
@@ -69,4 +77,5 @@ python3 tests/check_security.py
 node tests/check_js.mjs
 node tests/test_sync_merge.mjs
 node tests/test_dom.mjs
+node tests/test_mobile.mjs
 ```
