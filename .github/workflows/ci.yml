@@ -5,65 +5,65 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_call:
 
 jobs:
-  quality-gates:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Set up Python
+      - name: Set up Node.js from .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install Node dependencies cleanly
+        run: npm ci
+
+      - name: Validate conventional commit messages
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            npx commitlint --from="${{ github.event.pull_request.base.sha }}" --to="${{ github.event.pull_request.head.sha }}"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            npx commitlint --from=HEAD~1 --to=HEAD
+          fi
+
+      - name: Set up Python and install dev dependencies
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
+      - run: pip install -r requirements-dev.txt
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Install Python test dependencies
-        run: pip install -r requirements-dev.txt
-
-      - name: Verify packages/web-core matches root css and js
+      - name: Lint and check formatting
         run: |
-          python3 scripts/build-platforms.py --target root
-          git diff --exit-code packages/web-core/css packages/web-core/js
+          npm run lint
+          npm run format:check
 
-      - name: Run Python checks (links, MCQ, syllabus, taste, contrast, bundle, schemas, SEO & security)
+      - name: Typecheck JS + JSDoc modules
+        run: npm run typecheck
+
+      - name: Install Playwright Chromium for headless DOM & mobile tests
+        run: npx playwright install chromium --with-deps
+
+      - name: Run complete test suite (Python, Vitest, Node, Playwright)
+        run: npm run test:all
+
+      - name: Build web bundles and multi-platform targets
+        run: npm run build
+
+      - name: Run dependency vulnerability audits (npm & pip)
         run: |
-          python3 tests/check_links.py
-          python3 tests/check_mcq.py
-          python3 tests/check_syllabus.py
-          python3 tests/check_taste.py
-          python3 tests/check_contrast.py
-          python3 tests/check_bundle.py
-          python3 tests/check_schemas_and_seo.py
-          python3 tests/check_security.py
+          npm audit --audit-level=high
+          pip-audit -r requirements-dev.txt
 
-      - name: Run JS syntax, clean-code linter, sync merge, sync race, conflict UI & platform bridge unit tests
+      - name: Verify generated packages/web-core matches canonical css and js
         run: |
-          node tests/check_js.mjs
-          node tests/test_sync_merge.mjs
-          node tests/test_sync_race.mjs
-          node tests/test_platform_bridge.mjs
-
-      - name: Setup Chrome for headless DOM, crawler, feature visibility & mobile tests
-        id: chrome
-        uses: browser-actions/setup-chrome@v1
-        with:
-          chrome-version: stable
-
-      - name: Install Playwright (uses system Chrome if present)
-        run: npm install --no-save playwright && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npx playwright install-deps chromium || true
-
-      - name: Run headless Chromium DOM, feature visibility, crawler, conflict UI & mobile viewport tests
-        env:
-          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
-        run: |
-          node tests/test_dom.mjs
-          node tests/test_mobile.mjs
-          node tests/test_conflict_ui.mjs
-          node tests/check_feature_visibility.mjs
-          node tests/crawl_all_pages.mjs
+          diff -ru css packages/web-core/css
+          diff -ru js packages/web-core/js

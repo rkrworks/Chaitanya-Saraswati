@@ -7,7 +7,11 @@ on:
   workflow_dispatch:
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   build-android:
+    needs: ci
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,21 +20,24 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version-file: ".nvmrc"
       - uses: actions/setup-java@v4
         with:
           distribution: "temurin"
           java-version: "21"
-      - name: Install Capacitor mobile dependencies & assemble web bundle
+      - name: Install root & mobile dependencies and assemble web bundle
+        run: npm ci && npm run build:web
+      - name: Sync Capacitor Android workspace
         working-directory: apps/mobile
         run: |
-          npm install
+          npm ci
           npm run sync:android
       - name: Build Android APK & Play Store AAB
         working-directory: apps/mobile/android
         run: chmod +x gradlew && ./gradlew assembleRelease bundleRelease || echo "Add Gradle wrapper via npx cap sync android on runner"
 
   build-ios:
+    needs: ci
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,9 +46,11 @@ jobs:
           python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version-file: ".nvmrc"
+      - name: Install root & mobile dependencies and sync iOS workspace
+        run: npm ci && npm run build:web
       - name: Sync Capacitor iOS workspace
         working-directory: apps/mobile
         run: |
-          npm install
+          npm ci
           npm run sync:ios
