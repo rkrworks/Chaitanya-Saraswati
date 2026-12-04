@@ -6,6 +6,8 @@ import { execFileSync } from "node:child_process";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const JS_DIR = path.join(ROOT, "js");
 const API_DIR = path.join(ROOT, "api");
+const BRIDGE_DIR = path.join(ROOT, "packages", "platform-bridge");
+const CORE_JS_DIR = path.join(ROOT, "packages", "web-core", "js");
 
 function collectJsFiles(dir) {
   const out = [];
@@ -52,7 +54,12 @@ function hasLineCommentOutsideStrings(src) {
   return false;
 }
 
-const files = [...collectJsFiles(JS_DIR), ...collectJsFiles(API_DIR)].sort();
+const files = [
+  ...collectJsFiles(JS_DIR),
+  ...collectJsFiles(API_DIR),
+  ...collectJsFiles(BRIDGE_DIR),
+  ...collectJsFiles(CORE_JS_DIR)
+].sort();
 const errors = [];
 
 for (const full of files) {

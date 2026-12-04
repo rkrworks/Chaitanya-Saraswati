@@ -13,6 +13,8 @@ const CORE_ASSETS = [
   "./assets/vendor/pdfjs/pdf.min.mjs",
   "./assets/vendor/pdfjs/pdf.worker.min.mjs",
   "./css/styles.css",
+  "./js/platform-bridge.js",
+  "./js/feature-registry.js",
   "./js/common.js",
   "./js/cloud-sync.js",
   "./js/mobile-reader.js",

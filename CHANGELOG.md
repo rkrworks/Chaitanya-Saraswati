@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.3.0] - 2026-12-04
+### Added
+- **Multi-Platform Monorepo Architecture**: Organized canonical data into `packages/shared-data/`, cross-platform native adapters into `packages/platform-bridge/`, and core UI + `CSFeatures` plugin registry (`packages/web-core/js/feature-registry.js`) alongside dedicated targets `apps/web/`, `apps/mobile/` (Android & iOS), and `apps/desktop/` (Windows, macOS, Linux).
+- **Native Runtime Bridge (`window.CSPlatform`)**: Added Web (`localStorage` + IndexedDB mirror), Capacitor 6 (`@capacitor/preferences`, SQLite mirror, native `FileOpener`/QuickLook for `.dwg`/Office/PDF, `@capacitor/app` backButton, StatusBar sync, Haptics, Local Notifications), and Tauri v2 (`src-tauri` AppData JSON + rolling `.bak` backups, `tauri-plugin-opener`, live System Tray Pomodoro timer, OS menu bar, native notifications).
+- **Store & OS Packaging, Legal & Assets**: Added Android Gradle/Manifest (`in.cbit.chaitanyasaraswati`, SDK 35, edge-to-edge, ProGuard, env-var signing), iOS `Info.plist`, `PrivacyInfo.xcprivacy`, `ExportOptions.plist`, Tauri Rust workspace + `windows/`/`macos/`/`linux/` configs, `scripts/generate_store_assets.py` (PNG/ICO/ICNS/Splash), `store-assets/*listing.md`, `legal/privacy-policy.html`, `legal/terms-of-use.html`, `.github/workflows/build-mobile.yml`, `.github/workflows/build-desktop.yml`, and `tests/test_platform_bridge.mjs`.
+
 ## [3.2.0] - 2026-12-04
 ### Added
 - **Exam-Eve "Panic Mode" Sprint (`pages/cram.html`, `js/cram.js`)**: Timed 30m/60m/3h swipeable cram feed ranked dynamically by weakest R26 units, formulas, Quick Glance recall points, and Question Bank hints.

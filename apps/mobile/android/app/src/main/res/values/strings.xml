@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chaitanya Saraswati</string>
+    <string name="title_activity_main">Chaitanya Saraswati</string>
+    <string name="package_name">in.cbit.chaitanyasaraswati</string>
+    <string name="custom_url_scheme">in.cbit.chaitanyasaraswati</string>
+</resources>

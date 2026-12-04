@@ -1,0 +1,26 @@
+{
+  "appId": "in.cbit.chaitanyasaraswati",
+  "appName": "Chaitanya Saraswati",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 400,
+      "backgroundColor": "#f7f9fa",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "LIGHT",
+      "backgroundColor": "#f7f9fa"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_cs",
+      "iconColor": "#0d7480"
+    }
+  }
+}

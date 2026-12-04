@@ -37,10 +37,11 @@ jobs:
           python3 tests/check_schemas_and_seo.py
           python3 tests/check_security.py
 
-      - name: Run JS syntax, clean-code linter & sync merge unit tests
+      - name: Run JS syntax, clean-code linter, sync merge & platform bridge unit tests
         run: |
           node tests/check_js.mjs
           node tests/test_sync_merge.mjs
+          node tests/test_platform_bridge.mjs
 
       - name: Run headless Chromium DOM, desktop & mobile viewport tests
         run: |

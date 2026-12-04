@@ -1,0 +1,228 @@
+{
+  "course": "26ECC41",
+  "isLab": true,
+  "units": [
+    {
+      "unit": 1,
+      "title": "Module 1: Components, Diodes, CRO, Rectifiers & Regulators (Exps 1-6)",
+      "syllabusTopics": "Exps 1-6: Semiconductor components, Si & Zener V-I characteristics, CRO amplitude/period/phase measurement, Half-wave & Full-wave rectifiers (with/without C filter), Zener Voltage Regulator (Line & Load regulation). (NOTE: At least 10 experiments must be performed.)",
+      "summary": "Covers bench testing of semiconductor devices, oscilloscope waveform and Lissajous phase measurements, rectifier ripple evaluation with capacitor filters, and Zener line/load regulation.",
+      "keyConcepts": [
+        "CRO measurement: V_pp = vertical divisions * Volts/div; T = horizontal divisions * Time/div; f = 1/T.",
+        "Lissajous phase angle: sin(phi) = y_intercept / y_max (circle => 90 deg, straight line => 0 or 180 deg).",
+        "Ripple factor gamma = V_ac(rms) / V_dc; adding a parallel filter capacitor C dramatically lowers gamma.",
+        "% Load Regulation = [(V_NL - V_FL) / V_FL] * 100%; % Line Regulation = (Delta V_out / Delta V_in) * 100%."
+      ],
+      "workedExample": "On a CRO, a sine wave spans 4 vertical divisions at 2 V/div and 1 full cycle spans 5 horizontal divisions at 0.5 ms/div. Solution: V_pp = 8 V (V_m = 4 V); T = 2.5 ms; f = 1 / 0.0025 = 400 Hz.",
+      "quickGlance": [
+        "At least 10 experiments are required in 26ECC41 (PDF p. 39 has two experiments numbered 11).",
+        "Always set DMM to diode-test mode for checking PN junctions (~0.6-0.7 V forward, OL reverse).",
+        "Capacitor filter charges to V_m and discharges slowly through R_L, reducing ripple.",
+        "Lower % load/line regulation indicates a better voltage regulator (ideal = 0%).",
+        "CRO probe attenuation (1x vs 10x) must match scope setting for accurate voltage readings.",
+        "Never connect a Zener diode directly across a voltage source without a series current-limiting resistor."
+      ],
+      "questionBank": [
+        {
+          "id": "26ECC41-QB-M1-01",
+          "unit": 1,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "How do you measure phase difference between two equal-frequency sinusoids using a CRO?",
+          "hint": "Switch CRO to XY mode to display a Lissajous ellipse and compute phi = arcsin(y1 / y2)."
+        },
+        {
+          "id": "26ECC41-QB-M1-02",
+          "unit": 1,
+          "type": "Numerical",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "A regulator outputs 5.05 V at no load and 5.00 V at full load. Calculate % load regulation.",
+          "hint": "% Reg = ((5.05 - 5.00) / 5.00) * 100% = 1.0%."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Module 2: BJT, JFET, Op-Amp & myRIO Interfacing (Exps 7-11B + Enquiries)",
+      "syllabusTopics": "Exps 7-11B: CE BJT h-parameters, CS JFET drain/transfer characteristics, Op-Amp inverting amplifier/adder, Op-Amp integrator/differentiator, myRIO + Thermistor/Photo Cell (Exp 11A), myRIO + Bluetooth (Exp 11B), Structured & Open-ended Enquiries.",
+      "summary": "Covers small-signal characterization of BJT (h-parameters) and JFET (g_m, r_d, mu), analog IC 741 signal processing circuits, and NI myRIO + LabVIEW sensor/wireless interfacing.",
+      "keyConcepts": [
+        "CE BJT h-parameters: h_ie = Delta V_BE / Delta I_B (input R), h_fe = Delta I_C / Delta I_B (current gain), h_oe = Delta I_C / Delta V_CE (output conductance).",
+        "JFET parameters: g_m = Delta I_D / Delta V_GS, r_d = Delta V_DS / Delta I_D, amplification factor mu = g_m * r_d.",
+        "IC 741 pinout (8-pin DIP): Pin 2 = Inverting (-), Pin 3 = Non-inverting (+), Pin 4 = -V_EE, Pin 6 = Output, Pin 7 = +V_CC.",
+        "myRIO LabVIEW interfacing uses MXP Analog Input Express VI for LDR/thermistor and VISA Serial VI for Bluetooth UART."
+      ],
+      "workedExample": "A JFET has g_m = 4 mS and r_d = 25 k-ohm. Find its amplification factor mu. Solution: mu = g_m * r_d = (4e-3) * (25e3) = 100.",
+      "quickGlance": [
+        "IC 741 pins: 2 (-), 3 (+), 4 (-Vcc), 6 (Out), 7 (+Vcc).",
+        "JFET relation: mu = g_m * r_d.",
+        "BJT as a switch operates strictly in Cutoff (OFF) and Saturation (ON), avoiding Active region.",
+        "In Exp 11A, PWM duty cycle varies average LED power smoothly without wasting heat in resistors.",
+        "In Exp 11B, UART TX on Bluetooth connects to RX on myRIO (and RX to TX).",
+        "Note source quirk: PDF p. 39 numbers both myRIO labs as '11'."
+      ],
+      "questionBank": [
+        {
+          "id": "26ECC41-QB-M2-01",
+          "unit": 2,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "List the key pin numbers of an 8-pin DIP IC 741 Operational Amplifier.",
+          "hint": "Pin 2: Inv(-), Pin 3: Non-Inv(+), Pin 4: -Vee, Pin 6: Vout, Pin 7: +Vcc."
+        },
+        {
+          "id": "26ECC41-QB-M2-02",
+          "unit": 2,
+          "type": "Short Answer",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "Explain how a BJT operates as a digital switch in the Structured Enquiry.",
+          "hint": "V_in = 0 puts BJT in cutoff (I_C=0, V_CE=Vcc, OFF); high base current drives saturation (V_CE ~ 0.2 V, ON)."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "no": "1",
+      "title": "Study of Semiconductor components",
+      "procedure": "Identify resistors (color code), capacitors, inductors, PN/Zener diodes, LEDs, BJTs (BC107/SL100), JFETs (BFW10), Op-Amp IC 741, and test junctions using a Digital Multimeter (DMM).",
+      "viva": [
+        "How do you identify the cathode of a diode?",
+        "How do you distinguish NPN vs PNP using a multimeter?"
+      ],
+      "observationTemplate": "Component | Terminal Identification | Nominal Spec | DMM Reading / Status"
+    },
+    {
+      "no": "2",
+      "title": "V-I Characteristics of Silicon and Zener diodes and measurement of static and dynamic resistances",
+      "procedure": "Plot forward and reverse V-I curves for Silicon (e.g., 1N4007/BY127) and Zener diodes; measure cut-in voltage, Zener breakdown voltage V_Z, static R_dc, and dynamic r_ac.",
+      "viva": [
+        "What is the difference between Zener breakdown and Avalanche breakdown?",
+        "Why is a series current-limiting resistor mandatory?"
+      ],
+      "observationTemplate": "Diode Type | Bias | V (V) | I (mA/uA) | R_dc | r_ac"
+    },
+    {
+      "no": "3",
+      "title": "CRO Applications - Measurement of time period and amplitude for standard signals and phase shift measurement for given signals",
+      "procedure": "Feed sine/square/triangular waves from function generator to CRO; measure V_pp = div * Volts/div and T = div * Time/div; use XY Lissajous mode to measure phase shift sin(phi) = y1/y2.",
+      "viva": [
+        "How is frequency calculated from CRO time/div?",
+        "What Lissajous figure corresponds to 0 deg and 90 deg phase shift?"
+      ],
+      "observationTemplate": "Waveform | Volts/div | V_pp (V) | Time/div | T (ms) | Freq (Hz) | Phase (deg)"
+    },
+    {
+      "no": "4",
+      "title": "Performance evaluation of half wave rectifier without filters and with C filter",
+      "procedure": "Connect transformer, 1 diode, and load R_L; measure V_dc and V_ac(rms) with and without shunt capacitor C; compute ripple factor gamma = V_ac / V_dc.",
+      "viva": [
+        "How does a shunt capacitor reduce ripple?",
+        "What is the theoretical ripple factor of HWR without filter?"
+      ],
+      "observationTemplate": "Condition | R_L (ohm) | V_dc (V) | V_ac (V) | Ripple Factor gamma"
+    },
+    {
+      "no": "5",
+      "title": "Performance evaluation of full wave rectifier without filters and with C filter",
+      "procedure": "Build center-tap or bridge full-wave rectifier; observe output waveform on CRO; measure V_dc, V_ac, and ripple factor with and without capacitor filter.",
+      "viva": [
+        "Why is full-wave ripple frequency 2f?",
+        "Why is ripple factor lower than HWR?"
+      ],
+      "observationTemplate": "Condition | R_L (ohm) | V_dc (V) | V_ac (V) | Ripple Factor gamma"
+    },
+    {
+      "no": "6",
+      "title": "Performance evaluation of Voltage Regulator in terms of load and line relations",
+      "procedure": "For a Zener voltage regulator, vary V_in at constant R_L (Line Regulation) and vary R_L at constant V_in (Load Regulation); compute % regulation.",
+      "viva": [
+        "Define Line Regulation and Load Regulation.",
+        "What is the ideal % voltage regulation?"
+      ],
+      "observationTemplate": "Test (Line/Load) | Varied Param | V_out (V) | I_L (mA) | % Regulation"
+    },
+    {
+      "no": "7",
+      "title": "BJT characteristics in Common Emitter configuration and measurement of h-parameters",
+      "procedure": "Plot CE input characteristics (I_B vs V_BE at constant V_CE) and output characteristics (I_C vs V_CE at constant I_B); compute h_ie, h_re, h_fe, and h_oe from slopes.",
+      "viva": [
+        "Define h_fe and h_ie.",
+        "Why does CE output curve slope upward slightly in the active region (Early effect)?"
+      ],
+      "observationTemplate": "h-parameter | Formula | Measured Value | Unit"
+    },
+    {
+      "no": "8",
+      "title": "Drain and Transfer characteristics of JFET in CS configuration and measurement of Transconductance, Drain resistance and Amplification Factor",
+      "procedure": "Plot I_D vs V_DS (Drain curves) at fixed V_GS and I_D vs V_GS (Transfer curve) at fixed V_DS; compute g_m = Delta I_D / Delta V_GS, r_d = Delta V_DS / Delta I_D, and mu = g_m * r_d.",
+      "viva": [
+        "Verify the relation mu = g_m * r_d.",
+        "What is pinch-off voltage?"
+      ],
+      "observationTemplate": "Parameter | Formula | Measured Value | Unit"
+    },
+    {
+      "no": "9",
+      "title": "Performance analysis of inverting amplifier and adder circuits using operational amplifier",
+      "procedure": "Wire IC 741 with +/-12 V dual supply as inverting amplifier (A_v = -R_f/R_1) and 2-input inverting summer; verify measured V_out against theoretical formula.",
+      "viva": [
+        "Why does IC 741 need a dual power supply?",
+        "What is virtual ground?"
+      ],
+      "observationTemplate": "Circuit | V1 (V) | V2 (V) | Theoretical V_out (V) | Observed V_out (V)"
+    },
+    {
+      "no": "10",
+      "title": "Performance analysis of integrator and differentiator using operational amplifier",
+      "procedure": "Build IC 741 integrator (feedback C) and differentiator (input C); apply square/triangular waves from function generator and record input/output waveforms on CRO.",
+      "viva": [
+        "What is the output of an integrator for a square wave input?",
+        "Why is a small input resistor added to a practical differentiator?"
+      ],
+      "observationTemplate": "Circuit | Input Wave & Freq | Expected Output Wave | Observed V_pp"
+    },
+    {
+      "no": "11 (A)",
+      "title": "Interfacing Thermistor/Photo Cell with myRIO (Intensity control of LED with respect to Illumination) [Numbered '11' in PDF p. 39]",
+      "procedure": "Connect Photo Cell (LDR) / Thermistor in voltage divider to myRIO MXP AI0; build LabVIEW VI to read analog voltage and control PWM duty cycle driving an LED based on illumination.",
+      "viva": [
+        "How does PWM control LED brightness?",
+        "Why is a voltage divider needed for an LDR?"
+      ],
+      "observationTemplate": "Ambient Light Level | AI0 Voltage (V) | PWM Duty Cycle (%) | LED Brightness"
+    },
+    {
+      "no": "11 (B)",
+      "title": "Interfacing Bluetooth module with myRIO (Temperature Thresholding Application) [Duplicate number '11' in PDF p. 39]",
+      "procedure": "Connect Bluetooth module to myRIO UART (TX/RX) and temperature sensor to AI; write LabVIEW VISA VI to compare temperature against threshold and transmit alert messages over Bluetooth.",
+      "viva": [
+        "Which pins on myRIO MXP are used for UART?",
+        "What is baud rate?"
+      ],
+      "observationTemplate": "Temp Reading (C) | Threshold (C) | Alert Sent? | Bluetooth App Output"
+    },
+    {
+      "no": "Structured Enquiry",
+      "title": "Design a switching circuit using BJT and analyse its operation",
+      "procedure": "Operate NPN BJT in cutoff (V_in = 0, switch OFF) and saturation (sufficient I_B > I_C(sat)/beta, switch ON) to drive an LED/relay load.",
+      "viva": [
+        "Which two BJT regions correspond to ON and OFF switch states?"
+      ],
+      "observationTemplate": "V_in (V) | I_B (mA) | V_CE (V) | Region | Load State"
+    },
+    {
+      "no": "Open-ended Enquiry",
+      "title": "Design a LED running lights circuit for vehicles to avoid accidents in fog/rain condition",
+      "procedure": "Combine light/fog sensor input with sequential LED driver or myRIO DIO timing loop to activate high-visibility running lights automatically.",
+      "viva": [
+        "Why are amber/red wavelengths effective in fog?"
+      ],
+      "observationTemplate": "Visibility Condition | Sensor Output | LED Sequence Mode | Current Draw"
+    }
+  ]
+}

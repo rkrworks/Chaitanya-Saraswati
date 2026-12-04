@@ -1,0 +1,965 @@
+{
+  "course": "26PYC01",
+  "questions": [
+    {
+      "id": "26PYC01-U1-Q01",
+      "unit": 1,
+      "topic": "Interference",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Newton's rings are formed by interference due to:",
+      "options": [
+        "Wavefront splitting",
+        "Amplitude splitting",
+        "Polarization",
+        "Total internal reflection"
+      ],
+      "answer": 1,
+      "explanation": "Thin-film interference and Newton's rings split the amplitude of incident light via partial reflection/transmission."
+    },
+    {
+      "id": "26PYC01-U1-Q02",
+      "unit": 1,
+      "topic": "Thin Films",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "When light reflects from an optically denser medium, it undergoes an additional phase change of:",
+      "options": [
+        "0",
+        "pi/2",
+        "pi",
+        "2 pi"
+      ],
+      "answer": 2,
+      "explanation": "Stokes' law gives a phase shift of pi (equivalent to path difference lambda/2) on reflection from a denser medium."
+    },
+    {
+      "id": "26PYC01-U1-Q03",
+      "unit": 1,
+      "topic": "Newton's Rings",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In reflected light, the central spot of Newton's rings is normally:",
+      "options": [
+        "Bright",
+        "Dark",
+        "Coloured",
+        "Invisible"
+      ],
+      "answer": 1,
+      "explanation": "At the contact point t = 0, the effective path difference is lambda/2, causing destructive interference (dark center)."
+    },
+    {
+      "id": "26PYC01-U1-Q04",
+      "unit": 1,
+      "topic": "Newton's Rings",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In Newton's rings, the diameter of the nth dark ring is proportional to:",
+      "options": [
+        "n",
+        "sqrt(n)",
+        "n^2",
+        "1/n"
+      ],
+      "answer": 1,
+      "explanation": "D_n = sqrt(4 n lambda R), so D_n is proportional to sqrt(n)."
+    },
+    {
+      "id": "26PYC01-U1-Q05",
+      "unit": 1,
+      "topic": "Mach-Zehnder",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "A Mach-Zehnder interferometer typically consists of:",
+      "options": [
+        "One mirror and one prism",
+        "Two beam splitters and two mirrors",
+        "A single convex lens",
+        "Two polarizers"
+      ],
+      "answer": 1,
+      "explanation": "It splits the beam at BS1, reflects both arms via two mirrors, and recombines them at BS2."
+    },
+    {
+      "id": "26PYC01-U1-Q06",
+      "unit": 1,
+      "topic": "Diffraction",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Fraunhofer diffraction occurs when the source and screen are effectively at:",
+      "options": [
+        "Finite distance",
+        "Infinite distance (plane wavefronts)",
+        "Zero distance",
+        "Focal length apart only"
+      ],
+      "answer": 1,
+      "explanation": "Fraunhofer diffraction deals with parallel rays / plane wavefronts (realized with lenses)."
+    },
+    {
+      "id": "26PYC01-U1-Q07",
+      "unit": 1,
+      "topic": "Single Slit",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "For Fraunhofer diffraction at a single slit of width a, the first minimum occurs at:",
+      "options": [
+        "a sin(theta) = lambda/2",
+        "a sin(theta) = lambda",
+        "a sin(theta) = 3 lambda/2",
+        "a sin(theta) = 2 lambda"
+      ],
+      "answer": 1,
+      "explanation": "Single-slit minima satisfy a sin(theta) = m lambda for m = +/-1, +/-2, ..."
+    },
+    {
+      "id": "26PYC01-U1-Q08",
+      "unit": 1,
+      "topic": "Single Slit",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If the slit width 'a' in single-slit diffraction is halved, the angular width of the central maximum:",
+      "options": [
+        "Halves",
+        "Doubles",
+        "Remains unchanged",
+        "Becomes zero"
+      ],
+      "answer": 1,
+      "explanation": "Angular width ~ 2 lambda / a, so halving 'a' doubles the central maximum width."
+    },
+    {
+      "id": "26PYC01-U1-Q09",
+      "unit": 1,
+      "topic": "Diffraction Grating",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The diffraction grating equation for principal maxima is:",
+      "options": [
+        "(a+b) cos(theta) = n lambda",
+        "(a+b) sin(theta) = n lambda",
+        "(a+b) tan(theta) = n lambda",
+        "(a-b) sin(theta) = n lambda"
+      ],
+      "answer": 1,
+      "explanation": "d sin(theta) = n lambda, where d = a + b is the grating element."
+    },
+    {
+      "id": "26PYC01-U1-Q10",
+      "unit": 1,
+      "topic": "Diffraction Grating",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If a grating has 5000 lines per cm, its grating element d is:",
+      "options": [
+        "2 x 10^-4 m",
+        "2 x 10^-6 m",
+        "5 x 10^-6 m",
+        "2 x 10^-5 m"
+      ],
+      "answer": 1,
+      "explanation": "d = 1 cm / 5000 = 10^-2 / 5000 = 2 x 10^-6 m."
+    },
+    {
+      "id": "26PYC01-U1-Q11",
+      "unit": 1,
+      "topic": "Wavefront Splitting",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Young's double-slit experiment is an example of:",
+      "options": [
+        "Amplitude splitting",
+        "Wavefront splitting",
+        "Diffraction grating",
+        "Stimulated emission"
+      ],
+      "answer": 1,
+      "explanation": "The two slits sample two portions of the same primary wavefront."
+    },
+    {
+      "id": "26PYC01-U1-Q12",
+      "unit": 1,
+      "topic": "Grating",
+      "difficulty": "Hard",
+      "source": "generated",
+      "question": "For a grating with d = 2 x 10^-6 m and lambda = 500 nm, the maximum observable order n_max is:",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "n_max <= d / lambda = (2 x 10^-6) / (5 x 10^-7) = 4 (at sin theta = 1, strictly <4 if grazed, max integer 4)."
+    },
+    {
+      "id": "26PYC01-U2-Q01",
+      "unit": 2,
+      "topic": "Lasers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The process responsible for light amplification in a laser is:",
+      "options": [
+        "Spontaneous emission",
+        "Stimulated emission",
+        "Stimulated absorption",
+        "Rayleigh scattering"
+      ],
+      "answer": 1,
+      "explanation": "Stimulated emission yields coherent photons identical to the triggering photon."
+    },
+    {
+      "id": "26PYC01-U2-Q02",
+      "unit": 2,
+      "topic": "Lasers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Population inversion means:",
+      "options": [
+        "More atoms in ground state than excited state",
+        "More atoms in excited state than lower state",
+        "Equal atoms in all states",
+        "Zero atoms in metastable state"
+      ],
+      "answer": 1,
+      "explanation": "Population inversion requires N2 > N1 so stimulated emission exceeds absorption."
+    },
+    {
+      "id": "26PYC01-U2-Q03",
+      "unit": 2,
+      "topic": "Metastable State",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The typical lifetime of an atom in a metastable state compared to an ordinary excited state (~10^-8 s) is:",
+      "options": [
+        "~10^-12 s",
+        "~10^-3 s",
+        "~10^-9 s",
+        "Infinite"
+      ],
+      "answer": 1,
+      "explanation": "Metastable states have relatively long lifetimes (~10^-3 s), allowing atoms to accumulate for population inversion."
+    },
+    {
+      "id": "26PYC01-U2-Q04",
+      "unit": 2,
+      "topic": "Einstein Coefficients",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "According to Einstein's relations at thermal equilibrium, the ratio B12 / B21 is:",
+      "options": [
+        "0",
+        "1",
+        "h nu",
+        "8 pi h nu^3 / c^3"
+      ],
+      "answer": 1,
+      "explanation": "For non-degenerate states, the probabilities of stimulated absorption and stimulated emission are equal: B12 = B21."
+    },
+    {
+      "id": "26PYC01-U2-Q05",
+      "unit": 2,
+      "topic": "Ruby Laser",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The Ruby laser is a:",
+      "options": [
+        "4-level continuous gas laser",
+        "3-level pulsed solid-state laser",
+        "Semiconductor diode laser",
+        "2-level liquid laser"
+      ],
+      "answer": 1,
+      "explanation": "Ruby (Cr3+ doped Al2O3) is a 3-level solid-state pulsed laser emitting at 694.3 nm."
+    },
+    {
+      "id": "26PYC01-U2-Q06",
+      "unit": 2,
+      "topic": "He-Ne Laser",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In a He-Ne laser, the lasing transitions emitting 632.8 nm red light occur in:",
+      "options": [
+        "Helium atoms",
+        "Neon atoms",
+        "Both equally",
+        "Glass tube walls"
+      ],
+      "answer": 1,
+      "explanation": "Helium absorbs electrical discharge energy and transfers it to Neon atoms, which perform the lasing transition."
+    },
+    {
+      "id": "26PYC01-U2-Q07",
+      "unit": 2,
+      "topic": "Fiber Optics",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Light propagates through an optical fiber based on the principle of:",
+      "options": [
+        "Diffraction",
+        "Total Internal Reflection",
+        "Polarization",
+        "Compton scattering"
+      ],
+      "answer": 1,
+      "explanation": "Core refractive index n1 > cladding index n2 enables Total Internal Reflection (TIR)."
+    },
+    {
+      "id": "26PYC01-U2-Q08",
+      "unit": 2,
+      "topic": "Fiber Optics",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In an optical fiber, the refractive index of the core (n1) and cladding (n2) must satisfy:",
+      "options": [
+        "n1 < n2",
+        "n1 > n2",
+        "n1 = n2",
+        "n1 = 0"
+      ],
+      "answer": 1,
+      "explanation": "TIR requires light to travel from optically denser core to rarer cladding (n1 > n2)."
+    },
+    {
+      "id": "26PYC01-U2-Q09",
+      "unit": 2,
+      "topic": "Numerical Aperture",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The numerical aperture (NA) of a step-index optical fiber in air is:",
+      "options": [
+        "n1 - n2",
+        "sqrt(n1^2 - n2^2)",
+        "sqrt(n1^2 + n2^2)",
+        "n1 / n2"
+      ],
+      "answer": 1,
+      "explanation": "NA = sqrt(n1^2 - n2^2) = sin(theta_a) in air."
+    },
+    {
+      "id": "26PYC01-U2-Q10",
+      "unit": 2,
+      "topic": "Numerical Aperture",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If n1 = 1.5 and n2 = 1.4, the numerical aperture NA is approximately:",
+      "options": [
+        "0.10",
+        "0.54",
+        "0.29",
+        "1.05"
+      ],
+      "answer": 1,
+      "explanation": "NA = sqrt(2.25 - 1.96) = sqrt(0.29) = 0.5385 ~ 0.54."
+    },
+    {
+      "id": "26PYC01-U2-Q11",
+      "unit": 2,
+      "topic": "Fiber Types",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which fiber type significantly minimizes intermodal dispersion by curving ray paths?",
+      "options": [
+        "Multimode step-index",
+        "Graded-index (GRIN)",
+        "Plastic unclad fiber",
+        "Hollow metal guide"
+      ],
+      "answer": 1,
+      "explanation": "A parabolic core refractive-index profile equalizes optical travel times across modes."
+    },
+    {
+      "id": "26PYC01-U2-Q12",
+      "unit": 2,
+      "topic": "Fiber Losses",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Rayleigh scattering loss in silica optical fibers is proportional to:",
+      "options": [
+        "lambda^4",
+        "1 / lambda^4",
+        "lambda^2",
+        "1 / lambda"
+      ],
+      "answer": 1,
+      "explanation": "Rayleigh scattering from microscopic density fluctuations scales as 1/lambda^4."
+    },
+    {
+      "id": "26PYC01-U3-Q01",
+      "unit": 3,
+      "topic": "de-Broglie",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "According to de-Broglie's hypothesis, the wavelength of a particle of momentum p is:",
+      "options": [
+        "h * p",
+        "h / p",
+        "p / h",
+        "h / p^2"
+      ],
+      "answer": 1,
+      "explanation": "de-Broglie relation: lambda = h / p = h / (mv)."
+    },
+    {
+      "id": "26PYC01-U3-Q02",
+      "unit": 3,
+      "topic": "de-Broglie",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The de-Broglie wavelength of an electron accelerated through a potential of 100 V is approximately:",
+      "options": [
+        "12.27 A",
+        "1.227 A",
+        "0.1227 A",
+        "122.7 A"
+      ],
+      "answer": 1,
+      "explanation": "lambda = 12.27 / sqrt(100) = 1.227 Angstrom."
+    },
+    {
+      "id": "26PYC01-U3-Q03",
+      "unit": 3,
+      "topic": "Uncertainty Principle",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Heisenberg's position-momentum uncertainty relation is:",
+      "options": [
+        "Delta x * Delta p >= h / (4 pi)",
+        "Delta x * Delta p = 0",
+        "Delta x / Delta p >= h",
+        "Delta x * Delta p <= h"
+      ],
+      "answer": 0,
+      "explanation": "Delta x * Delta p >= hbar/2 = h/(4 pi)."
+    },
+    {
+      "id": "26PYC01-U3-Q04",
+      "unit": 3,
+      "topic": "Born Interpretation",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In Born's interpretation, |psi(x,t)|^2 represents:",
+      "options": [
+        "Wave amplitude",
+        "Probability density",
+        "Total energy",
+        "Particle velocity"
+      ],
+      "answer": 1,
+      "explanation": "|psi|^2 gives probability per unit length/volume of locating the particle."
+    },
+    {
+      "id": "26PYC01-U3-Q05",
+      "unit": 3,
+      "topic": "Particle in a Box",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The energy eigenvalues of a particle in a 1D infinite square well of width L are:",
+      "options": [
+        "n h^2 / (8mL^2)",
+        "n^2 h^2 / (8mL^2)",
+        "n^2 h^2 / (2mL^2)",
+        "h^2 / (n^2 8mL^2)"
+      ],
+      "answer": 1,
+      "explanation": "Quantization k_n = n pi / L gives E_n = n^2 h^2 / (8 m L^2)."
+    },
+    {
+      "id": "26PYC01-U3-Q06",
+      "unit": 3,
+      "topic": "Particle in a Box",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If the ground-state energy of a particle in a 1D box is E1 = 2 eV, the energy of the n = 3 state is:",
+      "options": [
+        "6 eV",
+        "18 eV",
+        "9 eV",
+        "8 eV"
+      ],
+      "answer": 1,
+      "explanation": "E_n = n^2 E_1 = 3^2 * 2 = 18 eV."
+    },
+    {
+      "id": "26PYC01-U3-Q07",
+      "unit": 3,
+      "topic": "Particle in a Box",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Why is n = 0 not allowed for a particle in a 1D infinite square well?",
+      "options": [
+        "Energy would be infinite",
+        "psi_0(x) = 0 everywhere (no particle in the box)",
+        "Momentum would be infinite",
+        "It violates Ohm's law"
+      ],
+      "answer": 1,
+      "explanation": "n = 0 makes sin(0) = 0 identically, violating normalization integral |psi|^2 dx = 1."
+    },
+    {
+      "id": "26PYC01-U3-Q08",
+      "unit": 3,
+      "topic": "Wave Packets",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The velocity of a quantum particle represented by a wave packet equals its:",
+      "options": [
+        "Phase velocity",
+        "Group velocity",
+        "Speed of light",
+        "Drift velocity"
+      ],
+      "answer": 1,
+      "explanation": "A localized particle moves at the group velocity v_g = d omega / dk."
+    },
+    {
+      "id": "26PYC01-U3-Q09",
+      "unit": 3,
+      "topic": "Free Electron Theory",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Quantum free electron theory (Sommerfeld model) treats conduction electrons using:",
+      "options": [
+        "Maxwell-Boltzmann statistics",
+        "Fermi-Dirac statistics",
+        "Bose-Einstein statistics",
+        "Classical equipartition"
+      ],
+      "answer": 1,
+      "explanation": "Electrons are spin-1/2 fermions obeying Pauli's exclusion principle and Fermi-Dirac statistics."
+    },
+    {
+      "id": "26PYC01-U3-Q10",
+      "unit": 3,
+      "topic": "Kronig-Penney Model",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The Kronig-Penney model approximates the crystal lattice potential as:",
+      "options": [
+        "A single harmonic oscillator",
+        "A periodic array of rectangular potential wells/barriers",
+        "Zero potential everywhere",
+        "A Coulomb point charge"
+      ],
+      "answer": 1,
+      "explanation": "A 1D periodic square-well potential models the periodic ion cores of a crystal."
+    },
+    {
+      "id": "26PYC01-U3-Q11",
+      "unit": 3,
+      "topic": "Band Theory",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In an insulator, the forbidden energy gap Eg is typically:",
+      "options": [
+        "0 eV",
+        "~0.7 eV",
+        "Greater than 3 eV",
+        "Negative"
+      ],
+      "answer": 2,
+      "explanation": "Insulators have wide forbidden gaps (typically > 3-5 eV), preventing thermal excitation at room temperature."
+    },
+    {
+      "id": "26PYC01-U3-Q12",
+      "unit": 3,
+      "topic": "Schrodinger Equation",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The time-independent Schrodinger equation applies when the potential energy V is:",
+      "options": [
+        "Zero",
+        "Independent of time",
+        "Complex",
+        "Infinite everywhere"
+      ],
+      "answer": 1,
+      "explanation": "Separation of variables psi(x,t) = phi(x)T(t) works when V = V(x) does not depend on time."
+    },
+    {
+      "id": "26PYC01-U4-Q01",
+      "unit": 4,
+      "topic": "Intrinsic Semiconductors",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In an intrinsic semiconductor at thermal equilibrium:",
+      "options": [
+        "n > p",
+        "n < p",
+        "n = p = n_i",
+        "n = 0"
+      ],
+      "answer": 2,
+      "explanation": "Every thermally excited electron leaves behind one hole, so n = p = n_i."
+    },
+    {
+      "id": "26PYC01-U4-Q02",
+      "unit": 4,
+      "topic": "Fermi Distribution",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "At any temperature T > 0 K, the Fermi-Dirac probability f(E) at E = E_F is:",
+      "options": [
+        "0",
+        "0.5",
+        "1",
+        "0.25"
+      ],
+      "answer": 1,
+      "explanation": "f(E_F) = 1 / (1 + e^0) = 1/2 = 0.5."
+    },
+    {
+      "id": "26PYC01-U4-Q03",
+      "unit": 4,
+      "topic": "Extrinsic Semiconductors",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Doping pure Silicon with a pentavalent impurity like Phosphorus produces:",
+      "options": [
+        "p-type semiconductor",
+        "n-type semiconductor",
+        "Insulator",
+        "Superconductor"
+      ],
+      "answer": 1,
+      "explanation": "Pentavalent donor atoms contribute free electrons, forming an n-type semiconductor."
+    },
+    {
+      "id": "26PYC01-U4-Q04",
+      "unit": 4,
+      "topic": "Fermi Level",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In a p-type semiconductor, the Fermi level lies:",
+      "options": [
+        "At the exact center of the band gap",
+        "Closer to the valence band",
+        "Closer to the conduction band",
+        "Inside the conduction band"
+      ],
+      "answer": 1,
+      "explanation": "Acceptor states near the valence band pull the Fermi level downward toward E_v."
+    },
+    {
+      "id": "26PYC01-U4-Q05",
+      "unit": 4,
+      "topic": "Carrier Concentration",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "According to the mass action law in thermal equilibrium, n * p equals:",
+      "options": [
+        "n_i",
+        "n_i^2",
+        "2 n_i",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "The product of electron and hole concentrations remains constant at n * p = n_i^2."
+    },
+    {
+      "id": "26PYC01-U4-Q06",
+      "unit": 4,
+      "topic": "Carrier Transport",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Diffusion current in a semiconductor arises due to:",
+      "options": [
+        "Applied electric field",
+        "Concentration gradient of charge carriers",
+        "Magnetic field",
+        "Gravitational force"
+      ],
+      "answer": 1,
+      "explanation": "Carriers diffuse from regions of higher concentration to lower concentration."
+    },
+    {
+      "id": "26PYC01-U4-Q07",
+      "unit": 4,
+      "topic": "P-N Junction",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Under forward bias, the width of the depletion region in a P-N junction:",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Remains constant",
+        "Becomes infinite"
+      ],
+      "answer": 1,
+      "explanation": "Forward voltage opposes the built-in barrier potential, narrowing the depletion region."
+    },
+    {
+      "id": "26PYC01-U4-Q08",
+      "unit": 4,
+      "topic": "Hall Effect",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The Hall Effect is used to determine:",
+      "options": [
+        "Only resistance",
+        "Carrier type (n or p), carrier concentration, and mobility",
+        "Band gap directly",
+        "Refractive index"
+      ],
+      "answer": 1,
+      "explanation": "Sign of R_H reveals carrier type, magnitude gives concentration n = 1/(|R_H|e), and sigma*|R_H| gives mobility."
+    },
+    {
+      "id": "26PYC01-U4-Q09",
+      "unit": 4,
+      "topic": "Hall Effect",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If the Hall coefficient R_H of a specimen is positive, the majority carriers are:",
+      "options": [
+        "Electrons",
+        "Holes",
+        "Photons",
+        "Neutrons"
+      ],
+      "answer": 1,
+      "explanation": "Positive R_H = +1/(p e) indicates positively charged holes are the majority carriers (p-type)."
+    },
+    {
+      "id": "26PYC01-U4-Q10",
+      "unit": 4,
+      "topic": "Solar Cell",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The fill factor (FF) of a solar cell is defined as:",
+      "options": [
+        "(V_oc * I_sc) / (V_m * I_m)",
+        "(V_m * I_m) / (V_oc * I_sc)",
+        "V_m / V_oc",
+        "I_m / I_sc"
+      ],
+      "answer": 1,
+      "explanation": "FF = P_max / (V_oc * I_sc) = (V_m * I_m) / (V_oc * I_sc), measuring how square the I-V curve is."
+    },
+    {
+      "id": "26PYC01-U4-Q11",
+      "unit": 4,
+      "topic": "Energy Gap",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The approximate room-temperature band gap of Silicon (Si) is:",
+      "options": [
+        "0.1 eV",
+        "1.1 eV",
+        "5.5 eV",
+        "0.3 eV"
+      ],
+      "answer": 1,
+      "explanation": "Silicon has an indirect band gap of ~1.12 eV (Ge is ~0.67 eV)."
+    },
+    {
+      "id": "26PYC01-U4-Q12",
+      "unit": 4,
+      "topic": "Solar Cell",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "A solar cell converts light energy into electrical energy using:",
+      "options": [
+        "Photoelectric emission in vacuum",
+        "Photovoltaic effect in a P-N junction",
+        "Thermionic emission",
+        "Piezoelectric effect"
+      ],
+      "answer": 1,
+      "explanation": "Photons with E >= E_g generate electron-hole pairs separated by the P-N junction built-in field."
+    },
+    {
+      "id": "26PYC01-U5-Q01",
+      "unit": 5,
+      "topic": "Dirac Notation",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In Dirac notation, the conjugate transpose (row vector) of a ket |psi> is written as:",
+      "options": [
+        "|psi^*>",
+        "<psi|",
+        "[psi]",
+        "|psi)^T"
+      ],
+      "answer": 1,
+      "explanation": "The dual row vector (Hermitian conjugate) of ket |psi> is the bra <psi|."
+    },
+    {
+      "id": "26PYC01-U5-Q02",
+      "unit": 5,
+      "topic": "Qubit",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "For a valid normalized qubit |psi> = alpha|0> + beta|1>, the amplitudes must satisfy:",
+      "options": [
+        "alpha + beta = 1",
+        "|alpha|^2 + |beta|^2 = 1",
+        "alpha^2 - beta^2 = 1",
+        "|alpha| + |beta| = 1"
+      ],
+      "answer": 1,
+      "explanation": "Total measurement probability must equal 1: |alpha|^2 + |beta|^2 = 1."
+    },
+    {
+      "id": "26PYC01-U5-Q03",
+      "unit": 5,
+      "topic": "Hilbert Space",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The dimension of the Hilbert space for a system of 4 qubits is:",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "answer": 2,
+      "explanation": "n qubits span a 2^n-dimensional complex Hilbert space; for n = 4, 2^4 = 16."
+    },
+    {
+      "id": "26PYC01-U5-Q04",
+      "unit": 5,
+      "topic": "Bloch Sphere",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "On the standard Bloch sphere, the basis states |0> and |1> lie at:",
+      "options": [
+        "The equator",
+        "North and South poles respectively",
+        "The center of the sphere",
+        "East and West poles"
+      ],
+      "answer": 1,
+      "explanation": "theta = 0 gives |0> (North Pole) and theta = pi gives |1> (South Pole)."
+    },
+    {
+      "id": "26PYC01-U5-Q05",
+      "unit": 5,
+      "topic": "Quantum Measurement",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If |psi> = (1/sqrt(2))|0> + (1/sqrt(2))|1> is measured in the computational basis, the probability of obtaining 1 is:",
+      "options": [
+        "0.25",
+        "0.5",
+        "0.707",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "P(1) = |1/sqrt(2)|^2 = 1/2 = 0.5."
+    },
+    {
+      "id": "26PYC01-U5-Q06",
+      "unit": 5,
+      "topic": "Quantum Gates",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Every quantum logic gate must be represented by a ____ matrix.",
+      "options": [
+        "Singular",
+        "Unitary",
+        "Diagonal",
+        "Symmetric real"
+      ],
+      "answer": 1,
+      "explanation": "Quantum evolution preserves probability normalization, requiring U^dagger U = I (unitary and reversible)."
+    },
+    {
+      "id": "26PYC01-U5-Q07",
+      "unit": 5,
+      "topic": "Single-Qubit Gates",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The Pauli-X gate acts on computational basis states as a quantum:",
+      "options": [
+        "Phase flip",
+        "NOT (bit-flip) gate",
+        "Measurement",
+        "Cloning gate"
+      ],
+      "answer": 1,
+      "explanation": "X|0> = |1> and X|1> = |0>, matching a classical NOT gate."
+    },
+    {
+      "id": "26PYC01-U5-Q08",
+      "unit": 5,
+      "topic": "Single-Qubit Gates",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Applying the Pauli-Z gate to |1> produces:",
+      "options": [
+        "|0>",
+        "|1>",
+        "-|1>",
+        "(|0>+|1>)/sqrt(2)"
+      ],
+      "answer": 2,
+      "explanation": "Z = [[1,0],[0,-1]], so Z|0> = |0> and Z|1> = -|1> (phase flip)."
+    },
+    {
+      "id": "26PYC01-U5-Q09",
+      "unit": 5,
+      "topic": "Hadamard Gate",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Applying the Hadamard gate twice (H * H) to any qubit state |psi> returns:",
+      "options": [
+        "|0>",
+        "|1>",
+        "|psi>",
+        "-|psi>"
+      ],
+      "answer": 2,
+      "explanation": "H is Hermitian and unitary (H^2 = I), so applying H twice restores the original state."
+    },
+    {
+      "id": "26PYC01-U5-Q10",
+      "unit": 5,
+      "topic": "Multi-Qubit Gates",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "What does a CNOT gate output for the input state |10> (first qubit = control, second = target)?",
+      "options": [
+        "|10>",
+        "|11>",
+        "|00>",
+        "|01>"
+      ],
+      "answer": 1,
+      "explanation": "Because the control qubit is |1>, CNOT flips the target qubit from |0> to |1>, giving |11>."
+    },
+    {
+      "id": "26PYC01-U5-Q11",
+      "unit": 5,
+      "topic": "Entanglement",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which of the following two-qubit states is entangled?",
+      "options": [
+        "|00>",
+        "(|00> + |01>)/sqrt(2)",
+        "(|00> + |11>)/sqrt(2)",
+        "|10>"
+      ],
+      "answer": 2,
+      "explanation": "(|00>+|11>)/sqrt(2) is a Bell state and cannot be factored into (a|0>+b|1>) x (c|0>+d|1>)."
+    },
+    {
+      "id": "26PYC01-U5-Q12",
+      "unit": 5,
+      "topic": "Quantum Challenges",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The loss of quantum superposition due to unwanted interaction with the environment is called:",
+      "options": [
+        "Entanglement",
+        "Decoherence",
+        "Teleportation",
+        "Superposition"
+      ],
+      "answer": 1,
+      "explanation": "Decoherence destroys phase relationships between amplitudes and is a primary challenge in scaling quantum computers."
+    }
+  ]
+}
