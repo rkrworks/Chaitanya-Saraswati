@@ -1,8 +1,13 @@
 import { verifyUser, restRequest, readJsonBody, sendJson } from "../_lib/supabase.js";
+import { validateAccountDeleteBody, validateQueryParams } from "../_lib/validate.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return sendJson(res, 405, { error: "Method not allowed" });
+  }
+  const qCheck = validateQueryParams(req, []);
+  if (!qCheck.ok) {
+    return sendJson(res, 400, { error: qCheck.error });
   }
   const auth = await verifyUser(req);
   if (!auth.ok) {
@@ -18,9 +23,9 @@ export default async function handler(req, res) {
   if (parsed.error) {
     return sendJson(res, parsed.status, { error: parsed.error });
   }
-  const body = parsed.data || {};
-  if (body.confirmText !== "DELETE MY ACCOUNT") {
-    return sendJson(res, 400, { error: "Confirmation text must be exactly DELETE MY ACCOUNT" });
+  const checked = validateAccountDeleteBody(parsed.data || {});
+  if (!checked.ok) {
+    return sendJson(res, 400, { error: checked.error });
   }
 
   await restRequest(cfg, "", "student_profiles?id=eq." + encodeURIComponent(user.id), {

@@ -1,7 +1,12 @@
 import { verifyUser, restRequest, readJsonBody, checkRateLimit, sendJson } from "../_lib/supabase.js";
-import { sanitizeProgressPayload, mergeProgress } from "../_lib/merge.js";
+import { mergeProgress } from "../_lib/merge.js";
+import { validateQueryParams, validateSyncPutBody } from "../_lib/validate.js";
 
 export default async function handler(req, res) {
+  const qCheck = validateQueryParams(req, []);
+  if (!qCheck.ok) {
+    return sendJson(res, 400, { error: qCheck.error });
+  }
   const auth = await verifyUser(req);
   if (!auth.ok) {
     return sendJson(res, auth.status, { error: auth.error });
@@ -41,15 +46,14 @@ export default async function handler(req, res) {
       return sendJson(res, parsed.status, { error: parsed.error });
     }
 
-    const body = parsed.data || {};
-    let baseRevision = Number.isInteger(body.baseRevision) ? body.baseRevision : 0;
-    const checked = sanitizeProgressPayload(body.payload);
-    if (checked.error) {
-      return sendJson(res, 400, { error: checked.error });
+    const validated = validateSyncPutBody(parsed.data || {});
+    if (!validated.ok) {
+      return sendJson(res, 400, { error: validated.error });
     }
+    let baseRevision = validated.baseRevision;
 
     const maxRetries = 3;
-    let workingPayload = checked.payload;
+    let workingPayload = validated.payload;
     let merged = false;
     let lastRemote = null;
 

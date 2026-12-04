@@ -2,6 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { mergeProgress, sanitizeProgressPayload, stripUnsafeText } from "../../api/_lib/merge.js";
 import { checkRateLimit, extractBearerToken, getPublicConfig, sendJson } from "../../api/_lib/supabase.js";
 import deleteHandler from "../../api/account/delete.js";
+import profileHandler from "../../api/account/profile.js";
+import exportHandler from "../../api/account/export.js";
+import syncHandler from "../../api/progress/sync.js";
+import { validateAccountDeleteBody, validateProfilePatchBody, validateSyncPutBody } from "../../api/_lib/validate.js";
 
 function createMockRes() {
   return {
@@ -163,5 +167,54 @@ describe("Account deletion handler authentication & confirmation checks", functi
     );
     expect(resOk.statusCode).toBe(200);
     expect(JSON.parse(resOk.body)).toEqual({ deleted: true });
+  });
+
+  it("rejects unknown fields across sync, profile, delete, and export endpoints", async function () {
+    expect(validateSyncPutBody({ baseRevision: 0, payload: {}, extraKey: 1 }).ok).toBe(false);
+    expect(validateSyncPutBody({ baseRevision: -1, payload: {} }).ok).toBe(false);
+    expect(validateProfilePatchBody({ full_name: "Ananya", branch: "IT", role: "admin" }).ok).toBe(false);
+    expect(validateAccountDeleteBody({ confirmText: "DELETE MY ACCOUNT", extra: true }).ok).toBe(false);
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async function () {
+        return {
+          ok: true,
+          status: 200,
+          text: async function () {
+            return "[]";
+          },
+          json: async function () {
+            return { id: "user-123", email: "a@example.com" };
+          }
+        };
+      })
+    );
+
+    const headers = { authorization: "Bearer valid_token_string_1234567890" };
+
+    const syncRes = createMockRes();
+    await syncHandler({ method: "PUT", headers, body: { baseRevision: 0, payload: {}, unexpected: true } }, syncRes);
+    expect(syncRes.statusCode).toBe(400);
+
+    const profRes = createMockRes();
+    await profileHandler(
+      { method: "PATCH", headers, body: { full_name: "Ananya", branch: "IT", admin: true } },
+      profRes
+    );
+    expect(profRes.statusCode).toBe(400);
+
+    const delRes = createMockRes();
+    await deleteHandler({ method: "POST", headers, body: { confirmText: "DELETE MY ACCOUNT", force: true } }, delRes);
+    expect(delRes.statusCode).toBe(400);
+
+    const expBadQuery = createMockRes();
+    await exportHandler({ method: "GET", headers, query: { includeSecrets: "1" } }, expBadQuery);
+    expect(expBadQuery.statusCode).toBe(400);
+
+    const expOk = createMockRes();
+    await exportHandler({ method: "GET", headers }, expOk);
+    expect(expOk.statusCode).toBe(200);
+    expect(JSON.parse(expOk.body).account.id).toBe("user-123");
   });
 });
