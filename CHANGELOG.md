@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.5.1] - 2026-12-04
+### Changed
+- **Visual refresh: warm paper + ink-teal + ochre palette** (`css/styles.css`, `CHANGELOG.md`, `README.md`):
+  - Restyled Light mode to Warm Paper (`#faf7f2` / `#f1ece3` / `#ffffff`) with deep ink (`#1c2b30`), Ink-Teal primary action tokens (`#1f5f5b` / `#174a47`), and Warm Ochre highlight/progress/streak accent tokens (`#b7791f` / `#8a5a12`); restyled Dark mode to Obsidian Ink-Teal (`#12191c` / `#1a2428` / `#5cc2b5` / `#e0a94a`); and kept High-Contrast pure `#ffffff` / `#000000` with `#004c54`.
+  - Removed all magenta/rose tints, gradient washes, and card box-shadows, keeping clean flat hairline elevation and hierarchical border radii.
+
 ## [3.5.0] - 2026-12-04
 ### Changed
 - **Aesthetic Editorial Magenta & White UI Polish (`css/styles.css`, `assets/favicon.svg`, `manifest.webmanifest`, `sw.js`)**:

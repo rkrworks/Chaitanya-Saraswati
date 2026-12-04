@@ -4,8 +4,8 @@
 
 Offline-capable static & optional cloud-synced study portal for **Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad** — BE/B.Tech Semester-1 students (CSE / IT / CIC / CSM / CSE-IoT / AI&DS), grounded directly in the official **R26 Scheme of Instruction & Syllabi (AY 2026–27)**.
 
-## What Is Included (v3.5.0 — Aesthetic Editorial Magenta & White UI + PC & Mobile Downloads Hub)
-- **Crisp Magenta & White Taste-Skill Identity**: Pure white (`#FFFFFF`) & whisper-blush paper (`#FDF9FB`) surfaces with jewel magenta (`#C81668` / `#FFFFFF` ink) CTAs, deep magenta links (`#9E1152`), subtle radial hero ambient & elevated cards, Obsidian + Rose-Magenta Dark Mode (`#120E10` / `#FF69A8`), and AAA High-Contrast Mode — plus matching Pillow-generated PWA, Android, iOS, Windows `.ico`, and macOS `.icns` icons.
+## What Is Included (v3.5.1 — Warm Paper + Ink-Teal + Ochre Palette + Multi-Platform Apps)
+- **Warm Paper & Ink-Teal Taste-Skill Identity**: Warm paper (`#faf7f2`) & oat surface (`#f1ece3`) paired with deep charcoal ink (`#1c2b30`), Ink-Teal primary controls (`#1f5f5b`), Warm Ochre highlight/progress/focus accents (`#b7791f` / `#8a5a12`), Obsidian Ink-Teal Dark Mode (`#12191c` / `#5cc2b5`), and AAA High-Contrast Mode (`#004c54`).
 - **OS-Aware Download Center (`pages/downloads.html`)**: Automatically detects the visitor's OS (Windows `.exe`/`.msi`, macOS Universal `.dmg`, Linux `.AppImage`/`.deb`/`.rpm`, Android `.apk`/`.aab`, iOS/PWA, or Portable Offline ZIP) and surfaces recommended installers across top navigation, mobile drawer, Home banner, and footer.
 
 ## What Is Included (v3.3.0 — Multi-Platform Store-Ready Monorepo)
