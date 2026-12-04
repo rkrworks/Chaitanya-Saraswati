@@ -11,7 +11,8 @@ const AUTH_KEY = "cs_auth_session_v1";
 export function getSyncMeta() {
   try {
     const raw = localStorage.getItem(SYNC_META_KEY);
-    if (raw) return Object.assign({ baseRevision: 0, pendingSync: false, lastSyncedAt: "", status: "local" }, JSON.parse(raw));
+    if (raw)
+      return Object.assign({ baseRevision: 0, pendingSync: false, lastSyncedAt: "", status: "local" }, JSON.parse(raw));
   } catch (e) {
     if (window.CS && window.CS.reportError) window.CS.reportError("storage:read-sync-meta", e);
   }
@@ -28,7 +29,8 @@ export function saveSyncMeta(meta) {
     localStorage.setItem(SYNC_META_KEY, JSON.stringify(meta));
   } catch (e) {
     if (window.CS && window.CS.reportError) window.CS.reportError("storage:save-sync-meta", e);
-    if (window.CS && window.CS.showStorageWarning) window.CS.showStorageWarning("Could not save cloud sync metadata to browser storage.");
+    if (window.CS && window.CS.showStorageWarning)
+      window.CS.showStorageWarning("Could not save cloud sync metadata to browser storage.");
   }
 }
 
@@ -57,7 +59,8 @@ export function saveSession(sess) {
     else localStorage.setItem(AUTH_KEY, JSON.stringify(sess));
   } catch (e) {
     if (window.CS && window.CS.reportError) window.CS.reportError("storage:save-session", e);
-    if (window.CS && window.CS.showStorageWarning) window.CS.showStorageWarning("Could not save sign-in session to browser storage.");
+    if (window.CS && window.CS.showStorageWarning)
+      window.CS.showStorageWarning("Could not save sign-in session to browser storage.");
   }
 }
 
@@ -100,7 +103,7 @@ function updatePill(st) {
     pill.className = "icon-btn hide-xs";
   } else {
     pill.textContent = "Synced";
-    pill.title = st.lastSyncedAt ? ("Last synced: " + st.lastSyncedAt) : "Cloud sync active";
+    pill.title = st.lastSyncedAt ? "Last synced: " + st.lastSyncedAt : "Cloud sync active";
     pill.className = "icon-btn hide-xs";
   }
 }
@@ -128,16 +131,19 @@ export function loadConfig() {
     return Promise.resolve(cloudConfig);
   }
   const root = window.CS ? window.CS.getRootPrefix() : "";
-  return fetch(root + "api/config").then(function (r) {
-    if (!r.ok) return { cloudEnabled: false };
-    return r.json();
-  }).then(function (cfg) {
-    cloudConfig = cfg && cfg.cloudEnabled ? cfg : { cloudEnabled: false };
-    return /** @type {{ cloudEnabled: boolean, supabaseUrl?: string, supabaseAnonKey?: string }} */ (cloudConfig);
-  }).catch(function () {
-    cloudConfig = { cloudEnabled: false };
-    return cloudConfig;
-  });
+  return fetch(root + "api/config")
+    .then(function (r) {
+      if (!r.ok) return { cloudEnabled: false };
+      return r.json();
+    })
+    .then(function (cfg) {
+      cloudConfig = cfg && cfg.cloudEnabled ? cfg : { cloudEnabled: false };
+      return /** @type {{ cloudEnabled: boolean, supabaseUrl?: string, supabaseAnonKey?: string }} */ (cloudConfig);
+    })
+    .catch(function () {
+      cloudConfig = { cloudEnabled: false };
+      return cloudConfig;
+    });
 }
 
 /**
@@ -156,20 +162,25 @@ export function refreshTokenIfNeeded() {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({ refresh_token: sess.refresh_token })
-    }).then(function (r) {
-      if (!r.ok) return null;
-      return r.json();
-    }).then(function (next) {
-      if (!next || !next.access_token) return null;
-      const updated = {
-        access_token: next.access_token,
-        refresh_token: next.refresh_token || sess.refresh_token,
-        expires_at: Date.now() + (Number(next.expires_in || 3600) * 1000),
-        user: next.user || sess.user
-      };
-      saveSession(updated);
-      return updated;
-    }).catch(function () { return null; });
+    })
+      .then(function (r) {
+        if (!r.ok) return null;
+        return r.json();
+      })
+      .then(function (next) {
+        if (!next || !next.access_token) return null;
+        const updated = {
+          access_token: next.access_token,
+          refresh_token: next.refresh_token || sess.refresh_token,
+          expires_at: Date.now() + Number(next.expires_in || 3600) * 1000,
+          user: next.user || sess.user
+        };
+        saveSession(updated);
+        return updated;
+      })
+      .catch(function () {
+        return null;
+      });
   });
 }
 
@@ -207,71 +218,75 @@ export function pushSync(keepalive, conflictDepth) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({ baseRevision: meta.baseRevision || 0, payload: payload })
-    }).then(function (r) {
-      if (r.status === 401) {
-        return refreshTokenIfNeeded().then(function (refreshed) {
-          if (!refreshed) {
-            const expired = getSyncMeta();
-            expired.status = "auth_expired";
-            saveSyncMeta(expired);
-            notify();
-            return false;
-          }
-          return pushSync(keepalive, depth);
-        });
-      }
-      if (r.status === 409 && depth < 3) {
-        return r.json().then(function (conflict) {
-          const remotePayload = conflict && conflict.payload ? conflict.payload : {};
-          const remoteRev = Number((conflict && conflict.revision) || meta.baseRevision || 0);
-          const conflicts = detectSyncConflicts(payload, remotePayload);
-          /** @param {Record<string, any>} resolved */
-          const nextStep = function (resolved) {
-            if (window.CS) window.CS.saveProgress(resolved, true);
-            saveSyncMeta({
-              baseRevision: remoteRev,
-              pendingSync: true,
-              lastSyncedAt: (conflict && conflict.updatedAt) || meta.lastSyncedAt || "",
-              status: "saving"
-            });
-            notify();
-            return pushSync(keepalive, depth + 1);
-          };
-          if (conflicts.length && !keepalive) {
-            return openConflictReview(payload, remotePayload, conflicts, nextStep);
-          }
-          return nextStep(mergeProgress(payload, remotePayload));
-        });
-      }
-      if (!r.ok) throw new Error("Sync HTTP " + r.status);
-      return r.json().then(function (data) {
-        retryAttempt = 0;
-        if (data.merged && data.payload && window.CS) {
-          window.CS.saveProgress(data.payload, true);
+    })
+      .then(function (r) {
+        if (r.status === 401) {
+          return refreshTokenIfNeeded().then(function (refreshed) {
+            if (!refreshed) {
+              const expired = getSyncMeta();
+              expired.status = "auth_expired";
+              saveSyncMeta(expired);
+              notify();
+              return false;
+            }
+            return pushSync(keepalive, depth);
+          });
         }
-        saveSyncMeta({
-          baseRevision: Number(data.revision || 1),
-          pendingSync: false,
-          lastSyncedAt: data.updatedAt || new Date().toISOString(),
-          status: "synced"
+        if (r.status === 409 && depth < 3) {
+          return r.json().then(function (conflict) {
+            const remotePayload = conflict && conflict.payload ? conflict.payload : {};
+            const remoteRev = Number((conflict && conflict.revision) || meta.baseRevision || 0);
+            const conflicts = detectSyncConflicts(payload, remotePayload);
+            /** @param {Record<string, any>} resolved */
+            const nextStep = function (resolved) {
+              if (window.CS) window.CS.saveProgress(resolved, true);
+              saveSyncMeta({
+                baseRevision: remoteRev,
+                pendingSync: true,
+                lastSyncedAt: (conflict && conflict.updatedAt) || meta.lastSyncedAt || "",
+                status: "saving"
+              });
+              notify();
+              return pushSync(keepalive, depth + 1);
+            };
+            if (conflicts.length && !keepalive) {
+              return openConflictReview(payload, remotePayload, conflicts, nextStep);
+            }
+            return nextStep(mergeProgress(payload, remotePayload));
+          });
+        }
+        if (!r.ok) throw new Error("Sync HTTP " + r.status);
+        return r.json().then(function (data) {
+          retryAttempt = 0;
+          if (data.merged && data.payload && window.CS) {
+            window.CS.saveProgress(data.payload, true);
+          }
+          saveSyncMeta({
+            baseRevision: Number(data.revision || 1),
+            pendingSync: false,
+            lastSyncedAt: data.updatedAt || new Date().toISOString(),
+            status: "synced"
+          });
+          notify();
+          return true;
         });
+      })
+      .catch(function (err) {
+        if (window.CS && window.CS.reportError) window.CS.reportError("cloud-sync:push", err);
+        const failed = getSyncMeta();
+        failed.pendingSync = true;
+        failed.status = "error";
+        saveSyncMeta(failed);
         notify();
-        return true;
+        const delays = [2000, 5000, 15000];
+        if (retryAttempt < delays.length && !keepalive) {
+          const wait = delays[retryAttempt++];
+          setTimeout(function () {
+            pushSync(false, 0);
+          }, wait);
+        }
+        return false;
       });
-    }).catch(function (err) {
-      if (window.CS && window.CS.reportError) window.CS.reportError("cloud-sync:push", err);
-      const failed = getSyncMeta();
-      failed.pendingSync = true;
-      failed.status = "error";
-      saveSyncMeta(failed);
-      notify();
-      const delays = [2000, 5000, 15000];
-      if (retryAttempt < delays.length && !keepalive) {
-        const wait = delays[retryAttempt++];
-        setTimeout(function () { pushSync(false, 0); }, wait);
-      }
-      return false;
-    });
   });
 }
 
@@ -287,48 +302,50 @@ export function pullAndMergeOnStartup() {
     const root = window.CS ? window.CS.getRootPrefix() : "";
     return fetch(root + "api/progress/sync", {
       headers: { Authorization: "Bearer " + sess.access_token }
-    }).then(function (r) {
-      if (r.status === 401) {
-        return refreshTokenIfNeeded().then(function (refreshed) {
-          if (!refreshed) {
-            const m = getSyncMeta();
-            m.status = "auth_expired";
-            saveSyncMeta(m);
-            notify();
-            return false;
-          }
-          return pullAndMergeOnStartup();
-        });
-      }
-      if (!r.ok) return false;
-      return r.json().then(function (remote) {
-        const local = window.CS ? window.CS.getProgress() : {};
-        const remotePayload = remote && remote.payload ? remote.payload : null;
-        /** @param {Record<string, any>} resolved */
-        const finishPull = function (resolved) {
-          if (window.CS) window.CS.saveProgress(resolved, true);
-          saveSyncMeta({
-            baseRevision: Number(remote.revision || 0),
-            pendingSync: false,
-            lastSyncedAt: remote.updatedAt || new Date().toISOString(),
-            status: "synced"
+    })
+      .then(function (r) {
+        if (r.status === 401) {
+          return refreshTokenIfNeeded().then(function (refreshed) {
+            if (!refreshed) {
+              const m = getSyncMeta();
+              m.status = "auth_expired";
+              saveSyncMeta(m);
+              notify();
+              return false;
+            }
+            return pullAndMergeOnStartup();
           });
-          notify();
-          return pushSync(false, 0);
-        };
-        if (remotePayload) {
-          const conflicts = detectSyncConflicts(local, remotePayload);
-          if (conflicts.length) {
-            return openConflictReview(local, remotePayload, conflicts, finishPull);
-          }
-          return finishPull(mergeProgress(local, remotePayload));
         }
-        return finishPull(local);
+        if (!r.ok) return false;
+        return r.json().then(function (remote) {
+          const local = window.CS ? window.CS.getProgress() : {};
+          const remotePayload = remote && remote.payload ? remote.payload : null;
+          /** @param {Record<string, any>} resolved */
+          const finishPull = function (resolved) {
+            if (window.CS) window.CS.saveProgress(resolved, true);
+            saveSyncMeta({
+              baseRevision: Number(remote.revision || 0),
+              pendingSync: false,
+              lastSyncedAt: remote.updatedAt || new Date().toISOString(),
+              status: "synced"
+            });
+            notify();
+            return pushSync(false, 0);
+          };
+          if (remotePayload) {
+            const conflicts = detectSyncConflicts(local, remotePayload);
+            if (conflicts.length) {
+              return openConflictReview(local, remotePayload, conflicts, finishPull);
+            }
+            return finishPull(mergeProgress(local, remotePayload));
+          }
+          return finishPull(local);
+        });
+      })
+      .catch(function (err) {
+        if (window.CS && window.CS.reportError) window.CS.reportError("cloud-sync:pull", err);
+        return false;
       });
-    }).catch(function (err) {
-      if (window.CS && window.CS.reportError) window.CS.reportError("cloud-sync:pull", err);
-      return false;
-    });
   });
 }
 
@@ -341,7 +358,9 @@ function scheduleSync() {
   saveSyncMeta(meta);
   notify();
   if (debounceHandle) clearTimeout(debounceHandle);
-  debounceHandle = setTimeout(function () { pushSync(false); }, 1500);
+  debounceHandle = setTimeout(function () {
+    pushSync(false);
+  }, 1500);
 }
 
 function injectHeaderPill() {
@@ -394,7 +413,9 @@ if (typeof window !== "undefined") {
     getSyncMeta: getSyncMeta,
     saveSyncMeta: saveSyncMeta,
     refreshTokenIfNeeded: refreshTokenIfNeeded,
-    onStateChange: function (/** @type {(st: Record<string, any>) => void} */ fn) { listeners.push(fn); }
+    onStateChange: function (/** @type {(st: Record<string, any>) => void} */ fn) {
+      listeners.push(fn);
+    }
   };
 
   if (window.CSFeatures) {
@@ -404,7 +425,9 @@ if (typeof window !== "undefined") {
       pages: ["all"],
       platforms: ["all"],
       priority: 20,
-      mount: function () { return !!document.getElementById("cloudSyncPill"); }
+      mount: function () {
+        return !!document.getElementById("cloudSyncPill");
+      }
     });
     window.CSFeatures.register({
       id: "sync-conflict-review",
@@ -412,7 +435,9 @@ if (typeof window !== "undefined") {
       pages: ["all"],
       platforms: ["all"],
       priority: 22,
-      mount: function () { return typeof window.CS_SYNC.openConflictReview === "function"; }
+      mount: function () {
+        return typeof window.CS_SYNC.openConflictReview === "function";
+      }
     });
   }
 

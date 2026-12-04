@@ -36,9 +36,24 @@ function renderCmdkResults(query) {
     const quick = FEATURE_COMMANDS.slice(0, 10);
     statusEl.textContent = "Quick Jumps & Feature Shortcuts (type 2+ chars to search all items)";
     cmdkActiveIdx = 0;
-    listEl.innerHTML = quick.map(function (it, idx) {
-      return '<a class="cmdk-item' + (idx === 0 ? " is-active" : "") + '" href="' + root + it.h + '"><span><strong>' + escapeHtml(it.c) + "</strong> · " + escapeHtml(it.t) + '</span><span class="badge badge--neutral">' + escapeHtml(it.k) + "</span></a>";
-    }).join("");
+    listEl.innerHTML = quick
+      .map(function (it, idx) {
+        return (
+          '<a class="cmdk-item' +
+          (idx === 0 ? " is-active" : "") +
+          '" href="' +
+          root +
+          it.h +
+          '"><span><strong>' +
+          escapeHtml(it.c) +
+          "</strong> · " +
+          escapeHtml(it.t) +
+          '</span><span class="badge badge--neutral">' +
+          escapeHtml(it.k) +
+          "</span></a>"
+        );
+      })
+      .join("");
     return;
   }
 
@@ -50,22 +65,40 @@ function renderCmdkResults(query) {
       const sc = fuzzyScore(fullList[i].x, q);
       if (sc > 0) scored.push({ item: fullList[i], score: sc });
     }
-    scored.sort(function (a, b) { return b.score - a.score; });
+    scored.sort(function (a, b) {
+      return b.score - a.score;
+    });
     const top = scored.slice(0, 15);
     statusEl.textContent = top.length + " top matches" + (scored.length > 15 ? " (of " + scored.length + ")" : "");
     cmdkActiveIdx = 0;
     if (!top.length) {
-      listEl.innerHTML = '<div class="cmdk-item"><span class="muted">No results for "' + escapeHtml(q) + '".</span></div>';
+      listEl.innerHTML =
+        '<div class="cmdk-item"><span class="muted">No results for "' + escapeHtml(q) + '".</span></div>';
       return;
     }
-    listEl.innerHTML = top.map(function (row, idx) {
-      const it = row.item;
-      const title = it.t.length > 85 ? it.t.slice(0, 85) + "..." : it.t;
-      return '<a class="cmdk-item' + (idx === 0 ? " is-active" : "") + '" href="' + root + escapeHtml(it.h) + '">' +
-        "<span><strong>" + escapeHtml(it.c) + "</strong> · " + highlightMatch(title, q) + "</span>" +
-        '<span class="badge badge--neutral">' + escapeHtml(it.k) + "</span>" +
-      "</a>";
-    }).join("");
+    listEl.innerHTML = top
+      .map(function (row, idx) {
+        const it = row.item;
+        const title = it.t.length > 85 ? it.t.slice(0, 85) + "..." : it.t;
+        return (
+          '<a class="cmdk-item' +
+          (idx === 0 ? " is-active" : "") +
+          '" href="' +
+          root +
+          escapeHtml(it.h) +
+          '">' +
+          "<span><strong>" +
+          escapeHtml(it.c) +
+          "</strong> · " +
+          highlightMatch(title, q) +
+          "</span>" +
+          '<span class="badge badge--neutral">' +
+          escapeHtml(it.k) +
+          "</span>" +
+          "</a>"
+        );
+      })
+      .join("");
   });
 }
 
@@ -83,26 +116,30 @@ export function openCmdPalette() {
     cmdkEl.setAttribute("aria-label", "Global command search");
     cmdkEl.innerHTML =
       '<div class="modal-dialog">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center">' +
-          "<strong>Quick Command Search</strong>" +
-          '<button type="button" id="cmdkClose" class="btn btn--sm btn--secondary">Esc</button>' +
-        "</div>" +
-        '<label class="sr-only" for="cmdkInput">Search courses, units, questions, MCQs, and PYQs</label>' +
-        '<input id="cmdkInput" class="search-input" type="search" placeholder="Search courses, units, formulas, MCQs, PYQs..." autocomplete="off">' +
-        '<div id="cmdkStatus" class="muted" style="font-size:0.8125rem">Type 2+ characters to search across 600+ study items</div>' +
-        '<div id="cmdkResults" class="cmdk-list"></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+      "<strong>Quick Command Search</strong>" +
+      '<button type="button" id="cmdkClose" class="btn btn--sm btn--secondary">Esc</button>' +
+      "</div>" +
+      '<label class="sr-only" for="cmdkInput">Search courses, units, questions, MCQs, and PYQs</label>' +
+      '<input id="cmdkInput" class="search-input" type="search" placeholder="Search courses, units, formulas, MCQs, PYQs..." autocomplete="off">' +
+      '<div id="cmdkStatus" class="muted" style="font-size:0.8125rem">Type 2+ characters to search across 600+ study items</div>' +
+      '<div id="cmdkResults" class="cmdk-list"></div>' +
       "</div>";
     document.body.appendChild(cmdkEl);
     const closeEl = document.getElementById("cmdkClose");
     if (closeEl) closeEl.addEventListener("click", closeGlobalModals);
-    cmdkEl.addEventListener("click", function (e) { if (e.target === cmdkEl) closeGlobalModals(); });
+    cmdkEl.addEventListener("click", function (e) {
+      if (e.target === cmdkEl) closeGlobalModals();
+    });
     const inp = document.getElementById("cmdkInput");
     if (inp instanceof HTMLInputElement) {
       /** @type {ReturnType<typeof setTimeout> | null} */
       let timer = null;
       inp.addEventListener("input", function () {
         if (timer) clearTimeout(timer);
-        timer = setTimeout(function () { renderCmdkResults(inp.value); }, 100);
+        timer = setTimeout(function () {
+          renderCmdkResults(inp.value);
+        }, 100);
       });
       inp.addEventListener("keydown", function (e) {
         if (!cmdkEl) return;
@@ -127,7 +164,9 @@ export function openCmdPalette() {
   if (inp instanceof HTMLInputElement) {
     inp.value = "";
     renderCmdkResults("");
-    setTimeout(function () { inp.focus(); }, 20);
+    setTimeout(function () {
+      inp.focus();
+    }, 20);
   }
 }
 
@@ -145,24 +184,26 @@ export function openShortcutsModal() {
     shortcutsEl.setAttribute("aria-label", "Keyboard shortcuts");
     shortcutsEl.innerHTML =
       '<div class="modal-dialog">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center">' +
-          "<strong>Keyboard Shortcuts</strong>" +
-          '<button type="button" id="scCloseBtn" class="btn btn--sm btn--secondary">Close</button>' +
-        "</div>" +
-        '<div class="table-wrap"><table><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>' +
-          '<tr><th scope="row" class="mono">Ctrl+K / &#8984;K</th><td>Open global command search</td></tr>' +
-          '<tr><th scope="row" class="mono">?</th><td>Open this shortcuts cheatsheet</td></tr>' +
-          '<tr><th scope="row" class="mono">t</th><td>Cycle Light / Dark / High-Contrast theme</td></tr>' +
-          '<tr><th scope="row" class="mono">1 – 4</th><td>Pick MCQ option A–D (inside MCQ Quiz)</td></tr>' +
-          '<tr><th scope="row" class="mono">J / K</th><td>Jump next / previous MCQ question</td></tr>' +
-          '<tr><th scope="row" class="mono">Ctrl+Enter</th><td>Submit MCQ Quiz</td></tr>' +
-          '<tr><th scope="row" class="mono">Space</th><td>Flip active flashcard</td></tr>' +
-        "</tbody></table></div>" +
+      '<div style="display:flex;justify-content:space-between;align-items:center">' +
+      "<strong>Keyboard Shortcuts</strong>" +
+      '<button type="button" id="scCloseBtn" class="btn btn--sm btn--secondary">Close</button>' +
+      "</div>" +
+      '<div class="table-wrap"><table><thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead><tbody>' +
+      '<tr><th scope="row" class="mono">Ctrl+K / &#8984;K</th><td>Open global command search</td></tr>' +
+      '<tr><th scope="row" class="mono">?</th><td>Open this shortcuts cheatsheet</td></tr>' +
+      '<tr><th scope="row" class="mono">t</th><td>Cycle Light / Dark / High-Contrast theme</td></tr>' +
+      '<tr><th scope="row" class="mono">1 – 4</th><td>Pick MCQ option A–D (inside MCQ Quiz)</td></tr>' +
+      '<tr><th scope="row" class="mono">J / K</th><td>Jump next / previous MCQ question</td></tr>' +
+      '<tr><th scope="row" class="mono">Ctrl+Enter</th><td>Submit MCQ Quiz</td></tr>' +
+      '<tr><th scope="row" class="mono">Space</th><td>Flip active flashcard</td></tr>' +
+      "</tbody></table></div>" +
       "</div>";
     document.body.appendChild(shortcutsEl);
     const scClose = document.getElementById("scCloseBtn");
     if (scClose) scClose.addEventListener("click", closeGlobalModals);
-    shortcutsEl.addEventListener("click", function (e) { if (e.target === shortcutsEl) closeGlobalModals(); });
+    shortcutsEl.addEventListener("click", function (e) {
+      if (e.target === shortcutsEl) closeGlobalModals();
+    });
   }
   shortcutsEl.classList.add("open");
   setTimeout(function () {

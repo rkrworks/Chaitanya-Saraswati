@@ -63,8 +63,10 @@ export function migrateProgress(parsed) {
   if (!parsed || typeof parsed !== "object") return base;
   const merged = Object.assign({}, base, parsed);
   merged.schemaVersion = 3;
-  merged.completedUnits = parsed.completedUnits && typeof parsed.completedUnits === "object" ? parsed.completedUnits : {};
-  merged.completedExperiments = parsed.completedExperiments && typeof parsed.completedExperiments === "object" ? parsed.completedExperiments : {};
+  merged.completedUnits =
+    parsed.completedUnits && typeof parsed.completedUnits === "object" ? parsed.completedUnits : {};
+  merged.completedExperiments =
+    parsed.completedExperiments && typeof parsed.completedExperiments === "object" ? parsed.completedExperiments : {};
   merged.readMaterials = parsed.readMaterials && typeof parsed.readMaterials === "object" ? parsed.readMaterials : {};
   merged.quizAttempts = Array.isArray(parsed.quizAttempts) ? parsed.quizAttempts : [];
   merged.revisionAttempts = Array.isArray(parsed.revisionAttempts) ? parsed.revisionAttempts : [];
@@ -75,7 +77,10 @@ export function migrateProgress(parsed) {
   merged.flaggedMcqs = parsed.flaggedMcqs && typeof parsed.flaggedMcqs === "object" ? parsed.flaggedMcqs : {};
   merged.pyqStatus = parsed.pyqStatus && typeof parsed.pyqStatus === "object" ? parsed.pyqStatus : {};
   merged.pomodoro = Object.assign({ totalMinutes: 0, byCourse: {}, sessions: [] }, parsed.pomodoro || {});
-  merged.streak = Object.assign({ current: 0, longest: 0, lastDate: "", dailyGoal: 2, dailyLog: {} }, parsed.streak || {});
+  merged.streak = Object.assign(
+    { current: 0, longest: 0, lastDate: "", dailyGoal: 2, dailyLog: {} },
+    parsed.streak || {}
+  );
   merged.recentHistory = Array.isArray(parsed.recentHistory) ? parsed.recentHistory : [];
   merged.examDates = parsed.examDates && typeof parsed.examDates === "object" ? parsed.examDates : {};
   merged.studyPlan = Object.assign({ days: 7, created: "", items: [] }, parsed.studyPlan || {});
@@ -164,13 +169,41 @@ export function getUnitSlotList(csData) {
     return list;
   }
   return [
-    "26MTC01-U1", "26MTC01-U2", "26MTC01-U3", "26MTC01-U4", "26MTC01-U5",
-    "26PYC01-U1", "26PYC01-U2", "26PYC01-U3", "26PYC01-U4", "26PYC01-U5",
-    "26CSC01-U1", "26CSC01-U2", "26CSC01-U3", "26CSC01-U4", "26CSC01-U5",
-    "26EGC01-U1", "26EGC01-U2", "26EGC01-U3", "26EGC01-U4", "26EGC01-U5",
-    "26ECC40-U1", "26ECC40-U2", "26ECC40-U3", "26ECC40-U4", "26ECC40-U5",
-    "26PYC02-U1", "26PYC02-U2", "26EGC02-U1", "26EGC02-U2", "26CSC02-U1",
-    "26CSC02-U2", "26MEC02-U1", "26MEC02-U2", "26ECC41-U1", "26ECC41-U2"
+    "26MTC01-U1",
+    "26MTC01-U2",
+    "26MTC01-U3",
+    "26MTC01-U4",
+    "26MTC01-U5",
+    "26PYC01-U1",
+    "26PYC01-U2",
+    "26PYC01-U3",
+    "26PYC01-U4",
+    "26PYC01-U5",
+    "26CSC01-U1",
+    "26CSC01-U2",
+    "26CSC01-U3",
+    "26CSC01-U4",
+    "26CSC01-U5",
+    "26EGC01-U1",
+    "26EGC01-U2",
+    "26EGC01-U3",
+    "26EGC01-U4",
+    "26EGC01-U5",
+    "26ECC40-U1",
+    "26ECC40-U2",
+    "26ECC40-U3",
+    "26ECC40-U4",
+    "26ECC40-U5",
+    "26PYC02-U1",
+    "26PYC02-U2",
+    "26EGC02-U1",
+    "26EGC02-U2",
+    "26CSC02-U1",
+    "26CSC02-U2",
+    "26MEC02-U1",
+    "26MEC02-U2",
+    "26ECC41-U1",
+    "26ECC41-U2"
   ];
 }
 
@@ -197,7 +230,9 @@ export function encodeSyncCode(progress, csData) {
  * @returns {string[] | null}
  */
 export function decodeSyncCode(code, csData) {
-  const clean = String(code || "").trim().toUpperCase();
+  const clean = String(code || "")
+    .trim()
+    .toUpperCase();
   if (!/^CS1-[0-9A-Z]{1,8}$/.test(clean)) return null;
   const val = parseInt(clean.slice(4), 36);
   if (!isFinite(val) || val < 0) return null;

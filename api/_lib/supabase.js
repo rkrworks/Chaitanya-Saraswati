@@ -44,11 +44,14 @@ export async function verifyUser(req) {
 
 export async function restRequest(cfg, token, pathAndQuery, options = {}) {
   const method = options.method || "GET";
-  const headers = Object.assign({
-    apikey: options.serviceRoleKey || cfg.supabaseAnonKey,
-    Authorization: "Bearer " + (options.serviceRoleKey || token),
-    "Content-Type": "application/json"
-  }, options.headers || {});
+  const headers = Object.assign(
+    {
+      apikey: options.serviceRoleKey || cfg.supabaseAnonKey,
+      Authorization: "Bearer " + (options.serviceRoleKey || token),
+      "Content-Type": "application/json"
+    },
+    options.headers || {}
+  );
   const res = await fetch(cfg.supabaseUrl + "/rest/v1/" + pathAndQuery, {
     method,
     headers,

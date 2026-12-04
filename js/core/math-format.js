@@ -25,7 +25,12 @@ function replaceSqrt(s) {
     }
     if (end === -1) break;
     const inner = out.slice(idx + 5, end);
-    out = out.slice(0, idx) + '<span class="math-sqrt"><span class="math-rad">&radic;</span><span class="math-radicand">' + inner + "</span></span>" + out.slice(end + 1);
+    out =
+      out.slice(0, idx) +
+      '<span class="math-sqrt"><span class="math-rad">&radic;</span><span class="math-radicand">' +
+      inner +
+      "</span></span>" +
+      out.slice(end + 1);
   }
   return out;
 }
@@ -72,7 +77,8 @@ export function formatMath(str, courseCode) {
     return base + '<sub class="m-sub">' + digit + "</sub>";
   });
 
-  s = s.replace(/\bpartial\b/g, "&part;")
+  s = s
+    .replace(/\bpartial\b/g, "&part;")
     .replace(/\bhbar\b/g, "&#8463;")
     .replace(/\bDelta\b/g, "&Delta;")
     .replace(/\bdelta\b/g, "&delta;")

@@ -65,8 +65,12 @@ export function showStorageWarning(msg) {
   div.style.marginTop = "16px";
   div.innerHTML =
     '<div class="callout callout--warn" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">' +
-      "<span>" + escapeHtml(msg) + "</span>" +
-      '<a class="btn btn--sm btn--secondary" href="' + getRootPrefix() + 'pages/progress.html">Open Backup Controls</a>' +
+    "<span>" +
+    escapeHtml(msg) +
+    "</span>" +
+    '<a class="btn btn--sm btn--secondary" href="' +
+    getRootPrefix() +
+    'pages/progress.html">Open Backup Controls</a>' +
     "</div>";
   main.insertBefore(div, main.firstChild);
 }
@@ -99,11 +103,14 @@ function fallbackCopy(text, label) {
  */
 export function copyText(text, label) {
   if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function () {
-      toast((label || "Text") + " copied to clipboard");
-    }).catch(function () {
-      fallbackCopy(text, label);
-    });
+    navigator.clipboard
+      .writeText(text)
+      .then(function () {
+        toast((label || "Text") + " copied to clipboard");
+      })
+      .catch(function () {
+        fallbackCopy(text, label);
+      });
   } else {
     fallbackCopy(text, label);
   }

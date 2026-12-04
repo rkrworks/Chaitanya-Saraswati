@@ -4,18 +4,53 @@
  * @returns {string}
  */
 export function highlightCCode(src) {
-  const esc = window.CS ? window.CS.escapeHtml : function (s) { return String(s == null ? "" : s); };
+  const esc = window.CS
+    ? window.CS.escapeHtml
+    : function (s) {
+        return String(s == null ? "" : s);
+      };
   /** @type {Record<string, number>} */
   const kwSet = {
-    auto: 1, break: 1, case: 1, const: 1, continue: 1, default: 1, do: 1, else: 1,
-    enum: 1, extern: 1, for: 1, goto: 1, if: 1, register: 1, return: 1, sizeof: 1,
-    static: 1, struct: 1, switch: 1, typedef: 1, union: 1, volatile: 1, while: 1
+    auto: 1,
+    break: 1,
+    case: 1,
+    const: 1,
+    continue: 1,
+    default: 1,
+    do: 1,
+    else: 1,
+    enum: 1,
+    extern: 1,
+    for: 1,
+    goto: 1,
+    if: 1,
+    register: 1,
+    return: 1,
+    sizeof: 1,
+    static: 1,
+    struct: 1,
+    switch: 1,
+    typedef: 1,
+    union: 1,
+    volatile: 1,
+    while: 1
   };
   /** @type {Record<string, number>} */
   const typeSet = {
-    char: 1, double: 1, float: 1, int: 1, long: 1, short: 1, signed: 1, unsigned: 1, void: 1, FILE: 1, size_t: 1
+    char: 1,
+    double: 1,
+    float: 1,
+    int: 1,
+    long: 1,
+    short: 1,
+    signed: 1,
+    unsigned: 1,
+    void: 1,
+    FILE: 1,
+    size_t: 1
   };
-  const rx = /(\/\*[\s\S]*?\*\/|^\s*#[a-zA-Z_]+[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b0[xX][0-9a-fA-F]+\b|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/gm;
+  const rx =
+    /(\/\*[\s\S]*?\*\/|^\s*#[a-zA-Z_]+[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b0[xX][0-9a-fA-F]+\b|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/gm;
   let out = "";
   let last = 0;
   const text = String(src || "");
@@ -54,18 +89,28 @@ export function renderCCodePlayground(host, code) {
   ];
   host.innerHTML =
     '<div class="card">' +
-      "<h3>C Syntax Reference Snippets</h3>" +
-      snippets.map(function (sn) {
-        return '<div class="stack" style="gap:8px">' +
+    "<h3>C Syntax Reference Snippets</h3>" +
+    snippets
+      .map(function (sn) {
+        return (
+          '<div class="stack" style="gap:8px">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-            "<strong>" + window.CS.escapeHtml(sn.title) + "</strong>" +
-            '<button type="button" class="btn btn--sm btn--secondary" data-copy-code="1">Copy C</button>' +
+          "<strong>" +
+          window.CS.escapeHtml(sn.title) +
+          "</strong>" +
+          '<button type="button" class="btn btn--sm btn--secondary" data-copy-code="1">Copy C</button>' +
           "</div>" +
-          '<pre class="code-block"><code>' + highlightCCode(sn.src) + "</code></pre>" +
-        "</div>";
-      }).join("") +
+          '<pre class="code-block"><code>' +
+          highlightCCode(sn.src) +
+          "</code></pre>" +
+          "</div>"
+        );
+      })
+      .join("") +
     "</div>";
   host.querySelectorAll("[data-copy-code]").forEach(function (b, i) {
-    b.addEventListener("click", function () { window.CS.copyText(snippets[i].src, "C snippet"); });
+    b.addEventListener("click", function () {
+      window.CS.copyText(snippets[i].src, "C snippet");
+    });
   });
 }

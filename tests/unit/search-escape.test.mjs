@@ -4,16 +4,14 @@ import { editDistLe1, fuzzyScore, tokenizeQuery } from "../../js/core/search.js"
 
 describe("HTML escaping & safe match highlighting", function () {
   it("escapes all dangerous HTML metacharacters", function () {
-    expect(escapeHtml('<script>alert("xss" & \'1\')</script>')).toBe(
+    expect(escapeHtml("<script>alert(\"xss\" & '1')</script>")).toBe(
       "&lt;script&gt;alert(&quot;xss&quot; &amp; &#39;1&#39;)&lt;/script&gt;"
     );
     expect(escapeHtml(null)).toBe("");
   });
 
   it("highlights matching query tokens cleanly while escaping HTML & regex chars", function () {
-    expect(highlightMatch("Cauchy's Theorem <test>", "cauchy")).toBe(
-      "<mark>Cauchy</mark>&#39;s Theorem &lt;test&gt;"
-    );
+    expect(highlightMatch("Cauchy's Theorem <test>", "cauchy")).toBe("<mark>Cauchy</mark>&#39;s Theorem &lt;test&gt;");
     expect(highlightMatch("f(x) = x + [1]", "[1]")).toContain("<mark>[1]</mark>");
   });
 });

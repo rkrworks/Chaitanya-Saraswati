@@ -14,49 +14,63 @@ function initGlobalPages() {
         title: "Quick Glance Exam Sheet & Print Filter",
         pages: ["quick-glance"],
         priority: 20,
-        mount: function () { return !!document.getElementById("qgContainer"); }
+        mount: function () {
+          return !!document.getElementById("qgContainer");
+        }
       });
       window.CSFeatures.register({
         id: "pyq-viewer",
         title: "Previous Year Papers & Printable Samples",
         pages: ["pyq"],
         priority: 20,
-        mount: function () { return !!document.getElementById("officialPyqGrid"); }
+        mount: function () {
+          return !!document.getElementById("officialPyqGrid");
+        }
       });
       window.CSFeatures.register({
         id: "weekly-study-report",
         title: "Weekly Study Report Card & PNG Export",
         pages: ["progress"],
         priority: 20,
-        mount: function () { return !!document.getElementById("weeklyReportHost"); }
+        mount: function () {
+          return !!document.getElementById("weeklyReportHost");
+        }
       });
       window.CSFeatures.register({
         id: "mistake-vault",
         title: "Mistake Vault Spaced Repetition & SGPA Estimator",
         pages: ["progress"],
         priority: 21,
-        mount: function () { return !!document.getElementById("mistakeVaultHost"); }
+        mount: function () {
+          return !!document.getElementById("mistakeVaultHost");
+        }
       });
       window.CSFeatures.register({
         id: "materials-library",
         title: "Study Materials Library & Offline Packs",
         pages: ["materials"],
         priority: 20,
-        mount: function () { return !!document.getElementById("matSubjectFilter"); }
+        mount: function () {
+          return !!document.getElementById("matSubjectFilter");
+        }
       });
       window.CSFeatures.register({
         id: "content-studio",
         title: "Local Authoring Studio",
         pages: ["studio"],
         priority: 20,
-        mount: function () { return !!document.getElementById("stGenerateBtn"); }
+        mount: function () {
+          return !!document.getElementById("stGenerateBtn");
+        }
       });
       window.CSFeatures.register({
         id: "feature-status",
         title: "About & Feature Status Diagnostics",
         pages: ["about"],
         priority: 20,
-        mount: function () { return !!document.getElementById("featureStatusHost"); }
+        mount: function () {
+          return !!document.getElementById("featureStatusHost");
+        }
       });
       if (typeof window.CSFeatures.mountAll === "function") {
         window.CSFeatures.mountAll({ page: page || "" });

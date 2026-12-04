@@ -16,7 +16,9 @@
   const CSFeatures = {
     register: function (def) {
       if (!def || !def.id || typeof def.mount !== "function") return false;
-      const idx = registry.findIndex(function (x) { return x.id === def.id; });
+      const idx = registry.findIndex(function (x) {
+        return x.id === def.id;
+      });
       const clean = {
         id: String(def.id),
         title: String(def.title || def.id),
@@ -32,12 +34,20 @@
     },
     mountAll: function (ctx) {
       const env = resolvePlatform();
-      const page = (ctx && ctx.page) || (typeof document !== "undefined" && document.body && document.body.getAttribute("data-page")) || "";
-      const sorted = registry.slice().sort(function (a, b) { return a.priority - b.priority; });
+      const page =
+        (ctx && ctx.page) ||
+        (typeof document !== "undefined" && document.body && document.body.getAttribute("data-page")) ||
+        "";
+      const sorted = registry.slice().sort(function (a, b) {
+        return a.priority - b.priority;
+      });
       const results = [];
       sorted.forEach(function (f) {
         if (mounted[f.id] && !(ctx && ctx.remount)) return;
-        const matchPlatform = f.platforms.indexOf("all") !== -1 || f.platforms.indexOf(env.runtime) !== -1 || f.platforms.indexOf(env.os) !== -1;
+        const matchPlatform =
+          f.platforms.indexOf("all") !== -1 ||
+          f.platforms.indexOf(env.runtime) !== -1 ||
+          f.platforms.indexOf(env.os) !== -1;
         const matchPage = f.pages.indexOf("all") !== -1 || f.pages.indexOf(page) !== -1;
         if (!matchPlatform || !matchPage) return;
         try {
@@ -78,7 +88,10 @@
     },
     list: function () {
       return registry.map(function (f) {
-        const fail = failures.find(function (x) { return x.id === f.id; }) || null;
+        const fail =
+          failures.find(function (x) {
+            return x.id === f.id;
+          }) || null;
         return {
           id: f.id,
           title: f.title,

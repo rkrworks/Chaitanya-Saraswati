@@ -60,8 +60,10 @@ export function computeCourseCompletion(courseCode, progress, csData) {
   if (uData && uData.units) {
     total = uData.units.length;
   } else if (csData && csData.courses && csData.courses.courses) {
-    const c = csData.courses.courses.find(function (x) { return x.code === courseCode; });
-    total = c ? (c.unitCount || (c.type === "Theory" ? 5 : 2)) : 0;
+    const c = csData.courses.courses.find(function (x) {
+      return x.code === courseCode;
+    });
+    total = c ? c.unitCount || (c.type === "Theory" ? 5 : 2) : 0;
   }
   let done = 0;
   const completed = (progress && progress.completedUnits) || {};
@@ -80,10 +82,27 @@ export function computeCourseCompletion(courseCode, progress, csData) {
  */
 export function computeCourseReadiness(courseCode, progress, csData) {
   const comp = computeCourseCompletion(courseCode, progress, csData);
-  const quizzes = ((progress && progress.quizAttempts) || []).filter(function (a) { return a.course === courseCode; });
-  const revs = ((progress && progress.revisionAttempts) || []).filter(function (a) { return a.course === courseCode; });
-  const avgQuiz = quizzes.length ? Math.round(quizzes.reduce(function (s, a) { return s + a.pct; }, 0) / quizzes.length) : 0;
-  const bestRev = revs.length ? Math.max.apply(null, revs.map(function (a) { return a.pct; })) : 0;
+  const quizzes = ((progress && progress.quizAttempts) || []).filter(function (a) {
+    return a.course === courseCode;
+  });
+  const revs = ((progress && progress.revisionAttempts) || []).filter(function (a) {
+    return a.course === courseCode;
+  });
+  const avgQuiz = quizzes.length
+    ? Math.round(
+        quizzes.reduce(function (s, a) {
+          return s + a.pct;
+        }, 0) / quizzes.length
+      )
+    : 0;
+  const bestRev = revs.length
+    ? Math.max.apply(
+        null,
+        revs.map(function (a) {
+          return a.pct;
+        })
+      )
+    : 0;
   const score = Math.round(comp.pct * 0.4 + avgQuiz * 0.35 + bestRev * 0.25);
   let nextAction;
   if (comp.done < comp.total) nextAction = "Complete remaining " + (comp.total - comp.done) + " unit(s)";

@@ -8,8 +8,12 @@ export function evalMathExpr(raw, xVal) {
   const src = String(raw || "").replace(/\s+/g, "");
   let pos = 0;
 
-  function peek() { return src.charAt(pos); }
-  function next() { return src.charAt(pos++); }
+  function peek() {
+    return src.charAt(pos);
+  }
+  function next() {
+    return src.charAt(pos++);
+  }
 
   function parseExpr() {
     let left = parseTerm();
@@ -41,8 +45,14 @@ export function evalMathExpr(raw, xVal) {
   }
 
   function parseUnary() {
-    if (peek() === "-") { next(); return -parseUnary(); }
-    if (peek() === "+") { next(); return parseUnary(); }
+    if (peek() === "-") {
+      next();
+      return -parseUnary();
+    }
+    if (peek() === "+") {
+      next();
+      return parseUnary();
+    }
     return parsePrimary();
   }
 

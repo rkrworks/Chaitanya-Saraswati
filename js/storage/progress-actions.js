@@ -231,9 +231,9 @@ export function applyTheme(theme) {
   }
   const btn = document.getElementById("themeToggle");
   if (btn) {
-    const next = valid === "light" ? "dark" : (valid === "dark" ? "high-contrast" : "light");
+    const next = valid === "light" ? "dark" : valid === "dark" ? "high-contrast" : "light";
     btn.setAttribute("aria-label", "Switch theme (current: " + valid + ", next: " + next + ")");
-    btn.textContent = valid === "light" ? "Dark" : (valid === "dark" ? "Contrast" : "Light");
+    btn.textContent = valid === "light" ? "Dark" : valid === "dark" ? "Contrast" : "Light";
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
@@ -270,7 +270,11 @@ export function initTheme() {
 export function getPrefs() {
   try {
     const raw = localStorage.getItem(PREFS_KEY);
-    if (raw) return Object.assign({ fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable", focusMode: false }, JSON.parse(raw));
+    if (raw)
+      return Object.assign(
+        { fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable", focusMode: false },
+        JSON.parse(raw)
+      );
   } catch (e) {
     reportError("storage:read-prefs", e);
   }
@@ -282,7 +286,10 @@ export function getPrefs() {
  * @param {any} [prefs]
  */
 export function applyPrefs(prefs) {
-  const p = Object.assign({ fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable", focusMode: false }, prefs || getPrefs());
+  const p = Object.assign(
+    { fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable", focusMode: false },
+    prefs || getPrefs()
+  );
   document.documentElement.setAttribute("data-font-scale", p.fontScale);
   document.documentElement.setAttribute("data-dyslexia", p.dyslexia ? "true" : "false");
   document.documentElement.setAttribute("data-reduce-motion", p.reduceMotion ? "true" : "false");

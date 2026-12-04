@@ -15,7 +15,9 @@ import { getResumeState, saveResumeState } from "./storage/logbook-store.js";
  */
 function recordRecentVisit(course, tabName) {
   const p = window.CS.getProgress();
-  const list = (p.recentHistory || []).filter(function (/** @type {Record<string, any>} */ it) { return it.code !== course.code; });
+  const list = (p.recentHistory || []).filter(function (/** @type {Record<string, any>} */ it) {
+    return it.code !== course.code;
+  });
   list.unshift({
     code: course.code,
     title: course.title,
@@ -36,7 +38,9 @@ function initSubject() {
     const code = rawCode;
     const esc = window.CS.escapeHtml;
     const allCourses = data.courses.courses;
-    const cIdx = allCourses.findIndex(function (/** @type {Record<string, any>} */ c) { return c.code === code; });
+    const cIdx = allCourses.findIndex(function (/** @type {Record<string, any>} */ c) {
+      return c.code === code;
+    });
     const course = allCourses[cIdx];
     const unitData = data.units[code];
     const mcqData = data.mcq[code];
@@ -47,39 +51,92 @@ function initSubject() {
 
     const headerEl = document.getElementById("subjectHeader");
     if (headerEl) {
-      const hrs = course.type === "Theory" ? (course.L + "L Hours/Week") : ((course.P || course.D) + (course.D ? "D" : "P") + " Hours/Week");
+      const hrs =
+        course.type === "Theory"
+          ? course.L + "L Hours/Week"
+          : (course.P || course.D) + (course.D ? "D" : "P") + " Hours/Week";
       const ready = window.CS.getCourseReadiness(code);
       const prof = window.CS.getProgress().studentProfile || { name: "", roll: "" };
-      const switchOpts = allCourses.map(function (/** @type {Record<string, any>} */ c) {
-        return '<option value="' + esc(c.code) + '"' + (c.code === code ? " selected" : "") + '>' + esc(c.code) + ' — ' + esc(c.title) + '</option>';
-      }).join("");
+      const switchOpts = allCourses
+        .map(function (/** @type {Record<string, any>} */ c) {
+          return (
+            '<option value="' +
+            esc(c.code) +
+            '"' +
+            (c.code === code ? " selected" : "") +
+            ">" +
+            esc(c.code) +
+            " — " +
+            esc(c.title) +
+            "</option>"
+          );
+        })
+        .join("");
 
       headerEl.innerHTML =
-        (prof.name || prof.roll ? '<div class="print-only callout" style="margin-bottom:12px"><strong>Student:</strong> ' + esc(prof.name || "—") + ' · <strong>Roll No:</strong> ' + esc(prof.roll || "—") + '</div>' : '') +
+        (prof.name || prof.roll
+          ? '<div class="print-only callout" style="margin-bottom:12px"><strong>Student:</strong> ' +
+            esc(prof.name || "—") +
+            " · <strong>Roll No:</strong> " +
+            esc(prof.roll || "—") +
+            "</div>"
+          : "") +
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px">' +
-          '<div>' +
-            '<div class="eyebrow"><span class="mono">' + esc(course.code) + '</span> · ' + esc(course.type) + ' · R26 Semester-1</div>' +
-            '<h1>' + esc(course.title) + '</h1>' +
-          '</div>' +
-          '<div class="no-print subject-switch-wrap" style="min-width:min(240px,100%);width:100%;max-width:340px">' +
-            '<label for="courseQuickSwitch" class="muted" style="display:block;font-size:0.8125rem;margin-bottom:4px">Switch Course (keeps tab)</label>' +
-            '<select id="courseQuickSwitch" class="select-input" style="width:100%">' + switchOpts + '</select>' +
-          '</div>' +
-        '</div>' +
+        "<div>" +
+        '<div class="eyebrow"><span class="mono">' +
+        esc(course.code) +
+        "</span> · " +
+        esc(course.type) +
+        " · R26 Semester-1</div>" +
+        "<h1>" +
+        esc(course.title) +
+        "</h1>" +
+        "</div>" +
+        '<div class="no-print subject-switch-wrap" style="min-width:min(240px,100%);width:100%;max-width:340px">' +
+        '<label for="courseQuickSwitch" class="muted" style="display:block;font-size:0.8125rem;margin-bottom:4px">Switch Course (keeps tab)</label>' +
+        '<select id="courseQuickSwitch" class="select-input" style="width:100%">' +
+        switchOpts +
+        "</select>" +
+        "</div>" +
+        "</div>" +
         '<div class="meta-row" style="margin-top:12px">' +
-          '<span class="badge badge--accent mono">' + esc(course.credits) + ' Credits</span>' +
-          '<span class="badge badge--neutral">' + esc(hrs) + '</span>' +
-          '<span class="badge badge--neutral">CIE ' + esc(course.cie) + ' / SEE ' + esc(course.see) + '</span>' +
-          '<span class="badge badge--neutral">SEE Duration: ' + esc(course.seeDuration) + '</span>' +
-          '<span class="badge ' + (ready.score >= 70 ? "badge--ok" : "badge--warn") + '">Readiness: ' + ready.score + '/100</span>' +
-        '</div>' +
+        '<span class="badge badge--accent mono">' +
+        esc(course.credits) +
+        " Credits</span>" +
+        '<span class="badge badge--neutral">' +
+        esc(hrs) +
+        "</span>" +
+        '<span class="badge badge--neutral">CIE ' +
+        esc(course.cie) +
+        " / SEE " +
+        esc(course.see) +
+        "</span>" +
+        '<span class="badge badge--neutral">SEE Duration: ' +
+        esc(course.seeDuration) +
+        "</span>" +
+        '<span class="badge ' +
+        (ready.score >= 70 ? "badge--ok" : "badge--warn") +
+        '">Readiness: ' +
+        ready.score +
+        "/100</span>" +
+        "</div>" +
         '<div class="row-wrap no-print" style="margin-top:10px;justify-content:space-between">' +
-          '<p class="muted" style="font-size:0.875rem"><strong>Next recommended action:</strong> ' + esc(ready.nextAction) + '</p>' +
-          '<button type="button" id="subjFocusBtn" class="btn btn--sm btn--secondary">Focus Mode</button>' +
-        '</div>' +
+        '<p class="muted" style="font-size:0.875rem"><strong>Next recommended action:</strong> ' +
+        esc(ready.nextAction) +
+        "</p>" +
+        '<button type="button" id="subjFocusBtn" class="btn btn--sm btn--secondary">Focus Mode</button>' +
+        "</div>" +
         '<div id="resumeBannerHost" class="no-print" style="margin-top:10px"></div>' +
-        (course.minExperiments ? '<div class="callout callout--ok" style="margin-top:14px"><strong>Requirement:</strong> ' + esc(course.minExperiments) + '</div>' : '') +
-        (course.sourceNote ? '<div class="callout callout--warn" style="margin-top:12px"><strong>Source audit note:</strong> ' + esc(course.sourceNote) + '</div>' : '');
+        (course.minExperiments
+          ? '<div class="callout callout--ok" style="margin-top:14px"><strong>Requirement:</strong> ' +
+            esc(course.minExperiments) +
+            "</div>"
+          : "") +
+        (course.sourceNote
+          ? '<div class="callout callout--warn" style="margin-top:12px"><strong>Source audit note:</strong> ' +
+            esc(course.sourceNote) +
+            "</div>"
+          : "");
 
       const swSel = /** @type {HTMLSelectElement|null} */ (document.getElementById("courseQuickSwitch"));
       if (swSel) {
@@ -103,7 +160,7 @@ function initSubject() {
       }
     }
 
-    const allMats = (data.materials && data.materials.materials) ? data.materials.materials : [];
+    const allMats = data.materials && data.materials.materials ? data.materials.materials : [];
     const overviewPanel = document.getElementById("panel-overview");
     const unitsPanel = document.getElementById("panel-units");
     const resPanel = document.getElementById("panel-resources");
@@ -113,8 +170,12 @@ function initSubject() {
     const revPanel = document.getElementById("panel-revision");
     const logbookPanel = document.getElementById("panel-logbook");
 
-    const drawUnits = function () { renderUnitsPanel(unitsPanel, code, course, unitData, allMats); };
-    const drawResources = function () { renderResourcesPanel(resPanel, code, course, allMats, drawUnits); };
+    const drawUnits = function () {
+      renderUnitsPanel(unitsPanel, code, course, unitData, allMats);
+    };
+    const drawResources = function () {
+      renderResourcesPanel(resPanel, code, course, allMats, drawUnits);
+    };
 
     renderOverview(overviewPanel, code, course, unitData);
     drawUnits();
@@ -167,8 +228,20 @@ function initSubject() {
       pager.className = "course-pager no-print";
       pager.setAttribute("aria-label", "Course pagination");
       pager.innerHTML =
-        '<a class="btn btn--secondary" href="' + esc(prevC.code) + '.html">&larr; ' + esc(prevC.code) + ' ' + esc(prevC.title) + '</a>' +
-        '<a class="btn btn--secondary" href="' + esc(nextC.code) + '.html">' + esc(nextC.code) + ' ' + esc(nextC.title) + ' &rarr;</a>';
+        '<a class="btn btn--secondary" href="' +
+        esc(prevC.code) +
+        '.html">&larr; ' +
+        esc(prevC.code) +
+        " " +
+        esc(prevC.title) +
+        "</a>" +
+        '<a class="btn btn--secondary" href="' +
+        esc(nextC.code) +
+        '.html">' +
+        esc(nextC.code) +
+        " " +
+        esc(nextC.title) +
+        " &rarr;</a>";
       mainWrap.appendChild(pager);
     }
 
@@ -195,7 +268,9 @@ function initSubject() {
       const params = new URLSearchParams(location.search);
       const wantResume = params.get("resume") === "1";
       const rawHash = (location.hash || "").replace("#", "");
-      const validTabs = tabBtns.map(function (b) { return b.getAttribute("data-tab"); });
+      const validTabs = tabBtns.map(function (b) {
+        return b.getAttribute("data-tab");
+      });
       if (!rawHash) {
         activateTab("overview", false);
       } else if (rawHash === "autodrill" && launchAutoDrill) {
@@ -221,29 +296,40 @@ function initSubject() {
       const savedPos = getResumeState(code);
       if (wantResume && savedPos) {
         activateTab(savedPos.tab || "units", false);
-        setTimeout(function () { window.scrollTo({ top: savedPos.scrollY || 0, behavior: "auto" }); }, 60);
-      } else if (!rawHash && savedPos && savedPos.scrollY > 180 && (Date.now() - savedPos.ts) < 7 * 86400000) {
+        setTimeout(function () {
+          window.scrollTo({ top: savedPos.scrollY || 0, behavior: "auto" });
+        }, 60);
+      } else if (!rawHash && savedPos && savedPos.scrollY > 180 && Date.now() - savedPos.ts < 7 * 86400000) {
         const rHost = document.getElementById("resumeBannerHost");
         if (rHost) {
-          const unitLabel = savedPos.unitId ? savedPos.unitId.replace("unit-", "Unit ") : ("#" + (savedPos.tab || "units"));
+          const unitLabel = savedPos.unitId
+            ? savedPos.unitId.replace("unit-", "Unit ")
+            : "#" + (savedPos.tab || "units");
           rHost.innerHTML =
             '<div class="callout" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
-              '<span>Resume where you left off (<strong>' + esc(unitLabel) + '</strong>)</span>' +
-              '<div class="row-wrap">' +
-                '<button type="button" id="jumpResumeBtn" class="btn btn--sm btn--primary">Resume</button>' +
-                '<button type="button" id="dismissResumeBtn" class="btn btn--sm btn--secondary">Dismiss</button>' +
-              '</div>' +
-            '</div>';
+            "<span>Resume where you left off (<strong>" +
+            esc(unitLabel) +
+            "</strong>)</span>" +
+            '<div class="row-wrap">' +
+            '<button type="button" id="jumpResumeBtn" class="btn btn--sm btn--primary">Resume</button>' +
+            '<button type="button" id="dismissResumeBtn" class="btn btn--sm btn--secondary">Dismiss</button>' +
+            "</div>" +
+            "</div>";
           const jBtn = document.getElementById("jumpResumeBtn");
           const dBtn = document.getElementById("dismissResumeBtn");
           if (jBtn) {
             jBtn.addEventListener("click", function () {
               rHost.innerHTML = "";
               activateTab(savedPos.tab || "units", false);
-              setTimeout(function () { window.scrollTo({ top: savedPos.scrollY || 0, behavior: "smooth" }); }, 40);
+              setTimeout(function () {
+                window.scrollTo({ top: savedPos.scrollY || 0, behavior: "smooth" });
+              }, 40);
             });
           }
-          if (dBtn) dBtn.addEventListener("click", function () { rHost.innerHTML = ""; });
+          if (dBtn)
+            dBtn.addEventListener("click", function () {
+              rHost.innerHTML = "";
+            });
         }
       }
     }
@@ -252,23 +338,27 @@ function initSubject() {
 
     /** @type {ReturnType<typeof setTimeout>|null} */
     let resumeTimer = null;
-    window.addEventListener("scroll", function () {
-      if (resumeTimer) clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(function () {
-        let activeUnitId = "";
-        if (currentTabName === "units") {
-          const cards = Array.from(document.querySelectorAll('#panel-units article[id^="unit-"]'));
-          for (let i = 0; i < cards.length; i++) {
-            const rect = cards[i].getBoundingClientRect();
-            if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= 80) {
-              activeUnitId = cards[i].id;
-              break;
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (resumeTimer) clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(function () {
+          let activeUnitId = "";
+          if (currentTabName === "units") {
+            const cards = Array.from(document.querySelectorAll('#panel-units article[id^="unit-"]'));
+            for (let i = 0; i < cards.length; i++) {
+              const rect = cards[i].getBoundingClientRect();
+              if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= 80) {
+                activeUnitId = cards[i].id;
+                break;
+              }
             }
           }
-        }
-        saveResumeState(code, currentTabName, activeUnitId, window.scrollY);
-      }, 800);
-    }, { passive: true });
+          saveResumeState(code, currentTabName, activeUnitId, window.scrollY);
+        }, 800);
+      },
+      { passive: true }
+    );
 
     window.addEventListener("cs:material-read-changed", function () {
       drawUnits();
@@ -281,35 +371,45 @@ function initSubject() {
         title: "Custom Multi-Unit Quiz Builder",
         pages: ["subject"],
         priority: 25,
-        mount: function () { return !!mcqPanel; }
+        mount: function () {
+          return !!mcqPanel;
+        }
       });
       window.CSFeatures.register({
         id: "revision-test",
         title: "Timed Revision Test & Strict Exam Mode",
         pages: ["subject"],
         priority: 26,
-        mount: function () { return !!revPanel; }
+        mount: function () {
+          return !!revPanel;
+        }
       });
       window.CSFeatures.register({
         id: "weak-topic-autodrill",
         title: "Weak-Topic Auto-Drill (<60%)",
         pages: ["subject"],
         priority: 27,
-        mount: function () { return !!mcqPanel; }
+        mount: function () {
+          return !!mcqPanel;
+        }
       });
       window.CSFeatures.register({
         id: "simulators",
         title: "Interactive Math, C Memory, Quantum & Electronics Simulators",
         pages: ["subject"],
         priority: 28,
-        mount: function () { return !!document.getElementById("simMount"); }
+        mount: function () {
+          return !!document.getElementById("simMount");
+        }
       });
       window.CSFeatures.register({
         id: "materials-reader",
         title: "Unit Study Materials & In-App Reader",
         pages: ["subject", "materials"],
         priority: 29,
-        mount: function () { return !!resPanel; }
+        mount: function () {
+          return !!resPanel;
+        }
       });
       if (logbookPanel) {
         window.CSFeatures.register({
@@ -317,7 +417,9 @@ function initSubject() {
           title: "Practical Lab Logbook with A4 Print & CSV Export",
           pages: ["subject"],
           priority: 30,
-          mount: function () { return !!logbookPanel; }
+          mount: function () {
+            return !!logbookPanel;
+          }
         });
       }
       if (typeof window.CSFeatures.mountAll === "function") {

@@ -12,8 +12,8 @@ export function mergeTimestampMaps(a, b) {
       out[k] = src[k];
       return;
     }
-    const ta = typeof out[k] === "string" ? out[k] : ((out[k] && (out[k].ts || out[k].date)) || "");
-    const tb = typeof src[k] === "string" ? src[k] : ((src[k] && (src[k].ts || src[k].date)) || "");
+    const ta = typeof out[k] === "string" ? out[k] : (out[k] && (out[k].ts || out[k].date)) || "";
+    const tb = typeof src[k] === "string" ? src[k] : (src[k] && (src[k].ts || src[k].date)) || "";
     if (String(tb) > String(ta)) out[k] = src[k];
   });
   return out;
@@ -31,11 +31,21 @@ export function dedupAttempts(listA, listB, cap) {
   const map = {};
   (listA || []).concat(listB || []).forEach(function (it) {
     if (!it || typeof it !== "object") return;
-    const key = [it.date || "", it.course || "", it.score != null ? it.score : "", it.total != null ? it.total : ""].join("|");
+    const key = [
+      it.date || "",
+      it.course || "",
+      it.score != null ? it.score : "",
+      it.total != null ? it.total : ""
+    ].join("|");
     if (!map[key]) map[key] = it;
   });
-  return Object.keys(map).map(function (k) { return map[k]; })
-    .sort(function (x, y) { return String(y.date || "").localeCompare(String(x.date || "")); })
+  return Object.keys(map)
+    .map(function (k) {
+      return map[k];
+    })
+    .sort(function (x, y) {
+      return String(y.date || "").localeCompare(String(x.date || ""));
+    })
     .slice(0, cap);
 }
 
@@ -45,7 +55,11 @@ export function dedupAttempts(listA, listB, cap) {
  * @returns {{ current: number, longest: number, lastDate: string }}
  */
 export function computeStreaks(dailyLog) {
-  const days = Object.keys(dailyLog || {}).filter(function (d) { return (dailyLog && dailyLog[d] ? dailyLog[d] : 0) > 0; }).sort();
+  const days = Object.keys(dailyLog || {})
+    .filter(function (d) {
+      return (dailyLog && dailyLog[d] ? dailyLog[d] : 0) > 0;
+    })
+    .sort();
   if (!days.length) return { current: 0, longest: 0, lastDate: "" };
   let longest = 1;
   let run = 1;
@@ -68,15 +82,31 @@ export function computeStreaks(dailyLog) {
  * @returns {Record<string, any>}
  */
 function withProgressDefaults(raw) {
-  return Object.assign({
-    completedUnits: {}, completedExperiments: {}, readMaterials: {},
-    quizAttempts: [], revisionAttempts: [], selectedBranch: "IT",
-    notes: {}, bookmarks: {}, flashcards: {}, flaggedMcqs: {}, pyqStatus: {},
-    pomodoro: { totalMinutes: 0, byCourse: {}, sessions: [] },
-    streak: { current: 0, longest: 0, lastDate: "", dailyGoal: 2, dailyLog: {} },
-    recentHistory: [], examDates: {}, studyPlan: { days: 7, created: "", items: [] },
-    studentProfile: { name: "", roll: "" }, mistakeVault: {}, daily5: {}, lastBackupAt: ""
-  }, raw || {});
+  return Object.assign(
+    {
+      completedUnits: {},
+      completedExperiments: {},
+      readMaterials: {},
+      quizAttempts: [],
+      revisionAttempts: [],
+      selectedBranch: "IT",
+      notes: {},
+      bookmarks: {},
+      flashcards: {},
+      flaggedMcqs: {},
+      pyqStatus: {},
+      pomodoro: { totalMinutes: 0, byCourse: {}, sessions: [] },
+      streak: { current: 0, longest: 0, lastDate: "", dailyGoal: 2, dailyLog: {} },
+      recentHistory: [],
+      examDates: {},
+      studyPlan: { days: 7, created: "", items: [] },
+      studentProfile: { name: "", roll: "" },
+      mistakeVault: {},
+      daily5: {},
+      lastBackupAt: ""
+    },
+    raw || {}
+  );
 }
 
 /**
@@ -121,13 +151,20 @@ export function mergeProgress(localRaw, remoteRaw) {
 
   /** @type {Record<string, any>} */
   const pomoMap = {};
-  ((l.pomodoro && l.pomodoro.sessions) || []).concat((r.pomodoro && r.pomodoro.sessions) || []).forEach(function (/** @type {Record<string, any>} */ s) {
-    if (!s || typeof s !== "object") return;
-    const key = [s.date || "", s.course || "", s.minutes || 0].join("|");
-    if (!pomoMap[key]) pomoMap[key] = s;
-  });
-  const sessions = Object.keys(pomoMap).map(function (k) { return pomoMap[k]; })
-    .sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); })
+  ((l.pomodoro && l.pomodoro.sessions) || [])
+    .concat((r.pomodoro && r.pomodoro.sessions) || [])
+    .forEach(function (/** @type {Record<string, any>} */ s) {
+      if (!s || typeof s !== "object") return;
+      const key = [s.date || "", s.course || "", s.minutes || 0].join("|");
+      if (!pomoMap[key]) pomoMap[key] = s;
+    });
+  const sessions = Object.keys(pomoMap)
+    .map(function (k) {
+      return pomoMap[k];
+    })
+    .sort(function (a, b) {
+      return String(b.date || "").localeCompare(String(a.date || ""));
+    })
     .slice(0, 50);
   /** @type {Record<string, number>} */
   const byCourse = {};
@@ -153,8 +190,13 @@ export function mergeProgress(localRaw, remoteRaw) {
     if (!h || !h.code) return;
     if (!histMap[h.code] || String(h.ts || "") > String(histMap[h.code].ts || "")) histMap[h.code] = h;
   });
-  const recentHistory = Object.keys(histMap).map(function (k) { return histMap[k]; })
-    .sort(function (a, b) { return String(b.ts || "").localeCompare(String(a.ts || "")); })
+  const recentHistory = Object.keys(histMap)
+    .map(function (k) {
+      return histMap[k];
+    })
+    .sort(function (a, b) {
+      return String(b.ts || "").localeCompare(String(a.ts || ""));
+    })
     .slice(0, 5);
 
   return {
@@ -171,20 +213,32 @@ export function mergeProgress(localRaw, remoteRaw) {
     flaggedMcqs: mergeTimestampMaps(r.flaggedMcqs, l.flaggedMcqs),
     pyqStatus: mergeTimestampMaps(r.pyqStatus, l.pyqStatus),
     pomodoro: {
-      totalMinutes: Math.max(totalMinutes, Number((l.pomodoro && l.pomodoro.totalMinutes) || 0), Number((r.pomodoro && r.pomodoro.totalMinutes) || 0)),
+      totalMinutes: Math.max(
+        totalMinutes,
+        Number((l.pomodoro && l.pomodoro.totalMinutes) || 0),
+        Number((r.pomodoro && r.pomodoro.totalMinutes) || 0)
+      ),
       byCourse: byCourse,
       sessions: sessions
     },
     streak: {
-      current: Math.max(sc.current, Number((l.streak && l.streak.current) || 0), Number((r.streak && r.streak.current) || 0)),
-      longest: Math.max(sc.longest, Number((l.streak && l.streak.longest) || 0), Number((r.streak && r.streak.longest) || 0)),
+      current: Math.max(
+        sc.current,
+        Number((l.streak && l.streak.current) || 0),
+        Number((r.streak && r.streak.current) || 0)
+      ),
+      longest: Math.max(
+        sc.longest,
+        Number((l.streak && l.streak.longest) || 0),
+        Number((r.streak && r.streak.longest) || 0)
+      ),
       lastDate: sc.lastDate || (l.streak && l.streak.lastDate) || (r.streak && r.streak.lastDate) || "",
       dailyGoal: Number((l.streak && l.streak.dailyGoal) || (r.streak && r.streak.dailyGoal) || 2),
       dailyLog: dailyLog
     },
     recentHistory: recentHistory,
     examDates: Object.assign({}, r.examDates || {}, l.examDates || {}),
-    studyPlan: (l.studyPlan && l.studyPlan.items && l.studyPlan.items.length) ? l.studyPlan : r.studyPlan,
+    studyPlan: l.studyPlan && l.studyPlan.items && l.studyPlan.items.length ? l.studyPlan : r.studyPlan,
     studentProfile: {
       name: (l.studentProfile && l.studentProfile.name) || (r.studentProfile && r.studentProfile.name) || "",
       roll: (l.studentProfile && l.studentProfile.roll) || (r.studentProfile && r.studentProfile.roll) || ""
@@ -296,14 +350,15 @@ export function applyConflictChoices(localRaw, remoteRaw, choices) {
         merged.notes[key] = String(lv).trim() + "\n\n--- Cloud Note (" + stamp + ") ---\n" + String(rv).trim();
       }
     } else if (id === "selectedBranch") {
-      merged.selectedBranch = choice === "cloud" ? (r.selectedBranch || merged.selectedBranch) : (l.selectedBranch || merged.selectedBranch);
+      merged.selectedBranch =
+        choice === "cloud" ? r.selectedBranch || merged.selectedBranch : l.selectedBranch || merged.selectedBranch;
     } else if (id === "studentProfile") {
-      const src = choice === "cloud" ? (r.studentProfile || {}) : (l.studentProfile || {});
+      const src = choice === "cloud" ? r.studentProfile || {} : l.studentProfile || {};
       merged.studentProfile = { name: src.name || "", roll: src.roll || "" };
     } else if (id.indexOf("examDate:") === 0) {
       const c = id.slice(9);
       if (!merged.examDates) merged.examDates = {};
-      merged.examDates[c] = choice === "cloud" ? (r.examDates && r.examDates[c]) : (l.examDates && l.examDates[c]);
+      merged.examDates[c] = choice === "cloud" ? r.examDates && r.examDates[c] : l.examDates && l.examDates[c];
     }
   });
   return merged;

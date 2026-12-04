@@ -20,9 +20,16 @@ export function escapeHtml(str) {
  */
 export function highlightMatch(text, query) {
   const raw = String(text == null ? "" : text);
-  const tokens = String(query || "").trim().split(/\s+/).filter(function (t) { return t.length >= 2; });
+  const tokens = String(query || "")
+    .trim()
+    .split(/\s+/)
+    .filter(function (t) {
+      return t.length >= 2;
+    });
   if (!tokens.length) return escapeHtml(raw);
-  const escapedTokens = tokens.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+  const escapedTokens = tokens.map(function (t) {
+    return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  });
   const rx = new RegExp("(" + escapedTokens.join("|") + ")", "ig");
   let out = "";
   let last = 0;

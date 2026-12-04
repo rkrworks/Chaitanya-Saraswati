@@ -32,8 +32,20 @@ describe("Server merge & payload sanitization", function () {
 
   it("merges remote and local progress arrays and pomodoro minutes", function () {
     const m = mergeProgress(
-      { pomodoro: { sessions: [{ course: "26MTC01", minutes: 25, date: "2026-12-04T09:00:00Z" }], totalMinutes: 25, byCourse: {} } },
-      { pomodoro: { sessions: [{ course: "26PYC01", minutes: 20, date: "2026-12-03T09:00:00Z" }], totalMinutes: 20, byCourse: {} } }
+      {
+        pomodoro: {
+          sessions: [{ course: "26MTC01", minutes: 25, date: "2026-12-04T09:00:00Z" }],
+          totalMinutes: 25,
+          byCourse: {}
+        }
+      },
+      {
+        pomodoro: {
+          sessions: [{ course: "26PYC01", minutes: 20, date: "2026-12-03T09:00:00Z" }],
+          totalMinutes: 20,
+          byCourse: {}
+        }
+      }
     );
     expect(m.pomodoro.totalMinutes).toBe(45);
     expect(m.pomodoro.byCourse["26MTC01"]).toBe(25);
@@ -63,7 +75,9 @@ describe("Supabase auth & rate-limit utilities", function () {
   });
 
   it("extracts bearer token cleanly and sets no-store JSON headers", function () {
-    expect(extractBearerToken({ headers: { authorization: "Bearer abcdef123456789012345" } })).toBe("abcdef123456789012345");
+    expect(extractBearerToken({ headers: { authorization: "Bearer abcdef123456789012345" } })).toBe(
+      "abcdef123456789012345"
+    );
     expect(extractBearerToken({ headers: { authorization: "Basic xyz" } })).toBe("");
     const res = createMockRes();
     sendJson(res, 201, { ok: true }, { "X-Test": "1" });
@@ -111,24 +125,42 @@ describe("Account deletion handler authentication & confirmation checks", functi
   });
 
   it("requires exact DELETE MY ACCOUNT confirmation and valid user session", async function () {
-    vi.stubGlobal("fetch", vi.fn(async function () {
-      return { ok: true, status: 200, text: async function () { return "{}"; }, json: async function () { return { id: "user-123" }; } };
-    }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async function () {
+        return {
+          ok: true,
+          status: 200,
+          text: async function () {
+            return "{}";
+          },
+          json: async function () {
+            return { id: "user-123" };
+          }
+        };
+      })
+    );
 
     const resWrongConfirm = createMockRes();
-    await deleteHandler({
-      method: "POST",
-      headers: { authorization: "Bearer valid_token_string_1234567890" },
-      body: { confirmText: "delete" }
-    }, resWrongConfirm);
+    await deleteHandler(
+      {
+        method: "POST",
+        headers: { authorization: "Bearer valid_token_string_1234567890" },
+        body: { confirmText: "delete" }
+      },
+      resWrongConfirm
+    );
     expect(resWrongConfirm.statusCode).toBe(400);
 
     const resOk = createMockRes();
-    await deleteHandler({
-      method: "POST",
-      headers: { authorization: "Bearer valid_token_string_1234567890" },
-      body: { confirmText: "DELETE MY ACCOUNT" }
-    }, resOk);
+    await deleteHandler(
+      {
+        method: "POST",
+        headers: { authorization: "Bearer valid_token_string_1234567890" },
+        body: { confirmText: "DELETE MY ACCOUNT" }
+      },
+      resOk
+    );
     expect(resOk.statusCode).toBe(200);
     expect(JSON.parse(resOk.body)).toEqual({ deleted: true });
   });

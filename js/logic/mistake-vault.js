@@ -1,4 +1,4 @@
-const VALID_TAGS = { "Formula": true, "Concept": true, "Silly Mistake": true };
+const VALID_TAGS = { Formula: true, Concept: true, "Silly Mistake": true };
 
 /**
  * Normalizes a mistake tag to one of the canonical values.
@@ -25,8 +25,8 @@ export function buildMistakeEntry(item, existing, nowMs) {
     unit: Number(item.unit || cur.unit || 1),
     topic: item.topic || cur.topic || "",
     question: item.question || cur.question || "",
-    options: Array.isArray(item.options) ? item.options.slice(0, 4) : (cur.options || []),
-    answer: typeof item.answer === "number" ? item.answer : (cur.answer || 0),
+    options: Array.isArray(item.options) ? item.options.slice(0, 4) : cur.options || [],
+    answer: typeof item.answer === "number" ? item.answer : cur.answer || 0,
     explanation: item.explanation || cur.explanation || "",
     tag: cur.tag || "Concept",
     streak: 0,
@@ -76,6 +76,10 @@ export function applyMistakeReview(entry, correct, nextDays, nowMs) {
 export function selectDueMistakes(vault, nowMs) {
   const now = typeof nowMs === "number" ? nowMs : Date.now();
   return Object.values(vault || {})
-    .filter(function (entry) { return !entry.nextDueTs || entry.nextDueTs <= now; })
-    .sort(function (a, b) { return (a.nextDueTs || 0) - (b.nextDueTs || 0); });
+    .filter(function (entry) {
+      return !entry.nextDueTs || entry.nextDueTs <= now;
+    })
+    .sort(function (a, b) {
+      return (a.nextDueTs || 0) - (b.nextDueTs || 0);
+    });
 }

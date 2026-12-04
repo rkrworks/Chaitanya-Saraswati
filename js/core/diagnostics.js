@@ -21,7 +21,9 @@ export function initDiagnostics() {
     window.CSDiagnostics = {
       errors: diagErrors,
       maxEntries: 50,
-      clear: function () { diagErrors.length = 0; }
+      clear: function () {
+        diagErrors.length = 0;
+      }
     };
   }
 }
@@ -33,9 +35,10 @@ export function initDiagnostics() {
  */
 export function reportError(scope, err) {
   const sc = String(scope || "runtime");
-  const msg = err && typeof err === "object" && "message" in err && err.message
-    ? String(err.message)
-    : String(err || "Unexpected error");
+  const msg =
+    err && typeof err === "object" && "message" in err && err.message
+      ? String(err.message)
+      : String(err || "Unexpected error");
   if (diagErrors.length >= 50) diagErrors.shift();
   diagErrors.push({ scope: sc, message: msg, ts: new Date().toISOString() });
   if (!diagNotified[sc]) {

@@ -20,7 +20,7 @@ export function seededRand(seedStr) {
     h = Math.imul(h, 16777619);
   }
   return function () {
-    h += 0x6D2B79F5;
+    h += 0x6d2b79f5;
     let t = Math.imul(h ^ (h >>> 15), 1 | h);
     t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -47,16 +47,22 @@ export function rankStudyUnits(theoryCourses, unitsMap, prog) {
         return a.course === c.code && Number(a.unit) === Number(u.unit);
       });
       const avg = attempts.length
-        ? Math.round(attempts.reduce(function (/** @type {number} */ s, /** @type {Record<string, any>} */ a) { return s + Number(a.pct || 0); }, 0) / attempts.length)
+        ? Math.round(
+            attempts.reduce(function (/** @type {number} */ s, /** @type {Record<string, any>} */ a) {
+              return s + Number(a.pct || 0);
+            }, 0) / attempts.length
+          )
         : null;
       let risk = 0;
-      if (avg !== null && avg < 70) risk += (100 - avg);
+      if (avg !== null && avg < 70) risk += 100 - avg;
       else if (avg === null) risk += 35;
       if (!done) risk += 25;
       rankedUnits.push({ course: c.code, unitObj: u, avg: avg, done: done, risk: risk });
     });
   });
-  rankedUnits.sort(function (a, b) { return b.risk - a.risk; });
+  rankedUnits.sort(function (a, b) {
+    return b.risk - a.risk;
+  });
   return rankedUnits;
 }
 
@@ -75,7 +81,9 @@ export function assembleReviewQueue(rankedUnits, prog, mcqPools, nowMs) {
   const queue = [];
 
   const vaultAll = Object.values(p.mistakeVault || {});
-  vaultAll.sort(function (a, b) { return (a.nextDueTs || 0) - (b.nextDueTs || 0); });
+  vaultAll.sort(function (a, b) {
+    return (a.nextDueTs || 0) - (b.nextDueTs || 0);
+  });
   vaultAll.slice(0, 5).forEach(function (m) {
     queue.push({
       uid: "mv-" + m.id,
@@ -114,18 +122,21 @@ export function assembleReviewQueue(rankedUnits, prog, mcqPools, nowMs) {
       }
     });
   });
-  flashDue.slice(0, 5).forEach(function (c) { queue.push(c); });
+  flashDue.slice(0, 5).forEach(function (c) {
+    queue.push(c);
+  });
 
   rankedUnits.slice(0, 3).forEach(function (ru) {
     const kc = (ru.unitObj.keyConcepts || [])[0];
     if (kc) {
       const splitIdx = kc.indexOf(":");
       const unitNum = ru.unitObj && ru.unitObj.unit;
-      const front = splitIdx > 0 && splitIdx < 48 ? kc.slice(0, splitIdx) : (ru.course + " Unit " + unitNum + " Key Concept");
+      const front =
+        splitIdx > 0 && splitIdx < 48 ? kc.slice(0, splitIdx) : ru.course + " Unit " + unitNum + " Key Concept";
       const back = splitIdx > 0 && splitIdx < 48 ? kc.slice(splitIdx + 1).trim() : kc;
       queue.push({
         uid: "wu-" + ru.course + "-U" + unitNum,
-        source: ru.avg !== null ? ("Weak Unit (" + ru.avg + "%)") : "Priority Unit",
+        source: ru.avg !== null ? "Weak Unit (" + ru.avg + "%)" : "Priority Unit",
         sourceId: ru.course + "-U" + unitNum + "-KC-0",
         kind: "card",
         course: ru.course,
@@ -140,11 +151,20 @@ export function assembleReviewQueue(rankedUnits, prog, mcqPools, nowMs) {
     const pool = mcqPools[code];
     const qs = (pool && pool.questions) || [];
     if (!qs.length) return;
-    const targetUnit = rankedUnits.find(function (r) { return r.course === code; });
-    const matched = qs.filter(function (q) { return !targetUnit || Number(q.unit) === Number(targetUnit.unitObj.unit); });
+    const targetUnit = rankedUnits.find(function (r) {
+      return r.course === code;
+    });
+    const matched = qs.filter(function (q) {
+      return !targetUnit || Number(q.unit) === Number(targetUnit.unitObj.unit);
+    });
     const pickList = matched.length ? matched : qs;
     pickList.slice(0, 2).forEach(function (q) {
-      if (queue.some(function (x) { return x.sourceId === q.id; })) return;
+      if (
+        queue.some(function (x) {
+          return x.sourceId === q.id;
+        })
+      )
+        return;
       queue.push({
         uid: "mcq-" + q.id,
         source: "Weak-Unit Practice",
@@ -165,7 +185,9 @@ export function assembleReviewQueue(rankedUnits, prog, mcqPools, nowMs) {
     counts: {
       mistakes: vaultAll.length,
       flashcards: flashDue.length,
-      weakUnits: rankedUnits.filter(function (r) { return r.avg !== null && r.avg < 70; }).length
+      weakUnits: rankedUnits.filter(function (r) {
+        return r.avg !== null && r.avg < 70;
+      }).length
     }
   };
 }

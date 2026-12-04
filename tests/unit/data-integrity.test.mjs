@@ -12,7 +12,9 @@ describe("R26 syllabus & MCQ dataset invariants", function () {
   it("preserves all 10 R26 courses totaling 20.5 credits", function () {
     const coursesDoc = readJson("data/courses.json");
     expect(coursesDoc.courses).toHaveLength(10);
-    const totalCredits = coursesDoc.courses.reduce(function (s, c) { return s + Number(c.credits || 0); }, 0);
+    const totalCredits = coursesDoc.courses.reduce(function (s, c) {
+      return s + Number(c.credits || 0);
+    }, 0);
     expect(totalCredits).toBeCloseTo(20.5, 5);
   });
 
@@ -22,7 +24,11 @@ describe("R26 syllabus & MCQ dataset invariants", function () {
 
     coursesDoc.courses.forEach(function (c) {
       const unitDoc = readJson(`data/units/${c.code}.json`);
-      const validUnits = new Set(unitDoc.units.map(function (u) { return u.unit; }));
+      const validUnits = new Set(
+        unitDoc.units.map(function (u) {
+          return u.unit;
+        })
+      );
       const doc = readJson(`data/mcq/${c.code}.json`);
       const seenCourseIds = new Set();
       expect(doc.questions.length).toBeGreaterThanOrEqual(15);
@@ -42,7 +48,9 @@ describe("R26 syllabus & MCQ dataset invariants", function () {
   });
 
   it("verifies revision test pools total >= 225 questions and study materials index >= 180 files", function () {
-    const revFiles = fs.readdirSync(path.join(ROOT, "data/revision")).filter(function (f) { return f.endsWith(".json"); });
+    const revFiles = fs.readdirSync(path.join(ROOT, "data/revision")).filter(function (f) {
+      return f.endsWith(".json");
+    });
     let totalRev = 0;
     revFiles.forEach(function (f) {
       const doc = readJson(`data/revision/${f}`);

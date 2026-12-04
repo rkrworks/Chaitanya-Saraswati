@@ -122,18 +122,22 @@ async function run() {
   const baseUrl = `http://127.0.0.1:${port}`;
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "cs-cdp-"));
 
-  const proc = spawn(browserBin, [
-    "--headless=new",
-    "--no-sandbox",
-    "--disable-setuid-sandbox",
-    "--disable-gpu",
-    "--disable-dev-shm-usage",
-    "--no-first-run",
-    "--no-default-browser-check",
-    "--remote-debugging-port=0",
-    `--user-data-dir=${userDataDir}`,
-    "about:blank"
-  ], { stdio: ["ignore", "pipe", "pipe"] });
+  const proc = spawn(
+    browserBin,
+    [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${userDataDir}`,
+      "about:blank"
+    ],
+    { stdio: ["ignore", "pipe", "pipe"] }
+  );
 
   let cdpPort = null;
   const stderrChunks = [];
@@ -184,15 +188,20 @@ async function run() {
         return ready === "complete";
       });
       await new Promise((r) => setTimeout(r, 250));
-      const runtimeErrors = client.events.filter((e) =>
-        e.method === "Runtime.exceptionThrown" ||
-        (e.method === "Runtime.consoleAPICalled" && e.params.type === "error")
+      const runtimeErrors = client.events.filter(
+        (e) =>
+          e.method === "Runtime.exceptionThrown" ||
+          (e.method === "Runtime.consoleAPICalled" && e.params.type === "error")
       );
       assert(runtimeErrors.length === 0, `Console/Runtime errors on ${url}: ${JSON.stringify(runtimeErrors)}`);
     }
 
     const htmlFiles = ["index.html", "404.html"].concat(
-      fs.readdirSync(path.join(ROOT, "pages")).filter((f) => f.endsWith(".html")).sort().map((f) => "pages/" + f)
+      fs
+        .readdirSync(path.join(ROOT, "pages"))
+        .filter((f) => f.endsWith(".html"))
+        .sort()
+        .map((f) => "pages/" + f)
     );
 
     const viewports = [
@@ -216,12 +225,20 @@ async function run() {
         assert(overflow <= 0, `Horizontal overflow on ${rel} at ${vp.w}px: scrollWidth exceeded by ${overflow}px`);
       }
     }
-    await client.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await client.send("Emulation.setDeviceMetricsOverride", {
+      width: 1440,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: false
+    });
 
     requestedUrls.length = 0;
     await goto(`${baseUrl}/index.html`);
     await waitFor(() => client.evalExpr("document.querySelectorAll('#theoryGrid .card').length === 5"));
-    assert(!requestedUrls.some((u) => u.endsWith("data/bundle.js")), "index.html over HTTP should lazy-load JSON instead of bundle.js");
+    assert(
+      !requestedUrls.some((u) => u.endsWith("data/bundle.js")),
+      "index.html over HTTP should lazy-load JSON instead of bundle.js"
+    );
 
     const branchCount = await client.evalExpr("document.querySelectorAll('#branchGrid button').length");
     assert(branchCount === 6, `Expected 6 branch cards, got ${branchCount}`);
@@ -243,7 +260,9 @@ async function run() {
       inp.value = 'SAR ADC';
       inp.dispatchEvent(new Event('input'));
     })()`);
-    await waitFor(() => client.evalExpr("/Sample Paper|26ECC40/i.test(document.querySelector('#searchResults').textContent)"));
+    await waitFor(() =>
+      client.evalExpr("/Sample Paper|26ECC40/i.test(document.querySelector('#searchResults').textContent)")
+    );
 
     await client.evalExpr(`(function(){
       var inp = document.getElementById('globalSearch');
@@ -255,33 +274,50 @@ async function run() {
     assert(injectedScripts === 0, "XSS script tag injected into searchResults");
 
     await client.evalExpr("document.getElementById('themeToggle').click()");
-    assert((await client.evalExpr("document.documentElement.getAttribute('data-theme')")) === "dark", "Theme toggle to dark failed");
+    assert(
+      (await client.evalExpr("document.documentElement.getAttribute('data-theme')")) === "dark",
+      "Theme toggle to dark failed"
+    );
     await client.evalExpr("document.getElementById('themeToggle').click()");
-    assert((await client.evalExpr("document.documentElement.getAttribute('data-theme')")) === "high-contrast", "Theme toggle to high-contrast failed");
+    assert(
+      (await client.evalExpr("document.documentElement.getAttribute('data-theme')")) === "high-contrast",
+      "Theme toggle to high-contrast failed"
+    );
     await client.evalExpr("document.getElementById('themeToggle').click()");
-    assert((await client.evalExpr("document.documentElement.getAttribute('data-theme')")) === "light", "Theme toggle back to light failed");
+    assert(
+      (await client.evalExpr("document.documentElement.getAttribute('data-theme')")) === "light",
+      "Theme toggle back to light failed"
+    );
 
     await goto(`${baseUrl}/pages/26MTC01.html#unit-3`);
-    await waitFor(() => client.evalExpr("document.getElementById('panel-units') && !document.getElementById('panel-units').hidden"));
+    await waitFor(() =>
+      client.evalExpr("document.getElementById('panel-units') && !document.getElementById('panel-units').hidden")
+    );
     const isU3Targeted = await client.evalExpr("document.getElementById('unit-3').classList.contains('is-targeted')");
     assert(isU3Targeted, "Deep link #unit-3 did not target unit-3 card");
 
     await client.evalExpr("document.querySelector('[data-complete-unit=\"1\"]').click()");
-    const u1Done = await client.evalExpr("!!JSON.parse(localStorage.getItem('cs_progress_v1')).completedUnits['26MTC01-U1']");
+    const u1Done = await client.evalExpr(
+      "!!JSON.parse(localStorage.getItem('cs_progress_v1')).completedUnits['26MTC01-U1']"
+    );
     assert(u1Done, "Unit 1 completion did not save to localStorage");
 
     await client.evalExpr("document.getElementById('fcCardBtn').click()");
     const fcPressed = await client.evalExpr("document.getElementById('fcCardBtn').getAttribute('aria-pressed')");
     assert(fcPressed === "true", "Flashcard did not flip on click");
     await client.evalExpr("document.querySelector('[data-rate=\"good\"]').click()");
-    const fcSaved = await client.evalExpr("Object.keys(JSON.parse(localStorage.getItem('cs_progress_v1')).flashcards).length > 0");
+    const fcSaved = await client.evalExpr(
+      "Object.keys(JSON.parse(localStorage.getItem('cs_progress_v1')).flashcards).length > 0"
+    );
     assert(fcSaved, "Flashcard rating did not save to localStorage");
 
     await client.evalExpr("document.querySelector('.tab-btn[data-tab=\"mcq\"]').click()");
     await waitFor(() => client.evalExpr("document.querySelectorAll('#mcqForm .quiz-card').length === 12"));
     await client.evalExpr("document.getElementById('mcqShuffleChk').click()");
     await client.evalExpr("document.getElementById('mcqConfChk').click()");
-    await client.evalExpr("document.querySelectorAll('#mcqForm .quiz-card input[type=\"radio\"][value=\"0\"]').forEach(function(r){ r.checked = true; })");
+    await client.evalExpr(
+      'document.querySelectorAll(\'#mcqForm .quiz-card input[type="radio"][value="0"]\').forEach(function(r){ r.checked = true; })'
+    );
     await client.evalExpr("document.getElementById('mcqForm').requestSubmit()");
     await waitFor(() => client.evalExpr("document.getElementById('mcqResult').textContent.indexOf('Score:') !== -1"));
 
@@ -289,7 +325,9 @@ async function run() {
     await client.evalExpr("document.getElementById('startExamSimBtn').click()");
     await waitFor(() => client.evalExpr("document.querySelectorAll('#examPalette .q-pal-btn').length === 25"));
     await client.evalExpr("document.getElementById('revForm').requestSubmit()");
-    await waitFor(() => client.evalExpr("document.getElementById('revResult').textContent.indexOf('Revision Test Score:') !== -1"));
+    await waitFor(() =>
+      client.evalExpr("document.getElementById('revResult').textContent.indexOf('Revision Test Score:') !== -1")
+    );
 
     await goto(`${baseUrl}/pages/26ECC40.html#units`);
     await waitFor(() => client.evalExpr("document.getElementById('resOut') !== null"));
@@ -306,19 +344,29 @@ async function run() {
     await goto(`${baseUrl}/pages/materials.html`);
     await waitFor(() => client.evalExpr("document.querySelectorAll('#matListHost .card').length > 100"));
     await client.evalExpr("document.querySelector('[data-read-mat]').click()");
-    await waitFor(() => client.evalExpr("document.getElementById('matReaderHost') && !document.getElementById('matReaderHost').hidden"));
+    await waitFor(() =>
+      client.evalExpr("document.getElementById('matReaderHost') && !document.getElementById('matReaderHost').hidden")
+    );
 
     await goto(`${baseUrl}/pages/26MTC01.html#unit-1`);
-    await waitFor(() => client.evalExpr("document.getElementById('unitMatReader-1') !== null && document.querySelectorAll('#unit-1 [data-toggle-mat-read]').length > 0"));
+    await waitFor(() =>
+      client.evalExpr(
+        "document.getElementById('unitMatReader-1') !== null && document.querySelectorAll('#unit-1 [data-toggle-mat-read]').length > 0"
+      )
+    );
     await client.evalExpr("document.querySelector('#unit-1 [data-toggle-mat-read]').click()");
-    const matMarked = await client.evalExpr("Object.keys(JSON.parse(localStorage.getItem('cs_progress_v1')).readMaterials || {}).length > 0");
+    const matMarked = await client.evalExpr(
+      "Object.keys(JSON.parse(localStorage.getItem('cs_progress_v1')).readMaterials || {}).length > 0"
+    );
     assert(matMarked, "Unit material Mark Read did not persist to localStorage");
 
     const nmRows = await client.evalExpr("document.querySelectorAll('#nmTableHost tbody tr').length");
     assert(nmRows >= 6, `Expected Numerical Methods stepper rows, got ${nmRows}`);
     const nmSvg = await client.evalExpr("document.querySelector('#nmPlotHost svg') !== null");
     assert(nmSvg, "Numerical Methods SVG plot missing");
-    const canvasOk = await client.evalExpr("(function(){ var c = window.CS_TOOLS.renderCardCanvas({ badge: 'TEST', title: 'Canvas Test', lines: ['Formula 1'] }); return c.width === 1080 && c.height === 1350; })()");
+    const canvasOk = await client.evalExpr(
+      "(function(){ var c = window.CS_TOOLS.renderCardCanvas({ badge: 'TEST', title: 'Canvas Test', lines: ['Formula 1'] }); return c.width === 1080 && c.height === 1350; })()"
+    );
     assert(canvasOk, "Shareable Canvas card generator dimensions invalid");
 
     await goto(`${baseUrl}/pages/26CSC01.html#units`);
@@ -331,12 +379,17 @@ async function run() {
     await waitFor(() => client.evalExpr("document.getElementById('qBellBtn') !== null"));
     await client.evalExpr("document.getElementById('qBellBtn').click()");
     const bellTxt = await client.evalExpr("document.getElementById('simMount').textContent");
-    assert(bellTxt.indexOf("Bell State") !== -1 && bellTxt.indexOf("50.0%") !== -1, "Quantum simulator Bell State failed");
+    assert(
+      bellTxt.indexOf("Bell State") !== -1 && bellTxt.indexOf("50.0%") !== -1,
+      "Quantum simulator Bell State failed"
+    );
 
     await goto(`${baseUrl}/pages/26ECC40.html#units`);
     await waitFor(() => client.evalExpr("document.querySelector('[data-em=\"sensor\"]') !== null"));
     await client.evalExpr("document.querySelector('[data-em=\"sensor\"]').click()");
-    const sensOk = await client.evalExpr("document.querySelector('#simMount svg') !== null && document.getElementById('simMount').textContent.indexOf('NTC Thermistor') !== -1");
+    const sensOk = await client.evalExpr(
+      "document.querySelector('#simMount svg') !== null && document.getElementById('simMount').textContent.indexOf('NTC Thermistor') !== -1"
+    );
     assert(sensOk, "Electronics & Sensor curve explorer failed");
 
     await goto(`${baseUrl}/pages/cram.html`);
@@ -347,23 +400,39 @@ async function run() {
 
     await goto(`${baseUrl}/index.html`);
     await waitFor(() => client.evalExpr("document.getElementById('daily5Form') !== null"));
-    await client.evalExpr("document.querySelectorAll('#daily5Form .quiz-card input[type=\"radio\"][value=\"0\"]').forEach(function(r){ r.checked = true; })");
+    await client.evalExpr(
+      'document.querySelectorAll(\'#daily5Form .quiz-card input[type="radio"][value="0"]\').forEach(function(r){ r.checked = true; })'
+    );
     await client.evalExpr("document.getElementById('daily5Form').requestSubmit()");
     await waitFor(() => client.evalExpr("document.getElementById('d5ShareLiveBtn') !== null"));
 
     await goto(`${baseUrl}/pages/progress.html`);
-    await waitFor(() => client.evalExpr("document.getElementById('marksAttHost') !== null && document.getElementById('mistakeVaultHost') !== null"));
+    await waitFor(() =>
+      client.evalExpr(
+        "document.getElementById('marksAttHost') !== null && document.getElementById('mistakeVaultHost') !== null"
+      )
+    );
     const attText = await client.evalExpr("document.getElementById('marksAttHost').textContent");
     assert(attText.indexOf("Safe Zone") !== -1, "Attendance Safe Zone calculator did not render");
     const vaultHasBtn = await client.evalExpr("document.getElementById('mvStartRetestBtn') !== null");
     assert(vaultHasBtn, "Mistake Vault did not populate from missed quiz items");
 
     await goto(`${baseUrl}/pages/account.html`);
-    await waitFor(() => client.evalExpr("document.getElementById('accountHost') && document.getElementById('accountHost').textContent.indexOf('100% Offline Local Mode Active') !== -1"));
+    await waitFor(() =>
+      client.evalExpr(
+        "document.getElementById('accountHost') && document.getElementById('accountHost').textContent.indexOf('100% Offline Local Mode Active') !== -1"
+      )
+    );
 
     await goto(`${baseUrl}/pages/downloads.html`);
-    await waitFor(() => client.evalExpr("document.querySelectorAll('#downloadPlatformGrid .download-card').length === 6 && document.querySelector('#detectedOsBanner .download-strip') !== null"));
-    const dlCheck = await client.evalExpr("document.querySelectorAll('#downloadPlatformGrid .download-card.is-recommended').length >= 1 && document.querySelectorAll('#downloadPlatformGrid a.btn--primary').length === 6");
+    await waitFor(() =>
+      client.evalExpr(
+        "document.querySelectorAll('#downloadPlatformGrid .download-card').length === 6 && document.querySelector('#detectedOsBanner .download-strip') !== null"
+      )
+    );
+    const dlCheck = await client.evalExpr(
+      "document.querySelectorAll('#downloadPlatformGrid .download-card.is-recommended').length >= 1 && document.querySelectorAll('#downloadPlatformGrid a.btn--primary').length === 6"
+    );
     assert(dlCheck, "Downloads page missing recommended card or primary CTAs");
 
     await goto(`${baseUrl}/pages/26EGC01.html#flashcards`);
@@ -384,19 +453,37 @@ async function run() {
     assert(resetTxt.indexOf("0 / 45 Mastered") !== -1, "26EGC01 flashcard reset failed");
 
     await goto(`${baseUrl}/pages/materials.html?course=26EGC01`);
-    await waitFor(() => client.evalExpr("document.getElementById('matListHost').textContent.indexOf('unit3_introduction_to_writing_skills.pdf') !== -1 || document.getElementById('matListHost').textContent.indexOf('Unit III Study Guide') !== -1"));
-    const hasAllThreeGuides = await client.evalExpr("(function(){ var t = document.getElementById('matListHost').textContent; return t.indexOf('Unit III Study Guide') !== -1 && t.indexOf('Unit IV Study Guide') !== -1 && t.indexOf('Unit V Study Guide') !== -1; })()");
+    await waitFor(() =>
+      client.evalExpr(
+        "document.getElementById('matListHost').textContent.indexOf('unit3_introduction_to_writing_skills.pdf') !== -1 || document.getElementById('matListHost').textContent.indexOf('Unit III Study Guide') !== -1"
+      )
+    );
+    const hasAllThreeGuides = await client.evalExpr(
+      "(function(){ var t = document.getElementById('matListHost').textContent; return t.indexOf('Unit III Study Guide') !== -1 && t.indexOf('Unit IV Study Guide') !== -1 && t.indexOf('Unit V Study Guide') !== -1; })()"
+    );
     assert(hasAllThreeGuides, "All 3 new 26EGC01 Study Guide PDFs must appear under 26EGC01 on materials.html");
 
     await goto(`file://${path.join(ROOT, "index.html")}`);
-    await waitFor(() => client.evalExpr("window.CS_DATA && document.querySelectorAll('#theoryGrid .card').length === 5"));
+    await waitFor(() =>
+      client.evalExpr("window.CS_DATA && document.querySelectorAll('#theoryGrid .card').length === 5")
+    );
 
     client.close();
-    console.log(`Headless DOM & 4-breakpoint viewport tests passed across all ${htmlFiles.length} pages + file:// mode.`);
+    console.log(
+      `Headless DOM & 4-breakpoint viewport tests passed across all ${htmlFiles.length} pages + file:// mode.`
+    );
   } finally {
-    try { proc.kill("SIGKILL"); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
+    try {
+      proc.kill("SIGKILL");
+    } catch (err) {
+      if (err && process.env.DEBUG) console.warn(err);
+    }
     server.close();
-    try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
+    try {
+      fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
+    } catch (err) {
+      if (err && process.env.DEBUG) console.warn(err);
+    }
   }
 }
 

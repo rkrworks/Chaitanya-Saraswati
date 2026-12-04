@@ -1,7 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { computeCourseCompletion, computeCourseReadiness, computeStreakUpdate, formatDateKey, getDailyGoalProgress } from "../../js/logic/streak.js";
+import {
+  computeCourseCompletion,
+  computeCourseReadiness,
+  computeStreakUpdate,
+  formatDateKey,
+  getDailyGoalProgress
+} from "../../js/logic/streak.js";
 import { decodeResistor, isCardDue, nextLeitnerBox, scheduleCardState } from "../../js/logic/leitner.js";
-import { applyMistakeReview, buildMistakeEntry, normalizeMistakeTag, selectDueMistakes } from "../../js/logic/mistake-vault.js";
+import {
+  applyMistakeReview,
+  buildMistakeEntry,
+  normalizeMistakeTag,
+  selectDueMistakes
+} from "../../js/logic/mistake-vault.js";
 import { evalMathExpr } from "../../js/logic/math-eval.js";
 
 describe("streak & readiness calculations", function () {
@@ -11,7 +22,9 @@ describe("streak & readiness calculations", function () {
   });
 
   it("increments consecutive streak days and resets after gaps", function () {
-    const prog = { streak: { current: 1, longest: 1, lastDate: "2026-12-01", dailyGoal: 2, dailyLog: { "2026-12-01": 1 } } };
+    const prog = {
+      streak: { current: 1, longest: 1, lastDate: "2026-12-01", dailyGoal: 2, dailyLog: { "2026-12-01": 1 } }
+    };
     computeStreakUpdate(prog, new Date(2026, 11, 2));
     expect(prog.streak.current).toBe(2);
     expect(prog.streak.longest).toBe(2);
@@ -35,8 +48,17 @@ describe("streak & readiness calculations", function () {
       courses: { courses: [{ code: "26MTC01", type: "Theory", unitCount: 5 }] }
     };
     const progress = {
-      completedUnits: { "26MTC01-U1": "ts", "26MTC01-U2": "ts", "26MTC01-U3": "ts", "26MTC01-U4": "ts", "26MTC01-U5": "ts" },
-      quizAttempts: [{ course: "26MTC01", pct: 80 }, { course: "26MTC01", pct: 100 }],
+      completedUnits: {
+        "26MTC01-U1": "ts",
+        "26MTC01-U2": "ts",
+        "26MTC01-U3": "ts",
+        "26MTC01-U4": "ts",
+        "26MTC01-U5": "ts"
+      },
+      quizAttempts: [
+        { course: "26MTC01", pct: 80 },
+        { course: "26MTC01", pct: 100 }
+      ],
       revisionAttempts: [{ course: "26MTC01", pct: 80 }]
     };
     expect(computeCourseCompletion("26MTC01", progress, csData)).toEqual({ done: 5, total: 5, pct: 100 });
@@ -69,7 +91,11 @@ describe("Mistake Vault spaced repetition", function () {
   it("creates, increments, schedules, and graduates mistakes after 2 consecutive passes", function () {
     expect(normalizeMistakeTag("Formula")).toBe("Formula");
     expect(normalizeMistakeTag("InvalidTag")).toBe("Concept");
-    const entry = buildMistakeEntry({ id: "M-1", course: "26MTC01", unit: 2, question: "Q?", options: ["A", "B", "C", "D", "E"], answer: 1 }, null, 1000);
+    const entry = buildMistakeEntry(
+      { id: "M-1", course: "26MTC01", unit: 2, question: "Q?", options: ["A", "B", "C", "D", "E"], answer: 1 },
+      null,
+      1000
+    );
     expect(entry.options).toHaveLength(4);
     expect(entry.misses).toBe(1);
     const pass1 = applyMistakeReview(entry, true, 3, 2000);
@@ -85,12 +111,19 @@ describe("Mistake Vault spaced repetition", function () {
     expect(miss.graduated).toBe(false);
     expect(miss.entry.streak).toBe(0);
     expect(miss.entry.intervalDays).toBe(1);
-    const due = selectDueMistakes({
-      a: { id: "a", nextDueTs: 5000 },
-      b: { id: "b", nextDueTs: 2000 },
-      c: { id: "c", nextDueTs: 90000 }
-    }, 10000);
-    expect(due.map(function (x) { return x.id; })).toEqual(["b", "a"]);
+    const due = selectDueMistakes(
+      {
+        a: { id: "a", nextDueTs: 5000 },
+        b: { id: "b", nextDueTs: 2000 },
+        c: { id: "c", nextDueTs: 90000 }
+      },
+      10000
+    );
+    expect(
+      due.map(function (x) {
+        return x.id;
+      })
+    ).toEqual(["b", "a"]);
   });
 });
 
@@ -103,7 +136,11 @@ describe("CSP-safe mathematical expression parser", function () {
   });
 
   it("rejects malformed or trailing syntax", function () {
-    expect(function () { evalMathExpr("2 + 3 )", 0); }).toThrow();
-    expect(function () { evalMathExpr("alert(1)", 0); }).toThrow();
+    expect(function () {
+      evalMathExpr("2 + 3 )", 0);
+    }).toThrow();
+    expect(function () {
+      evalMathExpr("alert(1)", 0);
+    }).toThrow();
   });
 });

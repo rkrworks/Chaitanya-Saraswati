@@ -31,35 +31,57 @@ export function openConflictReview(localRaw, remoteRaw, conflicts, onResolved) {
 
     const modalEl = modal;
     const prevFocus = /** @type {HTMLElement|null} */ (document.activeElement);
-    const itemsHtml = list.map(function (c, idx) {
-      const name = "cs_conflict_" + idx;
-      return '<div class="card" style="padding:14px">' +
-        '<strong>' + escapeHtml(c.label) + '</strong>' +
-        '<div class="grid-2" style="gap:10px">' +
-          '<div class="glance-box"><strong>This device</strong><p class="muted" style="font-size:0.875rem;margin-top:4px">' + escapeHtml(c.localVal) + '</p></div>' +
-          '<div class="glance-box"><strong>Cloud</strong><p class="muted" style="font-size:0.875rem;margin-top:4px">' + escapeHtml(c.cloudVal) + '</p></div>' +
-        '</div>' +
-        '<div class="row-wrap" role="radiogroup" aria-label="Resolution for ' + escapeHtml(c.label) + '">' +
-          '<label class="btn btn--sm btn--secondary"><input type="radio" name="' + escapeHtml(name) + '" value="local" checked> Keep this device</label>' +
-          '<label class="btn btn--sm btn--secondary"><input type="radio" name="' + escapeHtml(name) + '" value="cloud"> Keep cloud</label>' +
-          (c.canKeepBoth ? '<label class="btn btn--sm btn--secondary"><input type="radio" name="' + escapeHtml(name) + '" value="both"> Keep both</label>' : '') +
-        '</div>' +
-      '</div>';
-    }).join("");
+    const itemsHtml = list
+      .map(function (c, idx) {
+        const name = "cs_conflict_" + idx;
+        return (
+          '<div class="card" style="padding:14px">' +
+          "<strong>" +
+          escapeHtml(c.label) +
+          "</strong>" +
+          '<div class="grid-2" style="gap:10px">' +
+          '<div class="glance-box"><strong>This device</strong><p class="muted" style="font-size:0.875rem;margin-top:4px">' +
+          escapeHtml(c.localVal) +
+          "</p></div>" +
+          '<div class="glance-box"><strong>Cloud</strong><p class="muted" style="font-size:0.875rem;margin-top:4px">' +
+          escapeHtml(c.cloudVal) +
+          "</p></div>" +
+          "</div>" +
+          '<div class="row-wrap" role="radiogroup" aria-label="Resolution for ' +
+          escapeHtml(c.label) +
+          '">' +
+          '<label class="btn btn--sm btn--secondary"><input type="radio" name="' +
+          escapeHtml(name) +
+          '" value="local" checked> Keep this device</label>' +
+          '<label class="btn btn--sm btn--secondary"><input type="radio" name="' +
+          escapeHtml(name) +
+          '" value="cloud"> Keep cloud</label>' +
+          (c.canKeepBoth
+            ? '<label class="btn btn--sm btn--secondary"><input type="radio" name="' +
+              escapeHtml(name) +
+              '" value="both"> Keep both</label>'
+            : "") +
+          "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
 
     modalEl.innerHTML =
       '<div class="modal-dialog">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">' +
-          '<h2 id="csConflictTitle" style="font-size:1.25rem">Review sync changes</h2>' +
-          '<button type="button" id="csConflictCloseBtn" class="btn btn--sm btn--secondary" aria-label="Cancel sync conflict review">Esc</button>' +
-        '</div>' +
-        '<p class="muted" style="font-size:0.9375rem">Another device updated the same items while offline. Choose which version to keep before saving.</p>' +
-        '<div class="stack" id="csConflictList">' + itemsHtml + '</div>' +
-        '<div class="row-wrap" style="justify-content:flex-end">' +
-          '<button type="button" id="csConflictCancelBtn" class="btn btn--secondary">Keep Merged Defaults</button>' +
-          '<button type="button" id="csConflictApplyBtn" class="btn btn--primary">Apply Choices &amp; Save</button>' +
-        '</div>' +
-      '</div>';
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">' +
+      '<h2 id="csConflictTitle" style="font-size:1.25rem">Review sync changes</h2>' +
+      '<button type="button" id="csConflictCloseBtn" class="btn btn--sm btn--secondary" aria-label="Cancel sync conflict review">Esc</button>' +
+      "</div>" +
+      '<p class="muted" style="font-size:0.9375rem">Another device updated the same items while offline. Choose which version to keep before saving.</p>' +
+      '<div class="stack" id="csConflictList">' +
+      itemsHtml +
+      "</div>" +
+      '<div class="row-wrap" style="justify-content:flex-end">' +
+      '<button type="button" id="csConflictCancelBtn" class="btn btn--secondary">Keep Merged Defaults</button>' +
+      '<button type="button" id="csConflictApplyBtn" class="btn btn--primary">Apply Choices &amp; Save</button>' +
+      "</div>" +
+      "</div>";
 
     /** @param {Record<string, any>} resolvedPayload */
     function finish(resolvedPayload) {
@@ -105,21 +127,26 @@ export function openConflictReview(localRaw, remoteRaw, conflicts, onResolved) {
     const cancelBtn = document.getElementById("csConflictCancelBtn");
     const applyBtn = document.getElementById("csConflictApplyBtn");
 
-    if (closeBtn) closeBtn.addEventListener("click", function () {
-      finish(mergeProgress(localRaw, remoteRaw));
-    });
-    if (cancelBtn) cancelBtn.addEventListener("click", function () {
-      finish(mergeProgress(localRaw, remoteRaw));
-    });
-    if (applyBtn) applyBtn.addEventListener("click", function () {
-      /** @type {Record<string, string>} */
-      const choices = {};
-      list.forEach(function (c, idx) {
-        const sel = /** @type {HTMLInputElement|null} */ (modalEl.querySelector('input[name="cs_conflict_' + idx + '"]:checked'));
-        choices[c.id] = sel ? sel.value : "local";
+    if (closeBtn)
+      closeBtn.addEventListener("click", function () {
+        finish(mergeProgress(localRaw, remoteRaw));
       });
-      finish(applyConflictChoices(localRaw, remoteRaw, choices));
-    });
+    if (cancelBtn)
+      cancelBtn.addEventListener("click", function () {
+        finish(mergeProgress(localRaw, remoteRaw));
+      });
+    if (applyBtn)
+      applyBtn.addEventListener("click", function () {
+        /** @type {Record<string, string>} */
+        const choices = {};
+        list.forEach(function (c, idx) {
+          const sel = /** @type {HTMLInputElement|null} */ (
+            modalEl.querySelector('input[name="cs_conflict_' + idx + '"]:checked')
+          );
+          choices[c.id] = sel ? sel.value : "local";
+        });
+        finish(applyConflictChoices(localRaw, remoteRaw, choices));
+      });
     setTimeout(function () {
       const btn = document.getElementById("csConflictApplyBtn");
       if (btn) btn.focus();

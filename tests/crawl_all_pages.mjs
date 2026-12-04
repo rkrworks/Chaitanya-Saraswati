@@ -114,7 +114,11 @@ class CDPClient {
     return res.result ? res.result.value : undefined;
   }
   close() {
-    try { this.ws.close(); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
+    try {
+      this.ws.close();
+    } catch (err) {
+      if (err && process.env.DEBUG) console.warn(err);
+    }
   }
 }
 
@@ -136,18 +140,22 @@ async function run() {
   const themes = ["light", "dark", "high-contrast"];
 
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "cs-crawl-"));
-  const proc = spawn(chrome, [
-    "--headless=new",
-    "--no-sandbox",
-    "--disable-setuid-sandbox",
-    "--disable-gpu",
-    "--disable-dev-shm-usage",
-    "--no-first-run",
-    "--no-default-browser-check",
-    "--remote-debugging-port=0",
-    "--user-data-dir=" + userDataDir,
-    "about:blank"
-  ], { stdio: ["ignore", "pipe", "pipe"] });
+  const proc = spawn(
+    chrome,
+    [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--remote-debugging-port=0",
+      "--user-data-dir=" + userDataDir,
+      "about:blank"
+    ],
+    { stdio: ["ignore", "pipe", "pipe"] }
+  );
 
   let cdpPort = null;
   const stderrChunks = [];
@@ -185,7 +193,10 @@ async function run() {
   const failures = [];
 
   cdp.on("Runtime.exceptionThrown", (p) => {
-    const desc = (p.exceptionDetails && (p.exceptionDetails.exception && p.exceptionDetails.exception.description || p.exceptionDetails.text)) || "Uncaught exception";
+    const desc =
+      (p.exceptionDetails &&
+        ((p.exceptionDetails.exception && p.exceptionDetails.exception.description) || p.exceptionDetails.text)) ||
+      "Uncaught exception";
     failures.push(activeLabel + " [pageerror] " + desc.slice(0, 180));
   });
   cdp.on("Runtime.consoleAPICalled", (p) => {
@@ -207,7 +218,12 @@ async function run() {
     }
   });
 
-  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  await cdp.send("Emulation.setDeviceMetricsOverride", {
+    width: 1280,
+    height: 800,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
 
   for (const theme of themes) {
     for (const relPage of pages) {
@@ -242,11 +258,25 @@ async function run() {
       downloadThroughput: 0,
       uploadThroughput: 0
     });
-    const offlinePages = ["index.html", "pages/26MTC01.html", "pages/26PYC02.html", "pages/progress.html", "pages/materials.html", "pages/cram.html", "pages/about.html"];
+    const offlinePages = [
+      "index.html",
+      "pages/26MTC01.html",
+      "pages/26PYC02.html",
+      "pages/progress.html",
+      "pages/materials.html",
+      "pages/cram.html",
+      "pages/about.html"
+    ];
     for (const relPage of offlinePages) {
       activeLabel = "offline/sw/" + relPage;
       await cdp.send("Page.navigate", { url: baseUrl + relPage });
-      await waitFor(async () => await cdp.eval("document.readyState === 'complete' && document.body && document.body.innerText.trim().length > 20"), 8000);
+      await waitFor(
+        async () =>
+          await cdp.eval(
+            "document.readyState === 'complete' && document.body && document.body.innerText.trim().length > 20"
+          ),
+        8000
+      );
     }
     await cdp.send("Network.emulateNetworkConditions", {
       offline: false,
@@ -260,13 +290,21 @@ async function run() {
   proc.kill("SIGKILL");
   if (server.closeAllConnections) server.closeAllConnections();
   server.close();
-  try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
+  try {
+    fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
+  } catch (err) {
+    if (err && process.env.DEBUG) console.warn(err);
+  }
 
   if (failures.length) {
     console.error("Crawl failures (" + failures.length + "):\n" + failures.join("\n"));
     process.exit(1);
   }
-  console.log("Full site crawl passed across " + pages.length + " pages x 3 themes + offline SW verification (0 console/page/network errors).");
+  console.log(
+    "Full site crawl passed across " +
+      pages.length +
+      " pages x 3 themes + offline SW verification (0 console/page/network errors)."
+  );
   process.exit(0);
 }
 

@@ -13,7 +13,11 @@ export default async function handler(req, res) {
   const [profRes, progRes, logsRes] = await Promise.all([
     restRequest(cfg, token, "student_profiles?id=eq." + encodeURIComponent(user.id) + "&select=*"),
     restRequest(cfg, token, "student_progress?user_id=eq." + encodeURIComponent(user.id) + "&select=*"),
-    restRequest(cfg, token, "quiz_attempt_logs?user_id=eq." + encodeURIComponent(user.id) + "&select=*&order=attempted_at.desc")
+    restRequest(
+      cfg,
+      token,
+      "quiz_attempt_logs?user_id=eq." + encodeURIComponent(user.id) + "&select=*&order=attempted_at.desc"
+    )
   ]);
 
   if (!profRes.ok || !progRes.ok || !logsRes.ok) {

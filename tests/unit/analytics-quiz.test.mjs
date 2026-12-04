@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { buildWeeklyMetrics, computeAttendanceTarget, formatBytes, marksToGradePoint, tokenOverlap } from "../../js/logic/analytics.js";
-import { buildAutoDrillPool, computeWeakUnits, getMaterialsForUnit, scoreQuizSubmission } from "../../js/logic/quiz-engine.js";
+import {
+  buildWeeklyMetrics,
+  computeAttendanceTarget,
+  formatBytes,
+  marksToGradePoint,
+  tokenOverlap
+} from "../../js/logic/analytics.js";
+import {
+  buildAutoDrillPool,
+  computeWeakUnits,
+  getMaterialsForUnit,
+  scoreQuizSubmission
+} from "../../js/logic/quiz-engine.js";
 import { assembleReviewQueue, getLocalDateKey, rankStudyUnits, seededRand } from "../../js/logic/daily-review.js";
 
 describe("Analytics, grade point & attendance calculators", function () {
@@ -32,7 +43,11 @@ describe("Analytics, grade point & attendance calculators", function () {
     const dToday = getLocalDateKey(fixedNow);
     const metrics = buildWeeklyMetrics(
       {
-        pomodoro: { totalMinutes: 50, sessions: [{ course: "26MTC01", minutes: 50, date: dToday + "T10:00:00Z" }], byCourse: { "26MTC01": 50 } },
+        pomodoro: {
+          totalMinutes: 50,
+          sessions: [{ course: "26MTC01", minutes: 50, date: dToday + "T10:00:00Z" }],
+          byCourse: { "26MTC01": 50 }
+        },
         quizAttempts: [{ course: "26MTC01", pct: 80, date: dToday + "T11:00:00Z" }],
         revisionAttempts: [{ course: "26MTC01", pct: 100, date: dToday + "T11:30:00Z" }]
       },
@@ -48,12 +63,20 @@ describe("Analytics, grade point & attendance calculators", function () {
 
 describe("Quiz engine, weak units & daily review planner", function () {
   it("computes weak units < 60% from both right and correct breakdown shapes", function () {
-    const units = [{ unit: 1, title: "U1" }, { unit: 2, title: "U2" }, { unit: 3, title: "U3" }];
+    const units = [
+      { unit: 1, title: "U1" },
+      { unit: 2, title: "U2" },
+      { unit: 3, title: "U3" }
+    ];
     const weak = computeWeakUnits("26MTC01", units, {
-      quizAttempts: [{ course: "26MTC01", unitBreakdown: { "1": { right: 2, total: 5 }, "2": { right: 4, total: 5 } } }],
-      revisionAttempts: [{ course: "26MTC01", unitBreakdown: { "3": { correct: 1, total: 5 } } }]
+      quizAttempts: [{ course: "26MTC01", unitBreakdown: { 1: { right: 2, total: 5 }, 2: { right: 4, total: 5 } } }],
+      revisionAttempts: [{ course: "26MTC01", unitBreakdown: { 3: { correct: 1, total: 5 } } }]
     });
-    expect(weak.map(function (w) { return w.unit; })).toEqual([3, 1]);
+    expect(
+      weak.map(function (w) {
+        return w.unit;
+      })
+    ).toEqual([3, 1]);
   });
 
   it("scores quiz submissions including confidence breakdown and wrong topics", function () {
@@ -81,7 +104,11 @@ describe("Quiz engine, weak units & daily review planner", function () {
       { id: "3", course: "26ECC41", unit: "Lab", category: "Lab Material", fileName: "labview.pptx" }
     ];
     const u5 = getMaterialsForUnit(mats, "26ECC40", 5, false);
-    expect(u5.map(function (m) { return m.id; })).toEqual(["2", "1", "3"]);
+    expect(
+      u5.map(function (m) {
+        return m.id;
+      })
+    ).toEqual(["2", "1", "3"]);
   });
 
   it("ranks study units and builds deterministic seeded Daily 5 / review queues", function () {
@@ -96,14 +123,24 @@ describe("Quiz engine, weak units & daily review planner", function () {
     );
     expect(ranked[0].risk).toBe(85);
     const plan = assembleReviewQueue(ranked, { mistakeVault: {}, flashcards: {} }, {}, 1000);
-    expect(plan.queue.some(function (q) { return q.uid === "wu-26MTC01-U1"; })).toBe(true);
+    expect(
+      plan.queue.some(function (q) {
+        return q.uid === "wu-26MTC01-U1";
+      })
+    ).toBe(true);
     expect(plan.counts.weakUnits).toBe(1);
   });
 
   it("builds bounded 10-question auto-drill pool from matching weak units", function () {
-    const qs = Array.from({ length: 15 }, function (_, i) { return { id: "Q" + i, unit: (i % 3) + 1 }; });
+    const qs = Array.from({ length: 15 }, function (_, i) {
+      return { id: "Q" + i, unit: (i % 3) + 1 };
+    });
     const pool = buildAutoDrillPool(qs, [{ unit: 2 }]);
     expect(pool.length).toBeLessThanOrEqual(10);
-    expect(pool.every(function (q) { return q.unit === 2; })).toBe(true);
+    expect(
+      pool.every(function (q) {
+        return q.unit === 2;
+      })
+    ).toBe(true);
   });
 });

@@ -34,7 +34,8 @@ export function saveLogbookStore(store) {
     return true;
   } catch (err) {
     if (window.CS && window.CS.reportError) window.CS.reportError("logbook:save", err);
-    if (window.CS && window.CS.showStorageWarning) window.CS.showStorageWarning("Could not save Lab Logbook entry to browser storage.");
+    if (window.CS && window.CS.showStorageWarning)
+      window.CS.showStorageWarning("Could not save Lab Logbook entry to browser storage.");
     return false;
   }
 }

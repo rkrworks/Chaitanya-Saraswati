@@ -14,7 +14,9 @@ export default async function handler(req, res) {
     const r = await restRequest(
       cfg,
       token,
-      "student_profiles?id=eq." + encodeURIComponent(user.id) + "&select=id,full_name,roll_no,branch,section,semester,created_at,updated_at"
+      "student_profiles?id=eq." +
+        encodeURIComponent(user.id) +
+        "&select=id,full_name,roll_no,branch,section,semester,created_at,updated_at"
     );
     if (!r.ok) return sendJson(res, 502, { error: "Failed to fetch profile" });
     const row = Array.isArray(r.data) ? r.data[0] : null;

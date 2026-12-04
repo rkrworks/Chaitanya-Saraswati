@@ -124,18 +124,22 @@ async function run() {
   const baseUrl = `http://127.0.0.1:${port}`;
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "cs-mobile-cdp-"));
 
-  const proc = spawn(browserBin, [
-    "--headless=new",
-    "--no-sandbox",
-    "--disable-setuid-sandbox",
-    "--disable-gpu",
-    "--disable-dev-shm-usage",
-    "--no-first-run",
-    "--no-default-browser-check",
-    "--remote-debugging-port=0",
-    `--user-data-dir=${userDataDir}`,
-    "about:blank"
-  ], { stdio: ["ignore", "pipe", "pipe"] });
+  const proc = spawn(
+    browserBin,
+    [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${userDataDir}`,
+      "about:blank"
+    ],
+    { stdio: ["ignore", "pipe", "pipe"] }
+  );
 
   let cdpPort = null;
   const stderrChunks = [];
@@ -185,9 +189,10 @@ async function run() {
       await client.send("Page.navigate", { url });
       await waitFor(async () => (await client.evalExpr("document.readyState")) === "complete");
       await new Promise((r) => setTimeout(r, 240));
-      const runtimeErrors = client.events.filter((e) =>
-        e.method === "Runtime.exceptionThrown" ||
-        (e.method === "Runtime.consoleAPICalled" && e.params.type === "error")
+      const runtimeErrors = client.events.filter(
+        (e) =>
+          e.method === "Runtime.exceptionThrown" ||
+          (e.method === "Runtime.consoleAPICalled" && e.params.type === "error")
       );
       assert(runtimeErrors.length === 0, `Console/Runtime errors on ${url}: ${JSON.stringify(runtimeErrors)}`);
     }
@@ -200,7 +205,11 @@ async function run() {
     ];
 
     const htmlFiles = ["index.html", "404.html"].concat(
-      fs.readdirSync(path.join(ROOT, "pages")).filter((f) => f.endsWith(".html")).sort().map((f) => "pages/" + f)
+      fs
+        .readdirSync(path.join(ROOT, "pages"))
+        .filter((f) => f.endsWith(".html"))
+        .sort()
+        .map((f) => "pages/" + f)
     );
 
     for (const rel of htmlFiles) {
@@ -229,8 +238,14 @@ async function run() {
           return { overflow: sw - iw, smallInputs: smallInputs, smallTargets: smallTargets };
         })()`);
         assert(audit.overflow <= 0, `${rel} at ${vp.name} overflowed by ${audit.overflow}px`);
-        assert(audit.smallInputs.length === 0, `${rel} at ${vp.name} has <16px inputs (iOS zoom risk): ${audit.smallInputs.join(", ")}`);
-        assert(audit.smallTargets.length === 0, `${rel} at ${vp.name} has <44px tap targets: ${audit.smallTargets.join(", ")}`);
+        assert(
+          audit.smallInputs.length === 0,
+          `${rel} at ${vp.name} has <16px inputs (iOS zoom risk): ${audit.smallInputs.join(", ")}`
+        );
+        assert(
+          audit.smallTargets.length === 0,
+          `${rel} at ${vp.name} has <44px tap targets: ${audit.smallTargets.join(", ")}`
+        );
       }
     }
 
@@ -267,8 +282,16 @@ async function run() {
       var b = btns.find(function(x){ return x.closest('.card') && x.closest('.card').textContent.indexOf('PDF') !== -1; }) || btns[0];
       b.click();
     })()`);
-    await waitFor(() => client.evalExpr("document.getElementById('csMobileReaderModal') && document.getElementById('csMobileReaderModal').classList.contains('open')"));
-    await waitFor(() => client.evalExpr("document.querySelector('#mrStage canvas') !== null || document.querySelector('#mrStage iframe') !== null"));
+    await waitFor(() =>
+      client.evalExpr(
+        "document.getElementById('csMobileReaderModal') && document.getElementById('csMobileReaderModal').classList.contains('open')"
+      )
+    );
+    await waitFor(() =>
+      client.evalExpr(
+        "document.querySelector('#mrStage canvas') !== null || document.querySelector('#mrStage iframe') !== null"
+      )
+    );
     const readerCheck = await client.evalExpr(`(function(){
       var m = document.getElementById("csMobileReaderModal");
       var mr = m.getBoundingClientRect();
@@ -295,7 +318,9 @@ async function run() {
       btn.dispatchEvent(new TouchEvent("touchmove", { touches: [mkTouch(150, 200)], bubbles: true }));
       btn.dispatchEvent(new TouchEvent("touchend", { changedTouches: [mkTouch(150, 200)], bubbles: true }));
     })()`);
-    const swipeSaved = await client.evalExpr("Object.keys(JSON.parse(localStorage.getItem('cs_progress_v1')).flashcards).length > 0");
+    const swipeSaved = await client.evalExpr(
+      "Object.keys(JSON.parse(localStorage.getItem('cs_progress_v1')).flashcards).length > 0"
+    );
     assert(swipeSaved, "Flashcard touch swipe right did not save rating");
 
     const overflowTabs = ["overview", "units", "resources", "qb", "mcq", "revision"];
@@ -307,7 +332,11 @@ async function run() {
     }
 
     await client.evalExpr("document.getElementById('startExamSimBtn').click()");
-    await waitFor(() => client.evalExpr("document.getElementById('examStickyBar') !== null && document.querySelectorAll('#examPalette .q-pal-btn').length === 25"));
+    await waitFor(() =>
+      client.evalExpr(
+        "document.getElementById('examStickyBar') !== null && document.querySelectorAll('#examPalette .q-pal-btn').length === 25"
+      )
+    );
     const examCheck = await client.evalExpr(`(function(){
       var bar = document.getElementById("examStickyBar").getBoundingClientRect();
       var bnav = document.getElementById("mobileBottomNav").getBoundingClientRect();
@@ -319,11 +348,21 @@ async function run() {
     assert(examCheck.sheetOpen, "Exam palette bottom sheet did not open");
 
     client.close();
-    console.log(`Mobile emulation tests passed across all ${htmlFiles.length} pages on 320px, 360px, 390px, and 430px (PDF canvas, swipe flashcards, exam sticky bar).`);
+    console.log(
+      `Mobile emulation tests passed across all ${htmlFiles.length} pages on 320px, 360px, 390px, and 430px (PDF canvas, swipe flashcards, exam sticky bar).`
+    );
   } finally {
-    try { proc.kill("SIGKILL"); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
+    try {
+      proc.kill("SIGKILL");
+    } catch (err) {
+      if (err && process.env.DEBUG) console.warn(err);
+    }
     server.close();
-    try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
+    try {
+      fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
+    } catch (err) {
+      if (err && process.env.DEBUG) console.warn(err);
+    }
   }
 }
 

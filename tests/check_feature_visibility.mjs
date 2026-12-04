@@ -91,7 +91,11 @@ class CDPClient {
     return res.result ? res.result.value : undefined;
   }
   close() {
-    try { this.ws.close(); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
+    try {
+      this.ws.close();
+    } catch (err) {
+      if (err && process.env.DEBUG) console.warn(err);
+    }
   }
 }
 
@@ -110,18 +114,22 @@ async function run() {
   const { server, port } = await startServer();
   const baseUrl = "http://127.0.0.1:" + port + "/";
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "cs-vis-"));
-  const proc = spawn(chrome, [
-    "--headless=new",
-    "--no-sandbox",
-    "--disable-setuid-sandbox",
-    "--disable-gpu",
-    "--disable-dev-shm-usage",
-    "--no-first-run",
-    "--no-default-browser-check",
-    "--remote-debugging-port=0",
-    "--user-data-dir=" + userDataDir,
-    "about:blank"
-  ], { stdio: ["ignore", "pipe", "pipe"] });
+  const proc = spawn(
+    chrome,
+    [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-gpu",
+      "--disable-dev-shm-usage",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--remote-debugging-port=0",
+      "--user-data-dir=" + userDataDir,
+      "about:blank"
+    ],
+    { stdio: ["ignore", "pipe", "pipe"] }
+  );
 
   let cdpPort = null;
   const stderrChunks = [];
@@ -213,9 +221,16 @@ async function run() {
     }
   }
 
-  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await cdp.send("Emulation.setDeviceMetricsOverride", {
+    width: 1440,
+    height: 900,
+    deviceScaleFactor: 1,
+    mobile: false
+  });
   await cdp.send("Page.navigate", { url: baseUrl + "index.html" });
-  await waitFor(async () => await cdp.eval("document.readyState === 'complete' && !!document.getElementById('cmdkTrigger')"));
+  await waitFor(
+    async () => await cdp.eval("document.readyState === 'complete' && !!document.getElementById('cmdkTrigger')")
+  );
 
   await cdp.eval("document.getElementById('cmdkTrigger').click(); true");
   await waitFor(async () => await cdp.eval("!!document.getElementById('cmdkInput')"));
@@ -239,13 +254,21 @@ async function run() {
   proc.kill("SIGKILL");
   if (server.closeAllConnections) server.closeAllConnections();
   server.close();
-  try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
+  try {
+    fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 });
+  } catch (err) {
+    if (err && process.env.DEBUG) console.warn(err);
+  }
 
   if (errors.length) {
     console.error("Feature visibility failures (" + errors.length + "):\n" + errors.join("\n"));
     process.exit(1);
   }
-  console.log("Feature visibility & Command Palette check passed across " + INVENTORY.features.length + " features at 390px and 1440px.");
+  console.log(
+    "Feature visibility & Command Palette check passed across " +
+      INVENTORY.features.length +
+      " features at 390px and 1440px."
+  );
   process.exit(0);
 }
 

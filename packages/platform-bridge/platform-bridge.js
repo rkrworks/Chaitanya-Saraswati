@@ -29,18 +29,38 @@
     const rt = detectRuntime();
     if (rt === "tauri" && root.__CS_TAURI_ADAPTER__) return root.__CS_TAURI_ADAPTER__;
     if (rt === "capacitor" && root.__CS_CAPACITOR_ADAPTER__) return root.__CS_CAPACITOR_ADAPTER__;
-    return root.__CS_WEB_ADAPTER__ || {
-      name: "fallback",
-      getStorageItem: function () { return Promise.resolve(null); },
-      setStorageItem: function () { return Promise.resolve(false); },
-      removeStorageItem: function () { return Promise.resolve(false); },
-      openDocument: function () { return Promise.resolve(false); },
-      syncStatusBar: function () { return Promise.resolve(false); },
-      haptic: function () { return Promise.resolve(false); },
-      registerBackButton: function () { return false; },
-      scheduleReminder: function () { return Promise.resolve(false); },
-      updateTrayPomodoro: function () { return Promise.resolve(false); }
-    };
+    return (
+      root.__CS_WEB_ADAPTER__ || {
+        name: "fallback",
+        getStorageItem: function () {
+          return Promise.resolve(null);
+        },
+        setStorageItem: function () {
+          return Promise.resolve(false);
+        },
+        removeStorageItem: function () {
+          return Promise.resolve(false);
+        },
+        openDocument: function () {
+          return Promise.resolve(false);
+        },
+        syncStatusBar: function () {
+          return Promise.resolve(false);
+        },
+        haptic: function () {
+          return Promise.resolve(false);
+        },
+        registerBackButton: function () {
+          return false;
+        },
+        scheduleReminder: function () {
+          return Promise.resolve(false);
+        },
+        updateTrayPomodoro: function () {
+          return Promise.resolve(false);
+        }
+      }
+    );
   }
 
   function isAppleOS() {
@@ -51,23 +71,45 @@
   const CSPlatform = {
     getRuntime: detectRuntime,
     getOS: detectOS,
-    isNative: function () { return detectRuntime() !== "web"; },
+    isNative: function () {
+      return detectRuntime() !== "web";
+    },
     shortcutLabel: function (key) {
       const mod = isAppleOS() ? "\u2318" : "Ctrl+";
       return mod + String(key || "K").toUpperCase();
     },
     storage: {
-      getItem: function (key) { return activeAdapter().getStorageItem(key); },
-      setItem: function (key, val) { return activeAdapter().setStorageItem(key, val); },
-      removeItem: function (key) { return activeAdapter().removeStorageItem(key); }
+      getItem: function (key) {
+        return activeAdapter().getStorageItem(key);
+      },
+      setItem: function (key, val) {
+        return activeAdapter().setStorageItem(key, val);
+      },
+      removeItem: function (key) {
+        return activeAdapter().removeStorageItem(key);
+      }
     },
-    openDocument: function (opts) { return activeAdapter().openDocument(opts); },
-    syncStatusBar: function (theme) { return activeAdapter().syncStatusBar(theme); },
-    haptic: function (kind) { return activeAdapter().haptic(kind || "light"); },
-    registerBackButton: function (handler) { return activeAdapter().registerBackButton(handler); },
-    scheduleReminder: function (opts) { return activeAdapter().scheduleReminder(opts); },
-    updateTrayPomodoro: function (state) { return activeAdapter().updateTrayPomodoro(state); },
-    setAdapterForTest: function (name) { root.__CS_FORCED_ADAPTER__ = name || ""; }
+    openDocument: function (opts) {
+      return activeAdapter().openDocument(opts);
+    },
+    syncStatusBar: function (theme) {
+      return activeAdapter().syncStatusBar(theme);
+    },
+    haptic: function (kind) {
+      return activeAdapter().haptic(kind || "light");
+    },
+    registerBackButton: function (handler) {
+      return activeAdapter().registerBackButton(handler);
+    },
+    scheduleReminder: function (opts) {
+      return activeAdapter().scheduleReminder(opts);
+    },
+    updateTrayPomodoro: function (state) {
+      return activeAdapter().updateTrayPomodoro(state);
+    },
+    setAdapterForTest: function (name) {
+      root.__CS_FORCED_ADAPTER__ = name || "";
+    }
   };
 
   root.CSPlatform = CSPlatform;

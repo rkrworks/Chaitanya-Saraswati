@@ -31,7 +31,9 @@ if (typeof window !== "undefined") {
       title: "Flashcards, Formula Drawer & Audio Revision",
       pages: ["subject", "materials", "cram"],
       priority: 30,
-      mount: function () { return !!window.CS_TOOLS; }
+      mount: function () {
+        return !!window.CS_TOOLS;
+      }
     });
   }
 }

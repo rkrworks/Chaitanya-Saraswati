@@ -7,8 +7,12 @@ function createMockRes() {
     statusCode: 200,
     headers,
     body: null,
-    setHeader(k, v) { headers[k] = v; },
-    end(raw) { this.body = raw ? JSON.parse(raw) : null; }
+    setHeader(k, v) {
+      headers[k] = v;
+    },
+    end(raw) {
+      this.body = raw ? JSON.parse(raw) : null;
+    }
   };
 }
 
@@ -44,7 +48,10 @@ async function run() {
               notes: { "26MTC01-U1": "Device A notes" }
             }
           };
-          return new Response(JSON.stringify({ code: "23505", message: "duplicate key value violates unique constraint" }), { status: 409 });
+          return new Response(
+            JSON.stringify({ code: "23505", message: "duplicate key value violates unique constraint" }),
+            { status: 409 }
+          );
         }
         if (u.includes("/rest/v1/student_progress") && init.method === "PATCH") {
           patchCallCount++;
@@ -69,19 +76,26 @@ async function run() {
       };
 
       const res = createMockRes();
-      await handler({
-        method: "PUT",
-        headers: { authorization: "Bearer valid-mock-token-string-123456" },
-        body: {
-          baseRevision: 0,
-          payload: {
-            completedUnits: { "26PYC01-1": "2026-12-04T08:00:30Z" },
-            notes: { "26PYC01-U1": "Device B notes" }
+      await handler(
+        {
+          method: "PUT",
+          headers: { authorization: "Bearer valid-mock-token-string-123456" },
+          body: {
+            baseRevision: 0,
+            payload: {
+              completedUnits: { "26PYC01-1": "2026-12-04T08:00:30Z" },
+              notes: { "26PYC01-U1": "Device B notes" }
+            }
           }
-        }
-      }, res);
+        },
+        res
+      );
 
-      assert.equal(res.statusCode, 200, `Unique-violation insert race should retry and merge cleanly, got ${res.statusCode}`);
+      assert.equal(
+        res.statusCode,
+        200,
+        `Unique-violation insert race should retry and merge cleanly, got ${res.statusCode}`
+      );
       assert.equal(patchCallCount >= 1 && sawConditionalRevision, true, "PATCH must include conditional revision=eq");
       assert.equal(res.body.merged, true, "Concurrent insert race result must record merged=true");
       assert.ok(res.body.payload.completedUnits["26MTC01-1"], "Device A progress must survive insert race");
@@ -114,20 +128,30 @@ async function run() {
       };
 
       const res = createMockRes();
-      await handler({
-        method: "PUT",
-        headers: { authorization: "Bearer valid-mock-token-string-123456" },
-        body: {
-          baseRevision: 4,
-          payload: {
-            completedUnits: { "26EGC01-3": "2026-12-04T09:01:00Z" }
+      await handler(
+        {
+          method: "PUT",
+          headers: { authorization: "Bearer valid-mock-token-string-123456" },
+          body: {
+            baseRevision: 4,
+            payload: {
+              completedUnits: { "26EGC01-3": "2026-12-04T09:01:00Z" }
+            }
           }
-        }
-      }, res);
+        },
+        res
+      );
 
-      assert.equal(res.statusCode, 409, `Persistent 0-row conditional PATCH conflict must return 409, got ${res.statusCode}`);
+      assert.equal(
+        res.statusCode,
+        409,
+        `Persistent 0-row conditional PATCH conflict must return 409, got ${res.statusCode}`
+      );
       assert.equal(res.body.revision, 4, "409 response must return latest server revision");
-      assert.ok(res.body.payload && res.body.payload.completedUnits["26CSC01-1"], "409 response must include latest server payload");
+      assert.ok(
+        res.body.payload && res.body.payload.completedUnits["26CSC01-1"],
+        "409 response must include latest server payload"
+      );
     }
 
     {
@@ -184,16 +208,19 @@ async function run() {
       };
 
       const res = createMockRes();
-      await handler({
-        method: "PUT",
-        headers: { authorization: "Bearer valid-mock-token-string-123456" },
-        body: {
-          baseRevision: 2,
-          payload: {
-            completedUnits: { "26CSC01-2": "2026-12-04T09:10:40Z" }
+      await handler(
+        {
+          method: "PUT",
+          headers: { authorization: "Bearer valid-mock-token-string-123456" },
+          body: {
+            baseRevision: 2,
+            payload: {
+              completedUnits: { "26CSC01-2": "2026-12-04T09:10:40Z" }
+            }
           }
-        }
-      }, res);
+        },
+        res
+      );
 
       assert.equal(res.statusCode, 200, "Second retry attempt should succeed after conditional mismatch");
       assert.equal(patchAttempt, 2, "Expected 1 conflict + 1 merged retry PATCH");
@@ -202,7 +229,9 @@ async function run() {
       assert.ok(res.body.payload.completedUnits["26CSC01-2"], "Local device progress preserved");
     }
 
-    console.log("Sync race-condition & bounded retry tests passed (insert 23505 race, conditional PATCH 409, and merged retry).");
+    console.log(
+      "Sync race-condition & bounded retry tests passed (insert 23505 race, conditional PATCH 409, and merged retry)."
+    );
   } finally {
     globalThis.fetch = originalFetch;
   }

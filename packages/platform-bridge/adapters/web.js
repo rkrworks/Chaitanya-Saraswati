@@ -12,31 +12,51 @@
           db.createObjectStore("kv");
         }
       };
-      req.onsuccess = function () { resolve(req.result); };
-      req.onerror = function () { reject(req.error); };
+      req.onsuccess = function () {
+        resolve(req.result);
+      };
+      req.onerror = function () {
+        reject(req.error);
+      };
     });
   }
 
   function idbSet(key, val) {
-    return openIdb().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        const tx = db.transaction("kv", "readwrite");
-        tx.objectStore("kv").put(val, key);
-        tx.oncomplete = function () { resolve(true); };
-        tx.onerror = function () { reject(tx.error); };
+    return openIdb()
+      .then(function (db) {
+        return new Promise(function (resolve, reject) {
+          const tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").put(val, key);
+          tx.oncomplete = function () {
+            resolve(true);
+          };
+          tx.onerror = function () {
+            reject(tx.error);
+          };
+        });
+      })
+      .catch(function () {
+        return false;
       });
-    }).catch(function () { return false; });
   }
 
   function idbGet(key) {
-    return openIdb().then(function (db) {
-      return new Promise(function (resolve) {
-        const tx = db.transaction("kv", "readonly");
-        const req = tx.objectStore("kv").get(key);
-        req.onsuccess = function () { resolve(req.result != null ? req.result : null); };
-        req.onerror = function () { resolve(null); };
+    return openIdb()
+      .then(function (db) {
+        return new Promise(function (resolve) {
+          const tx = db.transaction("kv", "readonly");
+          const req = tx.objectStore("kv").get(key);
+          req.onsuccess = function () {
+            resolve(req.result != null ? req.result : null);
+          };
+          req.onerror = function () {
+            resolve(null);
+          };
+        });
+      })
+      .catch(function () {
+        return null;
       });
-    }).catch(function () { return null; });
   }
 
   const WebAdapter = {
@@ -62,11 +82,15 @@
       } catch (e) {
         if (root.CS && root.CS.reportError) root.CS.reportError("web-storage:remove", e);
       }
-      return openIdb().then(function (db) {
-        const tx = db.transaction("kv", "readwrite");
-        tx.objectStore("kv").delete(key);
-        return true;
-      }).catch(function () { return false; });
+      return openIdb()
+        .then(function (db) {
+          const tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").delete(key);
+          return true;
+        })
+        .catch(function () {
+          return false;
+        });
     },
     openDocument: function (opts) {
       if (!opts) return Promise.resolve(false);
@@ -84,9 +108,15 @@
       }
       return Promise.resolve(false);
     },
-    syncStatusBar: function () { return Promise.resolve(false); },
-    haptic: function () { return Promise.resolve(false); },
-    registerBackButton: function () { return false; },
+    syncStatusBar: function () {
+      return Promise.resolve(false);
+    },
+    haptic: function () {
+      return Promise.resolve(false);
+    },
+    registerBackButton: function () {
+      return false;
+    },
     scheduleReminder: function (opts) {
       if (typeof Notification === "undefined" || !opts) return Promise.resolve(false);
       if (Notification.permission === "granted") {
@@ -99,22 +129,28 @@
         return Promise.resolve(true);
       }
       if (Notification.requestPermission) {
-        return Notification.requestPermission().then(function (perm) {
-          if (perm === "granted") {
-            try {
-              new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" });
-            } catch (e) {
-              if (root.CS && root.CS.reportError) root.CS.reportError("notify:create", e);
-              return false;
+        return Notification.requestPermission()
+          .then(function (perm) {
+            if (perm === "granted") {
+              try {
+                new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" });
+              } catch (e) {
+                if (root.CS && root.CS.reportError) root.CS.reportError("notify:create", e);
+                return false;
+              }
+              return true;
             }
-            return true;
-          }
-          return false;
-        }).catch(function () { return false; });
+            return false;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       return Promise.resolve(false);
     },
-    updateTrayPomodoro: function () { return Promise.resolve(false); }
+    updateTrayPomodoro: function () {
+      return Promise.resolve(false);
+    }
   };
 
   root.__CS_WEB_ADAPTER__ = WebAdapter;

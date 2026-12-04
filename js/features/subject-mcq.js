@@ -11,14 +11,22 @@ export function renderWeakDrillCalloutHtml(code, unitData) {
   const esc = window.CS.escapeHtml;
   const weak = computeWeakUnits(code, unitData.units, window.CS.getProgress());
   if (!weak.length) return "";
-  const summary = weak.map(function (w) { return "Unit " + w.unit + " (" + w.avg + "%)"; }).join(" · ");
-  return '<div class="callout callout--warn" style="margin-top:12px">' +
-    '<strong>Weak Units Below 60%: ' + esc(summary) + '</strong>' +
+  const summary = weak
+    .map(function (w) {
+      return "Unit " + w.unit + " (" + w.avg + "%)";
+    })
+    .join(" · ");
+  return (
+    '<div class="callout callout--warn" style="margin-top:12px">' +
+    "<strong>Weak Units Below 60%: " +
+    esc(summary) +
+    "</strong>" +
     '<p style="margin-top:4px;font-size:0.9375rem">Targeted 10-question quiz assembled from your lowest-scoring units.</p>' +
     '<div class="row-wrap" style="margin-top:8px">' +
-      '<button type="button" class="btn btn--sm btn--primary" data-launch-autodrill="1">Drill your weakest 3 units</button>' +
-    '</div>' +
-  '</div>';
+    '<button type="button" class="btn btn--sm btn--primary" data-launch-autodrill="1">Drill your weakest 3 units</button>' +
+    "</div>" +
+    "</div>"
+  );
 }
 
 /**
@@ -36,7 +44,9 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
   const panelEl = mcqPanel;
   const dataObj = mcqData;
   const esc = window.CS.escapeHtml;
-  const fmt = function (/** @type {string} */ s) { return window.CS.formatMath(s, code); };
+  const fmt = function (/** @type {string} */ s) {
+    return window.CS.formatMath(s, code);
+  };
 
   let selectedUnit = String(unitData.units[0].unit);
   let shuffleMode = false;
@@ -50,34 +60,49 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
 
   function launchAutoDrill() {
     const weak = computeWeakUnits(code, unitData.units, window.CS.getProgress());
-    const targets = weak.length ? weak : unitData.units.slice(0, 3).map(function (/** @type {Record<string, any>} */ u) {
-      return { unit: Number(u.unit), title: u.title, avg: 0, attempts: 0 };
-    });
+    const targets = weak.length
+      ? weak
+      : unitData.units.slice(0, 3).map(function (/** @type {Record<string, any>} */ u) {
+          return { unit: Number(u.unit), title: u.title, avg: 0, attempts: 0 };
+        });
     customPool = buildAutoDrillPool(dataObj.questions, targets);
     customLabel = weak.length
-      ? ("Weak-Unit Auto-Drill: " + weak.map(function (w) { return "U" + w.unit + " (" + w.avg + "%)"; }).join(", "))
+      ? "Weak-Unit Auto-Drill: " +
+        weak
+          .map(function (w) {
+            return "U" + w.unit + " (" + w.avg + "%)";
+          })
+          .join(", ")
       : "Starter Auto-Drill (10 MCQs)";
     onlyBookmarked = false;
     renderQuiz();
   }
 
   function buildDisplayQuestions() {
-    let base = customPool ? customPool.slice() : dataObj.questions.filter(function (/** @type {Record<string, any>} */ q) {
-      if (onlyBookmarked) return window.CS.isBookmarked("mcq:" + q.id);
-      return String(q.unit) === selectedUnit;
-    });
+    let base = customPool
+      ? customPool.slice()
+      : dataObj.questions.filter(function (/** @type {Record<string, any>} */ q) {
+          if (onlyBookmarked) return window.CS.isBookmarked("mcq:" + q.id);
+          return String(q.unit) === selectedUnit;
+        });
     if (shuffleMode) base = shuffleArray(base);
     return base.map(function (/** @type {Record<string, any>} */ q) {
-      const indexed = q.options.map(function (/** @type {string} */ text, /** @type {number} */ origIdx) { return { text: text, isAns: origIdx === q.answer }; });
+      const indexed = q.options.map(function (/** @type {string} */ text, /** @type {number} */ origIdx) {
+        return { text: text, isAns: origIdx === q.answer };
+      });
       const opts = shuffleMode ? shuffleArray(indexed) : indexed;
-      const trueIdx = opts.findIndex(function (/** @type {{ isAns: boolean }} */ o) { return o.isAns; });
+      const trueIdx = opts.findIndex(function (/** @type {{ isAns: boolean }} */ o) {
+        return o.isAns;
+      });
       return {
         id: q.id,
         unit: Number(q.unit),
         topic: q.topic,
         difficulty: q.difficulty,
         question: q.question,
-        options: opts.map(function (/** @type {{ text: string }} */ o) { return o.text; }),
+        options: opts.map(function (/** @type {{ text: string }} */ o) {
+          return o.text;
+        }),
         answer: trueIdx,
         explanation: q.explanation
       };
@@ -90,71 +115,152 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
     kbFocusIdx = 0;
     const p = window.CS.getProgress();
 
-    const unitButtons = unitData.units.map(function (/** @type {Record<string, any>} */ u) {
-      const active = !customPool && !onlyBookmarked && String(u.unit) === selectedUnit;
-      return '<button type="button" class="btn btn--sm ' + (active ? "btn--primary" : "btn--secondary") + '" data-q-unit="' + u.unit + '">Unit ' + u.unit + '</button>';
-    }).join("");
+    const unitButtons = unitData.units
+      .map(function (/** @type {Record<string, any>} */ u) {
+        const active = !customPool && !onlyBookmarked && String(u.unit) === selectedUnit;
+        return (
+          '<button type="button" class="btn btn--sm ' +
+          (active ? "btn--primary" : "btn--secondary") +
+          '" data-q-unit="' +
+          u.unit +
+          '">Unit ' +
+          u.unit +
+          "</button>"
+        );
+      })
+      .join("");
 
-    const unitCheckboxes = unitData.units.map(function (/** @type {Record<string, any>} */ u) {
-      return '<label class="row-wrap"><input type="checkbox" name="cbUnit" value="' + u.unit + '" checked><span>Unit ' + u.unit + '</span></label>';
-    }).join("");
+    const unitCheckboxes = unitData.units
+      .map(function (/** @type {Record<string, any>} */ u) {
+        return (
+          '<label class="row-wrap"><input type="checkbox" name="cbUnit" value="' +
+          u.unit +
+          '" checked><span>Unit ' +
+          u.unit +
+          "</span></label>"
+        );
+      })
+      .join("");
 
     panelEl.innerHTML =
       '<div class="stack">' +
-        '<div class="filter-bar" style="margin-bottom:0">' +
-          unitButtons +
-          '<button type="button" id="mcqStarBtn" class="btn btn--sm ' + (onlyBookmarked && !customPool ? "btn--primary" : "btn--secondary") + '">Bookmarked</button>' +
-          '<button type="button" id="autoDrillTopBtn" class="btn btn--sm btn--secondary">Drill Weakest Units</button>' +
-          '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="mcqShuffleChk"' + (shuffleMode ? " checked" : "") + '><span>Shuffle Qs &amp; Options</span></label>' +
-          '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="mcqConfChk"' + (confidenceMode ? " checked" : "") + '><span>Confidence Mode (Sure/Guess)</span></label>' +
-          '<span class="muted mono" style="font-size:0.875rem">' + (customLabel ? esc(customLabel) + " · " : "") + qs.length + ' MCQs</span>' +
-        '</div>' +
-        '<details class="card">' +
-          '<summary style="cursor:pointer;font-weight:600">Custom Multi-Unit Quiz Builder (10–40 Questions)</summary>' +
-          '<div class="stack" style="margin-top:12px">' +
-            '<div class="row-wrap">' + unitCheckboxes + '</div>' +
-            '<div class="row-wrap">' +
-              '<label for="cbDiffSel" class="muted">Difficulty:</label>' +
-              '<select id="cbDiffSel" class="select-input"><option value="all">All</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select>' +
-              '<label for="cbCountSel" class="muted">Count:</label>' +
-              '<select id="cbCountSel" class="select-input"><option value="10">10</option><option value="15">15</option><option value="20" selected>20</option><option value="30">30</option><option value="40">40</option></select>' +
-              '<button type="button" id="buildCustomQuizBtn" class="btn btn--sm btn--primary">Build Custom Quiz</button>' +
-              (customPool ? '<button type="button" id="exitCustomQuizBtn" class="btn btn--sm btn--secondary">Exit Custom Mode</button>' : '') +
-            '</div>' +
-          '</div>' +
-        '</details>' +
-        '<p class="muted" style="font-size:0.8125rem">Keyboard: 1–4 pick option · J/K next/prev question · Ctrl+Enter submit</p>' +
-        (qs.length ? '<form id="mcqForm">' +
-          qs.map(function (q, idx) {
-            const bmKey = "mcq:" + q.id;
-            const starred = window.CS.isBookmarked(bmKey);
-            const flagged = !!p.flaggedMcqs[q.id];
-            return '<div class="quiz-card' + (idx === 0 ? " is-kb-focus" : "") + '" id="mcq-' + esc(q.id) + '" data-qid="' + esc(q.id) + '" data-qidx="' + idx + '">' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">' +
-                '<span class="mono muted" style="font-size:0.8125rem">Q' + (idx + 1) + ' · U' + q.unit + ' · ' + esc(q.topic) + '</span>' +
+      '<div class="filter-bar" style="margin-bottom:0">' +
+      unitButtons +
+      '<button type="button" id="mcqStarBtn" class="btn btn--sm ' +
+      (onlyBookmarked && !customPool ? "btn--primary" : "btn--secondary") +
+      '">Bookmarked</button>' +
+      '<button type="button" id="autoDrillTopBtn" class="btn btn--sm btn--secondary">Drill Weakest Units</button>' +
+      '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="mcqShuffleChk"' +
+      (shuffleMode ? " checked" : "") +
+      "><span>Shuffle Qs &amp; Options</span></label>" +
+      '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="mcqConfChk"' +
+      (confidenceMode ? " checked" : "") +
+      "><span>Confidence Mode (Sure/Guess)</span></label>" +
+      '<span class="muted mono" style="font-size:0.875rem">' +
+      (customLabel ? esc(customLabel) + " · " : "") +
+      qs.length +
+      " MCQs</span>" +
+      "</div>" +
+      '<details class="card">' +
+      '<summary style="cursor:pointer;font-weight:600">Custom Multi-Unit Quiz Builder (10–40 Questions)</summary>' +
+      '<div class="stack" style="margin-top:12px">' +
+      '<div class="row-wrap">' +
+      unitCheckboxes +
+      "</div>" +
+      '<div class="row-wrap">' +
+      '<label for="cbDiffSel" class="muted">Difficulty:</label>' +
+      '<select id="cbDiffSel" class="select-input"><option value="all">All</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select>' +
+      '<label for="cbCountSel" class="muted">Count:</label>' +
+      '<select id="cbCountSel" class="select-input"><option value="10">10</option><option value="15">15</option><option value="20" selected>20</option><option value="30">30</option><option value="40">40</option></select>' +
+      '<button type="button" id="buildCustomQuizBtn" class="btn btn--sm btn--primary">Build Custom Quiz</button>' +
+      (customPool
+        ? '<button type="button" id="exitCustomQuizBtn" class="btn btn--sm btn--secondary">Exit Custom Mode</button>'
+        : "") +
+      "</div>" +
+      "</div>" +
+      "</details>" +
+      '<p class="muted" style="font-size:0.8125rem">Keyboard: 1–4 pick option · J/K next/prev question · Ctrl+Enter submit</p>' +
+      (qs.length
+        ? '<form id="mcqForm">' +
+          qs
+            .map(function (q, idx) {
+              const bmKey = "mcq:" + q.id;
+              const starred = window.CS.isBookmarked(bmKey);
+              const flagged = !!p.flaggedMcqs[q.id];
+              return (
+                '<div class="quiz-card' +
+                (idx === 0 ? " is-kb-focus" : "") +
+                '" id="mcq-' +
+                esc(q.id) +
+                '" data-qid="' +
+                esc(q.id) +
+                '" data-qidx="' +
+                idx +
+                '">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">' +
+                '<span class="mono muted" style="font-size:0.8125rem">Q' +
+                (idx + 1) +
+                " · U" +
+                q.unit +
+                " · " +
+                esc(q.topic) +
+                "</span>" +
                 '<div class="row-wrap">' +
-                  '<span class="badge badge--neutral">' + esc(q.difficulty) + '</span>' +
-                  '<button type="button" class="btn btn--sm btn--secondary" data-mcq-bm="' + esc(bmKey) + '">' + (starred ? "Starred" : "Star") + '</button>' +
-                  '<button type="button" class="btn btn--sm btn--secondary" data-mcq-flag="' + esc(q.id) + '" data-mcq-unit="' + q.unit + '">' + (flagged ? "Flagged" : "Flag") + '</button>' +
-                '</div>' +
-              '</div>' +
-              '<p style="font-weight:500">' + fmt(q.question) + '</p>' +
-              '<div class="quiz-options">' +
-                q.options.map(function (/** @type {string} */ opt, /** @type {number} */ oi) {
-                  return '<label class="quiz-opt"><input type="radio" name="q_' + idx + '" value="' + oi + '"><span>' + fmt(opt) + '</span></label>';
-                }).join("") +
-              '</div>' +
-              (confidenceMode ? '<div class="row-wrap" style="margin-top:10px"><span class="muted" style="font-size:0.875rem">Confidence:</span><label class="row-wrap"><input type="radio" name="conf_' + idx + '" value="sure" checked><span>Sure</span></label><label class="row-wrap"><input type="radio" name="conf_' + idx + '" value="guess"><span>Guess</span></label></div>' : '') +
-              '<div class="quiz-exp" hidden></div>' +
-            '</div>';
-          }).join("") +
+                '<span class="badge badge--neutral">' +
+                esc(q.difficulty) +
+                "</span>" +
+                '<button type="button" class="btn btn--sm btn--secondary" data-mcq-bm="' +
+                esc(bmKey) +
+                '">' +
+                (starred ? "Starred" : "Star") +
+                "</button>" +
+                '<button type="button" class="btn btn--sm btn--secondary" data-mcq-flag="' +
+                esc(q.id) +
+                '" data-mcq-unit="' +
+                q.unit +
+                '">' +
+                (flagged ? "Flagged" : "Flag") +
+                "</button>" +
+                "</div>" +
+                "</div>" +
+                '<p style="font-weight:500">' +
+                fmt(q.question) +
+                "</p>" +
+                '<div class="quiz-options">' +
+                q.options
+                  .map(function (/** @type {string} */ opt, /** @type {number} */ oi) {
+                    return (
+                      '<label class="quiz-opt"><input type="radio" name="q_' +
+                      idx +
+                      '" value="' +
+                      oi +
+                      '"><span>' +
+                      fmt(opt) +
+                      "</span></label>"
+                    );
+                  })
+                  .join("") +
+                "</div>" +
+                (confidenceMode
+                  ? '<div class="row-wrap" style="margin-top:10px"><span class="muted" style="font-size:0.875rem">Confidence:</span><label class="row-wrap"><input type="radio" name="conf_' +
+                    idx +
+                    '" value="sure" checked><span>Sure</span></label><label class="row-wrap"><input type="radio" name="conf_' +
+                    idx +
+                    '" value="guess"><span>Guess</span></label></div>'
+                  : "") +
+                '<div class="quiz-exp" hidden></div>' +
+                "</div>"
+              );
+            })
+            .join("") +
           '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">' +
-            '<button type="submit" class="btn btn--primary">Submit Quiz</button>' +
-            '<button type="button" id="resetQuizBtn" class="btn btn--secondary">Reset</button>' +
-          '</div>' +
-        '</form>' : '<div class="callout callout--warn"><strong>No MCQs match this filter.</strong><div style="margin-top:10px"><button type="button" id="mcqClearFilterBtn" class="btn btn--sm btn--secondary">Show Unit 1 MCQs</button></div></div>') +
-        '<div id="mcqResult" style="margin-top:16px"></div>' +
-      '</div>';
+          '<button type="submit" class="btn btn--primary">Submit Quiz</button>' +
+          '<button type="button" id="resetQuizBtn" class="btn btn--secondary">Reset</button>' +
+          "</div>" +
+          "</form>"
+        : '<div class="callout callout--warn"><strong>No MCQs match this filter.</strong><div style="margin-top:10px"><button type="button" id="mcqClearFilterBtn" class="btn btn--sm btn--secondary">Show Unit 1 MCQs</button></div></div>') +
+      '<div id="mcqResult" style="margin-top:16px"></div>' +
+      "</div>";
 
     panelEl.querySelectorAll("button[data-q-unit]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -177,14 +283,34 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
     }
     const shufChk = /** @type {HTMLInputElement|null} */ (document.getElementById("mcqShuffleChk"));
     const confChk = /** @type {HTMLInputElement|null} */ (document.getElementById("mcqConfChk"));
-    if (shufChk) shufChk.addEventListener("change", function () { shuffleMode = shufChk.checked; renderQuiz(); });
-    if (confChk) confChk.addEventListener("change", function () { confidenceMode = confChk.checked; renderQuiz(); });
+    if (shufChk)
+      shufChk.addEventListener("change", function () {
+        shuffleMode = shufChk.checked;
+        renderQuiz();
+      });
+    if (confChk)
+      confChk.addEventListener("change", function () {
+        confidenceMode = confChk.checked;
+        renderQuiz();
+      });
 
     const clrBtn = document.getElementById("mcqClearFilterBtn");
-    if (clrBtn) clrBtn.addEventListener("click", function () { onlyBookmarked = false; customPool = null; customLabel = ""; selectedUnit = String(unitData.units[0].unit); renderQuiz(); });
+    if (clrBtn)
+      clrBtn.addEventListener("click", function () {
+        onlyBookmarked = false;
+        customPool = null;
+        customLabel = "";
+        selectedUnit = String(unitData.units[0].unit);
+        renderQuiz();
+      });
 
     const exitCustom = document.getElementById("exitCustomQuizBtn");
-    if (exitCustom) exitCustom.addEventListener("click", function () { customPool = null; customLabel = ""; renderQuiz(); });
+    if (exitCustom)
+      exitCustom.addEventListener("click", function () {
+        customPool = null;
+        customLabel = "";
+        renderQuiz();
+      });
 
     const topAutoBtn = document.getElementById("autoDrillTopBtn");
     if (topAutoBtn) topAutoBtn.addEventListener("click", launchAutoDrill);
@@ -193,7 +319,7 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
     if (buildBtn) {
       buildBtn.addEventListener("click", function () {
         const units = Array.from(panelEl.querySelectorAll('input[name="cbUnit"]:checked')).map(function (c) {
-          return Number((/** @type {HTMLInputElement} */ (c)).value);
+          return Number(/** @type {HTMLInputElement} */ (c).value);
         });
         const diffEl = /** @type {HTMLSelectElement|null} */ (document.getElementById("cbDiffSel"));
         const cntEl = /** @type {HTMLSelectElement|null} */ (document.getElementById("cbCountSel"));
@@ -256,7 +382,9 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
           cards[kbFocusIdx].scrollIntoView({ block: "center" });
         } else if (e.key >= "1" && e.key <= "4") {
           const oi = Number(e.key) - 1;
-          const radio = /** @type {HTMLInputElement|null} */ (cards[kbFocusIdx].querySelector('input[type="radio"][name="q_' + kbFocusIdx + '"][value="' + oi + '"]'));
+          const radio = /** @type {HTMLInputElement|null} */ (
+            cards[kbFocusIdx].querySelector('input[type="radio"][name="q_' + kbFocusIdx + '"][value="' + oi + '"]')
+          );
           if (radio) radio.checked = true;
         }
       });
@@ -271,9 +399,13 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
         qs.forEach(function (q, idx) {
           const card = panelEl.querySelector('[data-qid="' + q.id + '"]');
           if (!card) return;
-          const checked = /** @type {HTMLInputElement|null} */ (card.querySelector('input[name="q_' + idx + '"]:checked'));
+          const checked = /** @type {HTMLInputElement|null} */ (
+            card.querySelector('input[name="q_' + idx + '"]:checked')
+          );
           chosenByIdx[idx] = checked ? Number(checked.value) : -1;
-          const confEl = /** @type {HTMLInputElement|null} */ (card.querySelector('input[name="conf_' + idx + '"]:checked'));
+          const confEl = /** @type {HTMLInputElement|null} */ (
+            card.querySelector('input[name="conf_' + idx + '"]:checked')
+          );
           confByIdx[idx] = confEl ? confEl.value : "sure";
         });
 
@@ -294,14 +426,28 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
           if (expEl) {
             expEl.hidden = false;
             if (chosen === q.answer) {
-              expEl.innerHTML = '<span style="color:var(--ok)">' + CHECK_SVG + '</span><div><strong style="color:var(--ok)">Correct.</strong> ' + fmt(q.explanation) + '</div>';
+              expEl.innerHTML =
+                '<span style="color:var(--ok)">' +
+                CHECK_SVG +
+                '</span><div><strong style="color:var(--ok)">Correct.</strong> ' +
+                fmt(q.explanation) +
+                "</div>";
             } else {
-              const orig = dataObj.questions.find(function (/** @type {Record<string, any>} */ m) { return m.id === q.id; });
+              const orig = dataObj.questions.find(function (/** @type {Record<string, any>} */ m) {
+                return m.id === q.id;
+              });
               if (orig) {
                 wrongOriginals.push(orig);
                 if (window.CS.recordMistake) window.CS.recordMistake(Object.assign({ course: code }, orig));
               }
-              expEl.innerHTML = '<span style="color:var(--err)">' + CROSS_SVG + '</span><div><strong style="color:var(--err)">Incorrect.</strong> Correct answer: <strong>' + fmt(q.options[q.answer]) + '</strong>. ' + fmt(q.explanation) + '</div>';
+              expEl.innerHTML =
+                '<span style="color:var(--err)">' +
+                CROSS_SVG +
+                '</span><div><strong style="color:var(--err)">Incorrect.</strong> Correct answer: <strong>' +
+                fmt(q.options[q.answer]) +
+                "</strong>. " +
+                fmt(q.explanation) +
+                "</div>";
             }
           }
         });
@@ -325,14 +471,34 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
         const resEl = document.getElementById("mcqResult");
         if (resEl) {
           resEl.innerHTML =
-            '<div class="callout ' + (scored.pct >= 70 ? "callout--ok" : "callout--warn") + '">' +
-              '<h3>Score: ' + scored.score + ' / ' + qs.length + ' (' + scored.pct + '%) · Time: ' + window.CS.formatDuration(elapsed) + '</h3>' +
-              (confidenceMode ? '<p style="margin-top:8px">Confidence breakdown: <strong>' + scored.confidentMistakes.length + ' Confident Mistakes</strong> · <strong>' + scored.luckyGuesses.length + ' Lucky Guesses</strong>.</p>' : '') +
-              '<div class="row-wrap" style="margin-top:10px">' +
-                (wrongOriginals.length ? '<button type="button" id="retryMissedMcqBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + wrongOriginals.length + ')</button>' : '<span>All answers correct. Saved to Progress Dashboard.</span>') +
-                '<button type="button" id="shareMcqCardBtn" class="btn btn--sm btn--secondary">Share Score Card</button>' +
-              '</div>' +
-            '</div>' +
+            '<div class="callout ' +
+            (scored.pct >= 70 ? "callout--ok" : "callout--warn") +
+            '">' +
+            "<h3>Score: " +
+            scored.score +
+            " / " +
+            qs.length +
+            " (" +
+            scored.pct +
+            "%) · Time: " +
+            window.CS.formatDuration(elapsed) +
+            "</h3>" +
+            (confidenceMode
+              ? '<p style="margin-top:8px">Confidence breakdown: <strong>' +
+                scored.confidentMistakes.length +
+                " Confident Mistakes</strong> · <strong>" +
+                scored.luckyGuesses.length +
+                " Lucky Guesses</strong>.</p>"
+              : "") +
+            '<div class="row-wrap" style="margin-top:10px">' +
+            (wrongOriginals.length
+              ? '<button type="button" id="retryMissedMcqBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' +
+                wrongOriginals.length +
+                ")</button>"
+              : "<span>All answers correct. Saved to Progress Dashboard.</span>") +
+            '<button type="button" id="shareMcqCardBtn" class="btn btn--sm btn--secondary">Share Score Card</button>' +
+            "</div>" +
+            "</div>" +
             renderWeakDrillCalloutHtml(code, unitData);
 
           const autoBtn = resEl.querySelector("[data-launch-autodrill]");
@@ -351,7 +517,9 @@ export function initMcqPanel(mcqPanel, code, course, unitData, mcqData) {
                 highlight: scored.score + "/" + qs.length + " (" + scored.pct + "%)",
                 lines: [
                   "Duration: " + window.CS.formatDuration(elapsed),
-                  wrongOriginals.length ? ("Mistake Vault updated: " + wrongOriginals.length + " item(s)") : "Zero mistakes recorded!"
+                  wrongOriginals.length
+                    ? "Mistake Vault updated: " + wrongOriginals.length + " item(s)"
+                    : "Zero mistakes recorded!"
                 ],
                 url: location.href,
                 filename: code + "-mcq-score"

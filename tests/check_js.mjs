@@ -53,11 +53,7 @@ function hasLineCommentOutsideStrings(src) {
   return false;
 }
 
-const files = [
-  ...collectJsFiles(JS_DIR),
-  ...collectJsFiles(API_DIR),
-  ...collectJsFiles(BRIDGE_DIR)
-].sort();
+const files = [...collectJsFiles(JS_DIR), ...collectJsFiles(API_DIR), ...collectJsFiles(BRIDGE_DIR)].sort();
 const errors = [];
 
 for (const full of files) {
@@ -86,4 +82,6 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`JS syntax & clean-code linter passed across ${files.length} files (${files.map((f) => path.relative(ROOT, f)).join(", ")}).`);
+console.log(
+  `JS syntax & clean-code linter passed across ${files.length} files (${files.map((f) => path.relative(ROOT, f)).join(", ")}).`
+);

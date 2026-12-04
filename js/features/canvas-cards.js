@@ -11,7 +11,7 @@ export function wrapCanvasLines(ctx, text, maxWidth) {
   const lines = [];
   let cur = "";
   words.forEach(function (w) {
-    const test = cur ? (cur + " " + w) : w;
+    const test = cur ? cur + " " + w : w;
     if (ctx.measureText(test).width > maxWidth && cur) {
       lines.push(cur);
       cur = w;
@@ -77,10 +77,12 @@ export function renderCardCanvas(opts) {
   ctx.fillStyle = "#e8eef0";
   ctx.font = "700 44px sans-serif";
   let y = 286;
-  wrapCanvasLines(ctx, opts.title || "Study Card", 870).slice(0, 3).forEach(function (ln) {
-    ctx.fillText(ln, 104, y);
-    y += 56;
-  });
+  wrapCanvasLines(ctx, opts.title || "Study Card", 870)
+    .slice(0, 3)
+    .forEach(function (ln) {
+      ctx.fillText(ln, 104, y);
+      y += 56;
+    });
 
   if (opts.highlight) {
     y += 14;
@@ -170,7 +172,12 @@ export function renderStudyReportPng(opts) {
   ctx.fillText("Study minutes by course", 104, 456);
 
   const bars = Array.isArray(o.bars) ? o.bars.slice(0, 6) : [];
-  const maxMin = Math.max(1, bars.reduce(function (m, b) { return Math.max(m, b.minutes || 0); }, 0));
+  const maxMin = Math.max(
+    1,
+    bars.reduce(function (m, b) {
+      return Math.max(m, b.minutes || 0);
+    }, 0)
+  );
   let barY = 492;
   bars.forEach(function (b) {
     ctx.fillStyle = "#1c2b30";
@@ -259,8 +266,11 @@ export function shareStudyCard(opts) {
     if (navigator.share && typeof File === "function") {
       const file = new File([blob], filename, { type: "image/png" });
       if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-        navigator.share({ title: opts.title || "Chaitanya Saraswati", text: shareText, url: deepUrl, files: [file] })
-          .catch(function () { downloadCanvasBlob(blob, filename, deepUrl); });
+        navigator
+          .share({ title: opts.title || "Chaitanya Saraswati", text: shareText, url: deepUrl, files: [file] })
+          .catch(function () {
+            downloadCanvasBlob(blob, filename, deepUrl);
+          });
         return;
       }
     }

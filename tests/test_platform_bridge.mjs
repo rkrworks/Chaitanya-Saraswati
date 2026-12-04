@@ -33,7 +33,10 @@ function makeSandbox(extraGlobals = {}) {
       removeItem: (k) => memStore.delete(k)
     },
     navigator: extraGlobals.navigator || { userAgent: "Mozilla/5.0 (X11; Linux x86_64)", platform: "Linux x86_64" },
-    document: { body: { getAttribute: () => "home" }, createElement: () => ({ click: () => {}, setAttribute: () => {} }) },
+    document: {
+      body: { getAttribute: () => "home" },
+      createElement: () => ({ click: () => {}, setAttribute: () => {} })
+    },
     Date,
     Promise,
     Object,
@@ -78,18 +81,42 @@ async function runTests() {
         Plugins: {
           Preferences: {
             get: async ({ key }) => ({ value: log.prefs[key] ?? null }),
-            set: async ({ key, value }) => { log.prefs[key] = value; },
-            remove: async ({ key }) => { delete log.prefs[key]; }
+            set: async ({ key, value }) => {
+              log.prefs[key] = value;
+            },
+            remove: async ({ key }) => {
+              delete log.prefs[key];
+            }
           },
           CapacitorSQLite: { execute: async () => ({}) },
           StatusBar: {
-            setStyle: async (s) => { log.status.push(s.style); },
-            setBackgroundColor: async (c) => { log.status.push(c.color); }
+            setStyle: async (s) => {
+              log.status.push(s.style);
+            },
+            setBackgroundColor: async (c) => {
+              log.status.push(c.color);
+            }
           },
-          Haptics: { impact: async (o) => { log.haptics.push(o.style); } },
-          FileOpener: { open: async (o) => { log.opened.push(o.filePath); } },
-          App: { addListener: () => { log.back++; } },
-          LocalNotifications: { schedule: async (o) => { log.notify.push(o.notifications[0].title); } }
+          Haptics: {
+            impact: async (o) => {
+              log.haptics.push(o.style);
+            }
+          },
+          FileOpener: {
+            open: async (o) => {
+              log.opened.push(o.filePath);
+            }
+          },
+          App: {
+            addListener: () => {
+              log.back++;
+            }
+          },
+          LocalNotifications: {
+            schedule: async (o) => {
+              log.notify.push(o.notifications[0].title);
+            }
+          }
         }
       }
     });
@@ -104,7 +131,10 @@ async function runTests() {
     assert(log.haptics.includes("MEDIUM"), "Capacitor Haptics failed");
     await ctx.CSPlatform.openDocument({ url: "../materials/26MEC02/Gear.dwg", fileName: "Gear.dwg" });
     assert(log.opened[0].endsWith("Gear.dwg"), "Capacitor FileOpener CAD document open failed");
-    assert(ctx.CSPlatform.registerBackButton(() => true) === true && log.back === 1, "Capacitor backButton listener failed");
+    assert(
+      ctx.CSPlatform.registerBackButton(() => true) === true && log.back === 1,
+      "Capacitor backButton listener failed"
+    );
     await ctx.CSPlatform.scheduleReminder({ id: 2, title: "Revise Unit 1" });
     assert(log.notify[0] === "Revise Unit 1", "Capacitor LocalNotifications failed");
   }
@@ -122,19 +152,33 @@ async function runTests() {
             return true;
           }
         },
-        opener: { openPath: async (p) => { tauriLog.opened.push(p); } },
-        notification: { sendNotification: (n) => { tauriLog.notified.push(n.title); } }
+        opener: {
+          openPath: async (p) => {
+            tauriLog.opened.push(p);
+          }
+        },
+        notification: {
+          sendNotification: (n) => {
+            tauriLog.notified.push(n.title);
+          }
+        }
       }
     });
     assert(ctx.CSPlatform.getRuntime() === "tauri", "Tauri runtime detection failed");
     assert(ctx.CSPlatform.getOS() === "macos", "macOS OS detection failed");
     assert(ctx.CSPlatform.shortcutLabel("k") === "\u2318K", "macOS Cmd shortcut label failed");
-    await ctx.CSPlatform.storage.setItem("cs_progress_v1", "{\"ok\":true}");
-    assert((await ctx.CSPlatform.storage.getItem("cs_progress_v1")) === "{\"ok\":true}", "Tauri KV backup read/write failed");
+    await ctx.CSPlatform.storage.setItem("cs_progress_v1", '{"ok":true}');
+    assert(
+      (await ctx.CSPlatform.storage.getItem("cs_progress_v1")) === '{"ok":true}',
+      "Tauri KV backup read/write failed"
+    );
     await ctx.CSPlatform.openDocument({ url: "../materials/26MEC02/Projection.dwg", fileName: "Projection.dwg" });
     assert(tauriLog.opened[0].endsWith("Projection.dwg"), "Tauri opener failed for .dwg CAD file");
     await ctx.CSPlatform.updateTrayPomodoro({ running: true, label: "24:59", course: "26CSC01" });
-    assert(tauriLog.invoked.some((x) => x.cmd === "update_pomodoro_tray" && x.args.course === "26CSC01"), "Tauri tray Pomodoro IPC failed");
+    assert(
+      tauriLog.invoked.some((x) => x.cmd === "update_pomodoro_tray" && x.args.course === "26CSC01"),
+      "Tauri tray Pomodoro IPC failed"
+    );
     await ctx.CSPlatform.scheduleReminder({ title: "Tauri Sprint Complete" });
     assert(tauriLog.notified[0] === "Tauri Sprint Complete", "Tauri notification failed");
   }
@@ -142,18 +186,51 @@ async function runTests() {
   {
     const { ctx } = makeSandbox();
     const order = [];
-    ctx.CSFeatures.register({ id: "feat-low", title: "Second", platforms: ["all"], priority: 20, mount: () => { order.push("second"); return { ok: 1 }; }, teardown: () => { order.push("bye"); } });
-    ctx.CSFeatures.register({ id: "feat-high", title: "First", platforms: ["web"], priority: 10, mount: () => { order.push("first"); } });
-    ctx.CSFeatures.register({ id: "feat-mobile-only", title: "Skipped", platforms: ["ios", "android"], priority: 5, mount: () => { order.push("mobile"); } });
+    ctx.CSFeatures.register({
+      id: "feat-low",
+      title: "Second",
+      platforms: ["all"],
+      priority: 20,
+      mount: () => {
+        order.push("second");
+        return { ok: 1 };
+      },
+      teardown: () => {
+        order.push("bye");
+      }
+    });
+    ctx.CSFeatures.register({
+      id: "feat-high",
+      title: "First",
+      platforms: ["web"],
+      priority: 10,
+      mount: () => {
+        order.push("first");
+      }
+    });
+    ctx.CSFeatures.register({
+      id: "feat-mobile-only",
+      title: "Skipped",
+      platforms: ["ios", "android"],
+      priority: 5,
+      mount: () => {
+        order.push("mobile");
+      }
+    });
     const mounted = ctx.CSFeatures.mountAll({ page: "home" });
     assert(mounted.join(",") === "feat-high,feat-low", `Expected feat-high,feat-low, got ${mounted.join(",")}`);
     assert(order.join(",") === "first,second", `Priority order mismatch: ${order.join(",")}`);
-    assert(ctx.CSFeatures.isMounted("feat-high") && !ctx.CSFeatures.isMounted("feat-mobile-only"), "Platform filter failed");
+    assert(
+      ctx.CSFeatures.isMounted("feat-high") && !ctx.CSFeatures.isMounted("feat-mobile-only"),
+      "Platform filter failed"
+    );
     ctx.CSFeatures.teardownAll();
     assert(order[order.length - 1] === "bye" && !ctx.CSFeatures.isMounted("feat-low"), "CSFeatures teardownAll failed");
   }
 
-  console.log("Cross-platform CSPlatform bridge (Web, Capacitor iOS/Android, Tauri Desktop) & CSFeatures registry tests passed.");
+  console.log(
+    "Cross-platform CSPlatform bridge (Web, Capacitor iOS/Android, Tauri Desktop) & CSFeatures registry tests passed."
+  );
 }
 
 runTests().catch((err) => {

@@ -37,28 +37,28 @@
     modalEl.setAttribute("aria-label", "Document Reader");
     modalEl.innerHTML =
       '<div class="reader-topbar">' +
-        '<button type="button" id="mrCloseBtn" class="btn btn--sm btn--secondary" aria-label="Close reader">Back</button>' +
-        '<div id="mrTitle" class="reader-title">Document</div>' +
-        '<div class="row-wrap" style="flex-shrink:0">' +
-          '<button type="button" id="mrReadToggle" class="btn btn--sm btn--secondary" hidden>Mark Read</button>' +
-          '<a id="mrDownloadLink" class="btn btn--sm btn--primary" href="#" download>Save</a>' +
-        '</div>' +
-      '</div>' +
+      '<button type="button" id="mrCloseBtn" class="btn btn--sm btn--secondary" aria-label="Close reader">Back</button>' +
+      '<div id="mrTitle" class="reader-title">Document</div>' +
+      '<div class="row-wrap" style="flex-shrink:0">' +
+      '<button type="button" id="mrReadToggle" class="btn btn--sm btn--secondary" hidden>Mark Read</button>' +
+      '<a id="mrDownloadLink" class="btn btn--sm btn--primary" href="#" download>Save</a>' +
+      "</div>" +
+      "</div>" +
       '<div id="mrStage" class="reader-stage"></div>' +
       '<div class="reader-toolbar">' +
-        '<div class="row-wrap" style="flex-shrink:0">' +
-          '<button type="button" id="mrPrevPage" class="btn btn--sm btn--secondary">Prev</button>' +
-          '<span id="mrPageLabel" class="mono muted" style="font-size:0.875rem;padding:0 4px">Page 1 / 1</span>' +
-          '<button type="button" id="mrNextPage" class="btn btn--sm btn--secondary">Next</button>' +
-        '</div>' +
-        '<div class="row-wrap" style="flex-shrink:0">' +
-          '<button type="button" id="mrZoomOut" class="btn btn--sm btn--secondary" aria-label="Zoom out">-</button>' +
-          '<button type="button" id="mrZoomFit" class="btn btn--sm btn--secondary">Fit</button>' +
-          '<button type="button" id="mrZoomIn" class="btn btn--sm btn--secondary" aria-label="Zoom in">+</button>' +
-          '<button type="button" id="mrNightBtn" class="btn btn--sm btn--secondary" aria-pressed="false">Night</button>' +
-          '<a id="mrExternalLink" class="btn btn--sm btn--secondary" href="#" target="_blank" rel="noopener">Native PDF</a>' +
-        '</div>' +
-      '</div>';
+      '<div class="row-wrap" style="flex-shrink:0">' +
+      '<button type="button" id="mrPrevPage" class="btn btn--sm btn--secondary">Prev</button>' +
+      '<span id="mrPageLabel" class="mono muted" style="font-size:0.875rem;padding:0 4px">Page 1 / 1</span>' +
+      '<button type="button" id="mrNextPage" class="btn btn--sm btn--secondary">Next</button>' +
+      "</div>" +
+      '<div class="row-wrap" style="flex-shrink:0">' +
+      '<button type="button" id="mrZoomOut" class="btn btn--sm btn--secondary" aria-label="Zoom out">-</button>' +
+      '<button type="button" id="mrZoomFit" class="btn btn--sm btn--secondary">Fit</button>' +
+      '<button type="button" id="mrZoomIn" class="btn btn--sm btn--secondary" aria-label="Zoom in">+</button>' +
+      '<button type="button" id="mrNightBtn" class="btn btn--sm btn--secondary" aria-pressed="false">Night</button>' +
+      '<a id="mrExternalLink" class="btn btn--sm btn--secondary" href="#" target="_blank" rel="noopener">Native PDF</a>' +
+      "</div>" +
+      "</div>";
     document.body.appendChild(modalEl);
 
     document.getElementById("mrCloseBtn").addEventListener("click", closeReader);
@@ -148,29 +148,33 @@
     const lbl = document.getElementById("mrPageLabel");
     if (!stage || !lbl) return;
     lbl.textContent = "Page " + pageNum + " / " + currentPdfDoc.numPages;
-    (/** @type {HTMLButtonElement} */ (document.getElementById("mrPrevPage"))).disabled = pageNum <= 1;
-    (/** @type {HTMLButtonElement} */ (document.getElementById("mrNextPage"))).disabled = pageNum >= currentPdfDoc.numPages;
+    /** @type {HTMLButtonElement} */ (document.getElementById("mrPrevPage")).disabled = pageNum <= 1;
+    /** @type {HTMLButtonElement} */ (document.getElementById("mrNextPage")).disabled =
+      pageNum >= currentPdfDoc.numPages;
 
-    currentPdfDoc.getPage(pageNum).then(function (page) {
-      const baseVp = page.getViewport({ scale: 1 });
-      const availW = Math.max(280, Math.min(920, (stage.clientWidth || window.innerWidth) - 24));
-      const fitScale = availW / baseVp.width;
-      const dpr = Math.min(2.5, window.devicePixelRatio || 1);
-      const vp = page.getViewport({ scale: fitScale * currentZoom * dpr });
-      const cssW = Math.round(availW * currentZoom);
-      const cssH = Math.round((vp.height / vp.width) * cssW);
-      stage.innerHTML = "";
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.floor(vp.width);
-      canvas.height = Math.floor(vp.height);
-      canvas.style.width = cssW + "px";
-      canvas.style.height = cssH + "px";
-      stage.appendChild(canvas);
-      const ctx = canvas.getContext("2d");
-      page.render({ canvasContext: ctx, viewport: vp });
-    }).catch(function () {
-      renderIframeFallback();
-    });
+    currentPdfDoc
+      .getPage(pageNum)
+      .then(function (page) {
+        const baseVp = page.getViewport({ scale: 1 });
+        const availW = Math.max(280, Math.min(920, (stage.clientWidth || window.innerWidth) - 24));
+        const fitScale = availW / baseVp.width;
+        const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+        const vp = page.getViewport({ scale: fitScale * currentZoom * dpr });
+        const cssW = Math.round(availW * currentZoom);
+        const cssH = Math.round((vp.height / vp.width) * cssW);
+        stage.innerHTML = "";
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(vp.width);
+        canvas.height = Math.floor(vp.height);
+        canvas.style.width = cssW + "px";
+        canvas.style.height = cssH + "px";
+        stage.appendChild(canvas);
+        const ctx = canvas.getContext("2d");
+        page.render({ canvasContext: ctx, viewport: vp });
+      })
+      .catch(function () {
+        renderIframeFallback();
+      });
   }
 
   function renderIframeFallback() {
@@ -179,11 +183,14 @@
     if (!stage) return;
     const lbl = document.getElementById("mrPageLabel");
     if (lbl) lbl.textContent = "Native Frame";
-    (/** @type {HTMLButtonElement} */ (document.getElementById("mrPrevPage"))).disabled = true;
-    (/** @type {HTMLButtonElement} */ (document.getElementById("mrNextPage"))).disabled = true;
-    stage.innerHTML = '<iframe class="pyq-frame" style="flex:1;width:100%;height:100%;min-height:420px;border:none" title="' +
+    /** @type {HTMLButtonElement} */ (document.getElementById("mrPrevPage")).disabled = true;
+    /** @type {HTMLButtonElement} */ (document.getElementById("mrNextPage")).disabled = true;
+    stage.innerHTML =
+      '<iframe class="pyq-frame" style="flex:1;width:100%;height:100%;min-height:420px;border:none" title="' +
       (window.CS ? window.CS.escapeHtml(currentOpts.title) : "Document") +
-      '" src="' + encodeURI(currentOpts.url) + '"></iframe>';
+      '" src="' +
+      encodeURI(currentOpts.url) +
+      '"></iframe>';
   }
 
   function openReader(opts) {
@@ -233,8 +240,8 @@
     const isImg = /\.(jpe?g|png|webp)$/i.test(opts.url);
     if (isImg) {
       document.getElementById("mrPageLabel").textContent = "Image 1 / 1";
-      (/** @type {HTMLButtonElement} */ (document.getElementById("mrPrevPage"))).disabled = true;
-      (/** @type {HTMLButtonElement} */ (document.getElementById("mrNextPage"))).disabled = true;
+      /** @type {HTMLButtonElement} */ (document.getElementById("mrPrevPage")).disabled = true;
+      /** @type {HTMLButtonElement} */ (document.getElementById("mrNextPage")).disabled = true;
       stage.innerHTML = "";
       const img = document.createElement("img");
       img.src = opts.url;
@@ -243,16 +250,19 @@
       return;
     }
 
-    loadPdfJs().then(function (pdfjs) {
-      const task = pdfjs.getDocument(opts.url);
-      return task.promise;
-    }).then(function (doc) {
-      if (!currentOpts || currentOpts.url !== opts.url) return;
-      currentPdfDoc = doc;
-      renderPdfPage(1);
-    }).catch(function () {
-      renderIframeFallback();
-    });
+    loadPdfJs()
+      .then(function (pdfjs) {
+        const task = pdfjs.getDocument(opts.url);
+        return task.promise;
+      })
+      .then(function (doc) {
+        if (!currentOpts || currentOpts.url !== opts.url) return;
+        currentPdfDoc = doc;
+        renderPdfPage(1);
+      })
+      .catch(function () {
+        renderIframeFallback();
+      });
   }
 
   function getSavedCourseMap() {
@@ -268,7 +278,8 @@
       localStorage.setItem(SAVED_COURSES_KEY, JSON.stringify(map));
     } catch (e) {
       if (window.CS && window.CS.reportError) window.CS.reportError("storage:offline-packs", e);
-      if (window.CS && window.CS.showStorageWarning) window.CS.showStorageWarning("Could not update offline pack index in browser storage.");
+      if (window.CS && window.CS.showStorageWarning)
+        window.CS.showStorageWarning("Could not update offline pack index in browser storage.");
     }
   }
 
@@ -282,10 +293,14 @@
     ];
     const d = window.CS_DATA;
     const pairMap = {
-      "26PYC01": "26PYC02", "26PYC02": "26PYC01",
-      "26CSC01": "26CSC02", "26CSC02": "26CSC01",
-      "26EGC01": "26EGC02", "26EGC02": "26EGC01",
-      "26ECC40": "26ECC41", "26ECC41": "26ECC40"
+      "26PYC01": "26PYC02",
+      "26PYC02": "26PYC01",
+      "26CSC01": "26CSC02",
+      "26CSC02": "26CSC01",
+      "26EGC01": "26EGC02",
+      "26EGC02": "26EGC01",
+      "26ECC40": "26ECC41",
+      "26ECC41": "26ECC40"
     };
     const mats = d && d.materials && d.materials.materials ? d.materials.materials : [];
     mats.forEach(function (m) {
@@ -312,21 +327,26 @@
           saveCourseMap(map);
           return map[code];
         }
-        return fetch(urls[i]).then(function (resp) {
-          if (resp && resp.ok) {
-            const len = Number(resp.headers.get("content-length") || "0");
-            totalBytes += len;
-            return cache.put(urls[i], resp.clone()).then(function () { done++; });
-          }
-          return null;
-        }).catch(function () {
-          return null;
-        }).then(function () {
-          if (typeof onProgress === "function") {
-            onProgress({ done: done, total: urls.length, bytes: totalBytes });
-          }
-          return next(i + 1);
-        });
+        return fetch(urls[i])
+          .then(function (resp) {
+            if (resp && resp.ok) {
+              const len = Number(resp.headers.get("content-length") || "0");
+              totalBytes += len;
+              return cache.put(urls[i], resp.clone()).then(function () {
+                done++;
+              });
+            }
+            return null;
+          })
+          .catch(function () {
+            return null;
+          })
+          .then(function () {
+            if (typeof onProgress === "function") {
+              onProgress({ done: done, total: urls.length, bytes: totalBytes });
+            }
+            return next(i + 1);
+          });
       }
       return next(0);
     });

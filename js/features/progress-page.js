@@ -23,17 +23,37 @@ export function renderProgressPage(data) {
     });
     const overallPct = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
     const avgQuiz = p.quizAttempts.length
-      ? Math.round(p.quizAttempts.reduce(function (/** @type {number} */ a, /** @type {Record<string, any>} */ b) { return a + b.pct; }, 0) / p.quizAttempts.length)
+      ? Math.round(
+          p.quizAttempts.reduce(function (/** @type {number} */ a, /** @type {Record<string, any>} */ b) {
+            return a + b.pct;
+          }, 0) / p.quizAttempts.length
+        )
       : 0;
     const pomoMins = (p.pomodoro && p.pomodoro.totalMinutes) || 0;
 
     const sumEl = document.getElementById("progSummary");
     if (sumEl) {
       sumEl.innerHTML =
-        '<div class="card"><div class="stat-val">' + overallPct + '%</div><div class="stat-label">Unit Completion (' + doneUnits + '/' + totalUnits + ')</div></div>' +
-        '<div class="card"><div class="stat-val">' + p.quizAttempts.length + '</div><div class="stat-label">MCQ Quizzes (' + avgQuiz + '% avg)</div></div>' +
-        '<div class="card"><div class="stat-val">' + (p.streak ? p.streak.current : 0) + 'd</div><div class="stat-label">Streak (Best: ' + (p.streak ? p.streak.longest : 0) + 'd)</div></div>' +
-        '<div class="card"><div class="stat-val">' + pomoMins + 'm</div><div class="stat-label">Pomodoro Focus Minutes</div></div>';
+        '<div class="card"><div class="stat-val">' +
+        overallPct +
+        '%</div><div class="stat-label">Unit Completion (' +
+        doneUnits +
+        "/" +
+        totalUnits +
+        ")</div></div>" +
+        '<div class="card"><div class="stat-val">' +
+        p.quizAttempts.length +
+        '</div><div class="stat-label">MCQ Quizzes (' +
+        avgQuiz +
+        "% avg)</div></div>" +
+        '<div class="card"><div class="stat-val">' +
+        (p.streak ? p.streak.current : 0) +
+        'd</div><div class="stat-label">Streak (Best: ' +
+        (p.streak ? p.streak.longest : 0) +
+        "d)</div></div>" +
+        '<div class="card"><div class="stat-val">' +
+        pomoMins +
+        'm</div><div class="stat-label">Pomodoro Focus Minutes</div></div>';
     }
 
     const weeklyHost = document.getElementById("weeklyReportHost");
@@ -41,17 +61,39 @@ export function renderProgressPage(data) {
 
     const coursesEl = document.getElementById("progCourses");
     if (coursesEl) {
-      coursesEl.innerHTML = courses.map(function (/** @type {Record<string, any>} */ c) {
-        const comp = window.CS.getCourseCompletion(c.code);
-        const ready = window.CS.getCourseReadiness(c.code);
-        const mins = (p.pomodoro && p.pomodoro.byCourse && p.pomodoro.byCourse[c.code]) || 0;
-        return '<a class="card" href="' + esc(c.code) + '.html">' +
-          '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="mono badge badge--accent">' + esc(c.code) + '</span><span class="mono">' + comp.done + '/' + comp.total + ' (' + comp.pct + '%)</span></div>' +
-          '<h3>' + esc(c.title) + '</h3>' +
-          '<div class="meta-row"><span>Readiness: ' + ready.score + '/100</span><span>Focus: ' + mins + 'm</span></div>' +
-          '<div class="progress-track"><div class="progress-fill" style="width:' + comp.pct + '%"></div></div>' +
-        '</a>';
-      }).join("");
+      coursesEl.innerHTML = courses
+        .map(function (/** @type {Record<string, any>} */ c) {
+          const comp = window.CS.getCourseCompletion(c.code);
+          const ready = window.CS.getCourseReadiness(c.code);
+          const mins = (p.pomodoro && p.pomodoro.byCourse && p.pomodoro.byCourse[c.code]) || 0;
+          return (
+            '<a class="card" href="' +
+            esc(c.code) +
+            '.html">' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="mono badge badge--accent">' +
+            esc(c.code) +
+            '</span><span class="mono">' +
+            comp.done +
+            "/" +
+            comp.total +
+            " (" +
+            comp.pct +
+            "%)</span></div>" +
+            "<h3>" +
+            esc(c.title) +
+            "</h3>" +
+            '<div class="meta-row"><span>Readiness: ' +
+            ready.score +
+            "/100</span><span>Focus: " +
+            mins +
+            "m</span></div>" +
+            '<div class="progress-track"><div class="progress-fill" style="width:' +
+            comp.pct +
+            '%"></div></div>' +
+            "</a>"
+          );
+        })
+        .join("");
     }
 
     const hmHost = document.getElementById("progHeatmap");
@@ -61,15 +103,31 @@ export function renderProgressPage(data) {
       courses.forEach(function (/** @type {Record<string, any>} */ c) {
         const count = c.unitCount || (c.type === "Theory" ? 5 : 2);
         for (let u = 1; u <= count; u++) {
-          const attempts = p.quizAttempts.filter(function (/** @type {Record<string, any>} */ a) { return a.course === c.code && Number(a.unit) === u; });
+          const attempts = p.quizAttempts.filter(function (/** @type {Record<string, any>} */ a) {
+            return a.course === c.code && Number(a.unit) === u;
+          });
           const avg = attempts.length
-            ? Math.round(attempts.reduce(function (/** @type {number} */ s, /** @type {Record<string, any>} */ a) { return s + a.pct; }, 0) / attempts.length)
+            ? Math.round(
+                attempts.reduce(function (/** @type {number} */ s, /** @type {Record<string, any>} */ a) {
+                  return s + a.pct;
+                }, 0) / attempts.length
+              )
             : null;
-          const cls = avg === null ? "hm-none" : (avg >= 75 ? "hm-high" : (avg >= 50 ? "hm-mid" : "hm-low"));
-          cells.push('<div class="heatmap-cell ' + cls + '"><span class="mono" style="font-size:0.8125rem;font-weight:600">' + esc(c.code) + ' U' + u + '</span><span class="mono" style="font-size:1.125rem;font-weight:600">' + (avg === null ? "—" : avg + "%") + '</span></div>');
+          const cls = avg === null ? "hm-none" : avg >= 75 ? "hm-high" : avg >= 50 ? "hm-mid" : "hm-low";
+          cells.push(
+            '<div class="heatmap-cell ' +
+              cls +
+              '"><span class="mono" style="font-size:0.8125rem;font-weight:600">' +
+              esc(c.code) +
+              " U" +
+              u +
+              '</span><span class="mono" style="font-size:1.125rem;font-weight:600">' +
+              (avg === null ? "—" : avg + "%") +
+              "</span></div>"
+          );
         }
       });
-      hmHost.innerHTML = '<div class="heatmap-grid">' + cells.join("") + '</div>';
+      hmHost.innerHTML = '<div class="heatmap-grid">' + cells.join("") + "</div>";
     }
 
     const sgpaHost = document.getElementById("sgpaHost");
@@ -77,21 +135,51 @@ export function renderProgressPage(data) {
       const hostEl = sgpaHost;
       hostEl.innerHTML =
         '<div class="table-wrap"><table><caption>CBIT R26 Semester-1 SGPA Estimator (20.5 Credits)</caption><thead><tr><th scope="col">Course</th><th scope="col" class="num">Credits</th><th scope="col">CIE (Max)</th><th scope="col">SEE (Max)</th><th scope="col" class="num">Grade</th></tr></thead><tbody>' +
-          courses.map(function (/** @type {Record<string, any>} */ c) {
-            return '<tr><th scope="row" class="mono">' + esc(c.code) + '</th><td class="num">' + c.credits + '</td>' +
-              '<td><input type="number" class="text-input sgpa-cie" data-code="' + esc(c.code) + '" min="0" max="' + c.cie + '" value="' + Math.round(c.cie * 0.85) + '" aria-label="' + esc(c.code) + ' CIE"></td>' +
-              '<td><input type="number" class="text-input sgpa-see" data-code="' + esc(c.code) + '" min="0" max="' + c.see + '" value="' + Math.round(c.see * 0.8) + '" aria-label="' + esc(c.code) + ' SEE"></td>' +
-              '<td class="num mono" id="sgpaGrade-' + esc(c.code) + '">—</td></tr>';
-          }).join("") +
-        '</tbody></table></div>' +
+        courses
+          .map(function (/** @type {Record<string, any>} */ c) {
+            return (
+              '<tr><th scope="row" class="mono">' +
+              esc(c.code) +
+              '</th><td class="num">' +
+              c.credits +
+              "</td>" +
+              '<td><input type="number" class="text-input sgpa-cie" data-code="' +
+              esc(c.code) +
+              '" min="0" max="' +
+              c.cie +
+              '" value="' +
+              Math.round(c.cie * 0.85) +
+              '" aria-label="' +
+              esc(c.code) +
+              ' CIE"></td>' +
+              '<td><input type="number" class="text-input sgpa-see" data-code="' +
+              esc(c.code) +
+              '" min="0" max="' +
+              c.see +
+              '" value="' +
+              Math.round(c.see * 0.8) +
+              '" aria-label="' +
+              esc(c.code) +
+              ' SEE"></td>' +
+              '<td class="num mono" id="sgpaGrade-' +
+              esc(c.code) +
+              '">—</td></tr>'
+            );
+          })
+          .join("") +
+        "</tbody></table></div>" +
         '<div id="sgpaResult" class="callout callout--ok" style="margin-top:12px"></div>';
 
       function calcSgpa() {
         let totalPts = 0;
         let totalCr = 0;
         courses.forEach(function (/** @type {Record<string, any>} */ c) {
-          const cieEl = /** @type {HTMLInputElement|null} */ (hostEl.querySelector('.sgpa-cie[data-code="' + c.code + '"]'));
-          const seeEl = /** @type {HTMLInputElement|null} */ (hostEl.querySelector('.sgpa-see[data-code="' + c.code + '"]'));
+          const cieEl = /** @type {HTMLInputElement|null} */ (
+            hostEl.querySelector('.sgpa-cie[data-code="' + c.code + '"]')
+          );
+          const seeEl = /** @type {HTMLInputElement|null} */ (
+            hostEl.querySelector('.sgpa-see[data-code="' + c.code + '"]')
+          );
           const cie = Math.min(c.cie, Math.max(0, Number(cieEl ? cieEl.value : 0) || 0));
           const see = Math.min(c.see, Math.max(0, Number(seeEl ? seeEl.value : 0) || 0));
           const g = marksToGradePoint(cie + see);
@@ -102,9 +190,13 @@ export function renderProgressPage(data) {
         });
         const sgpa = totalCr ? (totalPts / totalCr).toFixed(2) : "0.00";
         const resOut = document.getElementById("sgpaResult");
-        if (resOut) resOut.innerHTML = '<strong>Estimated Semester-1 SGPA: ' + sgpa + ' / 10.00</strong> (Total Credits: ' + totalCr + ')';
+        if (resOut)
+          resOut.innerHTML =
+            "<strong>Estimated Semester-1 SGPA: " + sgpa + " / 10.00</strong> (Total Credits: " + totalCr + ")";
       }
-      hostEl.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("input", calcSgpa); });
+      hostEl.querySelectorAll("input").forEach(function (inp) {
+        inp.addEventListener("input", calcSgpa);
+      });
       calcSgpa();
     }
 
@@ -115,16 +207,36 @@ export function renderProgressPage(data) {
         if (!cur.items || !cur.items.length) {
           return '<p class="muted">Click "Generate 7-Day Plan" or "Generate 14-Day Plan" to distribute incomplete units across days.</p>';
         }
-        return '<ul class="concept-list" style="list-style:none;padding-left:0">' + cur.items.map(function (/** @type {Record<string, any>} */ it, /** @type {number} */ idx) {
-          return '<li style="margin-bottom:8px"><label class="row-wrap" style="cursor:pointer"><input type="checkbox" class="plan-chk" data-plan-idx="' + idx + '"' + (it.done ? " checked" : "") + '><span><strong>Day ' + it.day + ':</strong> ' + esc(it.course) + ' — ' + esc(it.label) + '</span></label></li>';
-        }).join("") + '</ul>';
+        return (
+          '<ul class="concept-list" style="list-style:none;padding-left:0">' +
+          cur.items
+            .map(function (/** @type {Record<string, any>} */ it, /** @type {number} */ idx) {
+              return (
+                '<li style="margin-bottom:8px"><label class="row-wrap" style="cursor:pointer"><input type="checkbox" class="plan-chk" data-plan-idx="' +
+                idx +
+                '"' +
+                (it.done ? " checked" : "") +
+                "><span><strong>Day " +
+                it.day +
+                ":</strong> " +
+                esc(it.course) +
+                " — " +
+                esc(it.label) +
+                "</span></label></li>"
+              );
+            })
+            .join("") +
+          "</ul>"
+        );
       }
       planHost.innerHTML =
         '<div class="row-wrap" style="margin-bottom:12px">' +
-          '<button type="button" id="genPlan7Btn" class="btn btn--sm btn--primary">Generate 7-Day Plan</button>' +
-          '<button type="button" id="genPlan14Btn" class="btn btn--sm btn--secondary">Generate 14-Day Plan</button>' +
-        '</div>' +
-        '<div id="planListHost">' + renderPlanItems() + '</div>';
+        '<button type="button" id="genPlan7Btn" class="btn btn--sm btn--primary">Generate 7-Day Plan</button>' +
+        '<button type="button" id="genPlan14Btn" class="btn btn--sm btn--secondary">Generate 14-Day Plan</button>' +
+        "</div>" +
+        '<div id="planListHost">' +
+        renderPlanItems() +
+        "</div>";
 
       /** @param {number} days */
       function buildPlan(days) {
@@ -138,10 +250,15 @@ export function renderProgressPage(data) {
             }
           }
         });
-        if (!tasks.length) tasks.push({ course: "ALL", label: "Full-Syllabus Revision Tests & Quick Glance", done: false });
-        const items = tasks.map(function (t, i) {
-          return { day: (i % days) + 1, course: t.course, label: t.label, done: false };
-        }).sort(function (a, b) { return a.day - b.day; });
+        if (!tasks.length)
+          tasks.push({ course: "ALL", label: "Full-Syllabus Revision Tests & Quick Glance", done: false });
+        const items = tasks
+          .map(function (t, i) {
+            return { day: (i % days) + 1, course: t.course, label: t.label, done: false };
+          })
+          .sort(function (a, b) {
+            return a.day - b.day;
+          });
         const pr = window.CS.getProgress();
         pr.studyPlan = { days: days, created: new Date().toISOString(), items: items };
         window.CS.saveProgress(pr);
@@ -150,8 +267,14 @@ export function renderProgressPage(data) {
       }
       const p7 = document.getElementById("genPlan7Btn");
       const p14 = document.getElementById("genPlan14Btn");
-      if (p7) p7.addEventListener("click", function () { buildPlan(7); });
-      if (p14) p14.addEventListener("click", function () { buildPlan(14); });
+      if (p7)
+        p7.addEventListener("click", function () {
+          buildPlan(7);
+        });
+      if (p14)
+        p14.addEventListener("click", function () {
+          buildPlan(14);
+        });
       planHost.querySelectorAll(".plan-chk").forEach(function (chkEl) {
         chkEl.addEventListener("change", function () {
           const chk = /** @type {HTMLInputElement} */ (chkEl);
@@ -169,10 +292,32 @@ export function renderProgressPage(data) {
       const flags = Object.values(p.flaggedMcqs || {});
       bmHost.innerHTML =
         '<div class="stack">' +
-          '<div><strong>Starred Items (' + bms.length + '):</strong> ' + (bms.length ? bms.map(function (b) { return '<span class="badge badge--accent mono" style="margin:2px">' + esc(b) + '</span>'; }).join("") : '<span class="muted">None yet</span>') + '</div>' +
-          '<div><strong>Flagged MCQs (' + flags.length + '):</strong> ' + (flags.length ? flags.map(function (/** @type {Record<string, any>} */ f) { return '<span class="badge badge--warn mono" style="margin:2px">' + esc(f.id) + '</span>'; }).join("") : '<span class="muted">None flagged</span>') +
-          (flags.length ? ' <button type="button" id="exportFlagsBtn" class="btn btn--sm btn--secondary">Export Flagged JSON</button>' : '') + '</div>' +
-        '</div>';
+        "<div><strong>Starred Items (" +
+        bms.length +
+        "):</strong> " +
+        (bms.length
+          ? bms
+              .map(function (b) {
+                return '<span class="badge badge--accent mono" style="margin:2px">' + esc(b) + "</span>";
+              })
+              .join("")
+          : '<span class="muted">None yet</span>') +
+        "</div>" +
+        "<div><strong>Flagged MCQs (" +
+        flags.length +
+        "):</strong> " +
+        (flags.length
+          ? flags
+              .map(function (/** @type {Record<string, any>} */ f) {
+                return '<span class="badge badge--warn mono" style="margin:2px">' + esc(f.id) + "</span>";
+              })
+              .join("")
+          : '<span class="muted">None flagged</span>') +
+        (flags.length
+          ? ' <button type="button" id="exportFlagsBtn" class="btn btn--sm btn--secondary">Export Flagged JSON</button>'
+          : "") +
+        "</div>" +
+        "</div>";
       const efBtn = document.getElementById("exportFlagsBtn");
       if (efBtn) {
         efBtn.addEventListener("click", function () {
@@ -207,27 +352,74 @@ export function renderProgressPage(data) {
         weakCounts[k] = (weakCounts[k] || 0) + 1;
       });
     });
-    const weakKeys = Object.keys(weakCounts).sort(function (a, b) { return weakCounts[b] - weakCounts[a]; }).slice(0, 12);
+    const weakKeys = Object.keys(weakCounts)
+      .sort(function (a, b) {
+        return weakCounts[b] - weakCounts[a];
+      })
+      .slice(0, 12);
     const weakEl = document.getElementById("progWeak");
     if (weakEl) {
       weakEl.innerHTML = weakKeys.length
-        ? '<ul class="concept-list">' + weakKeys.map(function (k) { return '<li><strong>' + esc(k) + '</strong> (' + weakCounts[k] + ' missed)</li>'; }).join("") + '</ul>'
+        ? '<ul class="concept-list">' +
+          weakKeys
+            .map(function (k) {
+              return "<li><strong>" + esc(k) + "</strong> (" + weakCounts[k] + " missed)</li>";
+            })
+            .join("") +
+          "</ul>"
         : '<p class="muted">No weak topics recorded yet. Take an MCQ quiz or Revision Test in any subject.</p>';
     }
 
     const historyEl = document.getElementById("progHistory");
-    const combined = p.quizAttempts.map(function (/** @type {Record<string, any>} */ a) {
-      return { kind: (a.unit ? "Unit " + a.unit : "Custom") + " Quiz", course: a.course, score: a.score + "/" + a.total + " (" + a.pct + "%)", time: window.CS.formatDuration(a.seconds), date: a.date };
-    }).concat(p.revisionAttempts.map(function (/** @type {Record<string, any>} */ a) {
-      return { kind: "Revision Test", course: a.course, score: a.score + "/" + a.total + " (" + a.pct + "%)", time: window.CS.formatDuration(a.seconds), date: a.date };
-    })).sort(function (/** @type {{ date: string }} */ a, /** @type {{ date: string }} */ b) { return b.date.localeCompare(a.date); }).slice(0, 20);
+    const combined = p.quizAttempts
+      .map(function (/** @type {Record<string, any>} */ a) {
+        return {
+          kind: (a.unit ? "Unit " + a.unit : "Custom") + " Quiz",
+          course: a.course,
+          score: a.score + "/" + a.total + " (" + a.pct + "%)",
+          time: window.CS.formatDuration(a.seconds),
+          date: a.date
+        };
+      })
+      .concat(
+        p.revisionAttempts.map(function (/** @type {Record<string, any>} */ a) {
+          return {
+            kind: "Revision Test",
+            course: a.course,
+            score: a.score + "/" + a.total + " (" + a.pct + "%)",
+            time: window.CS.formatDuration(a.seconds),
+            date: a.date
+          };
+        })
+      )
+      .sort(function (/** @type {{ date: string }} */ a, /** @type {{ date: string }} */ b) {
+        return b.date.localeCompare(a.date);
+      })
+      .slice(0, 20);
 
     if (historyEl) {
       historyEl.innerHTML = combined.length
         ? '<div class="table-wrap"><table><caption>Recent Quiz &amp; Revision Attempts</caption><thead><tr><th scope="col">Course</th><th scope="col">Activity</th><th scope="col">Score</th><th scope="col">Time</th><th scope="col">Date</th></tr></thead><tbody>' +
-          combined.map(function (/** @type {{ course: string, kind: string, score: string, time: string, date: string }} */ r) {
-            return '<tr><td class="mono">' + esc(r.course) + '</td><td>' + esc(r.kind) + '</td><td class="mono">' + esc(r.score) + '</td><td class="mono">' + esc(r.time) + '</td><td class="muted">' + esc(r.date.slice(0, 10)) + '</td></tr>';
-          }).join("") + '</tbody></table></div>'
+          combined
+            .map(
+              function (/** @type {{ course: string, kind: string, score: string, time: string, date: string }} */ r) {
+                return (
+                  '<tr><td class="mono">' +
+                  esc(r.course) +
+                  "</td><td>" +
+                  esc(r.kind) +
+                  '</td><td class="mono">' +
+                  esc(r.score) +
+                  '</td><td class="mono">' +
+                  esc(r.time) +
+                  '</td><td class="muted">' +
+                  esc(r.date.slice(0, 10)) +
+                  "</td></tr>"
+                );
+              }
+            )
+            .join("") +
+          "</tbody></table></div>"
         : '<p class="muted">No attempts recorded yet.</p>';
     }
   }
@@ -353,8 +545,14 @@ export function renderProgressPage(data) {
     const sum = window.CS_OFFLINE.getOfflineSummary();
     const mb = (sum.bytes / 1048576).toFixed(1);
     box.innerHTML =
-      '<span class="muted" style="font-size:0.875rem"><strong>Offline Course Packs:</strong> ' + (sum.courses.length ? (sum.courses.length + " course(s), " + sum.files + " files · " + mb + " MB") : "None saved yet") + '</span>' +
-      '<button type="button" id="clearOfflinePacksBtn" class="btn btn--sm btn--secondary"' + (sum.courses.length ? "" : " disabled") + '>Clear Cached PDFs</button>';
+      '<span class="muted" style="font-size:0.875rem"><strong>Offline Course Packs:</strong> ' +
+      (sum.courses.length
+        ? sum.courses.length + " course(s), " + sum.files + " files · " + mb + " MB"
+        : "None saved yet") +
+      "</span>" +
+      '<button type="button" id="clearOfflinePacksBtn" class="btn btn--sm btn--secondary"' +
+      (sum.courses.length ? "" : " disabled") +
+      ">Clear Cached PDFs</button>";
     const clrOffBtn = document.getElementById("clearOfflinePacksBtn");
     if (clrOffBtn) {
       clrOffBtn.addEventListener("click", function () {

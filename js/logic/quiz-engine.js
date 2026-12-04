@@ -33,7 +33,7 @@ export function computeWeakUnits(code, units, progress) {
     if (!attempt || attempt.course !== code || !attempt.unitBreakdown) return;
     Object.keys(attempt.unitBreakdown).forEach(function (uKey) {
       const b = attempt.unitBreakdown[uKey];
-      const rightCount = b ? Number(b.correct != null ? b.correct : (b.right || 0)) : 0;
+      const rightCount = b ? Number(b.correct != null ? b.correct : b.right || 0) : 0;
       if (b && b.total > 0 && byUnit[String(uKey)]) {
         byUnit[String(uKey)].scores.push(Math.round((rightCount / b.total) * 100));
       }
@@ -42,14 +42,24 @@ export function computeWeakUnits(code, units, progress) {
   (p.quizAttempts || []).forEach(addBreakdown);
   (p.revisionAttempts || []).forEach(addBreakdown);
 
-  const weak = Object.values(byUnit).map(function (entry) {
-    if (!entry.scores.length) return null;
-    const avg = Math.round(entry.scores.reduce(function (s, v) { return s + v; }, 0) / entry.scores.length);
-    return { unit: entry.unit, title: entry.title, avg: avg, attempts: entry.scores.length };
-  }).filter(function (x) { return x !== null && x.avg < 60; });
+  const weak = Object.values(byUnit)
+    .map(function (entry) {
+      if (!entry.scores.length) return null;
+      const avg = Math.round(
+        entry.scores.reduce(function (s, v) {
+          return s + v;
+        }, 0) / entry.scores.length
+      );
+      return { unit: entry.unit, title: entry.title, avg: avg, attempts: entry.scores.length };
+    })
+    .filter(function (x) {
+      return x !== null && x.avg < 60;
+    });
 
   const nonNull = /** @type {Array<{ unit: number, title: string, avg: number, attempts: number }>} */ (weak);
-  nonNull.sort(function (a, b) { return a.avg - b.avg || a.unit - b.unit; });
+  nonNull.sort(function (a, b) {
+    return a.avg - b.avg || a.unit - b.unit;
+  });
   return nonNull.slice(0, 3);
 }
 
@@ -63,8 +73,12 @@ export function buildAutoDrillPool(questions, weakList) {
   if (!questions || !questions.length) return [];
   /** @type {Record<string, boolean>} */
   const unitSet = {};
-  (weakList || []).forEach(function (w) { unitSet[String(w.unit)] = true; });
-  const pool = questions.filter(function (q) { return unitSet[String(q.unit)]; });
+  (weakList || []).forEach(function (w) {
+    unitSet[String(w.unit)] = true;
+  });
+  const pool = questions.filter(function (q) {
+    return unitSet[String(q.unit)];
+  });
   const chosen = pool.length ? pool.slice() : questions.slice();
   return shuffleArray(chosen).slice(0, 10);
 }
@@ -79,12 +93,23 @@ export function buildAutoDrillPool(questions, weakList) {
  */
 export function getMaterialsForUnit(allMats, code, unitNum, isLab) {
   const list = (allMats || []).filter(function (m) {
-    const isLabViewCross = code === "26ECC40" && unitNum === 5 && (m.fileName === "labview.pptx" || m.fileName === "labview_myrio_my_DAQ.pptx");
+    const isLabViewCross =
+      code === "26ECC40" &&
+      unitNum === 5 &&
+      (m.fileName === "labview.pptx" || m.fileName === "labview_myrio_my_DAQ.pptx");
     if (isLabViewCross) return true;
     if (m.course !== code) return false;
     const u = m.unit || "";
-    if (unitNum === 1) return u === "Unit I" || u === "Unit I & II" || u === "Units I–II" || u.indexOf("Module 1") === 0 || (isLab && u === "Lab");
-    if (unitNum === 2) return u === "Unit II" || u === "Unit I & II" || u === "Units I–II" || u.indexOf("Module 2") === 0;
+    if (unitNum === 1)
+      return (
+        u === "Unit I" ||
+        u === "Unit I & II" ||
+        u === "Units I–II" ||
+        u.indexOf("Module 1") === 0 ||
+        (isLab && u === "Lab")
+      );
+    if (unitNum === 2)
+      return u === "Unit II" || u === "Unit I & II" || u === "Units I–II" || u.indexOf("Module 2") === 0;
     if (unitNum === 3) return u === "Unit III";
     if (unitNum === 4) return u === "Unit IV";
     if (unitNum === 5) return u === "Unit V";

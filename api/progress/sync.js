@@ -12,7 +12,9 @@ export default async function handler(req, res) {
     const r = await restRequest(
       cfg,
       token,
-      "student_progress?user_id=eq." + encodeURIComponent(user.id) + "&select=schema_version,payload,revision,updated_at"
+      "student_progress?user_id=eq." +
+        encodeURIComponent(user.id) +
+        "&select=schema_version,payload,revision,updated_at"
     );
     if (!r.ok) {
       return sendJson(res, 502, { error: "Failed to read cloud progress" });
@@ -72,7 +74,10 @@ export default async function handler(req, res) {
         const upd = await restRequest(
           cfg,
           token,
-          "student_progress?user_id=eq." + encodeURIComponent(user.id) + "&revision=eq." + encodeURIComponent(current.revision),
+          "student_progress?user_id=eq." +
+            encodeURIComponent(user.id) +
+            "&revision=eq." +
+            encodeURIComponent(current.revision),
           {
             method: "PATCH",
             headers: { Prefer: "return=representation" },
@@ -131,9 +136,12 @@ export default async function handler(req, res) {
         }
       });
       if (!ins.ok) {
-        const isUniqueViolation = ins.status === 409 ||
+        const isUniqueViolation =
+          ins.status === 409 ||
           (ins.data && String(ins.data.code || "") === "23505") ||
-          (ins.data && typeof ins.data.message === "string" && ins.data.message.toLowerCase().indexOf("duplicate") !== -1);
+          (ins.data &&
+            typeof ins.data.message === "string" &&
+            ins.data.message.toLowerCase().indexOf("duplicate") !== -1);
         if (isUniqueViolation) {
           const latestRes = await restRequest(
             cfg,

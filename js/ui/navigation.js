@@ -16,7 +16,8 @@ let deferredInstallPrompt = null;
 function isIosSafariNotStandalone() {
   const ua = navigator.userAgent || "";
   const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  const isStandalone =
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   return isIos && !isStandalone;
 }
 
@@ -30,15 +31,16 @@ export function renderInstallContainers() {
       slot.hidden = false;
       slot.innerHTML =
         '<div class="callout callout--ok" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
-          '<span><strong>Install Chaitanya Saraswati App</strong><br><span class="muted" style="font-size:0.875rem">Add to home screen for fast, full-screen offline study.</span></span>' +
-          '<div class="row-wrap">' +
-            '<button type="button" class="btn btn--sm btn--primary" data-trigger-pwa-install>Install App</button>' +
-            '<button type="button" class="btn btn--sm btn--secondary" data-dismiss-pwa-install>Dismiss</button>' +
-          "</div>" +
+        '<span><strong>Install Chaitanya Saraswati App</strong><br><span class="muted" style="font-size:0.875rem">Add to home screen for fast, full-screen offline study.</span></span>' +
+        '<div class="row-wrap">' +
+        '<button type="button" class="btn btn--sm btn--primary" data-trigger-pwa-install>Install App</button>' +
+        '<button type="button" class="btn btn--sm btn--secondary" data-dismiss-pwa-install>Dismiss</button>' +
+        "</div>" +
         "</div>";
     } else if (isIosSafariNotStandalone()) {
       slot.hidden = false;
-      slot.innerHTML = '<div class="callout" style="font-size:0.875rem">Tap <strong>Share &rarr; Add to Home Screen</strong> in Safari for full-screen offline reading.</div>';
+      slot.innerHTML =
+        '<div class="callout" style="font-size:0.875rem">Tap <strong>Share &rarr; Add to Home Screen</strong> in Safari for full-screen offline reading.</div>';
     } else {
       slot.hidden = true;
     }
@@ -47,13 +49,15 @@ export function renderInstallContainers() {
     btn.addEventListener("click", function () {
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
-      deferredInstallPrompt.userChoice.then(function () {
-        deferredInstallPrompt = null;
-        renderInstallContainers();
-      }).catch(function (err) {
-        deferredInstallPrompt = null;
-        reportError("pwa:install", err);
-      });
+      deferredInstallPrompt.userChoice
+        .then(function () {
+          deferredInstallPrompt = null;
+          renderInstallContainers();
+        })
+        .catch(function (err) {
+          deferredInstallPrompt = null;
+          reportError("pwa:install", err);
+        });
     });
   });
   document.querySelectorAll("[data-dismiss-pwa-install]").forEach(function (btn) {
@@ -80,7 +84,9 @@ function initHeaderTools() {
   cmdBtn.innerHTML =
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>' +
     '<span class="hide-xs">Search</span>' +
-    '<span class="mono hide-xs" style="font-size:0.75rem;opacity:0.75">' + escapeHtml(kLabel) + "</span>";
+    '<span class="mono hide-xs" style="font-size:0.75rem;opacity:0.75">' +
+    escapeHtml(kLabel) +
+    "</span>";
 
   const pomoBtn = document.createElement("button");
   pomoBtn.type = "button";
@@ -113,28 +119,40 @@ function initHeaderTools() {
   popover.innerHTML =
     '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Display &amp; Reader</strong><button type="button" id="closeDispBtn" class="btn btn--sm btn--secondary">Close</button></div>' +
     '<div><div class="muted" style="font-size:0.8125rem;margin-bottom:4px">Theme</div>' +
-      '<div class="row-wrap">' +
-        '<button type="button" class="btn btn--sm btn--secondary" data-set-theme="light">Light</button>' +
-        '<button type="button" class="btn btn--sm btn--secondary" data-set-theme="dark">Dark</button>' +
-        '<button type="button" class="btn btn--sm btn--secondary" data-set-theme="high-contrast">AAA</button>' +
-      "</div>" +
+    '<div class="row-wrap">' +
+    '<button type="button" class="btn btn--sm btn--secondary" data-set-theme="light">Light</button>' +
+    '<button type="button" class="btn btn--sm btn--secondary" data-set-theme="dark">Dark</button>' +
+    '<button type="button" class="btn btn--sm btn--secondary" data-set-theme="high-contrast">AAA</button>' +
+    "</div>" +
     "</div>" +
     '<div><div class="muted" style="font-size:0.8125rem;margin-bottom:4px">Text Scale</div>' +
-      '<div class="row-wrap">' +
-        '<button type="button" class="btn btn--sm btn--secondary" data-font="sm">A-</button>' +
-        '<button type="button" class="btn btn--sm btn--secondary" data-font="md">A</button>' +
-        '<button type="button" class="btn btn--sm btn--secondary" data-font="lg">A+</button>' +
-        '<button type="button" class="btn btn--sm btn--secondary" data-font="xl">A++</button>' +
-      "</div>" +
+    '<div class="row-wrap">' +
+    '<button type="button" class="btn btn--sm btn--secondary" data-font="sm">A-</button>' +
+    '<button type="button" class="btn btn--sm btn--secondary" data-font="md">A</button>' +
+    '<button type="button" class="btn btn--sm btn--secondary" data-font="lg">A+</button>' +
+    '<button type="button" class="btn btn--sm btn--secondary" data-font="xl">A++</button>' +
     "</div>" +
-    '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefFocusMode"' + (prefs.focusMode ? " checked" : "") + "><span>Focus Reading Mode</span></label>" +
-    '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefDyslexia"' + (prefs.dyslexia ? " checked" : "") + "><span>Dyslexia spacing mode</span></label>" +
-    '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefMotion"' + (prefs.reduceMotion ? " checked" : "") + "><span>Reduce motion</span></label>" +
-    '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefCompact"' + (prefs.density === "compact" ? " checked" : "") + "><span>Compact card density</span></label>" +
+    "</div>" +
+    '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefFocusMode"' +
+    (prefs.focusMode ? " checked" : "") +
+    "><span>Focus Reading Mode</span></label>" +
+    '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefDyslexia"' +
+    (prefs.dyslexia ? " checked" : "") +
+    "><span>Dyslexia spacing mode</span></label>" +
+    '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefMotion"' +
+    (prefs.reduceMotion ? " checked" : "") +
+    "><span>Reduce motion</span></label>" +
+    '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefCompact"' +
+    (prefs.density === "compact" ? " checked" : "") +
+    "><span>Compact card density</span></label>" +
     '<div style="border-top:1px solid var(--line);padding-top:8px">' +
-      '<div class="muted" style="font-size:0.8125rem;margin-bottom:4px">Print Header (Local Only)</div>' +
-      '<input type="text" id="profRollInput" class="text-input" placeholder="Roll No (e.g. 160126737001)" value="' + escapeHtml(prof.roll) + '" style="margin-bottom:6px">' +
-      '<input type="text" id="profNameInput" class="text-input" placeholder="Student Name" value="' + escapeHtml(prof.name) + '">' +
+    '<div class="muted" style="font-size:0.8125rem;margin-bottom:4px">Print Header (Local Only)</div>' +
+    '<input type="text" id="profRollInput" class="text-input" placeholder="Roll No (e.g. 160126737001)" value="' +
+    escapeHtml(prof.roll) +
+    '" style="margin-bottom:6px">' +
+    '<input type="text" id="profNameInput" class="text-input" placeholder="Student Name" value="' +
+    escapeHtml(prof.name) +
+    '">' +
     "</div>" +
     '<button type="button" id="openShortcutsBtn" class="btn btn--sm btn--secondary">Keyboard Shortcuts (?)</button>';
   actions.appendChild(popover);
@@ -150,14 +168,16 @@ function initHeaderTools() {
     '<div id="pomoModeLabel" class="muted" style="text-align:center;font-size:0.875rem">Focus Session (25m)</div>' +
     '<label class="muted" style="font-size:0.8125rem" for="pomoCourseSel">Course</label>' +
     '<select id="pomoCourseSel" class="select-input">' +
-      ["26MTC01", "26PYC01", "26CSC01", "26EGC01", "26ECC40", "26PYC02", "26EGC02", "26CSC02", "26MEC02", "26ECC41"].map(function (c) {
+    ["26MTC01", "26PYC01", "26CSC01", "26EGC01", "26ECC40", "26PYC02", "26EGC02", "26CSC02", "26MEC02", "26ECC41"]
+      .map(function (c) {
         return '<option value="' + c + '">' + c + "</option>";
-      }).join("") +
+      })
+      .join("") +
     "</select>" +
     '<div class="row-wrap">' +
-      '<button type="button" id="pomoStartBtn" class="btn btn--sm btn--primary" style="flex:1">Start</button>' +
-      '<button type="button" id="pomoResetBtn" class="btn btn--sm btn--secondary">Reset</button>' +
-      '<button type="button" id="pomoModeBtn" class="btn btn--sm btn--secondary">5m Break</button>' +
+    '<button type="button" id="pomoStartBtn" class="btn btn--sm btn--primary" style="flex:1">Start</button>' +
+    '<button type="button" id="pomoResetBtn" class="btn btn--sm btn--secondary">Reset</button>' +
+    '<button type="button" id="pomoModeBtn" class="btn btn--sm btn--secondary">5m Break</button>' +
     "</div>";
   actions.appendChild(pomoPopover);
 
@@ -255,7 +275,7 @@ function initGlobalKeys() {
       openShortcutsModal();
     } else if (e.key === "t") {
       const cur = document.documentElement.getAttribute("data-theme") || "light";
-      const next = cur === "light" ? "dark" : (cur === "dark" ? "high-contrast" : "light");
+      const next = cur === "light" ? "dark" : cur === "dark" ? "high-contrast" : "light";
       applyTheme(next);
       toast("Theme: " + next);
     }
@@ -295,9 +315,13 @@ function initFooterTools() {
   btt.setAttribute("aria-label", "Back to top");
   btt.textContent = "Top";
   document.body.appendChild(btt);
-  window.addEventListener("scroll", function () {
-    btt.classList.toggle("visible", window.scrollY > window.innerHeight * 1.3);
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    function () {
+      btt.classList.toggle("visible", window.scrollY > window.innerHeight * 1.3);
+    },
+    { passive: true }
+  );
   btt.addEventListener("click", function () {
     const reduce = document.documentElement.getAttribute("data-reduce-motion") === "true";
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
@@ -312,20 +336,47 @@ function initMobileBottomNav() {
   const root = getRootPrefix();
   const page = document.body.getAttribute("data-page") || "";
   const items = [
-    { key: "home", label: "Home", href: root + "index.html", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke-linejoin="round"/></svg>' },
-    { key: "materials", label: "Materials", href: root + "pages/materials.html", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>' },
-    { key: "quick-glance", label: "Glance", href: root + "pages/quick-glance.html", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z" stroke-linejoin="round"/></svg>' },
-    { key: "progress", label: "Progress", href: root + "pages/progress.html", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19h16M7 15v-4M12 15V7M17 15V9" stroke-linecap="round"/></svg>' },
-    { key: "account", label: "Account", href: root + "pages/account.html", svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0" stroke-linecap="round"/></svg>' }
+    {
+      key: "home",
+      label: "Home",
+      href: root + "index.html",
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke-linejoin="round"/></svg>'
+    },
+    {
+      key: "materials",
+      label: "Materials",
+      href: root + "pages/materials.html",
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>'
+    },
+    {
+      key: "quick-glance",
+      label: "Glance",
+      href: root + "pages/quick-glance.html",
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z" stroke-linejoin="round"/></svg>'
+    },
+    {
+      key: "progress",
+      label: "Progress",
+      href: root + "pages/progress.html",
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19h16M7 15v-4M12 15V7M17 15V9" stroke-linecap="round"/></svg>'
+    },
+    {
+      key: "account",
+      label: "Account",
+      href: root + "pages/account.html",
+      svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0" stroke-linecap="round"/></svg>'
+    }
   ];
   const nav = document.createElement("nav");
   nav.id = "mobileBottomNav";
   nav.className = "mobile-bottom-nav no-print";
   nav.setAttribute("aria-label", "Mobile quick navigation");
-  nav.innerHTML = items.map(function (it) {
-    const active = page === it.key ? ' aria-current="page"' : "";
-    return '<a href="' + it.href + '"' + active + ">" + it.svg + "<span>" + it.label + "</span></a>";
-  }).join("");
+  nav.innerHTML = items
+    .map(function (it) {
+      const active = page === it.key ? ' aria-current="page"' : "";
+      return '<a href="' + it.href + '"' + active + ">" + it.svg + "<span>" + it.label + "</span></a>";
+    })
+    .join("");
   document.body.appendChild(nav);
 }
 
@@ -353,13 +404,16 @@ export function initNav() {
   const brandSpan = document.querySelector(".site-header .brand > span");
   if (brandSpan && !brandSpan.querySelector(".brand-short")) {
     const fullTxt = brandSpan.textContent;
-    brandSpan.innerHTML = '<span class="brand-long">' + escapeHtml(fullTxt) + '</span><span class="brand-short" aria-hidden="true">C. Saraswati</span>';
+    brandSpan.innerHTML =
+      '<span class="brand-long">' +
+      escapeHtml(fullTxt) +
+      '</span><span class="brand-short" aria-hidden="true">C. Saraswati</span>';
   }
   const toggle = document.getElementById("themeToggle");
   if (toggle) {
     toggle.addEventListener("click", function () {
       const cur = document.documentElement.getAttribute("data-theme") || "light";
-      applyTheme(cur === "light" ? "dark" : (cur === "dark" ? "high-contrast" : "light"));
+      applyTheme(cur === "light" ? "dark" : cur === "dark" ? "high-contrast" : "light");
     });
   }
 
@@ -373,11 +427,11 @@ export function initNav() {
       sec.innerHTML =
         '<div class="muted" style="font-size:0.8125rem;font-weight:600">Mobile Tools &amp; Display</div>' +
         '<div class="row-wrap">' +
-          '<button type="button" id="drawerPomoBtn" class="btn btn--sm btn--secondary">Pomodoro Timer</button>' +
-          '<button type="button" id="drawerSearchBtn" class="btn btn--sm btn--secondary">Search (Ctrl+K)</button>' +
-          '<button type="button" id="drawerThemeBtn" class="btn btn--sm btn--secondary">Cycle Theme</button>' +
-          '<button type="button" id="drawerFocusBtn" class="btn btn--sm btn--secondary">Focus Mode</button>' +
-          '<button type="button" id="drawerShortcutsBtn" class="btn btn--sm btn--secondary">Shortcuts</button>' +
+        '<button type="button" id="drawerPomoBtn" class="btn btn--sm btn--secondary">Pomodoro Timer</button>' +
+        '<button type="button" id="drawerSearchBtn" class="btn btn--sm btn--secondary">Search (Ctrl+K)</button>' +
+        '<button type="button" id="drawerThemeBtn" class="btn btn--sm btn--secondary">Cycle Theme</button>' +
+        '<button type="button" id="drawerFocusBtn" class="btn btn--sm btn--secondary">Focus Mode</button>' +
+        '<button type="button" id="drawerShortcutsBtn" class="btn btn--sm btn--secondary">Shortcuts</button>' +
         "</div>" +
         '<div data-install-slot="drawer" hidden></div>';
       drawer.appendChild(sec);
@@ -392,22 +446,42 @@ export function initNav() {
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.textContent = open ? "Close" : "Menu";
     });
-    drawer.querySelectorAll("a").forEach(function (link) { link.addEventListener("click", closeDrawer); });
-    const dp = document.getElementById("drawerPomoBtn");
-    if (dp) dp.addEventListener("click", function () { closeDrawer(); const pp = document.getElementById("pomoPopover"); if (pp) pp.classList.toggle("open"); });
-    const ds = document.getElementById("drawerSearchBtn");
-    if (ds) ds.addEventListener("click", function () { closeDrawer(); openCmdPalette(); });
-    const dt = document.getElementById("drawerThemeBtn");
-    if (dt) dt.addEventListener("click", function () {
-      const cur = document.documentElement.getAttribute("data-theme") || "light";
-      const next = cur === "light" ? "dark" : (cur === "dark" ? "high-contrast" : "light");
-      applyTheme(next);
-      toast("Theme: " + next);
+    drawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeDrawer);
     });
+    const dp = document.getElementById("drawerPomoBtn");
+    if (dp)
+      dp.addEventListener("click", function () {
+        closeDrawer();
+        const pp = document.getElementById("pomoPopover");
+        if (pp) pp.classList.toggle("open");
+      });
+    const ds = document.getElementById("drawerSearchBtn");
+    if (ds)
+      ds.addEventListener("click", function () {
+        closeDrawer();
+        openCmdPalette();
+      });
+    const dt = document.getElementById("drawerThemeBtn");
+    if (dt)
+      dt.addEventListener("click", function () {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        const next = cur === "light" ? "dark" : cur === "dark" ? "high-contrast" : "light";
+        applyTheme(next);
+        toast("Theme: " + next);
+      });
     const df = document.getElementById("drawerFocusBtn");
-    if (df) df.addEventListener("click", function () { closeDrawer(); toggleFocusMode(); });
+    if (df)
+      df.addEventListener("click", function () {
+        closeDrawer();
+        toggleFocusMode();
+      });
     const dsc = document.getElementById("drawerShortcutsBtn");
-    if (dsc) dsc.addEventListener("click", function () { closeDrawer(); openShortcutsModal(); });
+    if (dsc)
+      dsc.addEventListener("click", function () {
+        closeDrawer();
+        openShortcutsModal();
+      });
   }
 
   const btn404 = document.getElementById("open404SearchBtn");
@@ -425,11 +499,15 @@ export function initNav() {
     bar.className = "read-progress-bar no-print";
     bar.setAttribute("aria-hidden", "true");
     document.body.appendChild(bar);
-    window.addEventListener("scroll", function () {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
-      bar.style.width = pct.toFixed(1) + "%";
-    }, { passive: true });
+    window.addEventListener(
+      "scroll",
+      function () {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
+        bar.style.width = pct.toFixed(1) + "%";
+      },
+      { passive: true }
+    );
   }
   if (!document.getElementById("exitFocusPill")) {
     const pill = document.createElement("button");
@@ -437,7 +515,9 @@ export function initNav() {
     pill.id = "exitFocusPill";
     pill.className = "btn btn--sm btn--primary exit-focus-pill no-print";
     pill.textContent = "Exit Focus";
-    pill.addEventListener("click", function () { toggleFocusMode(false); });
+    pill.addEventListener("click", function () {
+      toggleFocusMode(false);
+    });
     document.body.appendChild(pill);
   }
 
@@ -445,40 +525,78 @@ export function initNav() {
   window.addEventListener("storage", function (e) {
     if (e.key === THEME_KEY && e.newValue) applyTheme(e.newValue);
     if (e.key === PREFS_KEY && e.newValue) {
-      try { applyPrefs(JSON.parse(e.newValue)); } catch (err) { reportError("storage:sync-prefs", err); }
+      try {
+        applyPrefs(JSON.parse(e.newValue));
+      } catch (err) {
+        reportError("storage:sync-prefs", err);
+      }
     }
     if (e.key === STORAGE_KEY) window.dispatchEvent(new CustomEvent("cs:storage-sync"));
   });
   const p = getProgress();
   if ((Object.keys(p.completedUnits).length > 0 || p.quizAttempts.length > 0) && p.lastBackupAt) {
     if ((Date.now() - Date.parse(p.lastBackupAt)) / 86400000 > 14) {
-      showStorageWarning("It has been over 14 days since your last progress backup. Export a JSON copy to keep your study history safe.");
+      showStorageWarning(
+        "It has been over 14 days since your last progress backup. Export a JSON copy to keep your study history safe."
+      );
     }
   }
 
   if (window.CSPlatform && window.CSPlatform.storage && window.CSPlatform.isNative()) {
-    window.CSPlatform.storage.getItem(STORAGE_KEY).then(function (nativeRaw) {
-      if (!nativeRaw) return;
-      const curRaw = localStorage.getItem(STORAGE_KEY);
-      if (!curRaw || curRaw.length < nativeRaw.length) {
-        localStorage.setItem(STORAGE_KEY, nativeRaw);
-        window.dispatchEvent(new CustomEvent("cs:storage-sync"));
-      }
-    }).catch(function (err) { reportError("platform:read-storage", err); });
+    window.CSPlatform.storage
+      .getItem(STORAGE_KEY)
+      .then(function (nativeRaw) {
+        if (!nativeRaw) return;
+        const curRaw = localStorage.getItem(STORAGE_KEY);
+        if (!curRaw || curRaw.length < nativeRaw.length) {
+          localStorage.setItem(STORAGE_KEY, nativeRaw);
+          window.dispatchEvent(new CustomEvent("cs:storage-sync"));
+        }
+      })
+      .catch(function (err) {
+        reportError("platform:read-storage", err);
+      });
   }
   if (window.CSPlatform && window.CSPlatform.registerBackButton) {
     window.CSPlatform.registerBackButton(function () {
       const reader = document.getElementById("csMobileReaderModal");
-      if (reader && reader.classList.contains("open") && window.CS_READER) { window.CS_READER.close(); return true; }
+      if (reader && reader.classList.contains("open") && window.CS_READER) {
+        window.CS_READER.close();
+        return true;
+      }
       const drw = document.getElementById("mobileDrawer");
-      if (drw && drw.classList.contains("open")) { drw.classList.remove("open"); return true; }
-      if (isAnyGlobalModalOpen()) { closeGlobalModals(); return true; }
+      if (drw && drw.classList.contains("open")) {
+        drw.classList.remove("open");
+        return true;
+      }
+      if (isAnyGlobalModalOpen()) {
+        closeGlobalModals();
+        return true;
+      }
       return false;
     });
   }
   if (window.CSFeatures) {
-    window.CSFeatures.register({ id: "cmd-palette", title: "Global Command Palette (Ctrl+K)", pages: ["all"], platforms: ["all"], priority: 10, mount: function () { return !!document.getElementById("cmdkTrigger"); } });
-    window.CSFeatures.register({ id: "pomodoro", title: "Header Pomodoro Study Timer", pages: ["all"], platforms: ["all"], priority: 15, mount: function () { return !!document.getElementById("pomoTrigger"); } });
+    window.CSFeatures.register({
+      id: "cmd-palette",
+      title: "Global Command Palette (Ctrl+K)",
+      pages: ["all"],
+      platforms: ["all"],
+      priority: 10,
+      mount: function () {
+        return !!document.getElementById("cmdkTrigger");
+      }
+    });
+    window.CSFeatures.register({
+      id: "pomodoro",
+      title: "Header Pomodoro Study Timer",
+      pages: ["all"],
+      platforms: ["all"],
+      priority: 15,
+      mount: function () {
+        return !!document.getElementById("pomoTrigger");
+      }
+    });
     if (typeof window.CSFeatures.mountAll === "function") window.CSFeatures.mountAll({ page: page });
   }
   registerServiceWorker();

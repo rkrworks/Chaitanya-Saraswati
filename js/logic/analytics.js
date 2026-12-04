@@ -4,7 +4,13 @@
  * @returns {string[]}
  */
 export function tokenSet(str) {
-  return String(str || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(function (w) { return w.length > 2; });
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter(function (w) {
+      return w.length > 2;
+    });
 }
 
 /**
@@ -19,14 +25,20 @@ export function tokenOverlap(a, b) {
   if (!sa.length || !sb.length) return 0;
   /** @type {Record<string, boolean>} */
   const setA = {};
-  sa.forEach(function (w) { setA[w] = true; });
+  sa.forEach(function (w) {
+    setA[w] = true;
+  });
   /** @type {Record<string, boolean>} */
   const setB = {};
-  sb.forEach(function (w) { setB[w] = true; });
+  sb.forEach(function (w) {
+    setB[w] = true;
+  });
   const keysA = Object.keys(setA);
   const keysB = Object.keys(setB);
   let inter = 0;
-  keysA.forEach(function (w) { if (setB[w]) inter++; });
+  keysA.forEach(function (w) {
+    if (setB[w]) inter++;
+  });
   const union = keysA.length + keysB.length - inter;
   return union ? inter / union : 0;
 }
@@ -96,18 +108,23 @@ export function buildWeeklyMetrics(p, courses, nowDate) {
   const days = [];
   for (let di = 6; di >= 0; di--) {
     const dt = new Date(now.getTime() - di * 86400000);
-    const iso = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+    const iso =
+      dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
     const shortLbl = dt.toLocaleDateString("en-US", { weekday: "short" });
     days.push({ iso: iso, shortLabel: shortLbl, scores: [], minutes: 0, accuracy: null });
   }
   /** @type {Record<string, { iso: string, shortLabel: string, scores: number[], minutes: number, accuracy: number|null }>} */
   const dayMap = {};
-  days.forEach(function (d) { dayMap[d.iso] = d; });
+  days.forEach(function (d) {
+    dayMap[d.iso] = d;
+  });
 
   /** @type {Record<string, number>} */
   const courseMins = {};
-  (courses || []).forEach(function (c) { courseMins[c.code] = 0; });
-  const sessions = (p.pomodoro && Array.isArray(p.pomodoro.sessions)) ? p.pomodoro.sessions : [];
+  (courses || []).forEach(function (c) {
+    courseMins[c.code] = 0;
+  });
+  const sessions = p.pomodoro && Array.isArray(p.pomodoro.sessions) ? p.pomodoro.sessions : [];
   const pomoMins = (p.pomodoro && p.pomodoro.totalMinutes) || 0;
   let weekMinutesTotal = 0;
   sessions.forEach(function (/** @type {Record<string, any>} */ s) {
@@ -142,15 +159,33 @@ export function buildWeeklyMetrics(p, courses, nowDate) {
     }
   });
   days.forEach(function (d) {
-    d.accuracy = d.scores.length ? Math.round(d.scores.reduce(function (x, y) { return x + y; }, 0) / d.scores.length) : null;
+    d.accuracy = d.scores.length
+      ? Math.round(
+          d.scores.reduce(function (x, y) {
+            return x + y;
+          }, 0) / d.scores.length
+        )
+      : null;
   });
   const weekAvgAcc = weekQuizCount ? Math.round(weekScoreSum / weekQuizCount) : null;
 
-  const barList = (courses || []).map(function (c) {
-    return { code: c.code, title: c.title, minutes: courseMins[c.code] || 0 };
-  }).sort(function (a, b) { return b.minutes - a.minutes; }).slice(0, 6);
-  const maxBar = Math.max(10, barList.reduce(function (m, b) { return Math.max(m, b.minutes); }, 0));
-  const activeDaysCount = days.filter(function (d) { return d.minutes > 0 || d.scores.length > 0; }).length;
+  const barList = (courses || [])
+    .map(function (c) {
+      return { code: c.code, title: c.title, minutes: courseMins[c.code] || 0 };
+    })
+    .sort(function (a, b) {
+      return b.minutes - a.minutes;
+    })
+    .slice(0, 6);
+  const maxBar = Math.max(
+    10,
+    barList.reduce(function (m, b) {
+      return Math.max(m, b.minutes);
+    }, 0)
+  );
+  const activeDaysCount = days.filter(function (d) {
+    return d.minutes > 0 || d.scores.length > 0;
+  }).length;
 
   return {
     days: days,

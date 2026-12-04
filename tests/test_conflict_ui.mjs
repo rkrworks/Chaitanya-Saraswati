@@ -81,16 +81,26 @@ class CDP {
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.text || "eval error");
     return r.result ? r.result.value : undefined;
   }
-  close() { this.ws.close(); }
+  close() {
+    this.ws.close();
+  }
 }
 
 async function run() {
   const { server, port } = await startServer();
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "cs-conflict-"));
-  const proc = spawn(findBrowser(), [
-    "--headless=new", "--no-sandbox", "--disable-gpu",
-    "--remote-debugging-port=0", `--user-data-dir=${userDataDir}`, "about:blank"
-  ], { stdio: ["ignore", "pipe", "pipe"] });
+  const proc = spawn(
+    findBrowser(),
+    [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-gpu",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${userDataDir}`,
+      "about:blank"
+    ],
+    { stdio: ["ignore", "pipe", "pipe"] }
+  );
 
   try {
     const wsUrl = await new Promise((resolve, reject) => {
@@ -163,9 +173,17 @@ async function run() {
     client.close();
     console.log("Sync Conflict Review modal UI tests passed (Keep this device, Keep cloud, Keep both, Escape).");
   } finally {
-    try { proc.kill("SIGKILL"); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
+    try {
+      proc.kill("SIGKILL");
+    } catch (err) {
+      if (err && process.env.DEBUG) console.warn(err);
+    }
     server.close();
-    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (err) { if (err && process.env.DEBUG) console.warn(err); }
+    try {
+      fs.rmSync(userDataDir, { recursive: true, force: true });
+    } catch (err) {
+      if (err && process.env.DEBUG) console.warn(err);
+    }
   }
 }
 

@@ -48,19 +48,36 @@ export function sanitizeProgressPayload(raw) {
   }
   const clean = {
     schemaVersion: 3,
-    completedUnits: raw.completedUnits && typeof raw.completedUnits === "object" && !Array.isArray(raw.completedUnits) ? raw.completedUnits : {},
-    completedExperiments: raw.completedExperiments && typeof raw.completedExperiments === "object" && !Array.isArray(raw.completedExperiments) ? raw.completedExperiments : {},
-    readMaterials: raw.readMaterials && typeof raw.readMaterials === "object" && !Array.isArray(raw.readMaterials) ? raw.readMaterials : {},
+    completedUnits:
+      raw.completedUnits && typeof raw.completedUnits === "object" && !Array.isArray(raw.completedUnits)
+        ? raw.completedUnits
+        : {},
+    completedExperiments:
+      raw.completedExperiments &&
+      typeof raw.completedExperiments === "object" &&
+      !Array.isArray(raw.completedExperiments)
+        ? raw.completedExperiments
+        : {},
+    readMaterials:
+      raw.readMaterials && typeof raw.readMaterials === "object" && !Array.isArray(raw.readMaterials)
+        ? raw.readMaterials
+        : {},
     quizAttempts: Array.isArray(raw.quizAttempts) ? raw.quizAttempts.slice(0, 120) : [],
     revisionAttempts: Array.isArray(raw.revisionAttempts) ? raw.revisionAttempts.slice(0, 60) : [],
     selectedBranch: typeof raw.selectedBranch === "string" ? raw.selectedBranch.slice(0, 24) : "IT",
     notes: {},
     bookmarks: raw.bookmarks && typeof raw.bookmarks === "object" && !Array.isArray(raw.bookmarks) ? raw.bookmarks : {},
-    flashcards: raw.flashcards && typeof raw.flashcards === "object" && !Array.isArray(raw.flashcards) ? raw.flashcards : {},
-    flaggedMcqs: raw.flaggedMcqs && typeof raw.flaggedMcqs === "object" && !Array.isArray(raw.flaggedMcqs) ? raw.flaggedMcqs : {},
+    flashcards:
+      raw.flashcards && typeof raw.flashcards === "object" && !Array.isArray(raw.flashcards) ? raw.flashcards : {},
+    flaggedMcqs:
+      raw.flaggedMcqs && typeof raw.flaggedMcqs === "object" && !Array.isArray(raw.flaggedMcqs) ? raw.flaggedMcqs : {},
     pyqStatus: raw.pyqStatus && typeof raw.pyqStatus === "object" && !Array.isArray(raw.pyqStatus) ? raw.pyqStatus : {},
-    pomodoro: raw.pomodoro && typeof raw.pomodoro === "object" ? raw.pomodoro : { totalMinutes: 0, byCourse: {}, sessions: [] },
-    streak: raw.streak && typeof raw.streak === "object" ? raw.streak : { current: 0, longest: 0, lastDate: "", dailyGoal: 2, dailyLog: {} },
+    pomodoro:
+      raw.pomodoro && typeof raw.pomodoro === "object" ? raw.pomodoro : { totalMinutes: 0, byCourse: {}, sessions: [] },
+    streak:
+      raw.streak && typeof raw.streak === "object"
+        ? raw.streak
+        : { current: 0, longest: 0, lastDate: "", dailyGoal: 2, dailyLog: {} },
     recentHistory: Array.isArray(raw.recentHistory) ? raw.recentHistory.slice(0, 5) : [],
     examDates: raw.examDates && typeof raw.examDates === "object" && !Array.isArray(raw.examDates) ? raw.examDates : {},
     studyPlan: raw.studyPlan && typeof raw.studyPlan === "object" ? raw.studyPlan : { days: 7, created: "", items: [] },
@@ -68,7 +85,10 @@ export function sanitizeProgressPayload(raw) {
       name: stripUnsafeText(raw.studentProfile && raw.studentProfile.name ? raw.studentProfile.name : "", 80).trim(),
       roll: stripUnsafeText(raw.studentProfile && raw.studentProfile.roll ? raw.studentProfile.roll : "", 24).trim()
     },
-    mistakeVault: raw.mistakeVault && typeof raw.mistakeVault === "object" && !Array.isArray(raw.mistakeVault) ? raw.mistakeVault : {},
+    mistakeVault:
+      raw.mistakeVault && typeof raw.mistakeVault === "object" && !Array.isArray(raw.mistakeVault)
+        ? raw.mistakeVault
+        : {},
     daily5: raw.daily5 && typeof raw.daily5 === "object" && !Array.isArray(raw.daily5) ? raw.daily5 : {},
     lastBackupAt: typeof raw.lastBackupAt === "string" ? raw.lastBackupAt.slice(0, 40) : ""
   };
@@ -90,8 +110,8 @@ function mergeTimestampMaps(a = {}, b = {}) {
       out[k] = v;
       continue;
     }
-    const ta = typeof out[k] === "string" ? out[k] : (out[k] && (out[k].ts || out[k].date) || "");
-    const tb = typeof v === "string" ? v : (v && (v.ts || v.date) || "");
+    const ta = typeof out[k] === "string" ? out[k] : (out[k] && (out[k].ts || out[k].date)) || "";
+    const tb = typeof v === "string" ? v : (v && (v.ts || v.date)) || "";
     if (String(tb) > String(ta)) out[k] = v;
   }
   return out;
@@ -110,7 +130,9 @@ function dedupAttempts(listA = [], listB = [], cap = 100) {
 }
 
 function computeStreaks(dailyLog) {
-  const days = Object.keys(dailyLog || {}).filter((d) => (dailyLog[d] || 0) > 0).sort();
+  const days = Object.keys(dailyLog || {})
+    .filter((d) => (dailyLog[d] || 0) > 0)
+    .sort();
   if (!days.length) return { current: 0, longest: 0, lastDate: "" };
   let longest = 1;
   let run = 1;
@@ -215,7 +237,11 @@ export function mergeProgress(localRaw, remoteRaw) {
     flaggedMcqs: mergeTimestampMaps(remote.flaggedMcqs, local.flaggedMcqs),
     pyqStatus: mergeTimestampMaps(remote.pyqStatus, local.pyqStatus),
     pomodoro: {
-      totalMinutes: Math.max(totalMinutes, Number(local.pomodoro.totalMinutes || 0), Number(remote.pomodoro.totalMinutes || 0)),
+      totalMinutes: Math.max(
+        totalMinutes,
+        Number(local.pomodoro.totalMinutes || 0),
+        Number(remote.pomodoro.totalMinutes || 0)
+      ),
       byCourse,
       sessions
     },
@@ -228,13 +254,21 @@ export function mergeProgress(localRaw, remoteRaw) {
     },
     recentHistory,
     examDates: Object.assign({}, remote.examDates, local.examDates),
-    studyPlan: (local.studyPlan && local.studyPlan.items && local.studyPlan.items.length) ? local.studyPlan : remote.studyPlan,
+    studyPlan:
+      local.studyPlan && local.studyPlan.items && local.studyPlan.items.length ? local.studyPlan : remote.studyPlan,
     studentProfile: {
-      name: (local.studentProfile && local.studentProfile.name) || (remote.studentProfile && remote.studentProfile.name) || "",
-      roll: (local.studentProfile && local.studentProfile.roll) || (remote.studentProfile && remote.studentProfile.roll) || ""
+      name:
+        (local.studentProfile && local.studentProfile.name) ||
+        (remote.studentProfile && remote.studentProfile.name) ||
+        "",
+      roll:
+        (local.studentProfile && local.studentProfile.roll) ||
+        (remote.studentProfile && remote.studentProfile.roll) ||
+        ""
     },
     mistakeVault: mergeTimestampMaps(remote.mistakeVault, local.mistakeVault),
     daily5: Object.assign({}, remote.daily5 || {}, local.daily5 || {}),
-    lastBackupAt: String(local.lastBackupAt || "") > String(remote.lastBackupAt || "") ? local.lastBackupAt : remote.lastBackupAt
+    lastBackupAt:
+      String(local.lastBackupAt || "") > String(remote.lastBackupAt || "") ? local.lastBackupAt : remote.lastBackupAt
   };
 }

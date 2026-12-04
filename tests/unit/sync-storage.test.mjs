@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { decodeSyncCode, defaultProgress, encodeSyncCode, getUnitSlotList, migrateProgress } from "../../js/storage/progress-store.js";
-import { applyConflictChoices, computeStreaks, detectSyncConflicts, mergeProgress } from "../../js/logic/conflict-diff.js";
+import {
+  decodeSyncCode,
+  defaultProgress,
+  encodeSyncCode,
+  getUnitSlotList,
+  migrateProgress
+} from "../../js/storage/progress-store.js";
+import {
+  applyConflictChoices,
+  computeStreaks,
+  detectSyncConflicts,
+  mergeProgress
+} from "../../js/logic/conflict-diff.js";
 
 describe("Progress migration & CS1 bitmask sync code", function () {
   it("migrates legacy or partial objects to schemaVersion 3 safely", function () {
@@ -50,12 +61,11 @@ describe("Cloud sync merge & conflict resolution", function () {
       examDates: { "26MTC01": "2026-12-22" }
     };
     const conflicts = detectSyncConflicts(local, remote);
-    expect(conflicts.map(function (c) { return c.id; })).toEqual([
-      "note:26MTC01-U1",
-      "selectedBranch",
-      "studentProfile",
-      "examDate:26MTC01"
-    ]);
+    expect(
+      conflicts.map(function (c) {
+        return c.id;
+      })
+    ).toEqual(["note:26MTC01-U1", "selectedBranch", "studentProfile", "examDate:26MTC01"]);
 
     const resolved = applyConflictChoices(local, remote, {
       "note:26MTC01-U1": "both",

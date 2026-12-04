@@ -13,11 +13,21 @@ let pomoTick = null;
 export function getPomoState() {
   try {
     const raw = localStorage.getItem(POMO_KEY);
-    if (raw) return Object.assign({ mode: "focus", running: false, endTs: 0, remainingSec: 1500, course: "26MTC01" }, JSON.parse(raw));
+    if (raw)
+      return Object.assign(
+        { mode: "focus", running: false, endTs: 0, remainingSec: 1500, course: "26MTC01" },
+        JSON.parse(raw)
+      );
   } catch (e) {
     reportError("storage:read-pomodoro", e);
   }
-  return { mode: "focus", running: false, endTs: 0, remainingSec: 1500, course: document.body.getAttribute("data-course") || "26MTC01" };
+  return {
+    mode: "focus",
+    running: false,
+    endTs: 0,
+    remainingSec: 1500,
+    course: document.body.getAttribute("data-course") || "26MTC01"
+  };
 }
 
 /**
@@ -73,7 +83,7 @@ export function initPomodoro(pomoBtn, pomoPopover, displayPopover) {
     const mm = String(Math.floor(rem / 60)).padStart(2, "0");
     const ss = String(rem % 60).padStart(2, "0");
     const label = mm + ":" + ss;
-    pomoBtn.textContent = st.running ? label : (st.mode === "focus" ? label : "Break " + label);
+    pomoBtn.textContent = st.running ? label : st.mode === "focus" ? label : "Break " + label;
     if (window.CSPlatform && window.CSPlatform.updateTrayPomodoro) {
       window.CSPlatform.updateTrayPomodoro({ running: !!st.running, label: label, course: st.course });
     }

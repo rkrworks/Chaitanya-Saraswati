@@ -12,31 +12,51 @@
           db.createObjectStore("kv");
         }
       };
-      req.onsuccess = function () { resolve(req.result); };
-      req.onerror = function () { reject(req.error); };
+      req.onsuccess = function () {
+        resolve(req.result);
+      };
+      req.onerror = function () {
+        reject(req.error);
+      };
     });
   }
 
   function idbSet(key, val) {
-    return openIdb().then(function (db) {
-      return new Promise(function (resolve, reject) {
-        const tx = db.transaction("kv", "readwrite");
-        tx.objectStore("kv").put(val, key);
-        tx.oncomplete = function () { resolve(true); };
-        tx.onerror = function () { reject(tx.error); };
+    return openIdb()
+      .then(function (db) {
+        return new Promise(function (resolve, reject) {
+          const tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").put(val, key);
+          tx.oncomplete = function () {
+            resolve(true);
+          };
+          tx.onerror = function () {
+            reject(tx.error);
+          };
+        });
+      })
+      .catch(function () {
+        return false;
       });
-    }).catch(function () { return false; });
   }
 
   function idbGet(key) {
-    return openIdb().then(function (db) {
-      return new Promise(function (resolve) {
-        const tx = db.transaction("kv", "readonly");
-        const req = tx.objectStore("kv").get(key);
-        req.onsuccess = function () { resolve(req.result != null ? req.result : null); };
-        req.onerror = function () { resolve(null); };
+    return openIdb()
+      .then(function (db) {
+        return new Promise(function (resolve) {
+          const tx = db.transaction("kv", "readonly");
+          const req = tx.objectStore("kv").get(key);
+          req.onsuccess = function () {
+            resolve(req.result != null ? req.result : null);
+          };
+          req.onerror = function () {
+            resolve(null);
+          };
+        });
+      })
+      .catch(function () {
+        return null;
       });
-    }).catch(function () { return null; });
   }
 
   const WebAdapter = {
@@ -62,11 +82,15 @@
       } catch (e) {
         if (root.CS && root.CS.reportError) root.CS.reportError("web-storage:remove", e);
       }
-      return openIdb().then(function (db) {
-        const tx = db.transaction("kv", "readwrite");
-        tx.objectStore("kv").delete(key);
-        return true;
-      }).catch(function () { return false; });
+      return openIdb()
+        .then(function (db) {
+          const tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").delete(key);
+          return true;
+        })
+        .catch(function () {
+          return false;
+        });
     },
     openDocument: function (opts) {
       if (!opts) return Promise.resolve(false);
@@ -84,9 +108,15 @@
       }
       return Promise.resolve(false);
     },
-    syncStatusBar: function () { return Promise.resolve(false); },
-    haptic: function () { return Promise.resolve(false); },
-    registerBackButton: function () { return false; },
+    syncStatusBar: function () {
+      return Promise.resolve(false);
+    },
+    haptic: function () {
+      return Promise.resolve(false);
+    },
+    registerBackButton: function () {
+      return false;
+    },
     scheduleReminder: function (opts) {
       if (typeof Notification === "undefined" || !opts) return Promise.resolve(false);
       if (Notification.permission === "granted") {
@@ -99,22 +129,28 @@
         return Promise.resolve(true);
       }
       if (Notification.requestPermission) {
-        return Notification.requestPermission().then(function (perm) {
-          if (perm === "granted") {
-            try {
-              new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" });
-            } catch (e) {
-              if (root.CS && root.CS.reportError) root.CS.reportError("notify:create", e);
-              return false;
+        return Notification.requestPermission()
+          .then(function (perm) {
+            if (perm === "granted") {
+              try {
+                new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" });
+              } catch (e) {
+                if (root.CS && root.CS.reportError) root.CS.reportError("notify:create", e);
+                return false;
+              }
+              return true;
             }
-            return true;
-          }
-          return false;
-        }).catch(function () { return false; });
+            return false;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       return Promise.resolve(false);
     },
-    updateTrayPomodoro: function () { return Promise.resolve(false); }
+    updateTrayPomodoro: function () {
+      return Promise.resolve(false);
+    }
   };
 
   root.__CS_WEB_ADAPTER__ = WebAdapter;
@@ -129,9 +165,13 @@
     getStorageItem: function (key) {
       const pl = capPlugins();
       if (pl.Preferences && typeof pl.Preferences.get === "function") {
-        return pl.Preferences.get({ key: key }).then(function (res) {
-          return res && res.value != null ? res.value : null;
-        }).catch(function () { return null; });
+        return pl.Preferences.get({ key: key })
+          .then(function (res) {
+            return res && res.value != null ? res.value : null;
+          })
+          .catch(function () {
+            return null;
+          });
       }
       try {
         return Promise.resolve(typeof localStorage !== "undefined" ? localStorage.getItem(key) : null);
@@ -148,9 +188,11 @@
       const pl = capPlugins();
       const tasks = [];
       if (pl.Preferences && typeof pl.Preferences.set === "function") {
-        tasks.push(pl.Preferences.set({ key: key, value: String(val) }).catch(function (err) {
-          if (root.CS && root.CS.reportError) root.CS.reportError("cap-prefs:set", err);
-        }));
+        tasks.push(
+          pl.Preferences.set({ key: key, value: String(val) }).catch(function (err) {
+            if (root.CS && root.CS.reportError) root.CS.reportError("cap-prefs:set", err);
+          })
+        );
       }
       if (pl.CapacitorSQLite && typeof pl.CapacitorSQLite.execute === "function") {
         const escapedKey = String(key).replace(/'/g, "''");
@@ -164,7 +206,9 @@
           })
         );
       }
-      return Promise.all(tasks).then(function () { return true; });
+      return Promise.all(tasks).then(function () {
+        return true;
+      });
     },
     removeStorageItem: function (key) {
       try {
@@ -174,7 +218,13 @@
       }
       const pl = capPlugins();
       if (pl.Preferences && typeof pl.Preferences.remove === "function") {
-        return pl.Preferences.remove({ key: key }).then(function () { return true; }).catch(function () { return false; });
+        return pl.Preferences.remove({ key: key })
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       return Promise.resolve(true);
     },
@@ -183,16 +233,26 @@
       const pl = capPlugins();
       const isNativeDoc = /\.(dwg|dxf|docx?|pptx?|xlsx?)$/i.test(opts.fileName || opts.url || "");
       if (isNativeDoc && pl.FileOpener && typeof pl.FileOpener.open === "function") {
-        return pl.FileOpener.open({ filePath: opts.downloadUrl || opts.url, openWithDefault: true }).then(function () {
-          return true;
-        }).catch(function () { return false; });
+        return pl.FileOpener.open({ filePath: opts.downloadUrl || opts.url, openWithDefault: true })
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       if (opts.previewUrl && root.CS_READER) {
         root.CS_READER.open(Object.assign({}, opts, { url: opts.previewUrl }));
         return Promise.resolve(true);
       }
       if (pl.Browser && typeof pl.Browser.open === "function" && opts.url) {
-        return pl.Browser.open({ url: opts.url }).then(function () { return true; }).catch(function () { return false; });
+        return pl.Browser.open({ url: opts.url })
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       return Promise.resolve(false);
     },
@@ -202,25 +262,43 @@
       const isDark = theme === "dark";
       const jobs = [];
       if (typeof pl.StatusBar.setStyle === "function") {
-        jobs.push(pl.StatusBar.setStyle({ style: isDark ? "DARK" : "LIGHT" }).catch(function (err) {
-          if (root.CS && root.CS.reportError) root.CS.reportError("cap-statusbar:style", err);
-        }));
+        jobs.push(
+          pl.StatusBar.setStyle({ style: isDark ? "DARK" : "LIGHT" }).catch(function (err) {
+            if (root.CS && root.CS.reportError) root.CS.reportError("cap-statusbar:style", err);
+          })
+        );
       }
       if (typeof pl.StatusBar.setBackgroundColor === "function") {
-        jobs.push(pl.StatusBar.setBackgroundColor({ color: isDark ? "#12191c" : "#faf7f2" }).catch(function (err) {
-          if (root.CS && root.CS.reportError) root.CS.reportError("cap-statusbar:bg", err);
-        }));
+        jobs.push(
+          pl.StatusBar.setBackgroundColor({ color: isDark ? "#12191c" : "#faf7f2" }).catch(function (err) {
+            if (root.CS && root.CS.reportError) root.CS.reportError("cap-statusbar:bg", err);
+          })
+        );
       }
-      return Promise.all(jobs).then(function () { return true; });
+      return Promise.all(jobs).then(function () {
+        return true;
+      });
     },
     haptic: function (kind) {
       const pl = capPlugins();
       if (!pl.Haptics) return Promise.resolve(false);
       if (kind === "success" && typeof pl.Haptics.notification === "function") {
-        return pl.Haptics.notification({ type: "SUCCESS" }).then(function () { return true; }).catch(function () { return false; });
+        return pl.Haptics.notification({ type: "SUCCESS" })
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       if (typeof pl.Haptics.impact === "function") {
-        return pl.Haptics.impact({ style: kind === "medium" ? "MEDIUM" : "LIGHT" }).then(function () { return true; }).catch(function () { return false; });
+        return pl.Haptics.impact({ style: kind === "medium" ? "MEDIUM" : "LIGHT" })
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       return Promise.resolve(false);
     },
@@ -244,15 +322,25 @@
       }
       const fireAt = opts && opts.at ? new Date(opts.at) : new Date(Date.now() + 60000);
       return pl.LocalNotifications.schedule({
-        notifications: [{
-          id: Number((opts && opts.id) || 1),
-          title: (opts && opts.title) || "Chaitanya Saraswati Study Reminder",
-          body: (opts && opts.body) || "Time for a 25-minute R26 focus session.",
-          schedule: { at: fireAt }
-        }]
-      }).then(function () { return true; }).catch(function () { return false; });
+        notifications: [
+          {
+            id: Number((opts && opts.id) || 1),
+            title: (opts && opts.title) || "Chaitanya Saraswati Study Reminder",
+            body: (opts && opts.body) || "Time for a 25-minute R26 focus session.",
+            schedule: { at: fireAt }
+          }
+        ]
+      })
+        .then(function () {
+          return true;
+        })
+        .catch(function () {
+          return false;
+        });
     },
-    updateTrayPomodoro: function () { return Promise.resolve(false); }
+    updateTrayPomodoro: function () {
+      return Promise.resolve(false);
+    }
   };
 
   root.__CS_CAPACITOR_ADAPTER__ = CapacitorAdapter;
@@ -268,7 +356,11 @@
       const t = tauriObj();
       if (t && t.core && typeof t.core.invoke === "function") {
         return t.core.invoke("read_app_kv", { key: key }).catch(function () {
-          try { return typeof localStorage !== "undefined" ? localStorage.getItem(key) : null; } catch { return null; }
+          try {
+            return typeof localStorage !== "undefined" ? localStorage.getItem(key) : null;
+          } catch {
+            return null;
+          }
         });
       }
       try {
@@ -285,9 +377,14 @@
       }
       const t = tauriObj();
       if (t && t.core && typeof t.core.invoke === "function") {
-        return t.core.invoke("write_app_kv_backup", { key: key, value: String(val) }).then(function () {
-          return true;
-        }).catch(function () { return false; });
+        return t.core
+          .invoke("write_app_kv_backup", { key: key, value: String(val) })
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       return Promise.resolve(true);
     },
@@ -299,7 +396,14 @@
       }
       const t = tauriObj();
       if (t && t.core && typeof t.core.invoke === "function") {
-        return t.core.invoke("remove_app_kv", { key: key }).then(function () { return true; }).catch(function () { return false; });
+        return t.core
+          .invoke("remove_app_kv", { key: key })
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       return Promise.resolve(true);
     },
@@ -309,10 +413,24 @@
       const target = opts.downloadUrl || opts.url;
       const isNativeDoc = /\.(dwg|dxf|docx?|pptx?|xlsx?)$/i.test(opts.fileName || target || "");
       if (isNativeDoc && t && t.opener && typeof t.opener.openPath === "function") {
-        return t.opener.openPath(target).then(function () { return true; }).catch(function () { return false; });
+        return t.opener
+          .openPath(target)
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       if (isNativeDoc && t && t.core && typeof t.core.invoke === "function") {
-        return t.core.invoke("open_native_asset", { relPath: target }).then(function () { return true; }).catch(function () { return false; });
+        return t.core
+          .invoke("open_native_asset", { relPath: target })
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       if (opts.previewUrl && root.CS_READER) {
         root.CS_READER.open(Object.assign({}, opts, { url: opts.previewUrl }));
@@ -320,9 +438,15 @@
       }
       return Promise.resolve(false);
     },
-    syncStatusBar: function () { return Promise.resolve(true); },
-    haptic: function () { return Promise.resolve(false); },
-    registerBackButton: function () { return false; },
+    syncStatusBar: function () {
+      return Promise.resolve(true);
+    },
+    haptic: function () {
+      return Promise.resolve(false);
+    },
+    registerBackButton: function () {
+      return false;
+    },
     scheduleReminder: function (opts) {
       const t = tauriObj();
       if (t && t.notification && typeof t.notification.sendNotification === "function") {
@@ -342,11 +466,18 @@
     updateTrayPomodoro: function (state) {
       const t = tauriObj();
       if (t && t.core && typeof t.core.invoke === "function") {
-        return t.core.invoke("update_pomodoro_tray", {
-          label: (state && state.label) || "25:00",
-          course: (state && state.course) || "R26",
-          running: !!(state && state.running)
-        }).then(function () { return true; }).catch(function () { return false; });
+        return t.core
+          .invoke("update_pomodoro_tray", {
+            label: (state && state.label) || "25:00",
+            course: (state && state.course) || "R26",
+            running: !!(state && state.running)
+          })
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return false;
+          });
       }
       return Promise.resolve(false);
     }
@@ -385,18 +516,38 @@
     const rt = detectRuntime();
     if (rt === "tauri" && root.__CS_TAURI_ADAPTER__) return root.__CS_TAURI_ADAPTER__;
     if (rt === "capacitor" && root.__CS_CAPACITOR_ADAPTER__) return root.__CS_CAPACITOR_ADAPTER__;
-    return root.__CS_WEB_ADAPTER__ || {
-      name: "fallback",
-      getStorageItem: function () { return Promise.resolve(null); },
-      setStorageItem: function () { return Promise.resolve(false); },
-      removeStorageItem: function () { return Promise.resolve(false); },
-      openDocument: function () { return Promise.resolve(false); },
-      syncStatusBar: function () { return Promise.resolve(false); },
-      haptic: function () { return Promise.resolve(false); },
-      registerBackButton: function () { return false; },
-      scheduleReminder: function () { return Promise.resolve(false); },
-      updateTrayPomodoro: function () { return Promise.resolve(false); }
-    };
+    return (
+      root.__CS_WEB_ADAPTER__ || {
+        name: "fallback",
+        getStorageItem: function () {
+          return Promise.resolve(null);
+        },
+        setStorageItem: function () {
+          return Promise.resolve(false);
+        },
+        removeStorageItem: function () {
+          return Promise.resolve(false);
+        },
+        openDocument: function () {
+          return Promise.resolve(false);
+        },
+        syncStatusBar: function () {
+          return Promise.resolve(false);
+        },
+        haptic: function () {
+          return Promise.resolve(false);
+        },
+        registerBackButton: function () {
+          return false;
+        },
+        scheduleReminder: function () {
+          return Promise.resolve(false);
+        },
+        updateTrayPomodoro: function () {
+          return Promise.resolve(false);
+        }
+      }
+    );
   }
 
   function isAppleOS() {
@@ -407,23 +558,45 @@
   const CSPlatform = {
     getRuntime: detectRuntime,
     getOS: detectOS,
-    isNative: function () { return detectRuntime() !== "web"; },
+    isNative: function () {
+      return detectRuntime() !== "web";
+    },
     shortcutLabel: function (key) {
       const mod = isAppleOS() ? "\u2318" : "Ctrl+";
       return mod + String(key || "K").toUpperCase();
     },
     storage: {
-      getItem: function (key) { return activeAdapter().getStorageItem(key); },
-      setItem: function (key, val) { return activeAdapter().setStorageItem(key, val); },
-      removeItem: function (key) { return activeAdapter().removeStorageItem(key); }
+      getItem: function (key) {
+        return activeAdapter().getStorageItem(key);
+      },
+      setItem: function (key, val) {
+        return activeAdapter().setStorageItem(key, val);
+      },
+      removeItem: function (key) {
+        return activeAdapter().removeStorageItem(key);
+      }
     },
-    openDocument: function (opts) { return activeAdapter().openDocument(opts); },
-    syncStatusBar: function (theme) { return activeAdapter().syncStatusBar(theme); },
-    haptic: function (kind) { return activeAdapter().haptic(kind || "light"); },
-    registerBackButton: function (handler) { return activeAdapter().registerBackButton(handler); },
-    scheduleReminder: function (opts) { return activeAdapter().scheduleReminder(opts); },
-    updateTrayPomodoro: function (state) { return activeAdapter().updateTrayPomodoro(state); },
-    setAdapterForTest: function (name) { root.__CS_FORCED_ADAPTER__ = name || ""; }
+    openDocument: function (opts) {
+      return activeAdapter().openDocument(opts);
+    },
+    syncStatusBar: function (theme) {
+      return activeAdapter().syncStatusBar(theme);
+    },
+    haptic: function (kind) {
+      return activeAdapter().haptic(kind || "light");
+    },
+    registerBackButton: function (handler) {
+      return activeAdapter().registerBackButton(handler);
+    },
+    scheduleReminder: function (opts) {
+      return activeAdapter().scheduleReminder(opts);
+    },
+    updateTrayPomodoro: function (state) {
+      return activeAdapter().updateTrayPomodoro(state);
+    },
+    setAdapterForTest: function (name) {
+      root.__CS_FORCED_ADAPTER__ = name || "";
+    }
   };
 
   root.CSPlatform = CSPlatform;

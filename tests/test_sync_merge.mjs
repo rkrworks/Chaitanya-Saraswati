@@ -37,7 +37,10 @@ function loadClientMerge() {
 
 const clientMerge = loadClientMerge();
 
-for (const [label, mergeFn] of [["server", serverMerge], ["client", clientMerge]]) {
+for (const [label, mergeFn] of [
+  ["server", serverMerge],
+  ["client", clientMerge]
+]) {
   const guestLocal = {
     schemaVersion: 3,
     completedUnits: { "26MTC01-U1": "2026-12-04T08:00:00Z" },
@@ -53,13 +56,19 @@ for (const [label, mergeFn] of [["server", serverMerge], ["client", clientMerge]
     flashcards: { "card-1": { box: 2, due: 1000 } },
     flaggedMcqs: {},
     pyqStatus: {},
-    pomodoro: { totalMinutes: 25, byCourse: { "26MTC01": 25 }, sessions: [{ course: "26MTC01", minutes: 25, date: "2026-12-04T08:00:00Z" }] },
+    pomodoro: {
+      totalMinutes: 25,
+      byCourse: { "26MTC01": 25 },
+      sessions: [{ course: "26MTC01", minutes: 25, date: "2026-12-04T08:00:00Z" }]
+    },
     streak: { current: 1, longest: 1, lastDate: "2026-12-04", dailyGoal: 2, dailyLog: { "2026-12-04": 2 } },
-    recentHistory: [{ code: "26MTC01", title: "Calculus", tab: "units", href: "pages/26MTC01.html#units", ts: "2026-12-04T08:05:00Z" }],
+    recentHistory: [
+      { code: "26MTC01", title: "Calculus", tab: "units", href: "pages/26MTC01.html#units", ts: "2026-12-04T08:05:00Z" }
+    ],
     examDates: { "26MTC01": "2026-12-20" },
     studyPlan: { days: 7, created: "", items: [] },
     studentProfile: { name: "Ananya", roll: "" },
-    mistakeVault: { "M1": { id: "M1", tag: "Formula", lastMissedAt: "2026-12-04T08:00:00Z" } },
+    mistakeVault: { M1: { id: "M1", tag: "Formula", lastMissedAt: "2026-12-04T08:00:00Z" } },
     daily5: { "2026-12-04": { score: 4, total: 5 } },
     lastBackupAt: ""
   };
@@ -80,13 +89,19 @@ for (const [label, mergeFn] of [["server", serverMerge], ["client", clientMerge]
     flashcards: { "card-1": { box: 4, due: 2000 } },
     flaggedMcqs: {},
     pyqStatus: { "pyq-mt-2025-1": { status: "Solved", ts: "2026-12-03T10:00:00Z" } },
-    pomodoro: { totalMinutes: 25, byCourse: { "26PYC01": 25 }, sessions: [{ course: "26PYC01", minutes: 25, date: "2026-12-03T10:00:00Z" }] },
+    pomodoro: {
+      totalMinutes: 25,
+      byCourse: { "26PYC01": 25 },
+      sessions: [{ course: "26PYC01", minutes: 25, date: "2026-12-03T10:00:00Z" }]
+    },
     streak: { current: 1, longest: 1, lastDate: "2026-12-03", dailyGoal: 2, dailyLog: { "2026-12-03": 3 } },
-    recentHistory: [{ code: "26PYC01", title: "Optics", tab: "mcq", href: "pages/26PYC01.html#mcq", ts: "2026-12-03T10:00:00Z" }],
+    recentHistory: [
+      { code: "26PYC01", title: "Optics", tab: "mcq", href: "pages/26PYC01.html#mcq", ts: "2026-12-03T10:00:00Z" }
+    ],
     examDates: { "26PYC01": "2026-12-22" },
     studyPlan: { days: 7, created: "", items: [] },
     studentProfile: { name: "", roll: "160126737001" },
-    mistakeVault: { "M2": { id: "M2", tag: "Concept", lastMissedAt: "2026-12-03T10:00:00Z" } },
+    mistakeVault: { M2: { id: "M2", tag: "Concept", lastMissedAt: "2026-12-03T10:00:00Z" } },
     daily5: {},
     lastBackupAt: ""
   };
@@ -96,21 +111,47 @@ for (const [label, mergeFn] of [["server", serverMerge], ["client", clientMerge]
   assert(merged.schemaVersion === 3, `${label}: schemaVersion must be 3`);
   assert(merged.completedUnits["26MTC01-U1"] === "2026-12-04T08:00:00Z", `${label}: latest unit timestamp wins`);
   assert(merged.completedUnits["26PYC01-U2"] === "2026-12-03T12:00:00Z", `${label}: remote unit retained`);
-  assert(merged.completedExperiments["26PYC02-E1"] && merged.completedExperiments["26ECC41-E2"], `${label}: experiments unioned`);
+  assert(
+    merged.completedExperiments["26PYC02-E1"] && merged.completedExperiments["26ECC41-E2"],
+    `${label}: experiments unioned`
+  );
   assert(merged.readMaterials["mat-001"] && merged.readMaterials["mat-002"], `${label}: readMaterials unioned`);
   assert(merged.mistakeVault["M1"] && merged.mistakeVault["M2"], `${label}: mistakeVault unioned`);
   assert(merged.daily5["2026-12-04"] && merged.daily5["2026-12-04"].score === 4, `${label}: daily5 preserved`);
-  assert(merged.quizAttempts.length === 2, `${label}: duplicate quiz attempt deduplicated (got ${merged.quizAttempts.length})`);
+  assert(
+    merged.quizAttempts.length === 2,
+    `${label}: duplicate quiz attempt deduplicated (got ${merged.quizAttempts.length})`
+  );
   assert(merged.quizAttempts[0].course === "26MTC01", `${label}: quiz attempts sorted newest first`);
-  assert(merged.notes["26MTC01-U1"].includes("Rolle's theorem local note") && merged.notes["26MTC01-U1"].includes("Cauchy MVT cloud note") && merged.notes["26MTC01-U1"].includes("--- Synced Note"), `${label}: conflicting notes preserved`);
+  assert(
+    merged.notes["26MTC01-U1"].includes("Rolle's theorem local note") &&
+      merged.notes["26MTC01-U1"].includes("Cauchy MVT cloud note") &&
+      merged.notes["26MTC01-U1"].includes("--- Synced Note"),
+    `${label}: conflicting notes preserved`
+  );
   assert(merged.notes["26PYC01-U1"] === "Interference formula", `${label}: remote-only note retained`);
-  assert(merged.flashcards["card-1"].box === 4 && merged.flashcards["card-1"].due === 2000, `${label}: flashcard higher box retained`);
-  assert(merged.pomodoro.totalMinutes === 50 && merged.pomodoro.sessions.length === 2, `${label}: pomodoro sessions summed`);
+  assert(
+    merged.flashcards["card-1"].box === 4 && merged.flashcards["card-1"].due === 2000,
+    `${label}: flashcard higher box retained`
+  );
+  assert(
+    merged.pomodoro.totalMinutes === 50 && merged.pomodoro.sessions.length === 2,
+    `${label}: pomodoro sessions summed`
+  );
   assert(merged.streak.current === 2 && merged.streak.longest === 2, `${label}: consecutive streak recomputed`);
-  assert(merged.studentProfile.name === "Ananya" && merged.studentProfile.roll === "160126737001", `${label}: profile fields merged`);
+  assert(
+    merged.studentProfile.name === "Ananya" && merged.studentProfile.roll === "160126737001",
+    `${label}: profile fields merged`
+  );
 
   const idempotent = mergeFn(merged, merged);
-  assert(idempotent.notes["26MTC01-U1"] === merged.notes["2026-12-04"] || idempotent.notes["26MTC01-U1"] === merged.notes["26MTC01-U1"], `${label}: note merge must be idempotent`);
+  assert(
+    idempotent.notes["26MTC01-U1"] === merged.notes["2026-12-04"] ||
+      idempotent.notes["26MTC01-U1"] === merged.notes["26MTC01-U1"],
+    `${label}: note merge must be idempotent`
+  );
 }
 
-console.log("Cloud sync deterministic merge tests passed (both server api/_lib/merge.js and browser js/cloud-sync.js).");
+console.log(
+  "Cloud sync deterministic merge tests passed (both server api/_lib/merge.js and browser js/cloud-sync.js)."
+);
