@@ -10,10 +10,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function findBrowser() {
   const candidates = [
     process.env.CHROME_BIN,
-    "/usr/bin/chromium-browser",
-    "/usr/bin/chromium",
+    process.env.CHROME_PATH,
     "/usr/bin/google-chrome",
-    "/usr/bin/google-chrome-stable"
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser"
   ].filter(Boolean);
   for (const c of candidates) {
     if (fs.existsSync(c)) return c;
@@ -126,21 +127,40 @@ async function run() {
   const proc = spawn(browserBin, [
     "--headless=new",
     "--no-sandbox",
+    "--disable-setuid-sandbox",
     "--disable-gpu",
     "--disable-dev-shm-usage",
+    "--no-first-run",
+    "--no-default-browser-check",
     "--remote-debugging-port=0",
     `--user-data-dir=${userDataDir}`,
     "about:blank"
   ], { stdio: ["ignore", "pipe", "pipe"] });
 
   let cdpPort = null;
+  const stderrChunks = [];
   proc.stderr.on("data", (d) => {
-    const m = d.toString().match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//);
+    const s = d.toString();
+    stderrChunks.push(s);
+    const m = s.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//);
     if (m) cdpPort = Number(m[1]);
   });
 
   try {
-    await waitFor(() => cdpPort, 10000);
+    await waitFor(() => {
+      if (cdpPort) return cdpPort;
+      const portFile = path.join(userDataDir, "DevToolsActivePort");
+      if (fs.existsSync(portFile)) {
+        const lines = fs.readFileSync(portFile, "utf8").trim().split(/\r?\n/);
+        if (lines[0] && /^\d+$/.test(lines[0])) {
+          cdpPort = Number(lines[0]);
+          return cdpPort;
+        }
+      }
+      return null;
+    }, 25000).catch((e) => {
+      throw new Error(e.message + " (browser=" + browserBin + ", stderr=" + stderrChunks.join("") + ")");
+    });
     const targets = await (await fetch(`http://127.0.0.1:${cdpPort}/json/list`)).json();
     const pageTarget = targets.find((t) => t.type === "page") || targets[0];
     const client = new CDPClient(pageTarget.webSocketDebuggerUrl);
