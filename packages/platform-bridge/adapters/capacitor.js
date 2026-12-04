@@ -76,7 +76,7 @@
         jobs.push(pl.StatusBar.setStyle({ style: isDark ? "DARK" : "LIGHT" }).catch(function () {}));
       }
       if (typeof pl.StatusBar.setBackgroundColor === "function") {
-        jobs.push(pl.StatusBar.setBackgroundColor({ color: isDark ? "#111518" : "#f7f9fa" }).catch(function () {}));
+        jobs.push(pl.StatusBar.setBackgroundColor({ color: isDark ? "#12110e" : "#ffffff" }).catch(function () {}));
       }
       return Promise.all(jobs).then(function () { return true; });
     },

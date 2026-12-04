@@ -9,10 +9,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def draw_mark(size, maskable=False, rounded=True):
     scale = 4
     S = size * scale
-    bg = (31, 48, 56, 255)
-    light = (247, 249, 250, 255)
-    teal = (42, 166, 181, 255)
-    img = Image.new("RGBA", (S, S), (31, 48, 56, 0 if rounded else 255))
+    bg = (22, 20, 15, 255)
+    light = (250, 249, 245, 255)
+    gold = (244, 180, 0, 255)
+    img = Image.new("RGBA", (S, S), (22, 20, 15, 0 if rounded else 255))
     draw = ImageDraw.Draw(img)
     if rounded and not maskable:
         r = int(S * 7 / 32)
@@ -29,9 +29,9 @@ def draw_mark(size, maskable=False, rounded=True):
             r2 = sw // 2
             draw.ellipse([x - r2, y - r2, x + r2, y + r2], fill=color)
     rpoly([(px(8), px(22)), (px(8), px(10.5)), (px(15.5), px(10.5)), (px(15.5), px(22))], light)
-    rpoly([(px(24), px(22)), (px(24), px(10.5)), (px(16.5), px(10.5)), (px(16.5), px(22))], teal)
+    rpoly([(px(24), px(22)), (px(24), px(10.5)), (px(16.5), px(10.5)), (px(16.5), px(22))], gold)
     cx, cy, cr = px(16), px(7), (1.9 / 32.0) * (1 - 2 * pad) * S
-    draw.ellipse([cx - cr, cy - cr, cx + cr, cy + cr], fill=teal)
+    draw.ellipse([cx - cr, cy - cr, cx + cr, cy + cr], fill=gold)
     return img.resize((size, size), Image.Resampling.LANCZOS)
 
 
@@ -63,14 +63,20 @@ def main():
     icon_512.save(os.path.join(store_android, "play-icon-512.png"))
     icon_1024.save(os.path.join(store_ios, "AppIcon-1024.png"))
 
-    splash = Image.new("RGBA", (2732, 2732), (247, 249, 250, 255))
+    splash = Image.new("RGBA", (2732, 2732), (255, 255, 255, 255))
     center_icon = draw_mark(512, maskable=False, rounded=True)
     splash.paste(center_icon, ((2732 - 512) // 2, (2732 - 512) // 2), center_icon)
     splash.save(os.path.join(ROOT, "store-assets", "splash-2732x2732.png"))
 
-    fg = Image.new("RGBA", (1024, 500), (17, 21, 24, 255))
+    fg = Image.new("RGBA", (1024, 500), (22, 20, 15, 255))
     fg.paste(center_icon.resize((240, 240), Image.Resampling.LANCZOS), (392, 130), center_icon.resize((240, 240), Image.Resampling.LANCZOS))
     fg.save(os.path.join(store_android, "feature-graphic-1024x500.png"))
+
+    assets_dir = os.path.join(ROOT, "assets")
+    icon_512.resize((180, 180), Image.Resampling.LANCZOS).save(os.path.join(assets_dir, "apple-touch-icon.png"))
+    icon_512.resize((192, 192), Image.Resampling.LANCZOS).save(os.path.join(assets_dir, "icon-192.png"))
+    icon_512.save(os.path.join(assets_dir, "icon-512.png"))
+    draw_mark(512, maskable=True, rounded=False).save(os.path.join(assets_dir, "icon-maskable-512.png"))
 
     for dens, px in [("mdpi", 108), ("hdpi", 162), ("xhdpi", 216), ("xxhdpi", 324), ("xxxhdpi", 432)]:
         d = os.path.join(android_res, f"mipmap-{dens}")

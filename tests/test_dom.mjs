@@ -361,6 +361,11 @@ async function run() {
     await goto(`${baseUrl}/pages/account.html`);
     await waitFor(() => client.evalExpr("document.getElementById('accountHost') && document.getElementById('accountHost').textContent.indexOf('100% Offline Local Mode Active') !== -1"));
 
+    await goto(`${baseUrl}/pages/downloads.html`);
+    await waitFor(() => client.evalExpr("document.querySelectorAll('#downloadPlatformGrid .download-card').length === 6 && document.querySelector('#detectedOsBanner .download-strip') !== null"));
+    const dlCheck = await client.evalExpr("document.querySelectorAll('#downloadPlatformGrid .download-card.is-recommended').length >= 1 && document.querySelectorAll('#downloadPlatformGrid a.btn--primary').length === 6");
+    assert(dlCheck, "Downloads page missing recommended card or primary CTAs");
+
     await goto(`file://${path.join(ROOT, "index.html")}`);
     await waitFor(() => client.evalExpr("window.CS_DATA && document.querySelectorAll('#theoryGrid .card').length === 5"));
 
