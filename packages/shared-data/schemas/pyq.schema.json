@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PYQ Archive Index Schema",
+  "type": "object",
+  "required": ["notice", "uploadInstructions", "officialPapers", "samplePapers"],
+  "properties": {
+    "notice": { "type": "string", "minLength": 1 },
+    "uploadInstructions": { "type": "string", "minLength": 1 },
+    "officialPapers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "course", "legacyCode", "title", "year", "session", "regulation", "mappedUnits", "file", "source"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "course": { "type": "string", "minLength": 4 },
+          "legacyCode": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "year": { "type": "string", "pattern": "^[0-9]{4}$" },
+          "session": { "type": "string", "minLength": 1 },
+          "regulation": { "type": "string", "minLength": 1 },
+          "mappedUnits": { "type": "string", "minLength": 1 },
+          "file": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "samplePapers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "course", "title", "label", "duration", "maxMarks", "source", "partA", "partB"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "course": { "type": "string", "minLength": 4 },
+          "title": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "duration": { "type": "string", "minLength": 1 },
+          "maxMarks": { "type": "integer", "minimum": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "partA": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "partB": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

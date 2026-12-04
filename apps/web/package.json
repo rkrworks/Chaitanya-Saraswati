@@ -1,0 +1,10 @@
+{
+  "name": "@chaitanya-saraswati/web",
+  "version": "3.3.0",
+  "private": true,
+  "description": "Universal Web/PWA build target for Vercel, Chromebooks, and offline browsers",
+  "scripts": {
+    "build": "python3 ../../scripts/build-platforms.py --target web",
+    "build:lite": "python3 ../../scripts/build-platforms.py --target web --skip-heavy"
+  }
+}

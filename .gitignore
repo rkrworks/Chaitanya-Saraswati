@@ -4,6 +4,16 @@
 .vercel
 node_modules/
 dist/
+apps/web/dist/
+apps/mobile/www/
+apps/mobile/node_modules/
+apps/desktop/dist/
+apps/desktop/node_modules/
+apps/desktop/src-tauri/target/
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
 __pycache__/
 *.pyc
 .DS_Store

@@ -210,6 +210,9 @@
       const migrated = migrateProgress(data);
       const payload = JSON.stringify(migrated);
       localStorage.setItem(STORAGE_KEY, payload);
+      if (window.CSPlatform && window.CSPlatform.storage) {
+        window.CSPlatform.storage.setItem(STORAGE_KEY, payload);
+      }
       if (payload.length > 4000000) {
         showStorageWarning("Local storage is above 80% capacity. Export a JSON backup from Progress Dashboard.");
       }
@@ -256,6 +259,9 @@
       recordActivity(p);
     }
     saveProgress(p);
+    if (window.CSPlatform && window.CSPlatform.haptic) {
+      window.CSPlatform.haptic("light");
+    }
     announce("Unit " + unitNum + (p.completedUnits[key] ? " marked complete." : " marked incomplete."));
     return !!p.completedUnits[key];
   }
@@ -480,6 +486,9 @@
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.setAttribute("content", valid === "dark" ? "#111518" : "#f7f9fa");
+    }
+    if (window.CSPlatform && window.CSPlatform.syncStatusBar) {
+      window.CSPlatform.syncStatusBar(valid);
     }
   }
 
@@ -883,15 +892,16 @@
     const actions = document.querySelector(".nav-actions");
     if (!actions) return;
 
+    const kLabel = window.CSPlatform ? window.CSPlatform.shortcutLabel("K") : "Ctrl+K";
     const cmdBtn = document.createElement("button");
     cmdBtn.type = "button";
     cmdBtn.id = "cmdkTrigger";
     cmdBtn.className = "icon-btn";
-    cmdBtn.setAttribute("aria-label", "Open search palette (Ctrl+K)");
+    cmdBtn.setAttribute("aria-label", "Open search palette (" + kLabel + ")");
     cmdBtn.innerHTML =
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>' +
       '<span class="hide-xs">Search</span>' +
-      '<span class="mono hide-xs" style="font-size:0.75rem;opacity:0.75">Ctrl+K</span>';
+      '<span class="mono hide-xs" style="font-size:0.75rem;opacity:0.75">' + escapeHtml(kLabel) + '</span>';
 
     const pomoBtn = document.createElement("button");
     pomoBtn.type = "button";
@@ -991,6 +1001,13 @@
             if (prog.pomodoro.sessions.length > 50) prog.pomodoro.sessions.length = 50;
             saveProgress(prog);
             toast("Logged " + mins + " focus minutes for " + st.course);
+            if (window.CSPlatform && window.CSPlatform.scheduleReminder) {
+              window.CSPlatform.scheduleReminder({
+                id: 101,
+                title: "Focus Sprint Complete (" + st.course + ")",
+                body: "Logged " + mins + " minutes. Take a 5-minute break."
+              });
+            }
           }
           rem = st.remainingSec;
         }
@@ -999,6 +1016,9 @@
       const ss = String(rem % 60).padStart(2, "0");
       const label = mm + ":" + ss;
       pomoBtn.textContent = st.running ? label : (st.mode === "focus" ? label : "Break " + label);
+      if (window.CSPlatform && window.CSPlatform.updateTrayPomodoro) {
+        window.CSPlatform.updateTrayPomodoro({ running: !!st.running, label: label, course: st.course });
+      }
       const clock = document.getElementById("pomoClock");
       const modeLbl = document.getElementById("pomoModeLabel");
       const startBtn = document.getElementById("pomoStartBtn");
@@ -1523,6 +1543,38 @@
     initReadingProgressAndFocusPill();
     renderInstallContainers();
     initStorageSyncAndBackupCheck();
+    if (window.CSPlatform && window.CSPlatform.storage && window.CSPlatform.isNative()) {
+      window.CSPlatform.storage.getItem(STORAGE_KEY).then(function (nativeRaw) {
+        if (!nativeRaw) return;
+        const curRaw = localStorage.getItem(STORAGE_KEY);
+        if (!curRaw || curRaw.length < nativeRaw.length) {
+          localStorage.setItem(STORAGE_KEY, nativeRaw);
+          window.dispatchEvent(new CustomEvent("cs:storage-sync"));
+        }
+      });
+    }
+    if (window.CSPlatform && window.CSPlatform.registerBackButton) {
+      window.CSPlatform.registerBackButton(function () {
+        const reader = document.getElementById("csMobileReaderModal");
+        if (reader && reader.classList.contains("open") && window.CS_READER) {
+          window.CS_READER.close();
+          return true;
+        }
+        const drw = document.getElementById("mobileDrawer");
+        if (drw && drw.classList.contains("open")) {
+          drw.classList.remove("open");
+          return true;
+        }
+        if ((cmdkEl && cmdkEl.classList.contains("open")) || (shortcutsEl && shortcutsEl.classList.contains("open"))) {
+          closeModals();
+          return true;
+        }
+        return false;
+      });
+    }
+    if (window.CSFeatures && typeof window.CSFeatures.mountAll === "function") {
+      window.CSFeatures.mountAll({ page: document.body.getAttribute("data-page") || "" });
+    }
     registerServiceWorker();
   }
 

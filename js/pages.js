@@ -1282,6 +1282,15 @@
           });
         });
       }
+      if (!item.previewFile && window.CSPlatform && window.CSPlatform.isNative()) {
+        window.CSPlatform.openDocument({
+          url: "../" + item.file,
+          downloadUrl: "../" + item.file,
+          fileName: item.fileName,
+          title: item.title,
+          matId: item.id
+        });
+      }
       document.getElementById("closeMatReaderBtn").addEventListener("click", function () {
         readerHost.hidden = true;
         readerHost.innerHTML = "";

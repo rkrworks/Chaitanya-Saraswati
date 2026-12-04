@@ -1,0 +1,965 @@
+{
+  "course": "26CSC01",
+  "questions": [
+    {
+      "id": "26CSC01-U1-Q01",
+      "unit": 1,
+      "topic": "Flowcharts",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In a flowchart, which symbol represents a decision or conditional branch?",
+      "options": [
+        "Oval",
+        "Rectangle",
+        "Diamond",
+        "Parallelogram"
+      ],
+      "answer": 2,
+      "explanation": "A diamond represents a yes/no or multi-way decision; parallelogram is I/O and rectangle is a process."
+    },
+    {
+      "id": "26CSC01-U1-Q02",
+      "unit": 1,
+      "topic": "Toolchain",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which program translates C source code into object/machine code?",
+      "options": [
+        "Editor",
+        "Compiler",
+        "Loader",
+        "Debugger"
+      ],
+      "answer": 1,
+      "explanation": "The compiler translates high-level C code into assembly/object code; the loader loads the executable into RAM."
+    },
+    {
+      "id": "26CSC01-U1-Q03",
+      "unit": 1,
+      "topic": "Tokens",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which of the following is NOT a valid C identifier?",
+      "options": [
+        "_total",
+        "marks2",
+        "2nd_rank",
+        "student_name"
+      ],
+      "answer": 2,
+      "explanation": "C identifiers cannot begin with a digit; they must start with a letter or underscore."
+    },
+    {
+      "id": "26CSC01-U1-Q04",
+      "unit": 1,
+      "topic": "Operators",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "What is the value of the C expression 17 / 5 + 17 % 5?",
+      "options": [
+        "5.4",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Integer division 17/5 = 3 and modulus 17%5 = 2, so 3 + 2 = 5."
+    },
+    {
+      "id": "26CSC01-U1-Q05",
+      "unit": 1,
+      "topic": "Operators",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which operator in C CANNOT be applied to floating-point operands?",
+      "options": [
+        "/",
+        "*",
+        "%",
+        "+"
+      ],
+      "answer": 2,
+      "explanation": "The modulus operator (%) is defined strictly for integer operands in C."
+    },
+    {
+      "id": "26CSC01-U1-Q06",
+      "unit": 1,
+      "topic": "Precedence",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "What is the output of 2 + 3 * 4 - 6 / 2 in C?",
+      "options": [
+        "17",
+        "11",
+        "7",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "3*4 = 12 and 6/2 = 3 first; then 2 + 12 - 3 = 11."
+    },
+    {
+      "id": "26CSC01-U1-Q07",
+      "unit": 1,
+      "topic": "Associativity",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which of the following C operators has Right-to-Left associativity?",
+      "options": [
+        "+",
+        "&&",
+        "=",
+        "<"
+      ],
+      "answer": 2,
+      "explanation": "Assignment (=), ternary (?:), and unary operators associate Right-to-Left."
+    },
+    {
+      "id": "26CSC01-U1-Q08",
+      "unit": 1,
+      "topic": "Type Conversion",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "What is the result of (float)5 / 2 in C?",
+      "options": [
+        "2",
+        "2.0",
+        "2.5",
+        "3.0"
+      ],
+      "answer": 2,
+      "explanation": "Explicit cast (float)5 converts 5 to 5.0f, so 5.0f / 2 performs floating-point division = 2.5."
+    },
+    {
+      "id": "26CSC01-U1-Q09",
+      "unit": 1,
+      "topic": "I/O Functions",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which format specifier is used in printf() to display a double value?",
+      "options": [
+        "%d",
+        "%c",
+        "%lf",
+        "%s"
+      ],
+      "answer": 2,
+      "explanation": "%lf (or %f in printf) prints double; %lf is mandatory in scanf() for double."
+    },
+    {
+      "id": "26CSC01-U1-Q10",
+      "unit": 1,
+      "topic": "Data Types",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "How many bytes does a char variable occupy in C?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "By the C standard, sizeof(char) is always 1 byte."
+    },
+    {
+      "id": "26CSC01-U1-Q11",
+      "unit": 1,
+      "topic": "Operators",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "What does the logical expression (5 > 3 && 2 > 4) evaluate to in C?",
+      "options": [
+        "1",
+        "0",
+        "true",
+        "Compilation error"
+      ],
+      "answer": 1,
+      "explanation": "5>3 is 1 (true), 2>4 is 0 (false); 1 && 0 evaluates to integer 0."
+    },
+    {
+      "id": "26CSC01-U1-Q12",
+      "unit": 1,
+      "topic": "Basics",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Every executable C program must contain which function?",
+      "options": [
+        "start()",
+        "main()",
+        "begin()",
+        "run()"
+      ],
+      "answer": 1,
+      "explanation": "Execution of a hosted C program always begins at main()."
+    },
+    {
+      "id": "26CSC01-U2-Q01",
+      "unit": 2,
+      "topic": "Loops",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which C loop is guaranteed to execute its body at least once?",
+      "options": [
+        "for",
+        "while",
+        "do-while",
+        "None of these"
+      ],
+      "answer": 2,
+      "explanation": "do-while is exit-controlled: it executes the body first and tests the condition afterward."
+    },
+    {
+      "id": "26CSC01-U2-Q02",
+      "unit": 2,
+      "topic": "Switch",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In a switch statement, omitting the break statement at the end of a case causes:",
+      "options": [
+        "Compilation error",
+        "Fall-through into the next case",
+        "Infinite loop",
+        "Immediate exit from main"
+      ],
+      "answer": 1,
+      "explanation": "Without break, control falls through sequentially into subsequent case blocks."
+    },
+    {
+      "id": "26CSC01-U2-Q03",
+      "unit": 2,
+      "topic": "Switch",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which data type is NOT allowed in a C switch expression?",
+      "options": [
+        "int",
+        "char",
+        "float",
+        "enum"
+      ],
+      "answer": 2,
+      "explanation": "switch expressions must be integral types (int, char, enum); floating-point types are illegal."
+    },
+    {
+      "id": "26CSC01-U2-Q04",
+      "unit": 2,
+      "topic": "Conditional Operator",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "What is the value of x after: int x = (10 > 20) ? 100 : 200;?",
+      "options": [
+        "10",
+        "20",
+        "100",
+        "200"
+      ],
+      "answer": 3,
+      "explanation": "Since 10 > 20 is false (0), the ternary operator selects the second branch, 200."
+    },
+    {
+      "id": "26CSC01-U2-Q05",
+      "unit": 2,
+      "topic": "Control Statements",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "What does the continue statement do inside a loop?",
+      "options": [
+        "Terminates the entire loop",
+        "Skips remaining statements in the current iteration and moves to the next iteration",
+        "Exits the program",
+        "Restarts main()"
+      ],
+      "answer": 1,
+      "explanation": "continue jumps directly to the loop's update/condition check for the next iteration."
+    },
+    {
+      "id": "26CSC01-U2-Q06",
+      "unit": 2,
+      "topic": "Loops",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "How many times does the loop for(int i = 0; i < 5; i++) execute?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "Infinite"
+      ],
+      "answer": 1,
+      "explanation": "i takes values 0, 1, 2, 3, 4 — exactly 5 iterations."
+    },
+    {
+      "id": "26CSC01-U2-Q07",
+      "unit": 2,
+      "topic": "1D Arrays",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In C, the valid index range for int arr[10]; is:",
+      "options": [
+        "1 to 10",
+        "0 to 9",
+        "0 to 10",
+        "1 to 9"
+      ],
+      "answer": 1,
+      "explanation": "C arrays are zero-indexed, so valid indices run from 0 to N-1 (0 to 9)."
+    },
+    {
+      "id": "26CSC01-U2-Q08",
+      "unit": 2,
+      "topic": "1D Arrays",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "After int a[5] = {7, 8};, what is the value of a[3]?",
+      "options": [
+        "Garbage value",
+        "0",
+        "8",
+        "Compilation error"
+      ],
+      "answer": 1,
+      "explanation": "When an array is partially initialized, all remaining elements are automatically zero-initialized."
+    },
+    {
+      "id": "26CSC01-U2-Q09",
+      "unit": 2,
+      "topic": "2D Arrays",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "C stores multidimensional arrays in memory using:",
+      "options": [
+        "Column-major order",
+        "Row-major order",
+        "Random hashing",
+        "Linked nodes"
+      ],
+      "answer": 1,
+      "explanation": "C lays out 2D arrays row by row (row-major order)."
+    },
+    {
+      "id": "26CSC01-U2-Q10",
+      "unit": 2,
+      "topic": "2D Arrays",
+      "difficulty": "Hard",
+      "source": "generated",
+      "question": "For int m[3][4] with base address 2000 and sizeof(int)=4, the address of m[1][2] is:",
+      "options": [
+        "2016",
+        "2024",
+        "2028",
+        "2032"
+      ],
+      "answer": 1,
+      "explanation": "Row-major offset = (1*4 + 2) = 6 elements; 2000 + 6*4 = 2024."
+    },
+    {
+      "id": "26CSC01-U2-Q11",
+      "unit": 2,
+      "topic": "Nested Loops",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "How many times is printf(\"*\") called in: for(i=0;i<3;i++) for(j=0;j<4;j++) printf(\"*\");?",
+      "options": [
+        "7",
+        "12",
+        "9",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "Outer loop runs 3 times and inner loop runs 4 times per outer iteration: 3 * 4 = 12."
+    },
+    {
+      "id": "26CSC01-U2-Q12",
+      "unit": 2,
+      "topic": "Control Statements",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which statement transfers control unconditionally to a labeled statement within the same function?",
+      "options": [
+        "break",
+        "continue",
+        "goto",
+        "switch"
+      ],
+      "answer": 2,
+      "explanation": "goto label; jumps unconditionally to the named label inside the same function."
+    },
+    {
+      "id": "26CSC01-U3-Q01",
+      "unit": 3,
+      "topic": "Strings",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Every C string is terminated by which character?",
+      "options": [
+        "'\\n'",
+        "'\\0'",
+        "' '",
+        "EOF"
+      ],
+      "answer": 1,
+      "explanation": "The null terminator '\\0' (ASCII 0) marks the end of a C string."
+    },
+    {
+      "id": "26CSC01-U3-Q02",
+      "unit": 3,
+      "topic": "Strings",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "What is sizeof(\"CBIT\") in C?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "String literal \"CBIT\" stores 4 characters plus the null terminator '\\0', totaling 5 bytes."
+    },
+    {
+      "id": "26CSC01-U3-Q03",
+      "unit": 3,
+      "topic": "Strings",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "What does strcmp(\"abc\", \"abc\") return?",
+      "options": [
+        "1",
+        "0",
+        "-1",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "strcmp() returns 0 when both strings are identical."
+    },
+    {
+      "id": "26CSC01-U3-Q04",
+      "unit": 3,
+      "topic": "Binary Search",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Binary search can only be applied correctly when the array is:",
+      "options": [
+        "Unsorted",
+        "Sorted",
+        "Contains only positive numbers",
+        "Even in length"
+      ],
+      "answer": 1,
+      "explanation": "Binary search relies on ordering to discard half the search space at each comparison."
+    },
+    {
+      "id": "26CSC01-U3-Q05",
+      "unit": 3,
+      "topic": "Binary Search",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "What is the worst-case time complexity of binary search on n elements?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n^2)"
+      ],
+      "answer": 1,
+      "explanation": "Halving the search interval each step takes at most floor(log2 n) + 1 comparisons: O(log n)."
+    },
+    {
+      "id": "26CSC01-U3-Q06",
+      "unit": 3,
+      "topic": "Bubble Sort",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In Bubble Sort on an array of n elements, the maximum number of comparisons in the worst case is:",
+      "options": [
+        "n",
+        "n(n-1)/2",
+        "n log n",
+        "2^n"
+      ],
+      "answer": 1,
+      "explanation": "(n-1) + (n-2) + ... + 1 = n(n-1)/2 comparisons, giving O(n^2) time complexity."
+    },
+    {
+      "id": "26CSC01-U3-Q07",
+      "unit": 3,
+      "topic": "Functions",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "By default, scalar arguments in C functions are passed by:",
+      "options": [
+        "Call by reference",
+        "Call by value",
+        "Call by name",
+        "Global memory"
+      ],
+      "answer": 1,
+      "explanation": "C passes scalar variables by value (copying their values into formal parameters)."
+    },
+    {
+      "id": "26CSC01-U3-Q08",
+      "unit": 3,
+      "topic": "Functions",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "When an array name is passed to a C function, what is actually passed?",
+      "options": [
+        "A complete copy of all elements",
+        "The base address of the first element",
+        "Only the last element",
+        "The array length"
+      ],
+      "answer": 1,
+      "explanation": "Arrays decay to a pointer to their first element when passed to a function."
+    },
+    {
+      "id": "26CSC01-U3-Q09",
+      "unit": 3,
+      "topic": "Storage Classes",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which storage class retains a local variable's value between successive function calls?",
+      "options": [
+        "auto",
+        "register",
+        "static",
+        "extern"
+      ],
+      "answer": 2,
+      "explanation": "A static local variable has block scope but program lifetime, retaining its value across calls."
+    },
+    {
+      "id": "26CSC01-U3-Q10",
+      "unit": 3,
+      "topic": "Storage Classes",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "What is the default initial value of an uninitialized static int variable in C?",
+      "options": [
+        "Garbage",
+        "0",
+        "-1",
+        "NULL"
+      ],
+      "answer": 1,
+      "explanation": "Static and global variables are automatically zero-initialized."
+    },
+    {
+      "id": "26CSC01-U3-Q11",
+      "unit": 3,
+      "topic": "Recursion",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Every valid recursive function must contain a:",
+      "options": [
+        "goto statement",
+        "Base case (termination condition)",
+        "Global array",
+        "switch block"
+      ],
+      "answer": 1,
+      "explanation": "Without a base case, recursion continues indefinitely until stack overflow occurs."
+    },
+    {
+      "id": "26CSC01-U3-Q12",
+      "unit": 3,
+      "topic": "Recursion",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "What is the value returned by fact(4) for int fact(int n){ return n<=1 ? 1 : n*fact(n-1); }?",
+      "options": [
+        "12",
+        "24",
+        "16",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "4 * 3 * 2 * 1 = 24."
+    },
+    {
+      "id": "26CSC01-U4-Q01",
+      "unit": 4,
+      "topic": "Pointers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which operator returns the memory address of a variable in C?",
+      "options": [
+        "*",
+        "&",
+        "->",
+        "%"
+      ],
+      "answer": 1,
+      "explanation": "The unary & (address-of) operator yields the memory address of its operand."
+    },
+    {
+      "id": "26CSC01-U4-Q02",
+      "unit": 4,
+      "topic": "Pointers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which operator is used to access the value stored at the address held by a pointer?",
+      "options": [
+        "&",
+        "* (indirection/dereference)",
+        "@",
+        "#"
+      ],
+      "answer": 1,
+      "explanation": "The unary * operator dereferences a pointer to read or write the pointed value."
+    },
+    {
+      "id": "26CSC01-U4-Q03",
+      "unit": 4,
+      "topic": "Pointer Arithmetic",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If int *p points to address 1000 and sizeof(int) = 4, what address does p + 3 hold?",
+      "options": [
+        "1003",
+        "1012",
+        "1004",
+        "1008"
+      ],
+      "answer": 1,
+      "explanation": "Pointer arithmetic scales by sizeof(*p): 1000 + 3 * 4 = 1012."
+    },
+    {
+      "id": "26CSC01-U4-Q04",
+      "unit": 4,
+      "topic": "Arrays & Pointers",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "For an array int a[5], which expression is equivalent to a[3]?",
+      "options": [
+        "*(a + 3)",
+        "*a + 3",
+        "&a + 3",
+        "a + *3"
+      ],
+      "answer": 0,
+      "explanation": "By C definition, a[i] is identical to *(a + i)."
+    },
+    {
+      "id": "26CSC01-U4-Q05",
+      "unit": 4,
+      "topic": "Pointers to Pointers",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If int x = 5, *p = &x, **pp = &p;, what does **pp evaluate to?",
+      "options": [
+        "Address of x",
+        "Address of p",
+        "5",
+        "Compilation error"
+      ],
+      "answer": 2,
+      "explanation": "*pp gives p (&x), and **pp dereferences p to yield x = 5."
+    },
+    {
+      "id": "26CSC01-U4-Q06",
+      "unit": 4,
+      "topic": "Complex Declarations",
+      "difficulty": "Hard",
+      "source": "generated",
+      "question": "What does int (*p)[10]; declare?",
+      "options": [
+        "An array of 10 int pointers",
+        "A pointer to an array of 10 ints",
+        "A function returning 10 ints",
+        "Invalid syntax"
+      ],
+      "answer": 1,
+      "explanation": "Parentheses bind * to p first, making p a pointer to an array of 10 integers."
+    },
+    {
+      "id": "26CSC01-U4-Q07",
+      "unit": 4,
+      "topic": "2D Arrays & Pointers",
+      "difficulty": "Hard",
+      "source": "generated",
+      "question": "For a 2D array int a[3][4], the element a[i][j] in pointer notation is:",
+      "options": [
+        "*(a + i + j)",
+        "*(*(a + i) + j)",
+        "**(a + i * j)",
+        "*(a[i]) + j"
+      ],
+      "answer": 1,
+      "explanation": "a+i points to row i, *(a+i) decays to pointer to element a[i][0], +j shifts to column j, and outer * dereferences it."
+    },
+    {
+      "id": "26CSC01-U4-Q08",
+      "unit": 4,
+      "topic": "Dynamic Memory",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which header file declares malloc(), calloc(), realloc(), and free()?",
+      "options": [
+        "<stdio.h>",
+        "<stdlib.h>",
+        "<string.h>",
+        "<math.h>"
+      ],
+      "answer": 1,
+      "explanation": "Dynamic memory management functions reside in <stdlib.h>."
+    },
+    {
+      "id": "26CSC01-U4-Q09",
+      "unit": 4,
+      "topic": "Dynamic Memory",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "How does calloc() differ from malloc()?",
+      "options": [
+        "calloc initializes allocated memory to zero; malloc does not",
+        "malloc initializes to zero",
+        "calloc allocates on the stack",
+        "malloc cannot allocate arrays"
+      ],
+      "answer": 0,
+      "explanation": "calloc(n, size) zeros all bytes of the allocated block, whereas malloc(bytes) leaves indeterminate values."
+    },
+    {
+      "id": "26CSC01-U4-Q10",
+      "unit": 4,
+      "topic": "Dynamic Memory",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which function resizes a previously allocated heap memory block?",
+      "options": [
+        "resize()",
+        "realloc()",
+        "malloc()",
+        "renew()"
+      ],
+      "answer": 1,
+      "explanation": "realloc(ptr, new_size) grows or shrinks an existing dynamic allocation while preserving existing data."
+    },
+    {
+      "id": "26CSC01-U4-Q11",
+      "unit": 4,
+      "topic": "Pointers",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "A pointer that still points to memory after free() has been called on it is called a:",
+      "options": [
+        "Null pointer",
+        "Dangling pointer",
+        "Void pointer",
+        "Constant pointer"
+      ],
+      "answer": 1,
+      "explanation": "Dereferencing a dangling pointer causes undefined behavior; always set ptr = NULL after free(ptr)."
+    },
+    {
+      "id": "26CSC01-U4-Q12",
+      "unit": 4,
+      "topic": "Function Pointers",
+      "difficulty": "Hard",
+      "source": "generated",
+      "question": "Which declaration correctly defines a pointer fp to a function taking two ints and returning an int?",
+      "options": [
+        "int *fp(int, int);",
+        "int (*fp)(int, int);",
+        "int fp*(int, int);",
+        "(*int) fp(int, int);"
+      ],
+      "answer": 1,
+      "explanation": "Parentheses around (*fp) ensure fp is a pointer to a function, not a function returning int*."
+    },
+    {
+      "id": "26CSC01-U5-Q01",
+      "unit": 5,
+      "topic": "Structures",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which operator accesses a member of a structure through a structure pointer?",
+      "options": [
+        ".",
+        "->",
+        "::",
+        "&"
+      ],
+      "answer": 1,
+      "explanation": "The arrow operator (ptr->member) is shorthand for (*ptr).member."
+    },
+    {
+      "id": "26CSC01-U5-Q02",
+      "unit": 5,
+      "topic": "Unions",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In a C union, memory allocated is equal to:",
+      "options": [
+        "Sum of sizes of all members",
+        "Size of the largest member (with alignment)",
+        "Size of the smallest member",
+        "Always 8 bytes"
+      ],
+      "answer": 1,
+      "explanation": "All union members share the same starting memory address, so the union size matches its largest member."
+    },
+    {
+      "id": "26CSC01-U5-Q03",
+      "unit": 5,
+      "topic": "Enums",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In enum Color { RED, GREEN = 5, BLUE };, what is the integer value of BLUE?",
+      "options": [
+        "2",
+        "5",
+        "6",
+        "0"
+      ],
+      "answer": 2,
+      "explanation": "RED = 0, GREEN = 5, and subsequent enumerators increment by 1, so BLUE = 6."
+    },
+    {
+      "id": "26CSC01-U5-Q04",
+      "unit": 5,
+      "topic": "Typedef",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "What is the purpose of the typedef keyword in C?",
+      "options": [
+        "Allocates dynamic memory",
+        "Creates an alias name for an existing data type",
+        "Defines a macro",
+        "Declares an external variable"
+      ],
+      "answer": 1,
+      "explanation": "typedef introduces a readable synonym for a type (especially structs)."
+    },
+    {
+      "id": "26CSC01-U5-Q05",
+      "unit": 5,
+      "topic": "Files",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which mode opens an existing file for writing while truncating its previous contents (or creates a new file)?",
+      "options": [
+        "\"r\"",
+        "\"w\"",
+        "\"a\"",
+        "\"r+\""
+      ],
+      "answer": 1,
+      "explanation": "\"w\" creates a new file or erases an existing file's contents; \"a\" appends without erasing."
+    },
+    {
+      "id": "26CSC01-U5-Q06",
+      "unit": 5,
+      "topic": "Files",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "What does fopen() return if the requested file cannot be opened?",
+      "options": [
+        "0",
+        "NULL",
+        "-1",
+        "EOF"
+      ],
+      "answer": 1,
+      "explanation": "fopen() returns a NULL FILE* pointer on failure."
+    },
+    {
+      "id": "26CSC01-U5-Q07",
+      "unit": 5,
+      "topic": "Binary Files",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which pair of functions is used for block/record I/O with binary files?",
+      "options": [
+        "fgetc / fputc",
+        "fprintf / fscanf",
+        "fread / fwrite",
+        "gets / puts"
+      ],
+      "answer": 2,
+      "explanation": "fread() and fwrite() read and write raw binary blocks such as structures."
+    },
+    {
+      "id": "26CSC01-U5-Q08",
+      "unit": 5,
+      "topic": "Random Access",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which function moves the file position indicator to a specific byte offset?",
+      "options": [
+        "ftell()",
+        "fseek()",
+        "feof()",
+        "fgetpos()"
+      ],
+      "answer": 1,
+      "explanation": "fseek(fp, offset, origin) repositions the stream using SEEK_SET, SEEK_CUR, or SEEK_END."
+    },
+    {
+      "id": "26CSC01-U5-Q09",
+      "unit": 5,
+      "topic": "Random Access",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "What does rewind(fp) do?",
+      "options": [
+        "Closes the file",
+        "Moves the file pointer back to the beginning of the file",
+        "Deletes the file",
+        "Flushes stdout"
+      ],
+      "answer": 1,
+      "explanation": "rewind(fp) resets the file position indicator to offset 0 and clears error flags."
+    },
+    {
+      "id": "26CSC01-U5-Q10",
+      "unit": 5,
+      "topic": "Random Access",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which function returns the current byte offset of a file pointer?",
+      "options": [
+        "fseek()",
+        "ftell()",
+        "fsize()",
+        "fpos()"
+      ],
+      "answer": 1,
+      "explanation": "ftell(fp) returns a long integer representing the current position in bytes from the start."
+    },
+    {
+      "id": "26CSC01-U5-Q11",
+      "unit": 5,
+      "topic": "Preprocessor",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "When are C preprocessor directives (#include, #define) processed?",
+      "options": [
+        "At runtime",
+        "Before actual compilation begins",
+        "During linking",
+        "By the loader"
+      ],
+      "answer": 1,
+      "explanation": "The preprocessor performs textual substitution and header inclusion prior to compilation."
+    },
+    {
+      "id": "26CSC01-U5-Q12",
+      "unit": 5,
+      "topic": "Preprocessor",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Given #define SQ(x) x*x, what does SQ(2+3) expand to?",
+      "options": [
+        "25",
+        "11",
+        "10",
+        "13"
+      ],
+      "answer": 1,
+      "explanation": "Macro expansion is purely textual: 2+3*2+3 = 2 + 6 + 3 = 11 (always parenthesize macro args: ((x)*(x)))."
+    }
+  ]
+}

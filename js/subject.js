@@ -987,6 +987,9 @@
                 date: new Date().toISOString()
               });
               window.CS.announce("Quiz scored " + score + " out of " + qs.length + ", " + pct + " percent.");
+              if (window.CSPlatform && window.CSPlatform.haptic) {
+                window.CSPlatform.haptic("success");
+              }
 
               const resEl = document.getElementById("mcqResult");
               resEl.innerHTML =

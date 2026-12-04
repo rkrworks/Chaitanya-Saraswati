@@ -4,6 +4,28 @@
 
 Offline-capable static & optional cloud-synced study portal for **Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad** — BE/B.Tech Semester-1 students (CSE / IT / CIC / CSM / CSE-IoT / AI&DS), grounded directly in the official **R26 Scheme of Instruction & Syllabi (AY 2026–27)**.
 
+## What Is Included (v3.3.0 — Multi-Platform Store-Ready Monorepo)
+- **Clean Monorepo Architecture (`packages/` + `apps/`)**:
+  - `packages/shared-data/`: Single canonical source of truth for all 10 R26 courses, 400 MCQs, 225 revision questions, 14 PYQs, 183 materials, and schemas (synced to `data/` via `scripts/sync-bundle.py`).
+  - `packages/platform-bridge/`: Unified `window.CSPlatform` native bridge with dedicated adapters for **Web** (`localStorage` + IndexedDB), **Capacitor 6** (Android/iOS `@capacitor/preferences`, SQLite, QuickLook/`FileOpener`, hardware Back button, StatusBar sync, Haptics, Local Notifications), and **Tauri v2** (Windows/macOS/Linux AppData JSON + rolling `.bak` backups, native `.dwg`/`.docx`/`.pptx` opener via `tauri-plugin-opener`, System Tray Pomodoro timer, OS menu bar, native notifications).
+  - `packages/web-core/`: Shared Taste-Skill core UI + `CSFeatures` plugin registry (`window.CSFeatures.register(...)`).
+  - `apps/web/`, `apps/mobile/` (Capacitor Android Target SDK 35 + iOS 15+ Universal `PrivacyInfo.xcprivacy`), `apps/desktop/` (Tauri v2 Rust workspace + `windows/`, `macos/`, `linux/` configs), `store-assets/`, and `legal/` (`privacy-policy.html`, `terms-of-use.html`).
+
+## Multi-Platform Build Commands
+- **Sync Packages & Generate Store/OS Icons:**
+  ```bash
+  python3 scripts/sync-bundle.py
+  python3 scripts/build-platforms.py --target all
+  python3 scripts/generate_store_assets.py
+  ```
+- **Web / Vercel (`apps/web/`):** Deploys cleanly via `vercel.json` (`python3 scripts/build-platforms.py --target root`) or `cd apps/web && npm run build`.
+- **Android APK & Google Play AAB (`apps/mobile/android/`):** Set `CS_KEYSTORE_PATH`, `CS_KEYSTORE_PASSWORD`, `CS_KEY_ALIAS`, `CS_KEY_PASSWORD` env vars and run `cd apps/mobile && npm install && npm run build:android:aab` (or `npm run build:android:apk`).
+- **iOS Universal IPA / TestFlight (`apps/mobile/ios/`):** On macOS + Xcode: `cd apps/mobile && npm install && npm run build:ios:ipa`.
+- **Desktop Installers (`apps/desktop/` — Windows, macOS, Linux):**
+  - Windows (`NSIS .exe` & `.msi`, x64/ARM64): `cd apps/desktop && npm install && npm run build:win`
+  - macOS Universal `.dmg` (Apple Silicon + Intel): `cd apps/desktop && npm install && npm run build:mac`
+  - Linux `.AppImage`, `.deb`, `.rpm`: `cd apps/desktop && npm install && npm run build:linux`
+
 ## What Is Included (v3.2.0 — 10 High-Impact Interactive Study Features)
 - **Exam-Eve "Panic Mode" Sprint (`pages/cram.html`)**: Time-budgeted (`30m` / `60m` / `3h`) swipeable cram feed prioritizing weakest units from `cs_progress_v1`, formulas, Quick Glance recall points, and Question Bank items with a live countdown timer.
 - **Course Interactive Workbenches (`js/simulators.js`)**:
@@ -86,6 +108,7 @@ python3 tests/check_schemas_and_seo.py
 python3 tests/check_security.py
 node tests/check_js.mjs
 node tests/test_sync_merge.mjs
+node tests/test_platform_bridge.mjs
 node tests/test_dom.mjs
 node tests/test_mobile.mjs
 ```

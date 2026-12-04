@@ -1,0 +1,17 @@
+{
+  "name": "@chaitanya-saraswati/desktop",
+  "version": "3.3.0",
+  "private": true,
+  "description": "Tauri v2 lightweight native desktop workspace (Windows, macOS Universal, Linux)",
+  "scripts": {
+    "prepare:dist": "python3 ../../scripts/build-platforms.py --target desktop",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:win": "tauri build --bundles nsis,msi",
+    "build:mac": "tauri build --target universal-apple-darwin --bundles dmg",
+    "build:linux": "tauri build --bundles appimage,deb,rpm"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0"
+  }
+}

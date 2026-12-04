@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Chaitanya Saraswati
+Comment=CBIT BE/B.Tech Semester-1 R26 Offline Study Portal
+Exec=chaitanya-saraswati
+Icon=chaitanya-saraswati
+Terminal=false
+Type=Application
+Categories=Education;Science;
+StartupNotify=true

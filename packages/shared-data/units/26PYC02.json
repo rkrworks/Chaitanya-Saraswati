@@ -1,0 +1,240 @@
+{
+  "course": "26PYC02",
+  "isLab": true,
+  "units": [
+    {
+      "unit": 1,
+      "title": "Module 1: Error Analysis, Wave Optics, Lasers & Fiber Optics (Exps 1-8)",
+      "syllabusTopics": "Exps 1-8: Error Analysis (Torsional Pendulum), Newton's Rings, Single Slit Diffraction, Double Slit, Diffraction Grating, Semiconductor Laser Wavelength, Optical Fiber NA & Acceptance Angle, Fiber Power Losses. (NOTE: Minimum of 12 experiments out of 15 must be performed.)",
+      "summary": "Covers experimental error propagation, interferometric measurement of lens curvature via Newton's rings, spectrometer/laser diffraction measurements, and optical fiber characterization (numerical aperture and attenuation in dB).",
+      "keyConcepts": [
+        "Standard error of mean = sigma / sqrt(N); timing multiple oscillations reduces reaction-time percentage error.",
+        "Newton's rings formula: R = (D_{n+p}^2 - D_n^2) / (4 p lambda) avoids uncertainty in locating the exact center.",
+        "Spectrometer grating: lambda = sin(theta) / (N * n); always average left and right vernier readings to eliminate zero error.",
+        "Optical fiber NA = W / sqrt(4 L^2 + W^2) from far-field spot diameter W at distance L."
+      ],
+      "workedExample": "In Exp 7, spot diameter W = 3.0 cm at distance L = 5.0 cm. NA = 3 / sqrt(4*25 + 9) = 3 / sqrt(109) = 0.287; theta_a = arcsin(0.287) = 16.7 deg.",
+      "quickGlance": [
+        "Minimum 12 out of 15 experiments required in 26PYC02.",
+        "Always measure both left and right vernier readings in Newton's rings and spectrometer labs.",
+        "Sodium vapor lamp mean wavelength = 589.3 nm (5893 Angstrom).",
+        "Fiber attenuation in dB = 10 log10(P_in / P_out).",
+        "Single-slit diffraction minimum: a sin(theta) = m lambda.",
+        "Zero error and least count (LC = 1 MSD - 1 VSD) must be recorded before every optical measurement."
+      ],
+      "questionBank": [
+        {
+          "id": "26PYC02-QB-M1-01",
+          "unit": 1,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "Why do we use D_{n+p}^2 - D_n^2 instead of a single ring diameter D_n in Newton's rings?",
+          "hint": "Taking differences eliminates error from imperfect contact or dust at the central spot."
+        },
+        {
+          "id": "26PYC02-QB-M1-02",
+          "unit": 1,
+          "type": "Numerical",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "An optical fiber has output power 80 uW for 1 m and 50 uW for 5 m. Calculate total loss in dB.",
+          "hint": "Loss = 10 log10(80/50) = 10 log10(1.6) = 2.04 dB."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Module 2: Quantum & Semiconductor Device Labs (Exps 9-15)",
+      "syllabusTopics": "Exps 9-15: Planck's Constant (Photocell), P-N Junction Diode V-I, Semiconductor Energy Gap, Particle in a Box Eigenvalues/Eigenfunctions, Hall Effect, LED I-V Characteristics, Solar Cell Fill Factor & Efficiency.",
+      "summary": "Covers experimental verification of energy quantization (Planck's constant, particle-in-a-box simulations) and characterization of semiconductor and optoelectronic devices (P-N diode, band gap, Hall probe, LED, solar cell).",
+      "keyConcepts": [
+        "Planck's constant from photoelectric stopping potential: e V_s = h nu - phi => h = e * (slope of V_s vs nu).",
+        "Energy gap from reverse-biased diode: ln(I_s) vs 1/T has slope -E_g / (2 k_B).",
+        "Hall coefficient R_H = (V_H * t) / (I * B); carrier density n = 1 / (|R_H| * e).",
+        "Solar cell Fill Factor FF = (V_m * I_m) / (V_oc * I_sc); maximum power point is the knee of the I-V curve."
+      ],
+      "workedExample": "A solar cell has V_oc = 0.55 V, I_sc = 40 mA, V_m = 0.44 V, I_m = 35 mA. Find FF. Solution: FF = (0.44 * 35) / (0.55 * 40) = 15.4 / 22 = 0.70 (70%).",
+      "quickGlance": [
+        "Stopping potential V_s depends on light frequency, not intensity.",
+        "LED turn-on voltage increases from infrared -> red -> green -> blue (shorter lambda = larger Eg).",
+        "In Energy Gap experiment, the diode is reverse-biased so current depends strongly on thermally generated minority carriers.",
+        "Hall voltage V_H is perpendicular to both current I and magnetic field B.",
+        "Particle in a 1D box eigenfunction psi_n has (n - 1) interior nodes.",
+        "Solar cell operates without external bias (photovoltaic mode)."
+      ],
+      "questionBank": [
+        {
+          "id": "26PYC02-QB-M2-01",
+          "unit": 2,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "Why is the semiconductor diode reverse-biased in the Energy Gap experiment?",
+          "hint": "In reverse bias, current is dominated by thermally generated minority carriers proportional to exp(-Eg / kT)."
+        },
+        {
+          "id": "26PYC02-QB-M2-02",
+          "unit": 2,
+          "type": "Numerical",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "In a Hall effect lab, V_H = 1.6 mV, t = 0.5 mm, I = 10 mA, B = 0.4 T. Calculate R_H.",
+          "hint": "R_H = (1.6e-3 * 0.5e-3) / (10e-3 * 0.4) = 2.0e-4 m^3/C."
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "no": "1",
+      "title": "Error Analysis: Estimation of time period of a Torsional pendulum using theory of errors",
+      "procedure": "Measure time for 20 oscillations across 5 trials; compute mean T, standard deviation, and percentage error.",
+      "viva": [
+        "What is the difference between systematic and random errors?",
+        "Why do we time 20 oscillations instead of 1?"
+      ],
+      "observationTemplate": "Trial | Time for 20 osc (s) | T = t/20 (s) | Deviation (T - T_mean) | (T - T_mean)^2"
+    },
+    {
+      "no": "2",
+      "title": "Newton's Rings: Determination of radius of curvature of given Plano-convex lens by forming Newton's rings",
+      "procedure": "Place plano-convex lens on optically flat glass plate under sodium light (589.3 nm), align travelling microscope, measure left/right diameters of dark rings n = 4..16, compute R = (D_{n+p}^2 - D_n^2)/(4 p lambda).",
+      "viva": [
+        "Why is sodium light used?",
+        "Why is the central spot dark?"
+      ],
+      "observationTemplate": "Ring No (n) | Left MSR+VSR (cm) | Right MSR+VSR (cm) | Diameter D_n (cm) | D_n^2 (cm^2)"
+    },
+    {
+      "no": "3",
+      "title": "Single Slit Diffraction: Determination of slit width",
+      "procedure": "Direct monochromatic laser through adjustable slit onto screen at distance D; measure distances y_m of dark minima from central max; compute slit width a = m lambda D / y_m.",
+      "viva": [
+        "How does pattern width change when slit narrows?",
+        "What condition gives dark fringes?"
+      ],
+      "observationTemplate": "Order (m) | Left pos (cm) | Right pos (cm) | 2y_m (cm) | a = m*lambda*D/y_m (mm)"
+    },
+    {
+      "no": "4",
+      "title": "Double Slit: Verification of Interference, diffraction and their combined effect",
+      "procedure": "Illuminate double slit with laser; record equally spaced interference maxima modulated by single-slit diffraction envelope and identify missing orders.",
+      "viva": [
+        "What causes missing orders in double-slit diffraction?",
+        "Distinguish interference and diffraction fringes."
+      ],
+      "observationTemplate": "Fringe Order | Position (cm) | Fringe Width beta (cm) | Envelope Minima"
+    },
+    {
+      "no": "5",
+      "title": "Diffraction Grating: Determination of wavelengths of two yellow lines of light of mercury lamp",
+      "procedure": "Level spectrometer, adjust for normal incidence on grating (N lines/m), measure left/right vernier readings for Yellow-1 and Yellow-2 first-order lines, compute lambda = sin(theta)/(N*n).",
+      "viva": [
+        "What is grating element?",
+        "Why must light fall normally on the grating?"
+      ],
+      "observationTemplate": "Spectral Line | Left Reading | Right Reading | 2*theta | theta | lambda = sin(theta)/N"
+    },
+    {
+      "no": "6",
+      "title": "Laser: Determination of wavelength of given semiconductor laser",
+      "procedure": "Pass laser beam through diffraction grating onto screen at distance D; measure distances x_n of 1st and 2nd order spots; compute tan(theta) = x_n/D and lambda = d sin(theta)/n.",
+      "viva": [
+        "Why is laser light suitable without a spectrometer collimator?",
+        "What is a semiconductor diode laser?"
+      ],
+      "observationTemplate": "Order (n) | Screen Distance D (cm) | 2x_n (cm) | theta = atan(x_n/D) | lambda (nm)"
+    },
+    {
+      "no": "7",
+      "title": "Optical Fiber: Determination of numerical aperture and acceptance angle of given optical fiber",
+      "procedure": "Couple laser into optical fiber; project output cone onto concentric-circle screen at distance L; measure spot diameter W; compute NA = W / sqrt(4 L^2 + W^2) and theta_a = arcsin(NA).",
+      "viva": [
+        "Define Numerical Aperture.",
+        "What happens if launch angle exceeds acceptance angle?"
+      ],
+      "observationTemplate": "Distance L (cm) | Spot Diameter W (cm) | NA = W/sqrt(4L^2+W^2) | Acceptance Angle (deg)"
+    },
+    {
+      "no": "8",
+      "title": "Fiber losses: Determination of power losses of given optical fiber",
+      "procedure": "Measure optical output power P1 for short fiber length L1 and P2 for longer length L2 (or macro-bending radius); compute attenuation alpha = (10 / (L2 - L1)) log10(P1 / P2) in dB/km.",
+      "viva": [
+        "What are the main causes of fiber attenuation?",
+        "What is bending loss?"
+      ],
+      "observationTemplate": "Fiber Length / Bend Radius | Input Power P1 (uW) | Output Power P2 (uW) | Loss (dB)"
+    },
+    {
+      "no": "9",
+      "title": "Planck's Constant: Determination of Planck's constant using photo cell",
+      "procedure": "Illuminate photocell with optical filters of known wavelengths (lambda); measure stopping potential V_s for each filter; plot V_s vs frequency nu; slope = h/e => h = slope * e.",
+      "viva": [
+        "What is stopping potential?",
+        "What does the x-intercept of V_s vs nu represent?"
+      ],
+      "observationTemplate": "Filter Color | Wavelength lambda (nm) | Frequency nu (Hz) | Stopping Potential V_s (V)"
+    },
+    {
+      "no": "10",
+      "title": "P-N Junction Diode: Study of V-I characteristics and calculation of resistance of given diode in forward bias and reverse bias",
+      "procedure": "Connect diode with variable DC supply, voltmeter, and mA/uA meter; record I vs V in forward and reverse bias; compute static R_dc = V/I and dynamic r_ac = Delta V / Delta I.",
+      "viva": [
+        "What is knee voltage?",
+        "Why is dynamic resistance smaller than static resistance?"
+      ],
+      "observationTemplate": "Bias Mode | Voltage V (V) | Current I (mA/uA) | Static R (ohm) | Dynamic r (ohm)"
+    },
+    {
+      "no": "11",
+      "title": "Energy Gap: Determination of energy gap of given semiconductor",
+      "procedure": "Heat reverse-biased semiconductor diode in oil bath; record reverse saturation current I_s vs temperature T (K); plot ln(I_s) vs 1000/T; compute E_g = -2 k_B * slope (or 2.303*2*k_B*slope for log10).",
+      "viva": [
+        "Why does reverse saturation current increase with temperature?",
+        "What is the expected Eg for Ge and Si?"
+      ],
+      "observationTemplate": "Temp t (C) | T (K) | 1000/T (K^-1) | Reverse Current I_s (uA) | log10(I_s)"
+    },
+    {
+      "no": "12",
+      "title": "Eigen values and Eigen functions: Determination of Eigen values and Eigen functions of a particle in a box",
+      "procedure": "Use simulation/computational tool to solve 1D infinite square well for width L; tabulate E_n = n^2 h^2/(8mL^2) and plot psi_n(x) and |psi_n(x)|^2 for n = 1, 2, 3, 4.",
+      "viva": [
+        "How many nodes does the nth eigenfunction have inside the box?",
+        "Why is E1 > 0?"
+      ],
+      "observationTemplate": "Quantum Number n | Energy E_n (eV) | Internal Nodes (n-1) | Peak Probability Positions"
+    },
+    {
+      "no": "13",
+      "title": "Hall Effect: Determination of Hall coefficient, carrier concentration and mobility of charge carriers of given semiconductor specimen",
+      "procedure": "Place semiconductor wafer in uniform magnetic field B; pass current I; measure Hall voltage V_H across transverse probes; compute R_H = (V_H * t)/(I * B), n = 1/(|R_H|e), and mu = sigma * |R_H|.",
+      "viva": [
+        "How does Hall voltage identify p-type vs n-type?",
+        "What is the unit of Hall coefficient?"
+      ],
+      "observationTemplate": "Current I (mA) | Magnetic Field B (T) | Hall Voltage V_H (mV) | R_H (m^3/C)"
+    },
+    {
+      "no": "14",
+      "title": "LED: Study of I-V characteristics of given LED",
+      "procedure": "Record forward current I vs forward voltage V for red, green, and blue LEDs; determine threshold voltage V_th and relate e V_th ~ h c / lambda.",
+      "viva": [
+        "Why does a blue LED have a higher turn-on voltage than a red LED?",
+        "What is electroluminescence?"
+      ],
+      "observationTemplate": "LED Color | Voltage V (V) | Current I (mA) | Threshold Voltage V_th (V)"
+    },
+    {
+      "no": "15",
+      "title": "Solar Cell: Study of I-V characteristics of given solar cell and calculation of fill factor, efficiency and series resistance",
+      "procedure": "Illuminate solar cell at fixed distance; vary load resistance from 0 (short circuit, I_sc) to infinity (open circuit, V_oc); plot I-V curve, locate P_max = V_m * I_m, compute FF = (V_m I_m)/(V_oc I_sc).",
+      "viva": [
+        "Define Fill Factor.",
+        "What is the ideal value of series resistance in a solar cell?"
+      ],
+      "observationTemplate": "Load R (ohm) | Voltage V (V) | Current I (mA) | Power P = V*I (mW)"
+    }
+  ]
+}
