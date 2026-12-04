@@ -231,11 +231,11 @@
         const zeroY = (yMin <= 0 && yMax >= 0) ? sy(0) : (H - 20);
         const pathD = pts.map(function (p, i) { return (i === 0 ? "M" : "L") + sx(p.x).toFixed(1) + "," + sy(p.y).toFixed(1); }).join(" ");
         const dotSvg = (markerX !== null && isFinite(markerX))
-          ? '<circle cx="' + sx(markerX).toFixed(1) + '" cy="' + sy(f(markerX)).toFixed(1) + '" r="5" fill="#0f7d45"/>'
+          ? '<circle cx="' + sx(markerX).toFixed(1) + '" cy="' + sy(f(markerX)).toFixed(1) + '" r="5" fill="var(--ok)"/>'
           : "";
         plotEl.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:320px;height:auto" role="img" aria-label="Function plot">' +
           '<line x1="20" y1="' + zeroY.toFixed(1) + '" x2="' + (W - 20) + '" y2="' + zeroY.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 3"/>' +
-          '<path d="' + pathD + '" fill="none" stroke="#0d7480" stroke-width="2.5"/>' +
+          '<path d="' + pathD + '" fill="none" stroke="var(--action)" stroke-width="2.5"/>' +
           dotSvg +
           '<text x="20" y="14" font-size="11" fill="currentColor">y in [' + yMin.toFixed(2) + ', ' + yMax.toFixed(2) + ']</text>' +
         '</svg>';
@@ -523,8 +523,8 @@
                 '<ellipse cx="110" cy="110" rx="75" ry="22" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="3 3"/>' +
                 '<line x1="110" y1="25" x2="110" y2="195" stroke="currentColor" stroke-opacity="0.3"/>' +
                 '<line x1="25" y1="110" x2="195" y2="110" stroke="currentColor" stroke-opacity="0.3"/>' +
-                '<line x1="110" y1="110" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#0d7480" stroke-width="3"/>' +
-                '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6" fill="#0d7480"/>' +
+                '<line x1="110" y1="110" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="var(--action)" stroke-width="3"/>' +
+                '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6" fill="var(--action)"/>' +
                 '<text x="103" y="20" font-size="11" fill="currentColor">|0&gt;</text>' +
                 '<text x="103" y="210" font-size="11" fill="currentColor">|1&gt;</text>' +
                 '<text x="190" y="114" font-size="11" fill="currentColor">|+&gt;</text>' +
@@ -641,8 +641,8 @@
             '<div class="glance-box"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:340px;height:auto" role="img" aria-label="Rectifier waveform">' +
               '<line x1="16" y1="80" x2="' + (W - 16) + '" y2="80" stroke="currentColor" stroke-opacity="0.3"/>' +
               '<path d="' + inPts.join(" ") + '" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="4 3" stroke-width="1.5"/>' +
-              '<path d="' + outPts.join(" ") + '" fill="none" stroke="#0d7480" stroke-width="2.5"/>' +
-              '<text x="16" y="16" font-size="11" fill="currentColor">Dashed: V_in | Teal Solid: V_out</text>' +
+              '<path d="' + outPts.join(" ") + '" fill="none" stroke="var(--action)" stroke-width="2.5"/>' +
+              '<text x="16" y="16" font-size="11" fill="currentColor">Dashed: V_in | Gold Solid: V_out</text>' +
             '</svg></div>' +
             '<div class="callout callout--ok">' +
               '<strong>V_dc:</strong> <span class="mono">' + vdc.toFixed(2) + ' V</span><br>' +
@@ -689,8 +689,8 @@
           '<div class="grid-2">' +
             '<div class="glance-box"><svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:340px;height:auto" role="img" aria-label="Sensor transfer curve">' +
               '<line x1="20" y1="' + (H - 20) + '" x2="' + (W - 20) + '" y2="' + (H - 20) + '" stroke="currentColor" stroke-opacity="0.35"/>' +
-              '<path d="' + pathD + '" fill="none" stroke="#0d7480" stroke-width="2.5"/>' +
-              '<circle cx="' + sx(clStim).toFixed(1) + '" cy="' + sy(curY).toFixed(1) + '" r="5" fill="#0f7d45"/>' +
+              '<path d="' + pathD + '" fill="none" stroke="var(--action)" stroke-width="2.5"/>' +
+              '<circle cx="' + sx(clStim).toFixed(1) + '" cy="' + sy(curY).toFixed(1) + '" r="5" fill="var(--ok)"/>' +
             '</svg></div>' +
             '<div class="callout callout--ok">' +
               '<strong>' + esc(sMeta.name) + '</strong><br>' +

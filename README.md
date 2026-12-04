@@ -4,6 +4,10 @@
 
 Offline-capable static & optional cloud-synced study portal for **Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad** — BE/B.Tech Semester-1 students (CSE / IT / CIC / CSM / CSE-IoT / AI&DS), grounded directly in the official **R26 Scheme of Instruction & Syllabi (AY 2026–27)**.
 
+## What Is Included (v3.4.0 — Editorial Yellow & White UI + PC & Mobile Downloads Hub)
+- **Crisp Yellow & White Taste-Skill Identity**: Pure white (`#FFFFFF`) & warm paper (`#FAF9F5`) surfaces with rich yellow (`#F4B400` / `#16140F` ink) CTAs, WCAG AA+ `#8F5B00` links, Obsidian + Luminous Gold Dark Mode (`#12110E` / `#F8C938`), and AAA High-Contrast Mode — plus matching Pillow-generated PWA, Android, iOS, Windows `.ico`, and macOS `.icns` icons.
+- **OS-Aware Download Center (`pages/downloads.html`)**: Automatically detects the visitor's OS (Windows `.exe`/`.msi`, macOS Universal `.dmg`, Linux `.AppImage`/`.deb`/`.rpm`, Android `.apk`/`.aab`, iOS/PWA, or Portable Offline ZIP) and surfaces recommended installers across top navigation, mobile drawer, Home banner, and footer.
+
 ## What Is Included (v3.3.0 — Multi-Platform Store-Ready Monorepo)
 - **Clean Monorepo Architecture (`packages/` + `apps/`)**:
   - `packages/shared-data/`: Single canonical source of truth for all 10 R26 courses, 400 MCQs, 225 revision questions, 14 PYQs, 183 materials, and schemas (synced to `data/` via `scripts/sync-bundle.py`).

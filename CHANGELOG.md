@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.4.0] - 2026-12-04
+### Added & Redesigned
+- **Editorial Yellow & White Primary UI Redesign (`css/styles.css`, `assets/favicon.svg`, `manifest.webmanifest`)**:
+  - Rebuilt the Taste-Skill visual system around crisp Editorial White (`#FFFFFF`) & Warm Paper (`#FAF9F5`) surfaces with deep charcoal ink (`#16140F`), rich academic yellow primary buttons (`#F4B400` hover `#DDA200` paired with `#16140F` dark text), WCAG AA+ amber-ochre text links (`#8F5B00` on white, `>= 5.5:1`), zero violet/lavender anywhere, warm Obsidian + Luminous Gold Dark Mode (`#12110E` / `#F8C938`), and WCAG AAA (`>= 7:1`) High-Contrast Mode.
+  - Updated SVG favicons, Canvas study cards (`js/study-tools.js`), interactive SVG curve plots (`js/simulators.js`), Android styles (`apps/mobile/`), Capacitor status bar sync (`packages/platform-bridge/`), and regenerated all PNG/ICO/ICNS/Splash store assets (`scripts/generate_store_assets.py`).
+- **Dedicated PC & Mobile App Download Hub (`pages/downloads.html`, `js/downloads.js`, `index.html`)**:
+  - Added auto OS-detecting download center featuring cards for **Windows** (`.exe`, `.msi`), **macOS** Universal (`.dmg`), **Linux** (`.AppImage`, `.deb`, `.rpm`), **Android** (`.apk`, Play Store `.aab`), **iOS / Safari Offline PWA**, and **Portable Offline ZIP** with on-demand & production GitHub Releases API lookup (`vercel.json` CSP updated for `https://api.github.com`).
+  - Wired `"Download Apps"` links into top navigation, mobile drawers, footers, Home hero & OS-aware download strip (`js/home.js`), `sitemap.xml`, and `sw.js` (`cs-r26-v3.4.0`).
+
 ## [3.3.0] - 2026-12-04
 ### Added
 - **Multi-Platform Monorepo Architecture**: Organized canonical data into `packages/shared-data/`, cross-platform native adapters into `packages/platform-bridge/`, and core UI + `CSFeatures` plugin registry (`packages/web-core/js/feature-registry.js`) alongside dedicated targets `apps/web/`, `apps/mobile/` (Android & iOS), and `apps/desktop/` (Windows, macOS, Linux).

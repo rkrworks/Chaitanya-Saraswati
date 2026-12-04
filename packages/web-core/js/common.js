@@ -485,7 +485,7 @@
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", valid === "dark" ? "#111518" : "#f7f9fa");
+      metaTheme.setAttribute("content", valid === "dark" ? "#12110e" : "#ffffff");
     }
     if (window.CSPlatform && window.CSPlatform.syncStatusBar) {
       window.CSPlatform.syncStatusBar(valid);

@@ -1,4 +1,4 @@
-const CACHE_NAME = "cs-r26-v3.2.0";
+const CACHE_NAME = "cs-r26-v3.4.0";
 const OFFLINE_PACK_CACHE = "cs-offline-materials-v1";
 const CORE_ASSETS = [
   "./",
@@ -24,6 +24,7 @@ const CORE_ASSETS = [
   "./js/study-tools.js",
   "./js/simulators.js",
   "./js/cram.js",
+  "./js/downloads.js",
   "./js/pages.js",
   "./data/courses.json",
   "./data/pyq/index.json",
@@ -44,6 +45,7 @@ const CORE_ASSETS = [
   "./pages/quick-glance.html",
   "./pages/pyq.html",
   "./pages/progress.html",
+  "./pages/downloads.html",
   "./pages/account.html",
   "./pages/about.html",
   "./pages/studio.html"
@@ -75,7 +77,7 @@ self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
-  if (url.hostname.endsWith(".supabase.co") || url.pathname.indexOf("/api/") === 0) {
+  if (url.hostname.endsWith(".supabase.co") || url.hostname === "api.github.com" || url.pathname.indexOf("/api/") === 0) {
     event.respondWith(fetch(event.request));
     return;
   }

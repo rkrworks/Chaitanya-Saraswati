@@ -99,7 +99,7 @@ async function runTests() {
     await ctx.CSPlatform.storage.setItem("k1", "v1");
     assert((await ctx.CSPlatform.storage.getItem("k1")) === "v1", "Capacitor Preferences get/set failed");
     await ctx.CSPlatform.syncStatusBar("dark");
-    assert(log.status.includes("DARK") && log.status.includes("#111518"), "Capacitor StatusBar dark sync failed");
+    assert(log.status.includes("DARK") && log.status.includes("#12110e"), "Capacitor StatusBar dark sync failed");
     await ctx.CSPlatform.haptic("medium");
     assert(log.haptics.includes("MEDIUM"), "Capacitor Haptics failed");
     await ctx.CSPlatform.openDocument({ url: "../materials/26MEC02/Gear.dwg", fileName: "Gear.dwg" });

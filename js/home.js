@@ -389,6 +389,33 @@
         }).catch(function () {});
       }
 
+      function renderDownloadStrip() {
+        const host = document.getElementById("homeDownloadStrip");
+        if (!host) return;
+        const os = window.CSPlatform && window.CSPlatform.getOS ? window.CSPlatform.getOS() : "web";
+        const labels = {
+          windows: { title: "Windows PC App (.exe / .msi)", btn: "Get Windows Installer" },
+          macos: { title: "macOS Universal App (.dmg)", btn: "Get macOS App" },
+          linux: { title: "Linux App (.AppImage / .deb / .rpm)", btn: "Get Linux Package" },
+          android: { title: "Android App (.apk & Play Store)", btn: "Get Android App" },
+          ios: { title: "iOS & iPadOS App + Safari Offline", btn: "Get iOS / PWA Guide" },
+          web: { title: "Desktop & Mobile Native Apps", btn: "Download PC & Mobile Apps" }
+        };
+        const rec = labels[os] || labels.web;
+        host.innerHTML =
+          '<div class="download-strip">' +
+            '<div class="stack" style="gap:4px">' +
+              '<div class="row-wrap"><span class="badge badge--accent">' + esc(rec.title) + '</span><span class="muted" style="font-size:0.875rem">Windows · macOS · Linux · Android · iOS</span></div>' +
+              '<strong>Study 100% offline anywhere with all 10 courses, 400 MCQs, and 183 files.</strong>' +
+            '</div>' +
+            '<div class="os-pill-row">' +
+              '<a class="btn btn--primary" href="pages/downloads.html">' + esc(rec.btn) + '</a>' +
+              '<a class="btn btn--secondary" href="pages/quick-glance.html">Open Quick Glance</a>' +
+            '</div>' +
+          '</div>';
+      }
+
+      renderDownloadStrip();
       renderDaily5();
       renderContinueStrip();
       renderBranches();
