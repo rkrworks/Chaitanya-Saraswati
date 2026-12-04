@@ -1,0 +1,11 @@
+apps/
+packages/
+store-assets/
+supabase/
+.github/
+tests/
+scripts/
+docs/
+README.md
+CHANGELOG.md
+features-antigravity-prompt.md

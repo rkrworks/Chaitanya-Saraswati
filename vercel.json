@@ -1,6 +1,4 @@
 {
-  "buildCommand": "python3 scripts/build-platforms.py --target root",
-  "outputDirectory": ".",
   "cleanUrls": false,
   "headers": [
     {

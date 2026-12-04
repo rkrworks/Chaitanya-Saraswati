@@ -43,7 +43,15 @@ jobs:
           node tests/test_sync_merge.mjs
           node tests/test_platform_bridge.mjs
 
+      - name: Setup Chrome for headless DOM & mobile tests
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
       - name: Run headless Chromium DOM, desktop & mobile viewport tests
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
         run: |
           node tests/test_dom.mjs
           node tests/test_mobile.mjs
