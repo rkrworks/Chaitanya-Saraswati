@@ -15,27 +15,27 @@ Offline-capable static & optional cloud-synced study portal for **Chaitanya Bhar
 - **Warm Paper & Ink-Teal Taste-Skill Identity**: Warm paper (`#faf7f2`) & oat surface (`#f1ece3`) paired with deep charcoal ink (`#1c2b30`), Ink-Teal primary controls (`#1f5f5b`), Warm Ochre highlight/progress/focus accents (`#b7791f` / `#8a5a12`), Obsidian Ink-Teal Dark Mode (`#12191c` / `#5cc2b5`), and AAA High-Contrast Mode (`#004c54`).
 - **OS-Aware Download Center (`pages/downloads.html`)**: Automatically detects the visitor's OS (Windows `.exe`/`.msi`, macOS Universal `.dmg`, Linux `.AppImage`/`.deb`/`.rpm`, Android `.apk`/`.aab`, iOS/PWA, or Portable Offline ZIP) and surfaces recommended installers across top navigation, mobile drawer, Home banner, and footer.
 
-## What Is Included (v3.3.0 — Multi-Platform Store-Ready Monorepo)
-- **Clean Monorepo Architecture (`packages/` + `apps/`)**:
-  - `packages/shared-data/`: Single canonical source of truth for all 10 R26 courses, 400 MCQs, 225 revision questions, 14 PYQs, 183 materials, and schemas (synced to `data/` via `scripts/sync-bundle.py`).
-  - `packages/platform-bridge/`: Unified `window.CSPlatform` native bridge with dedicated adapters for **Web** (`localStorage` + IndexedDB), **Capacitor 6** (Android/iOS `@capacitor/preferences`, SQLite, QuickLook/`FileOpener`, hardware Back button, StatusBar sync, Haptics, Local Notifications), and **Tauri v2** (Windows/macOS/Linux AppData JSON + rolling `.bak` backups, native `.dwg`/`.docx`/`.pptx` opener via `tauri-plugin-opener`, System Tray Pomodoro timer, OS menu bar, native notifications).
-  - `packages/web-core/`: Shared Taste-Skill core UI + `CSFeatures` plugin registry (`window.CSFeatures.register(...)`).
-  - `apps/web/`, `apps/mobile/` (Capacitor Android Target SDK 35 + iOS 15+ Universal `PrivacyInfo.xcprivacy`), `apps/desktop/` (Tauri v2 Rust workspace + `windows/`, `macos/`, `linux/` configs), `store-assets/`, and `legal/` (`privacy-policy.html`, `terms-of-use.html`).
+## Architecture & Single Source of Truth
+- **Canonical Data (`data/`), Styles (`css/`), and ES Modules (`js/`)**: `data/*.json`, `css/styles.css`, and `js/**/*.js` are the single source of truth.
+- **Browser Bundles (`build/js/`)**: `npm run build:web` compiles focused ES modules under `js/` into gitignored IIFE bundles under `build/js/` so every page works cleanly over both HTTP(S) and double-clicked `file://`.
+- **Platform Targets (`packages/` + `apps/`)**: `packages/platform-bridge/` provides the `window.CSPlatform` native bridge across Web (`localStorage` + IndexedDB), Capacitor (Android/iOS), and Tauri (Windows/macOS/Linux). Running `npm run build` (`scripts/build-platforms.py --target all`) prepares `packages/web-core/` and `apps/{web,mobile,desktop}/` from canonical root sources.
 
 ## Multi-Platform Build Commands
-- **Sync Packages & Generate Store/OS Icons:**
+- **Compile Client ES Modules (`build/js/`), Sync Bundles & Assemble Platforms:**
   ```bash
+  npm ci
+  npm run build:web
   python3 scripts/sync-bundle.py
-  python3 scripts/build-platforms.py --target all
+  npm run build
   python3 scripts/generate_store_assets.py
   ```
-- **Web / Vercel (`apps/web/`):** Deploys cleanly via `vercel.json` (`python3 scripts/build-platforms.py --target root`) or `cd apps/web && npm run build`.
-- **Android APK & Google Play AAB (`apps/mobile/android/`):** Set `CS_KEYSTORE_PATH`, `CS_KEYSTORE_PASSWORD`, `CS_KEY_ALIAS`, `CS_KEY_PASSWORD` env vars and run `cd apps/mobile && npm install && npm run build:android:aab` (or `npm run build:android:apk`).
-- **iOS Universal IPA / TestFlight (`apps/mobile/ios/`):** On macOS + Xcode: `cd apps/mobile && npm install && npm run build:ios:ipa`.
+- **Web / Vercel:** Deploys via `vercel.json` (`buildCommand: "npm run build:web"`).
+- **Android APK & Google Play AAB (`apps/mobile/android/`):** Set `CS_KEYSTORE_PATH`, `CS_KEYSTORE_PASSWORD`, `CS_KEY_ALIAS`, `CS_KEY_PASSWORD` env vars and run `cd apps/mobile && npm ci && npm run build:android:aab` (or `npm run build:android:apk`).
+- **iOS Universal IPA / TestFlight (`apps/mobile/ios/`):** On macOS + Xcode: `cd apps/mobile && npm ci && npm run build:ios:ipa`.
 - **Desktop Installers (`apps/desktop/` — Windows, macOS, Linux):**
-  - Windows (`NSIS .exe` & `.msi`, x64/ARM64): `cd apps/desktop && npm install && npm run build:win`
-  - macOS Universal `.dmg` (Apple Silicon + Intel): `cd apps/desktop && npm install && npm run build:mac`
-  - Linux `.AppImage`, `.deb`, `.rpm`: `cd apps/desktop && npm install && npm run build:linux`
+  - Windows (`NSIS .exe` & `.msi`, x64/ARM64): `cd apps/desktop && npm ci && npm run build:win`
+  - macOS Universal `.dmg` (Apple Silicon + Intel): `cd apps/desktop && npm ci && npm run build:mac`
+  - Linux `.AppImage`, `.deb`, `.rpm`: `cd apps/desktop && npm ci && npm run build:linux`
 
 ## What Is Included (v3.2.0 — 10 High-Impact Interactive Study Features)
 - **Exam-Eve "Panic Mode" Sprint (`pages/cram.html`)**: Time-budgeted (`30m` / `60m` / `3h`) swipeable cram feed prioritizing weakest units from `cs_progress_v1`, formulas, Quick Glance recall points, and Question Bank items with a live countdown timer.
@@ -106,20 +106,52 @@ Offline-capable static & optional cloud-synced study portal for **Chaitanya Bhar
   python3 scripts/build-dist.py
   ```
 
+## Environment Variables
+
+All environment variables are optional for offline usage. Copy `.env.example` to `.env` (gitignored) when configuring cloud sync, custom browser test paths, or signed Android builds.
+
+| Variable | Scope | Required | Purpose |
+| :--- | :--- | :--- | :--- |
+| `SUPABASE_URL` | Server & `/api/config` | For cloud sync | Supabase project base URL (`https://<ref>.supabase.co`). If unset, `/api/config` returns `{ "cloudEnabled": false }`. |
+| `SUPABASE_ANON_KEY` | Server & `/api/config` | For cloud sync | Public Supabase anon key used by `js/auth.js` and user-scoped REST calls. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only (`api/account/delete.js`, `api/_lib/supabase.js`) | For `/api/account/delete` & durable rate limits | Elevated admin key used strictly inside serverless functions. Never exposed to HTML, JS, or `/api/config`. When omitted, sync rate limiting falls back to per-instance memory buckets. |
+| `CHROME_BIN` | Test scripts (`tests/*.mjs`) | Optional | Explicit Chrome/Chromium executable path for headless browser smoke tests. |
+| `CHROME_PATH` | Test scripts (`tests/*.mjs`) | Optional | Fallback Chrome/Chromium executable path checked after `CHROME_BIN`. |
+| `DEBUG` | Test scripts (`tests/*.mjs`) | Optional | Set `DEBUG=1` to print verbose CDP page telemetry and temp-profile cleanup diagnostics. |
+| `CS_KEYSTORE_PATH` | Android Gradle (`apps/mobile/android/app/build.gradle`) | Signed Play releases | Filesystem path to the Android `.keystore` upload key. |
+| `CS_KEYSTORE_PASSWORD` | Android Gradle | Signed Play releases | Password for the keystore specified in `CS_KEYSTORE_PATH`. |
+| `CS_KEY_ALIAS` | Android Gradle | Signed Play releases | Signing key alias inside the Android keystore. |
+| `CS_KEY_PASSWORD` | Android Gradle | Signed Play releases | Password for `CS_KEY_ALIAS`. |
+
 ## Automated Test Suite & CI
-Run all quality gates locally (same suite executed by `.github/workflows/ci.yml`):
+Require Node.js `22.x` (see `.nvmrc`) and Python `3.12+` with `pip install -r requirements-dev.txt`.
+
 ```bash
-python3 tests/check_links.py
-python3 tests/check_mcq.py
-python3 tests/check_syllabus.py
-python3 tests/check_taste.py
-python3 tests/check_contrast.py
-python3 tests/check_bundle.py
-python3 tests/check_schemas_and_seo.py
-python3 tests/check_security.py
-node tests/check_js.mjs
-node tests/test_sync_merge.mjs
-node tests/test_platform_bridge.mjs
-node tests/test_dom.mjs
-node tests/test_mobile.mjs
+npm run lint
+npm run format:check
+npm run typecheck
+npm test
+npm run test:all
 ```
+
+## Troubleshooting
+
+### 1. Double-clicking `index.html` (`file://` mode) shows missing data or blank widgets
+- Ensure you have run `python3 scripts/sync-bundle.py` (to regenerate `data/bundle.js`) and `npm run build:web` (to regenerate `build/js/*.js`).
+- Standard ES `<script type="module">` tags fail over `file://` due to browser CORS restrictions; `scripts/build-web.mjs` bundles `js/` entrypoints into classic IIFE scripts in `build/js/` specifically for zero-server offline compatibility.
+
+### 2. Cloud sync shows "Local Only" or cloud login is unavailable
+- Over `file://`, cloud sync is intentionally disabled (`{ cloudEnabled: false }`) so local study progress works with zero network errors.
+- Over HTTP(S) / Vercel, verify `SUPABASE_URL` and `SUPABASE_ANON_KEY` are set in Vercel Environment Variables (and `/api/config` returns `"cloudEnabled": true`).
+- For permanent account deletion (`/api/account/delete`), `SUPABASE_SERVICE_ROLE_KEY` must also be configured server-side.
+- If a `409` revision conflict occurs across devices, use the **Review sync changes** dialog (`Local` / `Cloud` / `Keep Both`) to resolve diverging notes or profiles.
+
+### 3. Stale UI or JS changes do not appear in the browser (Service Worker cache)
+- `sw.js` caches app shell scripts and CSS under a versioned `CACHE_NAME`. During local development, open **DevTools -> Application -> Service Workers -> Bypass for network** (or **Clear site data**) and hard-reload.
+- When cutting a release, bump `CACHE_NAME` in `sw.js` alongside `package.json`.
+
+### 4. Required Build Order After Edits
+1. After editing any file under `data/`: run `python3 scripts/sync-bundle.py` to refresh `data/bundle.js` and `data/search-index.json`.
+2. After editing any source script under `js/` or `packages/platform-bridge/`: run `npm run build:web` to rebuild `build/js/*.js`.
+3. Before packaging mobile/desktop installers or checking platform drift: run `npm run build` (`npm run build:web && python3 scripts/build-platforms.py --target all`).
+
