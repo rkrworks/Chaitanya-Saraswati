@@ -1,0 +1,6 @@
+{
+  "name": "@chaitanya-saraswati/web-core",
+  "version": "3.3.0",
+  "private": true,
+  "description": "Shared UI core, Taste-Skill CSS, math formatter, simulators, study tools, and CSFeatures plugin registry"
+}

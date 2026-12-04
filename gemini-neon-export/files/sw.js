@@ -1,20 +1,38 @@
-const CACHE_NAME = "cs-r26-v2.0.0";
+const CACHE_NAME = "cs-r26-v3.5.1";
+const OFFLINE_PACK_CACHE = "cs-offline-materials-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./404.html",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
+  "./assets/icon-maskable-512.png",
+  "./assets/apple-touch-icon.png",
+  "./assets/vendor/pdfjs/pdf.min.mjs",
+  "./assets/vendor/pdfjs/pdf.worker.min.mjs",
   "./css/styles.css",
+  "./js/platform-bridge.js",
+  "./js/feature-registry.js",
   "./js/common.js",
+  "./js/cloud-sync.js",
+  "./js/mobile-reader.js",
+  "./js/auth.js",
   "./js/home.js",
   "./js/subject.js",
   "./js/study-tools.js",
+  "./js/simulators.js",
+  "./js/cram.js",
+  "./js/downloads.js",
+  "./js/egc-flashcards.js",
   "./js/pages.js",
+  "./data/flashcards-26egc01.js",
   "./data/courses.json",
   "./data/pyq/index.json",
   "./data/materials/index.json",
   "./data/search-index.json",
+  "./pages/cram.html",
   "./pages/26MTC01.html",
   "./pages/26PYC01.html",
   "./pages/26CSC01.html",
@@ -29,6 +47,8 @@ const CORE_ASSETS = [
   "./pages/quick-glance.html",
   "./pages/pyq.html",
   "./pages/progress.html",
+  "./pages/downloads.html",
+  "./pages/account.html",
   "./pages/about.html",
   "./pages/studio.html"
 ];
@@ -47,7 +67,7 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(
-        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
+        keys.filter(function (k) { return k !== CACHE_NAME && k !== OFFLINE_PACK_CACHE; }).map(function (k) { return caches.delete(k); })
       );
     }).then(function () {
       return self.clients.claim();
@@ -58,20 +78,42 @@ self.addEventListener("activate", function (event) {
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
+
+  if (url.hostname.endsWith(".supabase.co") || url.hostname === "api.github.com" || url.pathname.indexOf("/api/") === 0) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
+  const isNetworkFirst = event.request.mode === "navigate" || /\.(json|html|js|css)$/i.test(url.pathname) || url.pathname === "/";
+  if (isNetworkFirst) {
+    event.respondWith(
+      fetch(event.request).then(function (resp) {
+        if (resp && resp.status === 200) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
+        }
+        return resp;
+      }).catch(function () {
+        return caches.match(event.request);
+      })
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.open(CACHE_NAME).then(function (cache) {
-      return cache.match(event.request).then(function (cached) {
+    caches.match(event.request).then(function (anyCached) {
+      return caches.open(CACHE_NAME).then(function (cache) {
         const fetched = fetch(event.request).then(function (resp) {
           if (resp && resp.status === 200) {
             cache.put(event.request, resp.clone());
           }
           return resp;
         }).catch(function () {
-          return cached;
+          return anyCached;
         });
-        return cached || fetched;
+        return anyCached || fetched;
       });
     })
   );

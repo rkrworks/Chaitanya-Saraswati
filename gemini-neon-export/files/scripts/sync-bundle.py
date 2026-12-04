@@ -1,10 +1,34 @@
 import argparse
 import json
 import os
+import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
+SHARED_DATA = os.path.join(ROOT, "packages", "shared-data")
+
+
+def sync_shared_to_data(check_only=False):
+    if not os.path.isdir(SHARED_DATA):
+        return []
+    out_of_sync = []
+    for root_dir, _, files in os.walk(SHARED_DATA):
+        for fn in sorted(files):
+            if not fn.endswith(".json"):
+                continue
+            src = os.path.join(root_dir, fn)
+            rel = os.path.relpath(src, SHARED_DATA)
+            dst = os.path.join(DATA, rel)
+            src_txt = open(src, encoding="utf-8").read()
+            dst_txt = open(dst, encoding="utf-8").read() if os.path.exists(dst) else ""
+            if src_txt != dst_txt:
+                if check_only:
+                    out_of_sync.append("data/" + rel)
+                else:
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    shutil.copy2(src, dst)
+    return out_of_sync
 
 
 def load_json(path):
@@ -127,7 +151,7 @@ def main():
     search_path = os.path.join(DATA, "search-index.json")
 
     if args.check:
-        stale = []
+        stale = sync_shared_to_data(check_only=True)
         if not os.path.exists(bundle_path) or open(bundle_path, encoding="utf-8").read() != bundle_js:
             stale.append("data/bundle.js")
         if not os.path.exists(search_path) or open(search_path, encoding="utf-8").read() != search_json:
@@ -137,6 +161,11 @@ def main():
             sys.exit(1)
         print("Bundle and search-index are in sync.")
         return
+
+    sync_shared_to_data(check_only=False)
+    bundle = build_bundle()
+    search_index = build_search_index(bundle)
+    bundle_js, search_json = serialize_outputs(bundle, search_index, minify=True if args.minify or True else False)
 
     with open(bundle_path, "w", encoding="utf-8") as f:
         f.write(bundle_js)

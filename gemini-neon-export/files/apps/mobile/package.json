@@ -1,0 +1,31 @@
+{
+  "name": "@chaitanya-saraswati/mobile",
+  "version": "3.3.0",
+  "private": true,
+  "description": "Capacitor 6 native Android & iOS project for Chaitanya Saraswati",
+  "scripts": {
+    "prepare:www": "python3 ../../scripts/build-platforms.py --target mobile",
+    "sync": "npm run prepare:www && npx cap sync",
+    "sync:android": "npm run prepare:www && npx cap sync android",
+    "sync:ios": "npm run prepare:www && npx cap sync ios",
+    "build:android:apk": "npm run sync:android && cd android && ./gradlew assembleRelease",
+    "build:android:aab": "npm run sync:android && cd android && ./gradlew bundleRelease",
+    "build:ios:ipa": "npm run sync:ios && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -archivePath ios/build/App.xcarchive archive && xcodebuild -exportArchive -archivePath ios/build/App.xcarchive -exportOptionsPlist ios/ExportOptions.plist -exportPath ios/build/export"
+  },
+  "dependencies": {
+    "@capacitor-community/sqlite": "^6.0.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/browser": "^6.0.0",
+    "@capacitor/core": "^6.1.0",
+    "@capacitor/haptics": "^6.0.0",
+    "@capacitor/local-notifications": "^6.1.0",
+    "@capacitor/preferences": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/ios": "^6.1.0"
+  }
+}

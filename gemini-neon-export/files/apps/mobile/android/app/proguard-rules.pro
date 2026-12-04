@@ -1,0 +1,3 @@
+-keep class com.getcapacitor.** { *; }
+-keep class in.cbit.chaitanyasaraswati.** { *; }
+-dontwarn com.google.errorprone.annotations.**

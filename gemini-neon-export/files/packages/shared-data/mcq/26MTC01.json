@@ -1,0 +1,965 @@
+{
+  "course": "26MTC01",
+  "questions": [
+    {
+      "id": "26MTC01-U1-Q01",
+      "unit": 1,
+      "topic": "Rolle's Theorem",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which condition is NOT required for Rolle's Theorem on [a, b]?",
+      "options": [
+        "Continuity on [a, b]",
+        "Differentiability on (a, b)",
+        "f(a) = f(b)",
+        "f''(x) exists on [a, b]"
+      ],
+      "answer": 3,
+      "explanation": "Rolle's Theorem requires continuity on [a,b], differentiability on (a,b), and f(a)=f(b); second derivatives are not required."
+    },
+    {
+      "id": "26MTC01-U1-Q02",
+      "unit": 1,
+      "topic": "Rolle's Theorem",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "For f(x) = x^2 - 4x + 3 on [1, 3], the value of c satisfying Rolle's Theorem is:",
+      "options": [
+        "1.5",
+        "2",
+        "2.5",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "f'(c) = 2c - 4 = 0 gives c = 2, which lies in (1, 3)."
+    },
+    {
+      "id": "26MTC01-U1-Q03",
+      "unit": 1,
+      "topic": "Lagrange's MVT",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Geometrically, Lagrange's Mean Value Theorem states that at some point c in (a, b) the tangent is:",
+      "options": [
+        "Perpendicular to the x-axis",
+        "Parallel to the chord joining (a, f(a)) and (b, f(b))",
+        "Horizontal",
+        "Passing through the origin"
+      ],
+      "answer": 1,
+      "explanation": "f'(c) = [f(b)-f(a)]/(b-a) equals the slope of the secant chord joining the endpoints."
+    },
+    {
+      "id": "26MTC01-U1-Q04",
+      "unit": 1,
+      "topic": "Lagrange's MVT",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "For f(x) = x^2 on [1, 3], the value of c in Lagrange's MVT is:",
+      "options": [
+        "1.5",
+        "2",
+        "2.5",
+        "sqrt(3)"
+      ],
+      "answer": 1,
+      "explanation": "f'(c) = 2c = (9 - 1)/(3 - 1) = 4, so c = 2."
+    },
+    {
+      "id": "26MTC01-U1-Q05",
+      "unit": 1,
+      "topic": "Cauchy's MVT",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Cauchy's Mean Value Theorem reduces to Lagrange's MVT when g(x) is chosen as:",
+      "options": [
+        "g(x) = 1",
+        "g(x) = x",
+        "g(x) = x^2",
+        "g(x) = e^x"
+      ],
+      "answer": 1,
+      "explanation": "When g(x) = x, g'(c) = 1 and g(b) - g(a) = b - a, yielding LMVT."
+    },
+    {
+      "id": "26MTC01-U1-Q06",
+      "unit": 1,
+      "topic": "Rolle's Theorem",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Why does Rolle's Theorem fail for f(x) = |x| on [-1, 1]?",
+      "options": [
+        "f(-1) != f(1)",
+        "f is discontinuous at 0",
+        "f is not differentiable at x = 0",
+        "f is unbounded"
+      ],
+      "answer": 2,
+      "explanation": "|x| is continuous on [-1,1] and f(-1)=f(1)=1, but it has a sharp corner and is not differentiable at x = 0."
+    },
+    {
+      "id": "26MTC01-U1-Q07",
+      "unit": 1,
+      "topic": "Curvature",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The curvature of a straight line at any point is:",
+      "options": [
+        "1",
+        "0",
+        "Infinity",
+        "-1"
+      ],
+      "answer": 1,
+      "explanation": "A straight line has y'' = 0, so curvature kappa = |y''|/(1+y'^2)^(3/2) = 0."
+    },
+    {
+      "id": "26MTC01-U1-Q08",
+      "unit": 1,
+      "topic": "Radius of Curvature",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "For a circle of radius R, the radius of curvature at every point is:",
+      "options": [
+        "1/R",
+        "R",
+        "2R",
+        "R^2"
+      ],
+      "answer": 1,
+      "explanation": "The osculating circle of a circle is the circle itself, so rho = R everywhere."
+    },
+    {
+      "id": "26MTC01-U1-Q09",
+      "unit": 1,
+      "topic": "Radius of Curvature",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The radius of curvature of y = e^x at x = 0 is:",
+      "options": [
+        "1",
+        "sqrt(2)",
+        "2*sqrt(2)",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "At x=0, y1 = e^0 = 1 and y2 = e^0 = 1. Thus rho = (1 + 1^2)^(3/2) / 1 = 2^(3/2) = 2*sqrt(2)."
+    },
+    {
+      "id": "26MTC01-U1-Q10",
+      "unit": 1,
+      "topic": "Centre of Curvature",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "For a Cartesian curve y = f(x), the x-coordinate of the centre of curvature is:",
+      "options": [
+        "x + y1(1 + y1^2)/y2",
+        "x - y1(1 + y1^2)/y2",
+        "x - (1 + y1^2)/y2",
+        "x + y2/(1 + y1^2)"
+      ],
+      "answer": 1,
+      "explanation": "Standard formula: x_bar = x - y1*(1 + y1^2)/y2 and y_bar = y + (1 + y1^2)/y2."
+    },
+    {
+      "id": "26MTC01-U1-Q11",
+      "unit": 1,
+      "topic": "Evolute",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The evolute of a curve is defined as the locus of its:",
+      "options": [
+        "Tangents",
+        "Normals",
+        "Centres of curvature",
+        "Points of inflection"
+      ],
+      "answer": 2,
+      "explanation": "By definition, the evolute is the locus of the centre of curvature (and the envelope of its normals)."
+    },
+    {
+      "id": "26MTC01-U1-Q12",
+      "unit": 1,
+      "topic": "Involute",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If curve C2 is the evolute of curve C1, then C1 is called the ____ of C2.",
+      "options": [
+        "Asymptote",
+        "Involute",
+        "Pedal curve",
+        "Envelope"
+      ],
+      "answer": 1,
+      "explanation": "Evolute and involute are inverse geometric concepts: C1 is an involute of its evolute C2."
+    },
+    {
+      "id": "26MTC01-U2-Q01",
+      "unit": 2,
+      "topic": "Partial Derivatives",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "If f(x, y) = x^3 y^2 + 5y, then partial f / partial x is:",
+      "options": [
+        "3x^2 y^2 + 5",
+        "3x^2 y^2",
+        "2x^3 y + 5",
+        "6xy"
+      ],
+      "answer": 1,
+      "explanation": "Treating y as a constant, d/dx(x^3 y^2 + 5y) = 3x^2 y^2."
+    },
+    {
+      "id": "26MTC01-U2-Q02",
+      "unit": 2,
+      "topic": "Higher Order Partials",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "For f(x, y) = sin(xy), the mixed partial derivative f_xy equals:",
+      "options": [
+        "f_yx",
+        "f_xx",
+        "-f_yx",
+        "0"
+      ],
+      "answer": 0,
+      "explanation": "Since f and its second partial derivatives are continuous everywhere, Clairaut's theorem guarantees f_xy = f_yx."
+    },
+    {
+      "id": "26MTC01-U2-Q03",
+      "unit": 2,
+      "topic": "Implicit Differentiation",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If f(x, y) = 0 defines y implicitly as a function of x, then dy/dx equals:",
+      "options": [
+        "fx / fy",
+        "-fx / fy",
+        "-fy / fx",
+        "fx * fy"
+      ],
+      "answer": 1,
+      "explanation": "Differentiating f(x,y)=0 gives fx dx + fy dy = 0, so dy/dx = -fx/fy."
+    },
+    {
+      "id": "26MTC01-U2-Q04",
+      "unit": 2,
+      "topic": "Total Derivative",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If u = x^2 + y^2 where x = t and y = 2t, then du/dt at t = 1 is:",
+      "options": [
+        "5",
+        "10",
+        "4",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "u = t^2 + 4t^2 = 5t^2 => du/dt = 10t = 10 at t = 1."
+    },
+    {
+      "id": "26MTC01-U2-Q05",
+      "unit": 2,
+      "topic": "Jacobian",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The Jacobian J(x, y / r, theta) for polar transformation x = r cos(theta), y = r sin(theta) is:",
+      "options": [
+        "1",
+        "r",
+        "r^2",
+        "sin(theta)"
+      ],
+      "answer": 1,
+      "explanation": "det([[cos t, -r sin t],[sin t, r cos t]]) = r(cos^2 t + sin^2 t) = r."
+    },
+    {
+      "id": "26MTC01-U2-Q06",
+      "unit": 2,
+      "topic": "Jacobian",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If J = J(u, v / x, y) and J' = J(x, y / u, v), then J * J' is equal to:",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "u*v"
+      ],
+      "answer": 1,
+      "explanation": "By the chain rule for Jacobians, the product of forward and inverse Jacobians is always 1."
+    },
+    {
+      "id": "26MTC01-U2-Q07",
+      "unit": 2,
+      "topic": "Functional Dependence",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Two functions u(x,y) and v(x,y) are functionally dependent if and only if their Jacobian J(u,v/x,y) is:",
+      "options": [
+        "1",
+        "0",
+        "Negative",
+        "Constant non-zero"
+      ],
+      "answer": 1,
+      "explanation": "Vanishing Jacobian J(u,v/x,y) = 0 identically is the necessary and sufficient condition for functional dependence."
+    },
+    {
+      "id": "26MTC01-U2-Q08",
+      "unit": 2,
+      "topic": "Jacobian",
+      "difficulty": "Hard",
+      "source": "generated",
+      "question": "For u = x + y and v = x^2 + 2xy + y^2, the Jacobian J(u, v / x, y) is:",
+      "options": [
+        "2(x+y)",
+        "0",
+        "1",
+        "x - y"
+      ],
+      "answer": 1,
+      "explanation": "v = u^2, so u and v are functionally dependent and J = det([[1,1],[2(x+y),2(x+y)]]) = 0."
+    },
+    {
+      "id": "26MTC01-U2-Q09",
+      "unit": 2,
+      "topic": "Maxima & Minima",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "A necessary condition for f(x,y) to have an extremum at (a,b) is:",
+      "options": [
+        "fx = 0 and fy = 0",
+        "fxx = 0 and fyy = 0",
+        "fx = fy = 1",
+        "fxy = 0"
+      ],
+      "answer": 0,
+      "explanation": "Both first-order partial derivatives must vanish at an interior stationary point."
+    },
+    {
+      "id": "26MTC01-U2-Q10",
+      "unit": 2,
+      "topic": "Maxima & Minima",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "At a stationary point where r = fxx, s = fxy, t = fyy, if rt - s^2 > 0 and r < 0, the point is a:",
+      "options": [
+        "Local minimum",
+        "Local maximum",
+        "Saddle point",
+        "Point of inflection"
+      ],
+      "answer": 1,
+      "explanation": "rt - s^2 > 0 indicates an extremum, and r < 0 (concave down) confirms a local maximum."
+    },
+    {
+      "id": "26MTC01-U2-Q11",
+      "unit": 2,
+      "topic": "Maxima & Minima",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "For f(x,y) = x^2 - y^2, the origin (0,0) is a:",
+      "options": [
+        "Local minimum",
+        "Local maximum",
+        "Saddle point",
+        "Degenerate extremum"
+      ],
+      "answer": 2,
+      "explanation": "r = 2, s = 0, t = -2 => rt - s^2 = -4 < 0, so (0,0) is a saddle point."
+    },
+    {
+      "id": "26MTC01-U2-Q12",
+      "unit": 2,
+      "topic": "Taylor's Series",
+      "difficulty": "Hard",
+      "source": "generated",
+      "question": "In the Taylor expansion of f(x,y) = e^(x+y) around (0,0), the coefficient of xy is:",
+      "options": [
+        "1/2",
+        "1",
+        "2",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "In (1/2!)(x^2 fxx + 2xy fxy + y^2 fyy), fxy(0,0) = 1, so coefficient of xy is (1/2)*(2*1) = 1."
+    },
+    {
+      "id": "26MTC01-U3-Q01",
+      "unit": 3,
+      "topic": "Exact DE",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The differential equation M dx + N dy = 0 is exact if and only if:",
+      "options": [
+        "dM/dx = dN/dy",
+        "dM/dy = dN/dx",
+        "M = N",
+        "dM/dy = -dN/dx"
+      ],
+      "answer": 1,
+      "explanation": "Equality of cross partial derivatives dM/dy = dN/dx is the exactness condition."
+    },
+    {
+      "id": "26MTC01-U3-Q02",
+      "unit": 3,
+      "topic": "Exact DE",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which of the following equations is exact?",
+      "options": [
+        "y dx - x dy = 0",
+        "(2x + y) dx + (x + 2y) dy = 0",
+        "x dx - y^2 x dy = 0",
+        "y^2 dx + x dy = 0"
+      ],
+      "answer": 1,
+      "explanation": "For (2x+y)dx + (x+2y)dy = 0, dM/dy = 1 and dN/dx = 1, so it is exact."
+    },
+    {
+      "id": "26MTC01-U3-Q03",
+      "unit": 3,
+      "topic": "Integrating Factor",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "For a homogeneous non-exact DE M dx + N dy = 0 with Mx + Ny != 0, an integrating factor is:",
+      "options": [
+        "1/(Mx - Ny)",
+        "1/(Mx + Ny)",
+        "e^(Mx + Ny)",
+        "Mx + Ny"
+      ],
+      "answer": 1,
+      "explanation": "By Euler's theorem for homogeneous functions, 1/(Mx + Ny) makes the equation exact."
+    },
+    {
+      "id": "26MTC01-U3-Q04",
+      "unit": 3,
+      "topic": "Linear DE",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The integrating factor of dy/dx + (2/x)y = x^2 is:",
+      "options": [
+        "x",
+        "x^2",
+        "e^(2x)",
+        "2/x"
+      ],
+      "answer": 1,
+      "explanation": "IF = e^(int (2/x) dx) = e^(2 ln x) = x^2."
+    },
+    {
+      "id": "26MTC01-U3-Q05",
+      "unit": 3,
+      "topic": "Bernoulli's DE",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "To reduce Bernoulli's equation dy/dx + P(x)y = Q(x)y^4 to linear form, we substitute:",
+      "options": [
+        "z = y^3",
+        "z = y^(-3)",
+        "z = y^(-4)",
+        "z = y^4"
+      ],
+      "answer": 1,
+      "explanation": "For exponent n = 4, the standard substitution is z = y^(1-n) = y^(-3)."
+    },
+    {
+      "id": "26MTC01-U3-Q06",
+      "unit": 3,
+      "topic": "Complementary Function",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The complementary function of (D^2 - 5D + 6)y = 0 is:",
+      "options": [
+        "C1 e^(2x) + C2 e^(3x)",
+        "(C1 + C2 x) e^(2x)",
+        "C1 e^(-2x) + C2 e^(-3x)",
+        "C1 cos 2x + C2 sin 3x"
+      ],
+      "answer": 0,
+      "explanation": "Auxiliary equation m^2 - 5m + 6 = (m-2)(m-3) = 0 gives roots m = 2, 3."
+    },
+    {
+      "id": "26MTC01-U3-Q07",
+      "unit": 3,
+      "topic": "Complementary Function",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If the auxiliary equation has repeated real roots m = 3, 3, then CF is:",
+      "options": [
+        "C1 e^(3x) + C2 e^(-3x)",
+        "(C1 + C2 x) e^(3x)",
+        "C1 e^(3x)",
+        "C1 cos 3x + C2 sin 3x"
+      ],
+      "answer": 1,
+      "explanation": "Repeated root m of multiplicity 2 yields (C1 + C2 x) e^(mx)."
+    },
+    {
+      "id": "26MTC01-U3-Q08",
+      "unit": 3,
+      "topic": "Complementary Function",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If the auxiliary equation has roots m = 1 +/- 2i, the CF is:",
+      "options": [
+        "e^x (C1 cos 2x + C2 sin 2x)",
+        "e^(2x) (C1 cos x + C2 sin x)",
+        "C1 e^x + C2 e^(2x)",
+        "e^(-x) (C1 cos 2x + C2 sin 2x)"
+      ],
+      "answer": 0,
+      "explanation": "Complex roots alpha +/- i*beta give e^(alpha*x)(C1 cos(beta*x) + C2 sin(beta*x))."
+    },
+    {
+      "id": "26MTC01-U3-Q09",
+      "unit": 3,
+      "topic": "Particular Integral",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The particular integral of (D^2 + 4)y = e^(2x) is:",
+      "options": [
+        "e^(2x)/8",
+        "e^(2x)/4",
+        "x e^(2x)/4",
+        "e^(2x)/2"
+      ],
+      "answer": 0,
+      "explanation": "Substitute D = 2: PI = e^(2x)/(2^2 + 4) = e^(2x)/8."
+    },
+    {
+      "id": "26MTC01-U3-Q10",
+      "unit": 3,
+      "topic": "Particular Integral",
+      "difficulty": "Hard",
+      "source": "generated",
+      "question": "The particular integral of (D^2 + 9)y = sin(2x) is:",
+      "options": [
+        "sin(2x)/5",
+        "sin(2x)/13",
+        "-sin(2x)/5",
+        "x sin(2x)/4"
+      ],
+      "answer": 0,
+      "explanation": "Replace D^2 with -2^2 = -4: PI = sin(2x)/(-4 + 9) = sin(2x)/5."
+    },
+    {
+      "id": "26MTC01-U3-Q11",
+      "unit": 3,
+      "topic": "Particular Integral",
+      "difficulty": "Hard",
+      "source": "generated",
+      "question": "For (D - 2)^2 y = e^(2x), the particular integral is:",
+      "options": [
+        "e^(2x)/4",
+        "x e^(2x)/2",
+        "(x^2 / 2) e^(2x)",
+        "x^2 e^(2x)"
+      ],
+      "answer": 2,
+      "explanation": "Using shift rule e^(2x) [1/D^2](1) = e^(2x) * (x^2 / 2)."
+    },
+    {
+      "id": "26MTC01-U3-Q12",
+      "unit": 3,
+      "topic": "General Solution",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The general solution of a non-homogeneous linear ODE f(D)y = X is:",
+      "options": [
+        "y = CF * PI",
+        "y = CF + PI",
+        "y = CF - PI",
+        "y = PI / CF"
+      ],
+      "answer": 1,
+      "explanation": "By superposition for linear ODEs, the complete solution is y = CF + PI."
+    },
+    {
+      "id": "26MTC01-U4-Q01",
+      "unit": 4,
+      "topic": "Bisection Method",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In the Bisection Method, if f(a) and f(b) have opposite signs, the first approximation is:",
+      "options": [
+        "(a - b)/2",
+        "(a + b)/2",
+        "sqrt(ab)",
+        "a*b / (a+b)"
+      ],
+      "answer": 1,
+      "explanation": "Bisection always takes the midpoint (a + b)/2 of the bracketing interval."
+    },
+    {
+      "id": "26MTC01-U4-Q02",
+      "unit": 4,
+      "topic": "Bisection Method",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The order of convergence of the Bisection Method is:",
+      "options": [
+        "0.5",
+        "1 (Linear)",
+        "1.618",
+        "2 (Quadratic)"
+      ],
+      "answer": 1,
+      "explanation": "Each step halves the error bound, which is linear convergence (order 1)."
+    },
+    {
+      "id": "26MTC01-U4-Q03",
+      "unit": 4,
+      "topic": "Regula-Falsi",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The Regula-Falsi method is also known as the method of:",
+      "options": [
+        "Tangents",
+        "False Position",
+        "Successive Substitution",
+        "Secants without bracketing"
+      ],
+      "answer": 1,
+      "explanation": "Regula-Falsi (Latin for rule of false position) uses a chord connecting bracketed endpoints."
+    },
+    {
+      "id": "26MTC01-U4-Q04",
+      "unit": 4,
+      "topic": "Newton-Raphson",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The iteration formula for the Newton-Raphson method is:",
+      "options": [
+        "x_{n+1} = x_n + f(x_n)/f'(x_n)",
+        "x_{n+1} = x_n - f(x_n)/f'(x_n)",
+        "x_{n+1} = x_n - f'(x_n)/f(x_n)",
+        "x_{n+1} = f(x_n)/f'(x_n)"
+      ],
+      "answer": 1,
+      "explanation": "Newton-Raphson steps along the tangent line: x_{n+1} = x_n - f(x_n)/f'(x_n)."
+    },
+    {
+      "id": "26MTC01-U4-Q05",
+      "unit": 4,
+      "topic": "Newton-Raphson",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The order of convergence of the Newton-Raphson method for a simple root is:",
+      "options": [
+        "1",
+        "1.618",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "For a simple root where f'(r) != 0, Newton-Raphson converges quadratically (order 2)."
+    },
+    {
+      "id": "26MTC01-U4-Q06",
+      "unit": 4,
+      "topic": "Newton-Raphson",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Newton-Raphson method may diverge or fail if:",
+      "options": [
+        "f'(x_n) is zero or very small",
+        "f(x_n) is positive",
+        "x_0 is close to the root",
+        "f is a polynomial"
+      ],
+      "answer": 0,
+      "explanation": "Dividing by f'(x_n) = 0 causes division by zero and huge overshoot when f'(x_n) is near zero."
+    },
+    {
+      "id": "26MTC01-U4-Q07",
+      "unit": 4,
+      "topic": "Newton-Raphson",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Starting at x0 = 2 for f(x) = x^2 - 2 = 0, one Newton-Raphson iteration gives x1 =",
+      "options": [
+        "1.4",
+        "1.5",
+        "1.25",
+        "1.75"
+      ],
+      "answer": 1,
+      "explanation": "x1 = 2 - (4 - 2)/(2*2) = 2 - 2/4 = 1.5."
+    },
+    {
+      "id": "26MTC01-U4-Q08",
+      "unit": 4,
+      "topic": "Euler's Method",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Euler's formula for dy/dx = f(x,y) with step size h is:",
+      "options": [
+        "y_{n+1} = y_n + h f(x_n, y_n)",
+        "y_{n+1} = y_n + (h/2) f(x_n, y_n)",
+        "y_{n+1} = y_n - h f(x_n, y_n)",
+        "y_{n+1} = y_n + h^2 f(x_n, y_n)"
+      ],
+      "answer": 0,
+      "explanation": "Euler's method approximates the solution by a tangent step y_{n+1} = y_n + h f(x_n, y_n)."
+    },
+    {
+      "id": "26MTC01-U4-Q09",
+      "unit": 4,
+      "topic": "Euler's Method",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "For dy/dx = x + y, y(0) = 1, h = 0.1, Euler's method gives y(0.1) =",
+      "options": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.05"
+      ],
+      "answer": 1,
+      "explanation": "y1 = y0 + h*(x0 + y0) = 1 + 0.1*(0 + 1) = 1.1."
+    },
+    {
+      "id": "26MTC01-U4-Q10",
+      "unit": 4,
+      "topic": "Modified Euler",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Modified Euler's method improves on Euler's method by:",
+      "options": [
+        "Using a smaller step size only",
+        "Averaging slopes at the start and predicted end of the step",
+        "Computing fourth derivatives",
+        "Solving a quadratic equation"
+      ],
+      "answer": 1,
+      "explanation": "Modified Euler (Heun's method) uses the average of f(x_n, y_n) and f(x_{n+1}, y*_{n+1})."
+    },
+    {
+      "id": "26MTC01-U4-Q11",
+      "unit": 4,
+      "topic": "RK4 Method",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In the 4th-order Runge-Kutta method, the increment delta y is:",
+      "options": [
+        "(k1 + k2 + k3 + k4)/4",
+        "(k1 + 2k2 + 2k3 + k4)/6",
+        "(k1 + 3k2 + 3k3 + k4)/8",
+        "(2k1 + k2 + k3 + 2k4)/6"
+      ],
+      "answer": 1,
+      "explanation": "RK4 uses Simpson-like weights 1, 2, 2, 1 divided by 6."
+    },
+    {
+      "id": "26MTC01-U4-Q12",
+      "unit": 4,
+      "topic": "Taylor's Series Method",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Which ODE solver requires computing symbolic higher-order derivatives y'', y''', ...?",
+      "options": [
+        "Bisection",
+        "Euler's method",
+        "Taylor's series method",
+        "Runge-Kutta 4th order"
+      ],
+      "answer": 2,
+      "explanation": "Taylor's series method explicitly evaluates y0', y0'', y0''' at (x0, y0), unlike RK4 which uses only f(x,y)."
+    },
+    {
+      "id": "26MTC01-U5-Q01",
+      "unit": 5,
+      "topic": "Finite Differences",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The forward difference operator Delta y_k is defined as:",
+      "options": [
+        "y_k - y_{k-1}",
+        "y_{k+1} - y_k",
+        "y_{k+1} + y_k",
+        "(y_{k+1} - y_{k-1})/2"
+      ],
+      "answer": 1,
+      "explanation": "Forward difference takes the next value minus the current value: y_{k+1} - y_k."
+    },
+    {
+      "id": "26MTC01-U5-Q02",
+      "unit": 5,
+      "topic": "Finite Differences",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The relation between shift operator E and forward difference operator Delta is:",
+      "options": [
+        "E = 1 - Delta",
+        "E = 1 + Delta",
+        "E = Delta - 1",
+        "E = 1 / Delta"
+      ],
+      "answer": 1,
+      "explanation": "Since Delta y_k = y_{k+1} - y_k = (E - 1) y_k, we have E = 1 + Delta."
+    },
+    {
+      "id": "26MTC01-U5-Q03",
+      "unit": 5,
+      "topic": "Finite Differences",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The 4th forward difference of the polynomial f(x) = 3x^3 - 2x + 7 is:",
+      "options": [
+        "18",
+        "0",
+        "6",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "For a polynomial of degree n = 3, the (n+1)th = 4th difference is identically 0."
+    },
+    {
+      "id": "26MTC01-U5-Q04",
+      "unit": 5,
+      "topic": "Finite Differences",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The 3rd forward difference of f(x) = x^3 with step size h = 1 is:",
+      "options": [
+        "3",
+        "6",
+        "1",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "Delta^n(x^n) = n! * h^n = 3! * 1^3 = 6."
+    },
+    {
+      "id": "26MTC01-U5-Q05",
+      "unit": 5,
+      "topic": "Newton's Forward",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Newton's forward interpolation formula is best suited for estimating values:",
+      "options": [
+        "Near the beginning of an equally spaced table",
+        "Near the end of an equally spaced table",
+        "For unequally spaced data",
+        "Only at the midpoint"
+      ],
+      "answer": 0,
+      "explanation": "Forward differences anchor at x0, giving highest accuracy near the start of an equally spaced table."
+    },
+    {
+      "id": "26MTC01-U5-Q06",
+      "unit": 5,
+      "topic": "Newton's Backward",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Newton's backward interpolation formula is best suited for estimating values:",
+      "options": [
+        "Near the beginning of a table",
+        "Near the end of an equally spaced table",
+        "For unequal intervals",
+        "At x = 0 only"
+      ],
+      "answer": 1,
+      "explanation": "Backward differences anchor at xn, making them ideal near the end of an equally spaced table."
+    },
+    {
+      "id": "26MTC01-U5-Q07",
+      "unit": 5,
+      "topic": "Lagrange Interpolation",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Which interpolation formula works directly for unequally spaced x-values?",
+      "options": [
+        "Newton's forward formula",
+        "Newton's backward formula",
+        "Lagrange's interpolation formula",
+        "Stirling's formula"
+      ],
+      "answer": 2,
+      "explanation": "Lagrange's formula does not assume uniform step size h."
+    },
+    {
+      "id": "26MTC01-U5-Q08",
+      "unit": 5,
+      "topic": "Lagrange Interpolation",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "For the Lagrange basis polynomial L_i(x), the value of L_i(x_j) when i != j is:",
+      "options": [
+        "1",
+        "0",
+        "-1",
+        "y_j"
+      ],
+      "answer": 1,
+      "explanation": "By construction, the numerator contains (x - x_j), so L_i(x_j) = 0 for all j != i and L_i(x_i) = 1."
+    },
+    {
+      "id": "26MTC01-U5-Q09",
+      "unit": 5,
+      "topic": "Lagrange Interpolation",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Using Lagrange interpolation on (0, 2) and (2, 6), the estimated value at x = 1 is:",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "Linear interpolation between (0,2) and (2,6) gives y(1) = 2*(1-2)/(0-2) + 6*(1-0)/(2-0) = 1 + 3 = 4."
+    },
+    {
+      "id": "26MTC01-U5-Q10",
+      "unit": 5,
+      "topic": "Numerical Differentiation",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Using Newton's forward formula, (dy/dx) at x = x0 is given by:",
+      "options": [
+        "(1/h)[Delta y0 - (1/2)Delta^2 y0 + (1/3)Delta^3 y0 - ...]",
+        "(1/h)[Delta y0 + (1/2)Delta^2 y0 + (1/3)Delta^3 y0 + ...]",
+        "h[Delta y0 - (1/2)Delta^2 y0]",
+        "(1/h^2)[Delta y0 - Delta^2 y0]"
+      ],
+      "answer": 0,
+      "explanation": "Differentiating Newton's forward polynomial wrt p and evaluating at p=0 gives alternating signs divided by h."
+    },
+    {
+      "id": "26MTC01-U5-Q11",
+      "unit": 5,
+      "topic": "Numerical Differentiation",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In Newton's backward differentiation formula for (dy/dx) at x = xn, all terms inside the bracket have:",
+      "options": [
+        "Alternating signs",
+        "Positive signs",
+        "Negative signs",
+        "Zero coefficients for even orders"
+      ],
+      "answer": 1,
+      "explanation": "At p = 0 in backward formula, d/dp[p(p+1)/2!] = 1/2, d/dp[p(p+1)(p+2)/3!] = 1/3, all positive."
+    },
+    {
+      "id": "26MTC01-U5-Q12",
+      "unit": 5,
+      "topic": "Interpolating Polynomials",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "Through 4 distinct data points, the unique interpolating polynomial has degree at most:",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explanation": "n+1 distinct points uniquely determine an interpolating polynomial of degree at most n (here 4 - 1 = 3)."
+    }
+  ]
+}

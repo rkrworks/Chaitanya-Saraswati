@@ -1,223 +1,447 @@
-=== Generated Bundle & Search Index ===
-data/bundle.js
-data/search-index.json
-scripts/__pycache__/build-dist.cpython-315.pyc
+CHAITANYA SARASWATI v3.5.1 (c5946b3) — COMPLETE MATERIALS & ARCHIVE INDEX
+Total Study Materials: 186
+Note: The 3 newly added 26EGC01 Unit III-V Study Guide PDFs and all 14 official PYQ PDFs are bundled inside files/.
+The 183 bulk Google Drive materials (~465 MB) stay tracked in materials/ on GitHub/Vercel and are cataloged below.
 
-=== Attached Study Materials & LibreOffice PDF Previews (217 files) ===
-materials/26CSC01/1._Control_Statements.pdf
-materials/26CSC01/1._Introduction_to_Computers.pdf
-materials/26CSC01/1._Strings_PPT.pdf
-materials/26CSC01/2._Arrays_Memory_PPT.pdf
-materials/26CSC01/2._Problem_Solving_Techniques.pdf
-materials/26CSC01/3._Introduction_to_C_Language.pdf
-materials/26CSC01/4._Data_Types_and_Variables.pdf
-materials/26CSC01/5._Input_and_Output.pdf
-materials/26CSC01/6._Operators_and_Expressions.pdf
-materials/26CSC01/7.Operator_Precedence_and_associativity.pdf
-materials/26CSC01/Algorithms_Flowcharts_C_Programs.pdf
-materials/26CSC01/CBIT_R26_C_PROGRAMMING_ALL_IN_ONE_TEXTBOOK_1.pdf
-materials/26CSC01/C_Programming_Complete_Problems_Workbook.pdf
-materials/26CSC01/C_Programming_Complete_Solutions_Manual.pdf
-materials/26CSC01/C_Programming_Master_Guide_and_98_Solutions_1.pdf
-materials/26CSC01/C_Programming_Notes.pdf
-materials/26CSC01/C_Programming_summarised_notes.pdf
-materials/26CSC01/Class_Test-1_Answers.docx
-materials/26CSC01/Class_Test-1_Question_paper.pdf
-materials/26CSC01/Deli_D-82MS_Scientific_Calculator_in_C__stdio.h___main_only.pdf
-materials/26CSC01/Files_and_Preprocessor.pdf
-materials/26CSC01/Functions.pdf
-materials/26CSC01/IT-PSPC-_CLASS_TEST1_QP.docx
-materials/26CSC01/PSPCMasterRevisionHandbook.pdf
-materials/26CSC01/PSPC_Solutions_to_Class_Test-I.pdf
-materials/26CSC01/PSPC_Ultimate_Study_Guide_REMASTERED.pdf
-materials/26CSC01/Pointers.pdf
-materials/26CSC01/Previous_Q.P_S_2.pdf
-materials/26CSC01/Searching_and_Sorting.pdf
-materials/26CSC01/Structures_Unions_Enums.pdf
-materials/26CSC01/Unit-II_Control_Statements_and_Arrays.pdf
-materials/26CSC02/CBITR2626CSC02LABRECORDBYEXPERIMENT.pdf
-materials/26CSC02/CLAB_Guidelines.pdf
-materials/26CSC02/Informal_Solutions_C_Lab_7th_Sept_2026_2.pdf
-materials/26ECC40/1_Electronic_Devices_and_Circuit_Theory_-_11th_Edition.pdf
-materials/26ECC40/BES_Assignment_1.pdf
-materials/26ECC40/BES_Notes.pdf
-materials/26ECC40/BES_Unit_-_1_2.pdf
-materials/26ECC40/BES_Unit_-_2.pdf
-materials/26ECC40/Basic_Electronics_Detailed_Answers.pdf
-materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_2.pdf
-materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_3.pdf
-materials/26ECC40/Course_pack__BES_CSE1.docx
-materials/26ECC40/Electronics_Question_Bank.pdf
-materials/26ECC40/ProximitySensors_1.pptx
-materials/26ECC40/Resistor_Color_Code.pdf
-materials/26ECC40/UNIT1_introduction_to_semiconductors.pptx
-materials/26ECC40/UNIT1_zener_diode_and_voltage_regulator.pptx
-materials/26ECC40/UNIT2_B_ZENER_DIODE_REGULATOR_INVERTERS_CSE_4_SEM_2.pdf
-materials/26ECC40/Unit_2C_Fet_Mos_CSE_4_SEM.pdf
-materials/26ECC40/force_sensors.pptx
-materials/26ECC40/light_sensor-_photo_diode.pptx
-materials/26ECC40/sensor_interfacing.pptx
-materials/26ECC40/sensors_unit_4_1.pptx
-materials/26ECC40/unit1-rectifiers.pdf
-materials/26ECC40/unit_2_Basic_Electronics_CSE_4_sem.pdf
-materials/26ECC40/velocity_or_motion_sensor.pptx
-materials/26ECC41/CBIT_R26_Basic_Electronics_Lab_Ultimate_Reference_Guide.pdf
-materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_27Aug2026.pdf
-materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_with_sheets_2.pdf
-materials/26ECC41/labview.pptx
-materials/26ECC41/labview_myrio_my_DAQ.pptx
-materials/26ECC41/myRIO_project_essentials_guide__Feb_09_2016___optimized.pdf
-materials/26EGC01/Abbreviations.ppt
-materials/26EGC01/Adobe_Scan_07-Dec-2022.pdf
-materials/26EGC01/Adobe_Scan_09-Dec-2022.pdf
-materials/26EGC01/Andoju_QP_MID1_14032026.docx
-materials/26EGC01/Andoju_QP_MID1_14032026_1.docx
-materials/26EGC01/Communicative_English-_Study_Material.pdf
-materials/26EGC01/Communicative_English_Course_Pack.docx
-materials/26EGC01/Johari_Window_Presentation-1.pptx
-materials/26EGC01/Notes_on_Communication.docx
-materials/26EGC01/Prefixes_and_Suffixes.pdf
-materials/26EGC01/READING_NOTES-1.pdf
-materials/26EGC01/READING_NOTES.pdf
-materials/26EGC01/Reading_Skills_I.pptx
-materials/26EGC01/Reading_skills_II.pptx
-materials/26EGC01/Reading_task_I-V_material.pdf
-materials/26EGC01/Report_Writing.pptx
-materials/26EGC01/Root_Words.pdf
-materials/26EGC01/Structure_of_a_report.pptx
-materials/26EGC01/Vocabulary__Synonyms_Antonyms.pdf
-materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.17_PM.jpeg
-materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM.jpeg
-materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM_1.jpeg
-materials/26EGC01/barriers_to_communication.docx
-materials/26EGC01/cohesioncoherence-180213142708_1_-converted.pptx
-materials/26EGC01/emailettiquettefinal-151014120106-lva1-app6891-converted.pptx
-materials/26EGC01/inter_and_intra_personal_communication.pdf
-materials/26EGC01/mobileetiquettedosdontsneomobile-130703040723-phpapp02-converted.pptx
-materials/26EGC01/synonym_and_antonym.pdf
-materials/26EGC01/verbal_and_non_verbal_communication.docx
-materials/26EGC02/ENGLISH_LAB_MANUAL_1_2.doc
-materials/26MEC02/26MEC02_Lab_Manual_Computer_Aided_Engineering_Drawing_Lab-10-08-2026_1.pdf
-materials/26MEC02/CAED_Lab_Internal_Exam_Instructions_14Oct2026.pdf
-materials/26MEC02/CAED_Planes.pdf
-materials/26MEC02/CAED_lab_record_2.pdf
-materials/26MEC02/Conics.pptx
-materials/26MEC02/Drawing3_5_6.dwg
-materials/26MEC02/Drawing4.dwg
-materials/26MEC02/Drawingq-1_2.dwg
-materials/26MEC02/Isometric_Projections_Assignment_Questions.pdf
-materials/26MEC02/PROJECTION_OF_Lines_simple_position_Practice_Questions.pdf
-materials/26MEC02/PROJECTION_OF_POINTS_Practice_Questions_1.pptx
-materials/26MEC02/Sections_Of_Prisms_and_Pyramids_Assignment.pdf
-materials/26MEC02/Solids_Inclined_to_one_plane.pdf
-materials/26MEC02/Solids_Simple_position.pdf
-materials/26MTC01/22CSC01N_Detailed_Solutions.pdf
-materials/26MTC01/BES_Assignment_1_Solutions.pdf
-materials/26MTC01/BES_Unit_I_II_Solutions.pdf
-materials/26MTC01/CBIT_CT1_Units_I_II_Study_Guide_2.pdf
-materials/26MTC01/CBIT_R26_SELECTED_60_QUESTIONS_WITH_SOLUTIONS.pdf
-materials/26MTC01/CSM-1_assignment_modified.pdf
-materials/26MTC01/CT1_Math_Solutions.pdf
-materials/26MTC01/Calculus_Numerical_Methods_26MTC01_-_Complete_Solutions_Handbook_2.pdf
-materials/26MTC01/Doc_25_Nov.pdf
-materials/26MTC01/IT-1__Assignment_cnm_MODIFIED.pdf
-materials/26MTC01/OQT_26PYC01_Assignment_Solutions.pdf
-materials/26MTC01/OQT_Lab__26PYC02__-_Theory_Summaries___Viva-Voce_Solutions.pdf
-materials/26MTC01/PSPC_Lab_2_11_26_Solutions.pdf
-materials/26MTC01/Partial_Differentiation_Solutions_2.pdf
-materials/26MTC01/Programming_with_C_-_Exercise_Solutions.pdf
-materials/26MTC01/SEE_model_paper.pdf
-materials/26MTC01/Sample_Model_for_Class_Test_I.pdf
-materials/26MTC01/Unit-I_Differential_Calculus_Printable_Notes.pdf
-materials/26MTC01/Unit_4_Sensors_-_Top_5_Long_Answer_Questions_and_Solutions.pdf
-materials/26MTC01/question_bank_pdf.pdf
-materials/26MTC01/solutions.pdf
-materials/26MTC01/solutions_18XxH.pdf
-materials/26MTC01/u-1_Differential_calculus.pdf
-materials/26MTC01/u-3_Differential_Equations__first_order.pdf
-materials/26MTC01/unit_1_part_2_evolute_problemspdf.pdf
-materials/26MTC01/unit_1_tutorial_solution.pdf
-materials/26MTC01/unit_2_notes_pdf.pdf
-materials/26MTC01/unit_2_tutorial_solutions.pdf
-materials/26MTC01/unit_3_solutions_r.pdf
-materials/26MTC01/unit_4_solutions.pdf
-materials/26MTC01/unit_5_solutions.pdf
-materials/26PYC01/CBIT_Unit_1_Physics_Notes.pdf
-materials/26PYC01/Fiber_Optics.pdf
-materials/26PYC01/Fibre_Optics_Summary_2M_5M_Questions.pdf
-materials/26PYC01/Hilbert_Space_1.pptx
-materials/26PYC01/Multi_qubit_Gates.pptx
-materials/26PYC01/Numerical_Problems_on_Debroglie_wavelength.pdf
-materials/26PYC01/OQT_-_QUESTION_BANK_2026-27.pdf
-materials/26PYC01/OQT_Question_Bank_Solutions_2026-27.pdf
-materials/26PYC01/OQT_Unit-1.pdf
-materials/26PYC01/OQT_Unit-2.pdf
-materials/26PYC01/OQT_Unit5_Quantum_Computing_2.pdf
-materials/26PYC01/OQT_quantum_computing_gates.pdf
-materials/26PYC01/Physics_Wave_Optics_Notes_2.pdf
-materials/26PYC01/Quantum_Computing.pdf
-materials/26PYC01/wave_optics_qa_detailed.pdf
-materials/26PYC01/wave_optics_questions.pdf
-materials/26PYC02/OQT_LAB_Manul_26PYC02_2.pdf
-materials/26PYC02/Optics_and_Quantum_Technologies_Lab_Q_A.pdf
-materials/GENERAL/1000090496_2.pdf
-materials/GENERAL/B.E_B.Tech-I-semester-Main_Schedule-DEC_2026_R26.pdf
-materials/GENERAL/BE-B.Tech-I-Sem-Main-R26-December-2026.pdf
-materials/GENERAL/BE-IT-R26-Scheme-Syllabi-05.08.26-Final.pdf
-materials/GENERAL/BE_B.Tech_I_Sem_Main_R26_Examination_Dec-26.xlsx
-materials/GENERAL/BE_BTECH_I_SEM_CLASS_TEST_-_II_TIME_TABLE.pdf
-materials/GENERAL/CBIT_Sem1_CT1_Study_Guide.pdf
-materials/GENERAL/CLASS_TEST_-1_BE_B.TECH_1-SEMESTER-TIME_TABLE_2.pdf
-materials/GENERAL/Circular_reg._declaration_of_holiday_in_view_of_Ganesh_Idol_Immersion_Procession_-_24.09.2026.pdf
-materials/GENERAL/DOC-20260820-WA0013.pdf
-materials/GENERAL/DocScanner_Aug_27_2026_7-36_PM.pdf
-materials/GENERAL/Doc_07_Sep_2.pdf
-materials/GENERAL/Doc_07_Sep_4.pdf
-materials/GENERAL/Doc_11_Nov_2.pdf
-materials/GENERAL/Doc_12_Nov.pdf
-materials/GENERAL/Doc_19_Nov.pdf
-materials/GENERAL/Doc_29-08-2026_05-11_PM.pdf
-materials/GENERAL/INF-1_Practical_Examination_Timetable__Dec_2026.pdf
-materials/GENERAL/IT_Sec1_Faculty_Free_Slots_AY2026-27.pdf
-materials/GENERAL/Instructions-to-patents-Students-about-Transport-2026-27.pdf
-materials/GENERAL/Notification_for_B.EB.Tech_I_Sem_Main_R26.pdf
-materials/GENERAL/Parent_Teacher_meeting_schedule_on_07-11-2026_I_Sem-2026-27_.docx.pdf
-materials/GENERAL/Procedure_to_Log_in_to_Microsoft_Outlook_Campx.pdf
-materials/GENERAL/QuestionBank_Unit-I_II.docx.pdf
-materials/GENERAL/REVISED_BE_BTECH_CLASS_TEST_-_I_TIME_TABLE.pdf
-materials/GENERAL/Remedial_Classes_Cicular_I_Sem_2026-27.docx.pdf
-materials/GENERAL/SIH_problem_Statements_Hardware_and_Software.pdf
-materials/previews/mat-003-conics-pptx.pdf
-materials/previews/mat-006-projection-of-points-practice-questions-.pdf
-materials/previews/mat-011-andoju-qp-mid1-14032026-1-docx.pdf
-materials/previews/mat-012-andoju-qp-mid1-14032026-docx.pdf
-materials/previews/mat-014-communicative-english-course-pack-docx.pdf
-materials/previews/mat-015-english-lab-manual-1-2-doc.pdf
-materials/previews/mat-018-reading-skills-i-pptx.pdf
-materials/previews/mat-019-reading-skills-ii-pptx.pdf
-materials/previews/mat-021-report-writing-pptx.pdf
-materials/previews/mat-022-structure-of-a-report-pptx.pdf
-materials/previews/mat-023-abbreviations-ppt.pdf
-materials/previews/mat-024-johari-window-presentation-1-pptx.pdf
-materials/previews/mat-025-notes-on-communication-docx.pdf
-materials/previews/mat-028-barriers-to-communication-docx.pdf
-materials/previews/mat-030-verbal-and-non-verbal-communication-docx.pdf
-materials/previews/mat-035-cohesioncoherence-180213142708-1-convert.pdf
-materials/previews/mat-036-emailettiquettefinal-151014120106-lva1-a.pdf
-materials/previews/mat-037-mobileetiquettedosdontsneomobile-1307030.pdf
-materials/previews/mat-045-course-pack-bes-cse1-docx.pdf
-materials/previews/mat-046-proximitysensors-1-pptx.pdf
-materials/previews/mat-047-unit1-introduction-to-semiconductors-ppt.pdf
-materials/previews/mat-048-unit1-zener-diode-and-voltage-regulator-.pdf
-materials/previews/mat-049-force-sensors-pptx.pdf
-materials/previews/mat-050-labview-myrio-my-daq-pptx.pdf
-materials/previews/mat-051-labview-pptx.pdf
-materials/previews/mat-052-light-sensor-photo-diode-pptx.pdf
-materials/previews/mat-054-sensor-interfacing-pptx.pdf
-materials/previews/mat-055-sensors-unit-4-1-pptx.pdf
-materials/previews/mat-057-velocity-or-motion-sensor-pptx.pdf
-materials/previews/mat-101-be-b-tech-i-sem-main-r26-examination-dec.pdf
-materials/previews/mat-125-class-test-1-answers-docx.pdf
-materials/previews/mat-142-hilbert-space-1-pptx.pdf
-materials/previews/mat-144-it-pspc-class-test1-qp-docx.pdf
-materials/previews/mat-148-multi-qubit-gates-pptx.pdf
+mat-001-26mec02-lab-manual-computer-aided-engine | 26MEC02 | Lab | Lab Material | PDF | 2855953 bytes | materials/26MEC02/26MEC02_Lab_Manual_Computer_Aided_Engineering_Drawing_Lab-10-08-2026_1.pdf
+mat-002-caed-planes-pdf | 26MEC02 | Module 1 (Projections) | Question Bank | PDF | 414288 bytes | materials/26MEC02/CAED_Planes.pdf
+mat-003-conics-pptx | 26MEC02 | Module 1 (Curves & Points) | Slides (PPT) | PPTX | 2671481 bytes | materials/26MEC02/Conics.pptx
+mat-004-isometric-projections-assignment-questio | 26MEC02 | Module 2 (Isometric) | Question Bank | PDF | 692475 bytes | materials/26MEC02/Isometric_Projections_Assignment_Questions.pdf
+mat-005-projection-of-lines-simple-position-prac | 26MEC02 | Module 1 (Projections) | Question Bank | PDF | 195080 bytes | materials/26MEC02/PROJECTION_OF_Lines_simple_position_Practice_Questions.pdf
+mat-006-projection-of-points-practice-questions- | 26MEC02 | Module 1 (Projections) | Slides (PPT) | PPTX | 95136 bytes | materials/26MEC02/PROJECTION_OF_POINTS_Practice_Questions_1.pptx
+mat-007-sections-of-prisms-and-pyramids-assignme | 26MEC02 | Module 2 (Solids & Sections) | Question Bank | PDF | 878580 bytes | materials/26MEC02/Sections_Of_Prisms_and_Pyramids_Assignment.pdf
+mat-008-solids-inclined-to-one-plane-pdf | 26MEC02 | Module 2 (Solids & Sections) | Notes | PDF | 547823 bytes | materials/26MEC02/Solids_Inclined_to_one_plane.pdf
+mat-009-solids-simple-position-pdf | 26MEC02 | Module 2 (Solids & Sections) | Notes | PDF | 995544 bytes | materials/26MEC02/Solids_Simple_position.pdf
+mat-010-adobe-scan-09-dec-2022-pdf | 26EGC01 | Unit III | Notes | PDF | 1403100 bytes | materials/26EGC01/Adobe_Scan_09-Dec-2022.pdf
+mat-011-andoju-qp-mid1-14032026-1-docx | 26EGC01 | All Units | Exam / PYQ | DOCX | 12452 bytes | materials/26EGC01/Andoju_QP_MID1_14032026_1.docx
+mat-012-andoju-qp-mid1-14032026-docx | 26EGC01 | All Units | Exam / PYQ | DOCX | 13692 bytes | materials/26EGC01/Andoju_QP_MID1_14032026.docx
+mat-013-communicative-english-study-material-pdf | 26EGC01 | All Units | Notes | PDF | 2084241 bytes | materials/26EGC01/Communicative_English-_Study_Material.pdf
+mat-014-communicative-english-course-pack-docx | 26EGC01 | All Units | Notes | DOCX | 221896 bytes | materials/26EGC01/Communicative_English_Course_Pack.docx
+mat-015-english-lab-manual-1-2-doc | 26EGC02 | Lab | Lab Material | DOC | 808960 bytes | materials/26EGC02/ENGLISH_LAB_MANUAL_1_2.doc
+mat-016-reading-notes-1-pdf | 26EGC01 | Unit II | Notes | PDF | 1138772 bytes | materials/26EGC01/READING_NOTES-1.pdf
+mat-017-reading-notes-pdf | 26EGC01 | Unit II | Notes | PDF | 249780 bytes | materials/26EGC01/READING_NOTES.pdf
+mat-018-reading-skills-i-pptx | 26EGC01 | Unit II | Slides (PPT) | PPTX | 64973 bytes | materials/26EGC01/Reading_Skills_I.pptx
+mat-019-reading-skills-ii-pptx | 26EGC01 | Unit II | Slides (PPT) | PPTX | 73083 bytes | materials/26EGC01/Reading_skills_II.pptx
+mat-020-reading-task-i-v-material-pdf | 26EGC01 | All Units | Notes | PDF | 781819 bytes | materials/26EGC01/Reading_task_I-V_material.pdf
+mat-021-report-writing-pptx | 26EGC01 | Unit V | Slides (PPT) | PPTX | 169697 bytes | materials/26EGC01/Report_Writing.pptx
+mat-022-structure-of-a-report-pptx | 26EGC01 | Unit V | Slides (PPT) | PPTX | 4505645 bytes | materials/26EGC01/Structure_of_a_report.pptx
+mat-023-abbreviations-ppt | 26EGC01 | Unit I | Slides (PPT) | PPT | 550400 bytes | materials/26EGC01/Abbreviations.ppt
+mat-024-johari-window-presentation-1-pptx | 26EGC01 | Unit I | Slides (PPT) | PPTX | 234734 bytes | materials/26EGC01/Johari_Window_Presentation-1.pptx
+mat-025-notes-on-communication-docx | 26EGC01 | Unit I | Notes | DOCX | 370835 bytes | materials/26EGC01/Notes_on_Communication.docx
+mat-026-prefixes-and-suffixes-pdf | 26EGC01 | Unit I | Notes | PDF | 3653090 bytes | materials/26EGC01/Prefixes_and_Suffixes.pdf
+mat-027-root-words-pdf | 26EGC01 | Unit I | Notes | PDF | 140202 bytes | materials/26EGC01/Root_Words.pdf
+mat-028-barriers-to-communication-docx | 26EGC01 | Unit I | Notes | DOCX | 28900 bytes | materials/26EGC01/barriers_to_communication.docx
+mat-029-inter-and-intra-personal-communication-p | 26EGC01 | Unit I | Notes | PDF | 7106181 bytes | materials/26EGC01/inter_and_intra_personal_communication.pdf
+mat-030-verbal-and-non-verbal-communication-docx | 26EGC01 | Unit I | Notes | DOCX | 25974 bytes | materials/26EGC01/verbal_and_non_verbal_communication.docx
+mat-031-vocabulary-synonyms-antonyms-pdf | 26EGC01 | Unit II | Notes | PDF | 564176 bytes | materials/26EGC01/Vocabulary__Synonyms_Antonyms.pdf
+mat-032-whatsapp-image-2026-09-24-at-1-32-17-pm- | 26EGC02 | Lab | Lab Material | JPEG | 70675 bytes | materials/26EGC02/WhatsApp_Image_2026-09-24_at_1.32.17_PM.jpeg
+mat-033-whatsapp-image-2026-09-24-at-1-32-21-pm- | 26EGC01 | Unit I | Notes | JPEG | 187241 bytes | materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM_1.jpeg
+mat-034-whatsapp-image-2026-09-24-at-1-32-21-pm- | 26EGC01 | Unit I | Notes | JPEG | 236525 bytes | materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM.jpeg
+mat-035-cohesioncoherence-180213142708-1-convert | 26EGC01 | Unit III | Slides (PPT) | PPTX | 544176 bytes | materials/26EGC01/cohesioncoherence-180213142708_1_-converted.pptx
+mat-036-emailettiquettefinal-151014120106-lva1-a | 26EGC01 | Unit IV | Slides (PPT) | PPTX | 2313910 bytes | materials/26EGC01/emailettiquettefinal-151014120106-lva1-app6891-converted.pptx
+mat-037-mobileetiquettedosdontsneomobile-1307030 | 26EGC01 | Unit IV | Slides (PPT) | PPTX | 951324 bytes | materials/26EGC01/mobileetiquettedosdontsneomobile-130703040723-phpapp02-converted.pptx
+mat-038-synonym-and-antonym-pdf | 26EGC01 | Unit II | Notes | PDF | 733103 bytes | materials/26EGC01/synonym_and_antonym.pdf
+mat-039-be-it-r26-scheme-syllabi-05-08-26-final- | GENERAL | Syllabus & Guides | Syllabus / Schedule | PDF | 1979342 bytes | materials/GENERAL/BE-IT-R26-Scheme-Syllabi-05.08.26-Final.pdf
+mat-040-cbit-sem1-ct1-study-guide-pdf | GENERAL | Syllabus & Guides | Syllabus / Schedule | PDF | 245736 bytes | materials/GENERAL/CBIT_Sem1_CT1_Study_Guide.pdf
+mat-041-1-electronic-devices-and-circuit-theory- | 26ECC40 | All Units | Notes | PDF | 27174929 bytes | materials/26ECC40/1_Electronic_Devices_and_Circuit_Theory_-_11th_Edition.pdf
+mat-042-bes-unit-i-ii-solutions-pdf | 26ECC40 | Unit I & II | Solutions | PDF | 45264 bytes | materials/26ECC40/BES_Unit_I_II_Solutions.pdf
+mat-043-basic-electronics-and-sensors-22ecc36-2- | 26ECC40 | All Units | Exam / PYQ | PDF | 708175 bytes | materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_2.pdf
+mat-044-basic-electronics-and-sensors-22ecc36-3- | 26ECC40 | All Units | Exam / PYQ | PDF | 707079 bytes | materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_3.pdf
+mat-045-course-pack-bes-cse1-docx | 26ECC40 | All Units | Notes | DOCX | 1309791 bytes | materials/26ECC40/Course_pack__BES_CSE1.docx
+mat-046-proximitysensors-1-pptx | 26ECC40 | Unit IV | Slides (PPT) | PPTX | 1660368 bytes | materials/26ECC40/ProximitySensors_1.pptx
+mat-047-unit1-introduction-to-semiconductors-ppt | 26ECC40 | Unit I | Slides (PPT) | PPTX | 1534234 bytes | materials/26ECC40/UNIT1_introduction_to_semiconductors.pptx
+mat-048-unit1-zener-diode-and-voltage-regulator- | 26ECC40 | Unit I | Slides (PPT) | PPTX | 851179 bytes | materials/26ECC40/UNIT1_zener_diode_and_voltage_regulator.pptx
+mat-049-force-sensors-pptx | 26ECC40 | Unit IV | Slides (PPT) | PPTX | 1339120 bytes | materials/26ECC40/force_sensors.pptx
+mat-050-labview-myrio-my-daq-pptx | 26ECC41 | Lab | Lab Material | PPTX | 3471693 bytes | materials/26ECC41/labview_myrio_my_DAQ.pptx
+mat-051-labview-pptx | 26ECC41 | Lab | Lab Material | PPTX | 297113 bytes | materials/26ECC41/labview.pptx
+mat-052-light-sensor-photo-diode-pptx | 26ECC40 | Unit IV | Slides (PPT) | PPTX | 2037872 bytes | materials/26ECC40/light_sensor-_photo_diode.pptx
+mat-053-myrio-project-essentials-guide-feb-09-20 | 26ECC41 | Lab | Lab Material | PDF | 5963205 bytes | materials/26ECC41/myRIO_project_essentials_guide__Feb_09_2016___optimized.pdf
+mat-054-sensor-interfacing-pptx | 26ECC40 | Unit V | Slides (PPT) | PPTX | 1296306 bytes | materials/26ECC40/sensor_interfacing.pptx
+mat-055-sensors-unit-4-1-pptx | 26ECC40 | Unit IV | Slides (PPT) | PPTX | 2249930 bytes | materials/26ECC40/sensors_unit_4_1.pptx
+mat-056-unit1-rectifiers-pdf | 26ECC40 | Unit I | Notes | PDF | 535110 bytes | materials/26ECC40/unit1-rectifiers.pdf
+mat-057-velocity-or-motion-sensor-pptx | 26ECC40 | Unit IV | Slides (PPT) | PPTX | 2161799 bytes | materials/26ECC40/velocity_or_motion_sensor.pptx
+mat-058-csm-1-assignment-modified-pdf | 26MTC01 | All Units | Question Bank | PDF | 463212 bytes | materials/26MTC01/CSM-1_assignment_modified.pdf
+mat-059-ct1-math-solutions-pdf | 26MTC01 | All Units | Solutions | PDF | 153035 bytes | materials/26MTC01/CT1_Math_Solutions.pdf
+mat-060-it-1-assignment-cnm-modified-pdf | 26MTC01 | All Units | Question Bank | PDF | 438435 bytes | materials/26MTC01/IT-1__Assignment_cnm_MODIFIED.pdf
+mat-061-see-model-paper-pdf | 26MTC01 | All Units | Exam / PYQ | PDF | 471741 bytes | materials/26MTC01/SEE_model_paper.pdf
+mat-062-sample-model-for-class-test-i-pdf | 26MTC01 | All Units | Exam / PYQ | PDF | 31638 bytes | materials/26MTC01/Sample_Model_for_Class_Test_I.pdf
+mat-063-unit-i-differential-calculus-printable-n | 26MTC01 | Unit I | Notes | PDF | 1190051 bytes | materials/26MTC01/Unit-I_Differential_Calculus_Printable_Notes.pdf
+mat-064-question-bank-pdf-pdf | 26MTC01 | All Units | Question Bank | PDF | 13089110 bytes | materials/26MTC01/question_bank_pdf.pdf
+mat-065-solutions-pdf | 26MTC01 | Unit I & II | Solutions | PDF | 224965 bytes | materials/26MTC01/solutions.pdf
+mat-066-u-1-differential-calculus-pdf | 26MTC01 | Unit I | Notes | PDF | 7803256 bytes | materials/26MTC01/u-1_Differential_calculus.pdf
+mat-067-u-3-differential-equations-first-order-p | 26MTC01 | Unit III | Notes | PDF | 46312096 bytes | materials/26MTC01/u-3_Differential_Equations__first_order.pdf
+mat-068-unit-1-part-2-evolute-problemspdf-pdf | 26MTC01 | Unit I | Solutions | PDF | 2103544 bytes | materials/26MTC01/unit_1_part_2_evolute_problemspdf.pdf
+mat-069-unit-1-tutorial-solution-pdf | 26MTC01 | Unit I | Solutions | PDF | 2899211 bytes | materials/26MTC01/unit_1_tutorial_solution.pdf
+mat-070-unit-2-notes-pdf-pdf | 26MTC01 | Unit II | Notes | PDF | 8166517 bytes | materials/26MTC01/unit_2_notes_pdf.pdf
+mat-071-unit-2-tutorial-solutions-pdf | 26MTC01 | Unit II | Solutions | PDF | 2089485 bytes | materials/26MTC01/unit_2_tutorial_solutions.pdf
+mat-072-unit-3-solutions-r-pdf | 26MTC01 | Unit III | Solutions | PDF | 711861 bytes | materials/26MTC01/unit_3_solutions_r.pdf
+mat-073-unit-4-solutions-pdf | 26MTC01 | Unit IV | Solutions | PDF | 685756 bytes | materials/26MTC01/unit_4_solutions.pdf
+mat-074-unit-5-solutions-pdf | 26MTC01 | Unit V | Solutions | PDF | 167308 bytes | materials/26MTC01/unit_5_solutions.pdf
+mat-075-fiber-optics-pdf | 26PYC01 | Unit II | Notes | PDF | 4105692 bytes | materials/26PYC01/Fiber_Optics.pdf
+mat-076-numerical-problems-on-debroglie-waveleng | 26PYC01 | Unit III | Solutions | PDF | 1359918 bytes | materials/26PYC01/Numerical_Problems_on_Debroglie_wavelength.pdf
+mat-077-oqt-question-bank-solutions-2026-27-pdf | 26PYC01 | All Units | Solutions | PDF | 41856 bytes | materials/26PYC01/OQT_Question_Bank_Solutions_2026-27.pdf
+mat-078-cbitr2626csc02labrecordbyexperiment-pdf | 26CSC02 | Lab | Lab Material | PDF | 404180 bytes | materials/26CSC02/CBITR2626CSC02LABRECORDBYEXPERIMENT.pdf
+mat-079-c-programming-master-guide-and-98-soluti | 26CSC01 | All Units | Solutions | PDF | 3427525 bytes | materials/26CSC01/C_Programming_Master_Guide_and_98_Solutions_1.pdf
+mat-080-pspc-ultimate-study-guide-remastered-pdf | 26CSC01 | All Units | Notes | PDF | 141298 bytes | materials/26CSC01/PSPC_Ultimate_Study_Guide_REMASTERED.pdf
+mat-081-1-introduction-to-computers-pdf | 26CSC01 | Unit I | Notes | PDF | 570379 bytes | materials/26CSC01/1._Introduction_to_Computers.pdf
+mat-082-2-problem-solving-techniques-pdf | 26CSC01 | Unit I | Notes | PDF | 338481 bytes | materials/26CSC01/2._Problem_Solving_Techniques.pdf
+mat-083-3-introduction-to-c-language-pdf | 26CSC01 | Unit I | Notes | PDF | 350679 bytes | materials/26CSC01/3._Introduction_to_C_Language.pdf
+mat-084-4-data-types-and-variables-pdf | 26CSC01 | Unit I | Notes | PDF | 592820 bytes | materials/26CSC01/4._Data_Types_and_Variables.pdf
+mat-085-5-input-and-output-pdf | 26CSC01 | Unit I | Notes | PDF | 327670 bytes | materials/26CSC01/5._Input_and_Output.pdf
+mat-086-6-operators-and-expressions-pdf | 26CSC01 | Unit I | Notes | PDF | 821326 bytes | materials/26CSC01/6._Operators_and_Expressions.pdf
+mat-087-7-operator-precedence-and-associativity- | 26CSC01 | Unit I | Notes | PDF | 255146 bytes | materials/26CSC01/7.Operator_Precedence_and_associativity.pdf
+mat-088-1-control-statements-pdf | 26CSC01 | Unit II | Notes | PDF | 475978 bytes | materials/26CSC01/1._Control_Statements.pdf
+mat-089-2-arrays-memory-ppt-pdf | 26CSC01 | Unit II | Notes | PDF | 671441 bytes | materials/26CSC01/2._Arrays_Memory_PPT.pdf
+mat-090-1-strings-ppt-pdf | 26CSC01 | Unit III | Notes | PDF | 513839 bytes | materials/26CSC01/1._Strings_PPT.pdf
+mat-091-functions-pdf | 26CSC01 | Unit III | Notes | PDF | 510704 bytes | materials/26CSC01/Functions.pdf
+mat-092-searching-and-sorting-pdf | 26CSC01 | Unit III | Notes | PDF | 391505 bytes | materials/26CSC01/Searching_and_Sorting.pdf
+mat-093-pointers-pdf | 26CSC01 | Unit IV | Notes | PDF | 555790 bytes | materials/26CSC01/Pointers.pdf
+mat-094-files-and-preprocessor-pdf | 26CSC01 | Unit V | Notes | PDF | 567552 bytes | materials/26CSC01/Files_and_Preprocessor.pdf
+mat-095-structures-unions-enums-pdf | 26CSC01 | Unit V | Notes | PDF | 518560 bytes | materials/26CSC01/Structures_Unions_Enums.pdf
+mat-096-1000090496-2-pdf | 26ECC40 | Unit I | Notes | PDF | 2521545 bytes | materials/26ECC40/1000090496_2.pdf
+mat-097-22csc01n-detailed-solutions-pdf | 26CSC01 | All Units | Solutions | PDF | 52048 bytes | materials/26CSC01/22CSC01N_Detailed_Solutions.pdf
+mat-098-adobe-scan-07-dec-2022-pdf | 26EGC01 | Unit III | Notes | PDF | 1060529 bytes | materials/26EGC01/Adobe_Scan_07-Dec-2022.pdf
+mat-099-algorithms-flowcharts-c-programs-pdf | 26CSC01 | Unit I | Notes | PDF | 61223 bytes | materials/26CSC01/Algorithms_Flowcharts_C_Programs.pdf
+mat-100-b-e-b-tech-i-semester-main-schedule-dec- | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 364606 bytes | materials/GENERAL/B.E_B.Tech-I-semester-Main_Schedule-DEC_2026_R26.pdf
+mat-101-be-b-tech-i-sem-main-r26-examination-dec | GENERAL | Timetables & Notices | Syllabus / Schedule | XLSX | 48144 bytes | materials/GENERAL/BE_B.Tech_I_Sem_Main_R26_Examination_Dec-26.xlsx
+mat-102-be-btech-i-sem-class-test-ii-time-table- | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 215498 bytes | materials/GENERAL/BE_BTECH_I_SEM_CLASS_TEST_-_II_TIME_TABLE.pdf
+mat-103-be-b-tech-i-sem-main-r26-december-2026-p | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 65093 bytes | materials/GENERAL/BE-B.Tech-I-Sem-Main-R26-December-2026.pdf
+mat-104-bes-assignment-1-pdf | 26ECC40 | All Units | Question Bank | PDF | 118881 bytes | materials/26ECC40/BES_Assignment_1.pdf
+mat-105-bes-notes-pdf | 26ECC40 | All Units | Notes | PDF | 605939 bytes | materials/26ECC40/BES_Notes.pdf
+mat-106-bes-unit-1-2-pdf | 26ECC40 | Unit I | Notes | PDF | 81823558 bytes | materials/26ECC40/BES_Unit_-_1_2.pdf
+mat-107-bes-unit-2-pdf | 26ECC40 | Unit II | Notes | PDF | 38601753 bytes | materials/26ECC40/BES_Unit_-_2.pdf
+mat-108-bes-assignment-1-solutions-pdf | 26ECC40 | Unit I & II | Solutions | PDF | 325448 bytes | materials/26ECC40/BES_Assignment_1_Solutions.pdf
+mat-109-basic-electronics-detailed-answers-pdf | 26ECC40 | All Units | Solutions | PDF | 487659 bytes | materials/26ECC40/Basic_Electronics_Detailed_Answers.pdf
+mat-110-c-programming-summarised-notes-pdf | 26CSC01 | All Units | Notes | PDF | 146238 bytes | materials/26CSC01/C_Programming_summarised_notes.pdf
+mat-111-caed-lab-record-2-pdf | 26MEC02 | Lab | Lab Material | PDF | 4009772 bytes | materials/26MEC02/CAED_lab_record_2.pdf
+mat-112-caed-lab-internal-exam-instructions-14oc | 26MEC02 | Lab | Lab Material | PDF | 7606 bytes | materials/26MEC02/CAED_Lab_Internal_Exam_Instructions_14Oct2026.pdf
+mat-113-cbit-ct1-units-i-ii-study-guide-2-pdf | 26MTC01 | Unit I & II | Notes | PDF | 360975 bytes | materials/26MTC01/CBIT_CT1_Units_I_II_Study_Guide_2.pdf
+mat-114-cbit-r26-basic-electronics-lab-ultimate- | 26ECC41 | Lab | Lab Material | PDF | 5841710 bytes | materials/26ECC41/CBIT_R26_Basic_Electronics_Lab_Ultimate_Reference_Guide.pdf
+mat-115-cbit-r26-c-programming-all-in-one-textbo | 26CSC01 | All Units | Notes | PDF | 4831348 bytes | materials/26CSC01/CBIT_R26_C_PROGRAMMING_ALL_IN_ONE_TEXTBOOK_1.pdf
+mat-116-cbit-r26-selected-60-questions-with-solu | 26CSC01 | All Units | Solutions | PDF | 1623162 bytes | materials/26CSC01/CBIT_R26_SELECTED_60_QUESTIONS_WITH_SOLUTIONS.pdf
+mat-117-cbit-unit-1-physics-notes-pdf | 26PYC01 | Unit I | Notes | PDF | 48243 bytes | materials/26PYC01/CBIT_Unit_1_Physics_Notes.pdf
+mat-118-clab-guidelines-pdf | 26CSC02 | Lab | Lab Material | PDF | 263243 bytes | materials/26CSC02/CLAB_Guidelines.pdf
+mat-119-class-test-1-be-b-tech-1-semester-time-t | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 216509 bytes | materials/GENERAL/CLASS_TEST_-1_BE_B.TECH_1-SEMESTER-TIME_TABLE_2.pdf
+mat-120-c-programming-complete-problems-workbook | 26CSC01 | All Units | Solutions | PDF | 820373 bytes | materials/26CSC01/C_Programming_Complete_Problems_Workbook.pdf
+mat-121-c-programming-complete-solutions-manual- | 26CSC01 | All Units | Solutions | PDF | 2407539 bytes | materials/26CSC01/C_Programming_Complete_Solutions_Manual.pdf
+mat-122-c-programming-notes-pdf | 26CSC01 | All Units | Notes | PDF | 54550 bytes | materials/26CSC01/C_Programming_Notes.pdf
+mat-123-calculus-numerical-methods-26mtc01-compl | 26MTC01 | All Units | Solutions | PDF | 634516 bytes | materials/26MTC01/Calculus_Numerical_Methods_26MTC01_-_Complete_Solutions_Handbook_2.pdf
+mat-124-circular-reg-declaration-of-holiday-in-v | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 117533 bytes | materials/GENERAL/Circular_reg._declaration_of_holiday_in_view_of_Ganesh_Idol_Immersion_Procession_-_24.09.2026.pdf
+mat-125-class-test-1-answers-docx | 26CSC01 | All Units | Solutions | DOCX | 179328 bytes | materials/26CSC01/Class_Test-1_Answers.docx
+mat-126-class-test-1-question-paper-pdf | 26CSC01 | All Units | Exam / PYQ | PDF | 574954 bytes | materials/26CSC01/Class_Test-1_Question_paper.pdf
+mat-127-doc-20260820-wa0013-pdf | 26MTC01 | All Units | Syllabus / Schedule | PDF | 1349472 bytes | materials/26MTC01/DOC-20260820-WA0013.pdf
+mat-128-deli-d-82ms-scientific-calculator-in-c-s | 26CSC01 | All Units | Notes | PDF | 569171 bytes | materials/26CSC01/Deli_D-82MS_Scientific_Calculator_in_C__stdio.h___main_only.pdf
+mat-129-doc-07-sep-2-pdf | 26PYC01 | Unit I | Notes | PDF | 3114878 bytes | materials/26PYC01/Doc_07_Sep_2.pdf
+mat-130-doc-07-sep-4-pdf | 26MTC01 | Unit I | Notes | PDF | 3310796 bytes | materials/26MTC01/Doc_07_Sep_4.pdf
+mat-131-doc-11-nov-2-pdf | 26MTC01 | Unit IV | Question Bank | PDF | 2003875 bytes | materials/26MTC01/Doc_11_Nov_2.pdf
+mat-132-doc-12-nov-pdf | 26ECC40 | Unit III | Notes | PDF | 5781157 bytes | materials/26ECC40/Doc_12_Nov.pdf
+mat-133-doc-19-nov-pdf | 26PYC01 | Unit III | Solutions | PDF | 2240653 bytes | materials/26PYC01/Doc_19_Nov.pdf
+mat-134-doc-25-nov-pdf | 26MTC01 | Unit V | Notes | PDF | 1938952 bytes | materials/26MTC01/Doc_25_Nov.pdf
+mat-135-doc-29-08-2026-05-11-pm-pdf | 26CSC02 | Lab | Lab Material | PDF | 2083879 bytes | materials/26CSC02/Doc_29-08-2026_05-11_PM.pdf
+mat-136-docscanner-aug-27-2026-7-36-pm-pdf | 26ECC41 | Lab | Lab Material | PDF | 6133882 bytes | materials/26ECC41/DocScanner_Aug_27_2026_7-36_PM.pdf
+mat-137-drawing3-5-6-dwg | 26MEC02 | Lab | CAD Drawing | DWG | 56815 bytes | materials/26MEC02/Drawing3_5_6.dwg
+mat-138-drawing4-dwg | 26MEC02 | Lab | CAD Drawing | DWG | 42607 bytes | materials/26MEC02/Drawing4.dwg
+mat-139-drawingq-1-2-dwg | 26MEC02 | Lab | CAD Drawing | DWG | 44687 bytes | materials/26MEC02/Drawingq-1_2.dwg
+mat-140-electronics-question-bank-pdf | 26ECC40 | All Units | Question Bank | PDF | 12683 bytes | materials/26ECC40/Electronics_Question_Bank.pdf
+mat-141-fibre-optics-summary-2m-5m-questions-pdf | 26PYC01 | Unit II | Notes | PDF | 122142 bytes | materials/26PYC01/Fibre_Optics_Summary_2M_5M_Questions.pdf
+mat-142-hilbert-space-1-pptx | 26PYC01 | Unit V | Slides (PPT) | PPTX | 4881353 bytes | materials/26PYC01/Hilbert_Space_1.pptx
+mat-143-inf-1-practical-examination-timetable-de | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 165044 bytes | materials/GENERAL/INF-1_Practical_Examination_Timetable__Dec_2026.pdf
+mat-144-it-pspc-class-test1-qp-docx | 26CSC01 | All Units | Exam / PYQ | DOCX | 20899 bytes | materials/26CSC01/IT-PSPC-_CLASS_TEST1_QP.docx
+mat-145-it-sec1-faculty-free-slots-ay2026-27-pdf | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 7427 bytes | materials/GENERAL/IT_Sec1_Faculty_Free_Slots_AY2026-27.pdf
+mat-146-informal-solutions-c-lab-7th-sept-2026-2 | 26CSC02 | Lab | Lab Material | PDF | 41763 bytes | materials/26CSC02/Informal_Solutions_C_Lab_7th_Sept_2026_2.pdf
+mat-147-instructions-to-patents-students-about-t | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 118795 bytes | materials/GENERAL/Instructions-to-patents-Students-about-Transport-2026-27.pdf
+mat-148-multi-qubit-gates-pptx | 26PYC01 | Unit V | Slides (PPT) | PPTX | 333603 bytes | materials/26PYC01/Multi_qubit_Gates.pptx
+mat-149-notification-for-b-eb-tech-i-sem-main-r2 | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 123251 bytes | materials/GENERAL/Notification_for_B.EB.Tech_I_Sem_Main_R26.pdf
+mat-150-oqt-question-bank-2026-27-pdf | 26PYC01 | All Units | Question Bank | PDF | 418404 bytes | materials/26PYC01/OQT_-_QUESTION_BANK_2026-27.pdf
+mat-151-oqt-unit-1-pdf | 26PYC01 | Unit I | Notes | PDF | 3487177 bytes | materials/26PYC01/OQT_Unit-1.pdf
+mat-152-oqt-unit-2-pdf | 26PYC01 | Unit II | Notes | PDF | 2738262 bytes | materials/26PYC01/OQT_Unit-2.pdf
+mat-153-oqt-quantum-computing-gates-pdf | 26PYC01 | Unit V | Notes | PDF | 1699545 bytes | materials/26PYC01/OQT_quantum_computing_gates.pdf
+mat-154-oqt-26pyc01-assignment-solutions-pdf | 26PYC01 | All Units | Solutions | PDF | 1559507 bytes | materials/26PYC01/OQT_26PYC01_Assignment_Solutions.pdf
+mat-155-oqt-lab-manul-26pyc02-2-pdf | 26PYC02 | Lab | Lab Material | PDF | 1293506 bytes | materials/26PYC02/OQT_LAB_Manul_26PYC02_2.pdf
+mat-156-oqt-lab-26pyc02-theory-summaries-viva-vo | 26PYC02 | Lab | Lab Material | PDF | 297508 bytes | materials/26PYC02/OQT_Lab__26PYC02__-_Theory_Summaries___Viva-Voce_Solutions.pdf
+mat-157-oqt-unit5-quantum-computing-2-pdf | 26PYC01 | Unit V | Notes | PDF | 1639287 bytes | materials/26PYC01/OQT_Unit5_Quantum_Computing_2.pdf
+mat-158-optics-and-quantum-technologies-lab-q-a- | 26PYC02 | Lab | Lab Material | PDF | 120325 bytes | materials/26PYC02/Optics_and_Quantum_Technologies_Lab_Q_A.pdf
+mat-159-pspc-lab-2-11-26-solutions-pdf | 26CSC02 | Lab | Lab Material | PDF | 141625 bytes | materials/26CSC02/PSPC_Lab_2_11_26_Solutions.pdf
+mat-160-pspc-solutions-to-class-test-i-pdf | 26CSC01 | All Units | Solutions | PDF | 286829 bytes | materials/26CSC01/PSPC_Solutions_to_Class_Test-I.pdf
+mat-161-pspcmasterrevisionhandbook-pdf | 26CSC01 | All Units | Notes | PDF | 1234603 bytes | materials/26CSC01/PSPCMasterRevisionHandbook.pdf
+mat-162-parent-teacher-meeting-schedule-on-07-11 | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 125927 bytes | materials/GENERAL/Parent_Teacher_meeting_schedule_on_07-11-2026_I_Sem-2026-27_.docx.pdf
+mat-163-partial-differentiation-solutions-2-pdf | 26MTC01 | Unit II | Solutions | PDF | 169285 bytes | materials/26MTC01/Partial_Differentiation_Solutions_2.pdf
+mat-164-physics-wave-optics-notes-2-pdf | 26PYC01 | Unit I | Notes | PDF | 22513446 bytes | materials/26PYC01/Physics_Wave_Optics_Notes_2.pdf
+mat-165-previous-q-p-s-2-pdf | 26CSC01 | All Units | Exam / PYQ | PDF | 554113 bytes | materials/26CSC01/Previous_Q.P_S_2.pdf
+mat-166-procedure-to-log-in-to-microsoft-outlook | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 149189 bytes | materials/GENERAL/Procedure_to_Log_in_to_Microsoft_Outlook_Campx.pdf
+mat-167-programming-with-c-exercise-solutions-pd | 26CSC01 | All Units | Solutions | PDF | 171908 bytes | materials/26CSC01/Programming_with_C_-_Exercise_Solutions.pdf
+mat-168-quantum-computing-pdf | 26PYC01 | Unit V | Notes | PDF | 4471406 bytes | materials/26PYC01/Quantum_Computing.pdf
+mat-169-questionbank-unit-i-ii-docx-pdf | 26ECC40 | Unit I & II | Question Bank | PDF | 190682 bytes | materials/26ECC40/QuestionBank_Unit-I_II.docx.pdf
+mat-170-r-26-basic-electronics-lab-observation-n | 26ECC41 | Lab | Lab Material | PDF | 2379229 bytes | materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_27Aug2026.pdf
+mat-171-r-26-basic-electronics-lab-observation-n | 26ECC41 | Lab | Lab Material | PDF | 2484748 bytes | materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_with_sheets_2.pdf
+mat-172-revised-be-btech-class-test-i-time-table | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 238542 bytes | materials/GENERAL/REVISED_BE_BTECH_CLASS_TEST_-_I_TIME_TABLE.pdf
+mat-173-remedial-classes-cicular-i-sem-2026-27-d | GENERAL | Timetables & Notices | Syllabus / Schedule | PDF | 249408 bytes | materials/GENERAL/Remedial_Classes_Cicular_I_Sem_2026-27.docx.pdf
+mat-174-resistor-color-code-pdf | 26ECC40 | Unit I | Notes | PDF | 2036568 bytes | materials/26ECC40/Resistor_Color_Code.pdf
+mat-175-sih-problem-statements-hardware-and-soft | GENERAL | Student Resources | Notes | PDF | 753508 bytes | materials/GENERAL/SIH_problem_Statements_Hardware_and_Software.pdf
+mat-176-unit2-b-zener-diode-regulator-inverters- | 26ECC40 | Unit I | Notes | PDF | 5917906 bytes | materials/26ECC40/UNIT2_B_ZENER_DIODE_REGULATOR_INVERTERS_CSE_4_SEM_2.pdf
+mat-177-unit-2c-fet-mos-cse-4-sem-pdf | 26ECC40 | Unit II | Notes | PDF | 9433624 bytes | materials/26ECC40/Unit_2C_Fet_Mos_CSE_4_SEM.pdf
+mat-178-unit-ii-control-statements-and-arrays-pd | 26CSC01 | Unit II | Notes | PDF | 1124351 bytes | materials/26CSC01/Unit-II_Control_Statements_and_Arrays.pdf
+mat-179-unit-4-sensors-top-5-long-answer-questio | 26ECC40 | Unit IV | Solutions | PDF | 247865 bytes | materials/26ECC40/Unit_4_Sensors_-_Top_5_Long_Answer_Questions_and_Solutions.pdf
+mat-180-solutions-18xxh-pdf | 26MTC01 | Unit I | Solutions | PDF | 231368 bytes | materials/26MTC01/solutions_18XxH.pdf
+mat-181-unit-2-basic-electronics-cse-4-sem-pdf | 26ECC40 | Unit II | Notes | PDF | 14522136 bytes | materials/26ECC40/unit_2_Basic_Electronics_CSE_4_sem.pdf
+mat-182-wave-optics-qa-detailed-pdf | 26PYC01 | Unit I | Question Bank | PDF | 192048 bytes | materials/26PYC01/wave_optics_qa_detailed.pdf
+mat-183-wave-optics-questions-pdf | 26PYC01 | Unit I | Question Bank | PDF | 145444 bytes | materials/26PYC01/wave_optics_questions.pdf
+mat-184-egc-unit3-writing-skills-pdf | 26EGC01 | Unit III | Study Guide | PDF | 292425 bytes | materials/26EGC01/unit3_introduction_to_writing_skills.pdf
+mat-185-egc-unit4-professional-writing-pdf | 26EGC01 | Unit IV | Study Guide | PDF | 286017 bytes | materials/26EGC01/unit4_professional_writing_skills.pdf
+mat-186-egc-unit5-engineering-report-pdf | 26EGC01 | Unit V | Study Guide | PDF | 285336 bytes | materials/26EGC01/unit5_engineering_report_writing.pdf
+
+ALL COPIED FILES IN gemini-neon-export/files/:
+  .gitignore (262 bytes)
+  404.html (5692 bytes)
+  CHANGELOG.md (14145 bytes)
+  LICENSE (1086 bytes)
+  README.md (12579 bytes)
+  index.html (11148 bytes)
+  manifest.webmanifest (942 bytes)
+  package.json (136 bytes)
+  robots.txt (91 bytes)
+  sitemap.xml (2622 bytes)
+  sw.js (3404 bytes)
+  vercel.json (1263 bytes)
+  .github/workflows/build-desktop.yml (1538 bytes)
+  .github/workflows/build-mobile.yml (1283 bytes)
+  .github/workflows/ci.yml (1624 bytes)
+  api/config.js (257 bytes)
+  api/_lib/merge.js (10274 bytes)
+  api/_lib/supabase.js (3910 bytes)
+  api/progress/sync.js (4244 bytes)
+  api/account/delete.js (1589 bytes)
+  api/account/export.js (1392 bytes)
+  api/account/profile.js (2866 bytes)
+  apps/web/package.json (356 bytes)
+  apps/mobile/capacitor.config.json (565 bytes)
+  apps/mobile/package.json (1438 bytes)
+  apps/mobile/android/build.gradle (396 bytes)
+  apps/mobile/android/gradle.properties (138 bytes)
+  apps/mobile/android/settings.gradle (255 bytes)
+  apps/mobile/android/variables.gradle (498 bytes)
+  apps/mobile/android/app/build.gradle (1598 bytes)
+  apps/mobile/android/app/proguard-rules.pro (135 bytes)
+  apps/mobile/android/app/src/main/AndroidManifest.xml (1554 bytes)
+  apps/mobile/android/app/src/main/res/xml/file_paths.xml (251 bytes)
+  apps/mobile/android/app/src/main/res/values/ic_launcher_background.xml (121 bytes)
+  apps/mobile/android/app/src/main/res/values/strings.xml (330 bytes)
+  apps/mobile/android/app/src/main/res/values/styles.xml (443 bytes)
+  apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml (268 bytes)
+  apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml (268 bytes)
+  apps/mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png (1796 bytes)
+  apps/mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png (2378 bytes)
+  apps/mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png (3042 bytes)
+  apps/mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png (4247 bytes)
+  apps/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png (5803 bytes)
+  apps/mobile/android/app/src/main/java/in/cbit/chaitanyasaraswati/MainActivity.java (348 bytes)
+  apps/mobile/ios/ExportOptions.plist (405 bytes)
+  apps/mobile/ios/App/Podfile (438 bytes)
+  apps/mobile/ios/App/App/AppDelegate.swift (841 bytes)
+  apps/mobile/ios/App/App/Info.plist (1568 bytes)
+  apps/mobile/ios/App/App/PrivacyInfo.xcprivacy (870 bytes)
+  apps/desktop/package.json (588 bytes)
+  apps/desktop/src-tauri/Cargo.toml (665 bytes)
+  apps/desktop/src-tauri/build.rs (40 bytes)
+  apps/desktop/src-tauri/tauri.conf.json (1374 bytes)
+  apps/desktop/src-tauri/capabilities/default.json (287 bytes)
+  apps/desktop/src-tauri/src/lib.rs (4603 bytes)
+  apps/desktop/src-tauri/src/main.rs (118 bytes)
+  apps/desktop/src-tauri/icons/128x128.png (3658 bytes)
+  apps/desktop/src-tauri/icons/128x128@2x.png (7208 bytes)
+  apps/desktop/src-tauri/icons/32x32.png (1085 bytes)
+  apps/desktop/src-tauri/icons/icon.icns (14447 bytes)
+  apps/desktop/src-tauri/icons/icon.ico (14247 bytes)
+  apps/desktop/windows/installer-config.json (287 bytes)
+  apps/desktop/macos/Info.plist (473 bytes)
+  apps/desktop/macos/entitlements.plist (372 bytes)
+  apps/desktop/linux/chaitanya-saraswati.desktop (231 bytes)
+  apps/desktop/linux/packaging.json (278 bytes)
+  assets/apple-touch-icon.png (5223 bytes)
+  assets/favicon.svg (513 bytes)
+  assets/icon-192.png (5461 bytes)
+  assets/icon-512.png (14930 bytes)
+  assets/icon-maskable-512.png (6741 bytes)
+  assets/vendor/pdfjs/LICENSE (10174 bytes)
+  assets/vendor/pdfjs/pdf.min.mjs (352645 bytes)
+  assets/vendor/pdfjs/pdf.worker.min.mjs (1375838 bytes)
+  css/styles.css (38217 bytes)
+  data/bundle.js (493496 bytes)
+  data/courses.json (49352 bytes)
+  data/flashcards-26egc01.js (23779 bytes)
+  data/search-index.json (288190 bytes)
+  data/mcq/26CSC01.json (28021 bytes)
+  data/mcq/26CSC02.json (9327 bytes)
+  data/mcq/26ECC40.json (29846 bytes)
+  data/mcq/26ECC41.json (9816 bytes)
+  data/mcq/26EGC01.json (29460 bytes)
+  data/mcq/26EGC02.json (10398 bytes)
+  data/mcq/26MEC02.json (9808 bytes)
+  data/mcq/26MTC01.json (29456 bytes)
+  data/mcq/26PYC01.json (29832 bytes)
+  data/mcq/26PYC02.json (10077 bytes)
+  data/pyq/index.json (13300 bytes)
+  data/revision/26CSC01.json (11688 bytes)
+  data/revision/26CSC02.json (9409 bytes)
+  data/revision/26ECC40.json (12571 bytes)
+  data/revision/26ECC41.json (9898 bytes)
+  data/revision/26EGC01.json (12401 bytes)
+  data/revision/26EGC02.json (10480 bytes)
+  data/revision/26MEC02.json (9890 bytes)
+  data/revision/26MTC01.json (12067 bytes)
+  data/revision/26PYC01.json (12362 bytes)
+  data/revision/26PYC02.json (10159 bytes)
+  data/units/26CSC01.json (18609 bytes)
+  data/units/26CSC02.json (10340 bytes)
+  data/units/26ECC40.json (20093 bytes)
+  data/units/26ECC41.json (13277 bytes)
+  data/units/26EGC01.json (19732 bytes)
+  data/units/26EGC02.json (10949 bytes)
+  data/units/26MEC02.json (11291 bytes)
+  data/units/26MTC01.json (17999 bytes)
+  data/units/26PYC01.json (19920 bytes)
+  data/units/26PYC02.json (14007 bytes)
+  data/schemas/courses.schema.json (4444 bytes)
+  data/schemas/materials.schema.json (1185 bytes)
+  data/schemas/mcq.schema.json (1182 bytes)
+  data/schemas/pyq.schema.json (2021 bytes)
+  data/schemas/revision.schema.json (1326 bytes)
+  data/schemas/units.schema.json (2333 bytes)
+  data/materials/index.json (109965 bytes)
+  docs/analysis_report.md (13263 bytes)
+  js/auth.js (25609 bytes)
+  js/cloud-sync.js (18099 bytes)
+  js/common.js (70543 bytes)
+  js/cram.js (10921 bytes)
+  js/downloads.js (13462 bytes)
+  js/egc-flashcards.js (13708 bytes)
+  js/feature-registry.js (2712 bytes)
+  js/home.js (23300 bytes)
+  js/mobile-reader.js (13974 bytes)
+  js/pages.js (83503 bytes)
+  js/platform-bridge.js (16851 bytes)
+  js/simulators.js (39486 bytes)
+  js/study-tools.js (40271 bytes)
+  js/subject.js (82177 bytes)
+  legal/privacy-policy.html (4054 bytes)
+  legal/terms-of-use.html (3334 bytes)
+  packages/shared-data/courses.json (49352 bytes)
+  packages/shared-data/units/26CSC01.json (18609 bytes)
+  packages/shared-data/units/26CSC02.json (10340 bytes)
+  packages/shared-data/units/26ECC40.json (20093 bytes)
+  packages/shared-data/units/26ECC41.json (13277 bytes)
+  packages/shared-data/units/26EGC01.json (19732 bytes)
+  packages/shared-data/units/26EGC02.json (10949 bytes)
+  packages/shared-data/units/26MEC02.json (11291 bytes)
+  packages/shared-data/units/26MTC01.json (17999 bytes)
+  packages/shared-data/units/26PYC01.json (19920 bytes)
+  packages/shared-data/units/26PYC02.json (14007 bytes)
+  packages/shared-data/mcq/26CSC01.json (28021 bytes)
+  packages/shared-data/mcq/26CSC02.json (9327 bytes)
+  packages/shared-data/mcq/26ECC40.json (29846 bytes)
+  packages/shared-data/mcq/26ECC41.json (9816 bytes)
+  packages/shared-data/mcq/26EGC01.json (29460 bytes)
+  packages/shared-data/mcq/26EGC02.json (10398 bytes)
+  packages/shared-data/mcq/26MEC02.json (9808 bytes)
+  packages/shared-data/mcq/26MTC01.json (29456 bytes)
+  packages/shared-data/mcq/26PYC01.json (29832 bytes)
+  packages/shared-data/mcq/26PYC02.json (10077 bytes)
+  packages/shared-data/revision/26CSC01.json (11688 bytes)
+  packages/shared-data/revision/26CSC02.json (9409 bytes)
+  packages/shared-data/revision/26ECC40.json (12571 bytes)
+  packages/shared-data/revision/26ECC41.json (9898 bytes)
+  packages/shared-data/revision/26EGC01.json (12401 bytes)
+  packages/shared-data/revision/26EGC02.json (10480 bytes)
+  packages/shared-data/revision/26MEC02.json (9890 bytes)
+  packages/shared-data/revision/26MTC01.json (12067 bytes)
+  packages/shared-data/revision/26PYC01.json (12362 bytes)
+  packages/shared-data/revision/26PYC02.json (10159 bytes)
+  packages/shared-data/schemas/courses.schema.json (4444 bytes)
+  packages/shared-data/schemas/materials.schema.json (1185 bytes)
+  packages/shared-data/schemas/mcq.schema.json (1182 bytes)
+  packages/shared-data/schemas/pyq.schema.json (2021 bytes)
+  packages/shared-data/schemas/revision.schema.json (1326 bytes)
+  packages/shared-data/schemas/units.schema.json (2333 bytes)
+  packages/shared-data/pyq/index.json (13300 bytes)
+  packages/shared-data/materials/index.json (109965 bytes)
+  packages/platform-bridge/package.json (281 bytes)
+  packages/platform-bridge/platform-bridge.js (3524 bytes)
+  packages/platform-bridge/adapters/capacitor.js (5553 bytes)
+  packages/platform-bridge/adapters/tauri.js (3740 bytes)
+  packages/platform-bridge/adapters/web.js (4034 bytes)
+  packages/web-core/package.json (212 bytes)
+  packages/web-core/js/auth.js (25609 bytes)
+  packages/web-core/js/cloud-sync.js (18099 bytes)
+  packages/web-core/js/common.js (70543 bytes)
+  packages/web-core/js/cram.js (10921 bytes)
+  packages/web-core/js/downloads.js (13462 bytes)
+  packages/web-core/js/egc-flashcards.js (13708 bytes)
+  packages/web-core/js/feature-registry.js (2712 bytes)
+  packages/web-core/js/home.js (23300 bytes)
+  packages/web-core/js/mobile-reader.js (13974 bytes)
+  packages/web-core/js/pages.js (83503 bytes)
+  packages/web-core/js/simulators.js (39486 bytes)
+  packages/web-core/js/study-tools.js (40271 bytes)
+  packages/web-core/js/subject.js (82177 bytes)
+  packages/web-core/css/styles.css (39390 bytes)
+  pages/26CSC01.html (8590 bytes)
+  pages/26CSC02.html (8621 bytes)
+  pages/26ECC40.html (8530 bytes)
+  pages/26ECC41.html (8561 bytes)
+  pages/26EGC01.html (8837 bytes)
+  pages/26EGC02.html (8507 bytes)
+  pages/26MEC02.html (8567 bytes)
+  pages/26MTC01.html (8536 bytes)
+  pages/26PYC01.html (8542 bytes)
+  pages/26PYC02.html (8573 bytes)
+  pages/about.html (9174 bytes)
+  pages/account.html (7005 bytes)
+  pages/cram.html (6764 bytes)
+  pages/downloads.html (7678 bytes)
+  pages/materials.html (8846 bytes)
+  pages/progress.html (9938 bytes)
+  pages/pyq.html (8018 bytes)
+  pages/quick-glance.html (6950 bytes)
+  pages/studio.html (8374 bytes)
+  pyq/26CSC01/2022-Apr_20CSC01_PPS-Set1.pdf (601172 bytes)
+  pyq/26CSC01/2023-Mar_22CSC01_PSP.pdf (668027 bytes)
+  pyq/26CSC01/2025-Jan_22CSC01N_PSPC.pdf (514750 bytes)
+  pyq/26EGC01/2022-Apr_20EGC01_English.pdf (622824 bytes)
+  pyq/26EGC01/2023-Mar_22EGC01_English.pdf (618096 bytes)
+  pyq/26EGC01/2025-Jan_22EGC01N_English.pdf (611470 bytes)
+  pyq/26MTC01/2022-Apr_20MTC01_Linear-Algebra-and-Calculus.pdf (755231 bytes)
+  pyq/26MTC01/2022-Apr_20MTC05_Calculus.pdf (726947 bytes)
+  pyq/26MTC01/2023-Mar_22MTC01_Linear-Algebra-and-Calculus.pdf (751600 bytes)
+  pyq/26MTC01/2023-Mar_22MTC02_Calculus.pdf (731047 bytes)
+  pyq/26MTC01/2025-Jan_22MTC01_Linear-Algebra-and-Calculus.pdf (839626 bytes)
+  pyq/26MTC01/2025-Jan_22MTC02_Calculus.pdf (835805 bytes)
+  pyq/26PYC01/2023-Mar_22PYC01_Optics-and-Semiconductor-Physics.pdf (592361 bytes)
+  pyq/26PYC01/2025-Jan_22PYC01_Optics-and-Semiconductor-Physics.pdf (690105 bytes)
+  scripts/build-dist.py (6950 bytes)
+  scripts/build-platforms.py (3189 bytes)
+  scripts/classify_scans.py (9056 bytes)
+  scripts/generate_store_assets.py (4552 bytes)
+  scripts/sync-bundle.py (7171 bytes)
+  store-assets/app-store-listing.md (1289 bytes)
+  store-assets/play-store-listing.md (1241 bytes)
+  store-assets/splash-2732x2732.png (52871 bytes)
+  store-assets/android/feature-graphic-1024x500.png (10191 bytes)
+  store-assets/android/play-icon-512.png (14930 bytes)
+  store-assets/ios/AppIcon-1024.png (17663 bytes)
+  supabase/migrations/001_student_accounts_and_progress.sql (6886 bytes)
+  tests/check_bundle.py (470 bytes)
+  tests/check_contrast.py (3245 bytes)
+  tests/check_js.mjs (2770 bytes)
+  tests/check_links.py (2596 bytes)
+  tests/check_mcq.py (2778 bytes)
+  tests/check_schemas_and_seo.py (5190 bytes)
+  tests/check_security.py (3666 bytes)
+  tests/check_syllabus.py (1493 bytes)
+  tests/check_taste.py (2135 bytes)
+  tests/test_dom.mjs (21203 bytes)
+  tests/test_mobile.mjs (14481 bytes)
+  tests/test_platform_bridge.mjs (7576 bytes)
+  tests/test_sync_merge.mjs (6230 bytes)
+  materials/26EGC01/unit3_introduction_to_writing_skills.pdf (292425 bytes)
+  materials/26EGC01/unit4_professional_writing_skills.pdf (286017 bytes)
+  materials/26EGC01/unit5_engineering_report_writing.pdf (285336 bytes)

@@ -1,0 +1,8 @@
+{
+  "architectures": ["x86_64", "aarch64"],
+  "formats": ["appimage", "deb", "rpm"],
+  "desktopEntry": "chaitanya-saraswati.desktop",
+  "category": "Education;Science",
+  "debDependencies": ["libwebkit2gtk-4.1-0", "libgtk-3-0"],
+  "rpmDependencies": ["webkit2gtk4.1", "gtk3"]
+}

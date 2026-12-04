@@ -131,9 +131,10 @@
 
   function defaultProgress() {
     return {
-      schemaVersion: 2,
+      schemaVersion: 3,
       completedUnits: {},
       completedExperiments: {},
+      readMaterials: {},
       quizAttempts: [],
       revisionAttempts: [],
       selectedBranch: "IT",
@@ -148,6 +149,8 @@
       examDates: {},
       studyPlan: { days: 7, created: "", items: [] },
       studentProfile: { name: "", roll: "" },
+      mistakeVault: {},
+      daily5: {},
       lastBackupAt: ""
     };
   }
@@ -156,9 +159,10 @@
     const base = defaultProgress();
     if (!parsed || typeof parsed !== "object") return base;
     const merged = Object.assign({}, base, parsed);
-    merged.schemaVersion = 2;
+    merged.schemaVersion = 3;
     merged.completedUnits = parsed.completedUnits && typeof parsed.completedUnits === "object" ? parsed.completedUnits : {};
     merged.completedExperiments = parsed.completedExperiments && typeof parsed.completedExperiments === "object" ? parsed.completedExperiments : {};
+    merged.readMaterials = parsed.readMaterials && typeof parsed.readMaterials === "object" ? parsed.readMaterials : {};
     merged.quizAttempts = Array.isArray(parsed.quizAttempts) ? parsed.quizAttempts : [];
     merged.revisionAttempts = Array.isArray(parsed.revisionAttempts) ? parsed.revisionAttempts : [];
     merged.selectedBranch = parsed.selectedBranch || "IT";
@@ -173,6 +177,8 @@
     merged.examDates = parsed.examDates && typeof parsed.examDates === "object" ? parsed.examDates : {};
     merged.studyPlan = Object.assign({ days: 7, created: "", items: [] }, parsed.studyPlan || {});
     merged.studentProfile = Object.assign({ name: "", roll: "" }, parsed.studentProfile || {});
+    merged.mistakeVault = parsed.mistakeVault && typeof parsed.mistakeVault === "object" ? parsed.mistakeVault : {};
+    merged.daily5 = parsed.daily5 && typeof parsed.daily5 === "object" ? parsed.daily5 : {};
     merged.lastBackupAt = parsed.lastBackupAt || "";
     return merged;
   }
@@ -199,12 +205,19 @@
     main.insertBefore(div, main.firstChild);
   }
 
-  function saveProgress(data) {
+  function saveProgress(data, skipSync) {
     try {
-      const payload = JSON.stringify(migrateProgress(data));
+      const migrated = migrateProgress(data);
+      const payload = JSON.stringify(migrated);
       localStorage.setItem(STORAGE_KEY, payload);
+      if (window.CSPlatform && window.CSPlatform.storage) {
+        window.CSPlatform.storage.setItem(STORAGE_KEY, payload);
+      }
       if (payload.length > 4000000) {
         showStorageWarning("Local storage is above 80% capacity. Export a JSON backup from Progress Dashboard.");
+      }
+      if (!skipSync) {
+        window.dispatchEvent(new CustomEvent("cs:progress-saved", { detail: migrated }));
       }
       return true;
     } catch (e) {
@@ -246,6 +259,9 @@
       recordActivity(p);
     }
     saveProgress(p);
+    if (window.CSPlatform && window.CSPlatform.haptic) {
+      window.CSPlatform.haptic("light");
+    }
     announce("Unit " + unitNum + (p.completedUnits[key] ? " marked complete." : " marked incomplete."));
     return !!p.completedUnits[key];
   }
@@ -270,6 +286,23 @@
     return !!getProgress().completedExperiments[courseCode + "-E" + expNo];
   }
 
+  function toggleMaterialRead(matId) {
+    const p = getProgress();
+    if (p.readMaterials[matId]) {
+      delete p.readMaterials[matId];
+    } else {
+      p.readMaterials[matId] = new Date().toISOString();
+      recordActivity(p);
+    }
+    saveProgress(p);
+    announce(p.readMaterials[matId] ? "Material marked read." : "Material marked unread.");
+    return !!p.readMaterials[matId];
+  }
+
+  function isMaterialRead(matId) {
+    return !!getProgress().readMaterials[matId];
+  }
+
   function recordQuizAttempt(entry) {
     const p = getProgress();
     p.quizAttempts.unshift(entry);
@@ -284,6 +317,67 @@
     if (p.revisionAttempts.length > 60) p.revisionAttempts.length = 60;
     recordActivity(p);
     saveProgress(p);
+  }
+
+  function recordMistake(item) {
+    if (!item || !item.id) return;
+    const p = getProgress();
+    const cur = p.mistakeVault[item.id] || {};
+    const now = Date.now();
+    p.mistakeVault[item.id] = {
+      id: item.id,
+      course: item.course || cur.course || "",
+      unit: Number(item.unit || cur.unit || 1),
+      topic: item.topic || cur.topic || "",
+      question: item.question || cur.question || "",
+      options: Array.isArray(item.options) ? item.options.slice(0, 4) : (cur.options || []),
+      answer: typeof item.answer === "number" ? item.answer : (cur.answer || 0),
+      explanation: item.explanation || cur.explanation || "",
+      tag: cur.tag || "Concept",
+      streak: 0,
+      misses: (cur.misses || 0) + 1,
+      intervalDays: 1,
+      nextDueTs: now + 86400000,
+      lastMissedAt: new Date(now).toISOString()
+    };
+    saveProgress(p);
+  }
+
+  function tagMistake(qid, tag) {
+    const valid = tag === "Formula" || tag === "Concept" || tag === "Silly Mistake" ? tag : "Concept";
+    const p = getProgress();
+    if (!p.mistakeVault[qid]) return;
+    p.mistakeVault[qid].tag = valid;
+    saveProgress(p);
+  }
+
+  function reviewMistake(qid, correct, nextDays) {
+    const p = getProgress();
+    const cur = p.mistakeVault[qid];
+    if (!cur) return { graduated: false };
+    const now = Date.now();
+    if (correct) {
+      cur.streak = (cur.streak || 0) + 1;
+      if (cur.streak >= 2) {
+        delete p.mistakeVault[qid];
+        recordActivity(p);
+        saveProgress(p);
+        toast("Graduated " + qid + " out of Mistake Vault!");
+        return { graduated: true };
+      }
+      const days = nextDays || 3;
+      cur.intervalDays = days;
+      cur.nextDueTs = now + days * 86400000;
+    } else {
+      cur.streak = 0;
+      cur.misses = (cur.misses || 0) + 1;
+      cur.intervalDays = 1;
+      cur.nextDueTs = now + 86400000;
+      cur.lastMissedAt = new Date(now).toISOString();
+    }
+    recordActivity(p);
+    saveProgress(p);
+    return { graduated: false, entry: cur };
   }
 
   function toggleBookmark(key) {
@@ -391,7 +485,10 @@
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", valid === "dark" ? "#111518" : "#f7f9fa");
+      metaTheme.setAttribute("content", valid === "dark" ? "#120e10" : "#ffffff");
+    }
+    if (window.CSPlatform && window.CSPlatform.syncStatusBar) {
+      window.CSPlatform.syncStatusBar(valid);
     }
   }
 
@@ -412,18 +509,29 @@
   function getPrefs() {
     try {
       const raw = localStorage.getItem(PREFS_KEY);
-      if (raw) return Object.assign({ fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable" }, JSON.parse(raw));
+      if (raw) return Object.assign({ fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable", focusMode: false }, JSON.parse(raw));
     } catch (e) {}
-    return { fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable" };
+    return { fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable", focusMode: false };
   }
 
   function applyPrefs(prefs) {
-    const p = Object.assign({ fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable" }, prefs || getPrefs());
+    const p = Object.assign({ fontScale: "md", dyslexia: false, reduceMotion: false, density: "comfortable", focusMode: false }, prefs || getPrefs());
     document.documentElement.setAttribute("data-font-scale", p.fontScale);
     document.documentElement.setAttribute("data-dyslexia", p.dyslexia ? "true" : "false");
     document.documentElement.setAttribute("data-reduce-motion", p.reduceMotion ? "true" : "false");
     document.documentElement.setAttribute("data-density", p.density);
+    document.documentElement.setAttribute("data-focus-mode", p.focusMode ? "true" : "false");
     try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch (e) {}
+    const focusChk = document.getElementById("prefFocusMode");
+    if (focusChk) focusChk.checked = !!p.focusMode;
+  }
+
+  function toggleFocusMode(forceVal) {
+    const p = getPrefs();
+    p.focusMode = typeof forceVal === "boolean" ? forceVal : !p.focusMode;
+    applyPrefs(p);
+    toast(p.focusMode ? "Focus Reading Mode enabled" : "Focus Reading Mode off");
+    return p.focusMode;
   }
 
   let liveEl = null;
@@ -615,7 +723,7 @@
     }
 
     dataPromise = Promise.all(jobs).then(function () {
-      if (page === "quick-glance" || page === "studio") {
+      if (page === "quick-glance" || page === "studio" || page === "cram") {
         const list = window.CS_DATA.courses.courses;
         return Promise.all(list.map(function (c) {
           const p1 = fetchJson(root + "data/units/" + c.code + ".json").then(function (d) { window.CS_DATA.units[c.code] = d; });
@@ -636,6 +744,18 @@
     const root = getRootPrefix();
     return fetchJson(root + "data/units/" + code + ".json").then(function (d) {
       window.CS_DATA.units[code] = d;
+      return d;
+    });
+  }
+
+  function ensureMcqLoaded(code) {
+    if (window.CS_DATA && window.CS_DATA.mcq && window.CS_DATA.mcq[code]) {
+      return Promise.resolve(window.CS_DATA.mcq[code]);
+    }
+    const root = getRootPrefix();
+    return fetchJson(root + "data/mcq/" + code + ".json").then(function (d) {
+      if (!window.CS_DATA) window.CS_DATA = { courses: null, pyq: null, materials: null, units: {}, mcq: {}, revision: {} };
+      window.CS_DATA.mcq[code] = d;
       return d;
     });
   }
@@ -717,16 +837,71 @@
   }
 
   let pomoTick = null;
+  let deferredInstallPrompt = null;
+  function isIosSafariNotStandalone() {
+    const ua = navigator.userAgent || "";
+    const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+    return isIos && !isStandalone;
+  }
+
+  function renderInstallContainers() {
+    document.querySelectorAll("[data-install-slot]").forEach(function (slot) {
+      if (deferredInstallPrompt) {
+        slot.hidden = false;
+        slot.innerHTML =
+          '<div class="callout callout--ok" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+            '<span><strong>Install Chaitanya Saraswati App</strong><br><span class="muted" style="font-size:0.875rem">Add to home screen for fast, full-screen offline study.</span></span>' +
+            '<div class="row-wrap">' +
+              '<button type="button" class="btn btn--sm btn--primary" data-trigger-pwa-install>Install App</button>' +
+              '<button type="button" class="btn btn--sm btn--secondary" data-dismiss-pwa-install>Dismiss</button>' +
+            '</div>' +
+          '</div>';
+      } else if (isIosSafariNotStandalone()) {
+        slot.hidden = false;
+        slot.innerHTML = '<div class="callout" style="font-size:0.875rem">Tap <strong>Share &rarr; Add to Home Screen</strong> in Safari for full-screen offline reading.</div>';
+      } else {
+        slot.hidden = true;
+      }
+    });
+    document.querySelectorAll("[data-trigger-pwa-install]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function () {
+          deferredInstallPrompt = null;
+          renderInstallContainers();
+        }).catch(function () {});
+      });
+    });
+    document.querySelectorAll("[data-dismiss-pwa-install]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const slot = btn.closest("[data-install-slot]");
+        if (slot) slot.hidden = true;
+      });
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    renderInstallContainers();
+  });
+
   function initHeaderTools() {
     const actions = document.querySelector(".nav-actions");
     if (!actions) return;
 
+    const kLabel = window.CSPlatform ? window.CSPlatform.shortcutLabel("K") : "Ctrl+K";
     const cmdBtn = document.createElement("button");
     cmdBtn.type = "button";
     cmdBtn.id = "cmdkTrigger";
     cmdBtn.className = "icon-btn";
-    cmdBtn.setAttribute("aria-label", "Open search palette (Ctrl+K)");
-    cmdBtn.innerHTML = '<span>Search</span><span class="mono hide-xs" style="font-size:0.75rem;opacity:0.75">Ctrl+K</span>';
+    cmdBtn.setAttribute("aria-label", "Open search palette (" + kLabel + ")");
+    cmdBtn.innerHTML =
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>' +
+      '<span class="hide-xs">Search</span>' +
+      '<span class="mono hide-xs" style="font-size:0.75rem;opacity:0.75">' + escapeHtml(kLabel) + '</span>';
 
     const pomoBtn = document.createElement("button");
     pomoBtn.type = "button";
@@ -773,6 +948,7 @@
           '<button type="button" class="btn btn--sm btn--secondary" data-font="xl">A++</button>' +
         '</div>' +
       '</div>' +
+      '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefFocusMode"' + (prefs.focusMode ? " checked" : "") + '><span>Focus Reading Mode</span></label>' +
       '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefDyslexia"' + (prefs.dyslexia ? " checked" : "") + '><span>Dyslexia spacing mode</span></label>' +
       '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefMotion"' + (prefs.reduceMotion ? " checked" : "") + '><span>Reduce motion</span></label>' +
       '<label class="row-wrap" style="cursor:pointer"><input type="checkbox" id="prefCompact"' + (prefs.density === "compact" ? " checked" : "") + '><span>Compact card density</span></label>' +
@@ -825,6 +1001,13 @@
             if (prog.pomodoro.sessions.length > 50) prog.pomodoro.sessions.length = 50;
             saveProgress(prog);
             toast("Logged " + mins + " focus minutes for " + st.course);
+            if (window.CSPlatform && window.CSPlatform.scheduleReminder) {
+              window.CSPlatform.scheduleReminder({
+                id: 101,
+                title: "Focus Sprint Complete (" + st.course + ")",
+                body: "Logged " + mins + " minutes. Take a 5-minute break."
+              });
+            }
           }
           rem = st.remainingSec;
         }
@@ -833,6 +1016,9 @@
       const ss = String(rem % 60).padStart(2, "0");
       const label = mm + ":" + ss;
       pomoBtn.textContent = st.running ? label : (st.mode === "focus" ? label : "Break " + label);
+      if (window.CSPlatform && window.CSPlatform.updateTrayPomodoro) {
+        window.CSPlatform.updateTrayPomodoro({ running: !!st.running, label: label, course: st.course });
+      }
       const clock = document.getElementById("pomoClock");
       const modeLbl = document.getElementById("pomoModeLabel");
       const startBtn = document.getElementById("pomoStartBtn");
@@ -910,6 +1096,9 @@
         p.fontScale = b.getAttribute("data-font");
         applyPrefs(p);
       });
+    });
+    document.getElementById("prefFocusMode").addEventListener("change", function (e) {
+      toggleFocusMode(e.target.checked);
     });
     document.getElementById("prefDyslexia").addEventListener("change", function (e) {
       const p = getPrefs();
@@ -1015,6 +1204,7 @@
     if (q.length < 2) {
       const quick = [
         { k: "Page", c: "Home", t: "Semester-1 Course Directory", h: "index.html#courses" },
+        { k: "Tool", c: "Cram", t: "Panic Mode Exam-Eve Sprint", h: "pages/cram.html" },
         { k: "Tool", c: "QG", t: "Quick Glance Revision Sheets", h: "pages/quick-glance.html" },
         { k: "Tool", c: "PYQ", t: "Previous Year Papers & R26 Samples", h: "pages/pyq.html" },
         { k: "Tool", c: "Prog", t: "Progress Dashboard & SGPA Predictor", h: "pages/progress.html" },
@@ -1191,7 +1381,86 @@
     }
   }
 
+  function initMobileBottomNav() {
+    if (document.getElementById("mobileBottomNav")) return;
+    const root = getRootPrefix();
+    const page = document.body.getAttribute("data-page") || "";
+    const items = [
+      {
+        key: "home",
+        label: "Home",
+        href: root + "index.html",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke-linejoin="round"/></svg>'
+      },
+      {
+        key: "materials",
+        label: "Materials",
+        href: root + "pages/materials.html",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>'
+      },
+      {
+        key: "quick-glance",
+        label: "Glance",
+        href: root + "pages/quick-glance.html",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z" stroke-linejoin="round"/></svg>'
+      },
+      {
+        key: "progress",
+        label: "Progress",
+        href: root + "pages/progress.html",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19h16M7 15v-4M12 15V7M17 15V9" stroke-linecap="round"/></svg>'
+      },
+      {
+        key: "account",
+        label: "Account",
+        href: root + "pages/account.html",
+        svg: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0" stroke-linecap="round"/></svg>'
+      }
+    ];
+    const nav = document.createElement("nav");
+    nav.id = "mobileBottomNav";
+    nav.className = "mobile-bottom-nav no-print";
+    nav.setAttribute("aria-label", "Mobile quick navigation");
+    nav.innerHTML = items.map(function (it) {
+      const active = page === it.key ? ' aria-current="page"' : "";
+      return '<a href="' + it.href + '"' + active + '>' + it.svg + '<span>' + it.label + '</span></a>';
+    }).join("");
+    document.body.appendChild(nav);
+  }
+
+  function initReadingProgressAndFocusPill() {
+    const page = document.body.getAttribute("data-page") || "";
+    if (page === "subject" || page === "quick-glance") {
+      if (!document.getElementById("csReadProgressBar")) {
+        const bar = document.createElement("div");
+        bar.id = "csReadProgressBar";
+        bar.className = "read-progress-bar no-print";
+        bar.setAttribute("aria-hidden", "true");
+        document.body.appendChild(bar);
+        window.addEventListener("scroll", function () {
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
+          bar.style.width = pct.toFixed(1) + "%";
+        }, { passive: true });
+      }
+    }
+    if (!document.getElementById("exitFocusPill")) {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.id = "exitFocusPill";
+      pill.className = "btn btn--sm btn--primary exit-focus-pill no-print";
+      pill.textContent = "Exit Focus";
+      pill.addEventListener("click", function () { toggleFocusMode(false); });
+      document.body.appendChild(pill);
+    }
+  }
+
   function initNav() {
+    const brandSpan = document.querySelector(".site-header .brand > span");
+    if (brandSpan && !brandSpan.querySelector(".brand-short")) {
+      const fullTxt = brandSpan.textContent;
+      brandSpan.innerHTML = '<span class="brand-long">' + escapeHtml(fullTxt) + '</span><span class="brand-short" aria-hidden="true">C. Saraswati</span>';
+    }
     const toggle = document.getElementById("themeToggle");
     if (toggle) {
       toggle.addEventListener("click", function () {
@@ -1203,6 +1472,22 @@
     const menuBtn = document.getElementById("navToggle");
     const drawer = document.getElementById("mobileDrawer");
     if (menuBtn && drawer) {
+      if (!document.getElementById("drawerToolsSection")) {
+        const sec = document.createElement("div");
+        sec.id = "drawerToolsSection";
+        sec.className = "mobile-drawer-section";
+        sec.innerHTML =
+          '<div class="muted" style="font-size:0.8125rem;font-weight:600">Mobile Tools &amp; Display</div>' +
+          '<div class="row-wrap">' +
+            '<button type="button" id="drawerPomoBtn" class="btn btn--sm btn--secondary">Pomodoro Timer</button>' +
+            '<button type="button" id="drawerSearchBtn" class="btn btn--sm btn--secondary">Search (Ctrl+K)</button>' +
+            '<button type="button" id="drawerThemeBtn" class="btn btn--sm btn--secondary">Cycle Theme</button>' +
+            '<button type="button" id="drawerFocusBtn" class="btn btn--sm btn--secondary">Focus Mode</button>' +
+            '<button type="button" id="drawerShortcutsBtn" class="btn btn--sm btn--secondary">Shortcuts</button>' +
+          '</div>' +
+          '<div data-install-slot="drawer" hidden></div>';
+        drawer.appendChild(sec);
+      }
       menuBtn.addEventListener("click", function () {
         const open = drawer.classList.toggle("open");
         menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -1215,11 +1500,81 @@
           menuBtn.textContent = "Menu";
         });
       });
+      const closeDrawer = function () {
+        drawer.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "Menu";
+      };
+      const dp = document.getElementById("drawerPomoBtn");
+      if (dp) dp.addEventListener("click", function () {
+        closeDrawer();
+        const pp = document.getElementById("pomoPopover");
+        if (pp) pp.classList.toggle("open");
+      });
+      const ds = document.getElementById("drawerSearchBtn");
+      if (ds) ds.addEventListener("click", function () {
+        closeDrawer();
+        openCmdPalette();
+      });
+      const dt = document.getElementById("drawerThemeBtn");
+      if (dt) dt.addEventListener("click", function () {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        const next = cur === "light" ? "dark" : (cur === "dark" ? "high-contrast" : "light");
+        applyTheme(next);
+        toast("Theme: " + next);
+      });
+      const df = document.getElementById("drawerFocusBtn");
+      if (df) df.addEventListener("click", function () {
+        closeDrawer();
+        toggleFocusMode();
+      });
+      const dsc = document.getElementById("drawerShortcutsBtn");
+      if (dsc) dsc.addEventListener("click", function () {
+        closeDrawer();
+        openShortcutsModal();
+      });
     }
+    const btn404 = document.getElementById("open404SearchBtn");
+    if (btn404) btn404.addEventListener("click", openCmdPalette);
     initHeaderTools();
     initGlobalKeys();
     initFooterTools();
+    initMobileBottomNav();
+    initReadingProgressAndFocusPill();
+    renderInstallContainers();
     initStorageSyncAndBackupCheck();
+    if (window.CSPlatform && window.CSPlatform.storage && window.CSPlatform.isNative()) {
+      window.CSPlatform.storage.getItem(STORAGE_KEY).then(function (nativeRaw) {
+        if (!nativeRaw) return;
+        const curRaw = localStorage.getItem(STORAGE_KEY);
+        if (!curRaw || curRaw.length < nativeRaw.length) {
+          localStorage.setItem(STORAGE_KEY, nativeRaw);
+          window.dispatchEvent(new CustomEvent("cs:storage-sync"));
+        }
+      });
+    }
+    if (window.CSPlatform && window.CSPlatform.registerBackButton) {
+      window.CSPlatform.registerBackButton(function () {
+        const reader = document.getElementById("csMobileReaderModal");
+        if (reader && reader.classList.contains("open") && window.CS_READER) {
+          window.CS_READER.close();
+          return true;
+        }
+        const drw = document.getElementById("mobileDrawer");
+        if (drw && drw.classList.contains("open")) {
+          drw.classList.remove("open");
+          return true;
+        }
+        if ((cmdkEl && cmdkEl.classList.contains("open")) || (shortcutsEl && shortcutsEl.classList.contains("open"))) {
+          closeModals();
+          return true;
+        }
+        return false;
+      });
+    }
+    if (window.CSFeatures && typeof window.CSFeatures.mountAll === "function") {
+      window.CSFeatures.mountAll({ page: document.body.getAttribute("data-page") || "" });
+    }
     registerServiceWorker();
   }
 
@@ -1233,8 +1588,13 @@
     isUnitComplete: isUnitComplete,
     toggleExperimentComplete: toggleExperimentComplete,
     isExperimentComplete: isExperimentComplete,
+    toggleMaterialRead: toggleMaterialRead,
+    isMaterialRead: isMaterialRead,
     recordQuizAttempt: recordQuizAttempt,
     recordRevisionAttempt: recordRevisionAttempt,
+    recordMistake: recordMistake,
+    tagMistake: tagMistake,
+    reviewMistake: reviewMistake,
     toggleBookmark: toggleBookmark,
     isBookmarked: isBookmarked,
     getCourseCompletion: getCourseCompletion,
@@ -1246,6 +1606,7 @@
     highlightMatch: highlightMatch,
     whenReady: whenReady,
     ensureUnitLoaded: ensureUnitLoaded,
+    ensureMcqLoaded: ensureMcqLoaded,
     ensureSearchIndex: ensureSearchIndex,
     toast: toast,
     announce: announce,
@@ -1253,6 +1614,8 @@
     applyTheme: applyTheme,
     getPrefs: getPrefs,
     applyPrefs: applyPrefs,
+    toggleFocusMode: toggleFocusMode,
+    renderInstallContainers: renderInstallContainers,
     openCmdPalette: openCmdPalette,
     openShortcutsModal: openShortcutsModal,
     STORAGE_KEY: STORAGE_KEY

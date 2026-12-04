@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Progress Dashboard — Chaitanya Saraswati</title>
   <meta name="description" content="Track completed Semester-1 units, accuracy heatmap, SGPA predictor, study planner, bookmarks, and offline sync codes locally.">
-  <meta name="theme-color" content="#f7f9fa">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://rkrworks.github.io/chaitanya-saraswati/pages/progress.html">
   <meta property="og:title" content="Progress Dashboard — Chaitanya Saraswati">
   <meta property="og:description" content="Track completed Semester-1 units, accuracy heatmap, SGPA predictor, study planner, and offline sync codes locally.">
@@ -13,6 +13,9 @@
   <meta name="twitter:card" content="summary">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body data-page="progress">
@@ -31,6 +34,7 @@
       <a href="../pages/quick-glance.html">Quick Glance</a>
       <a href="../pages/pyq.html">PYQs</a>
       <a href="../pages/progress.html" aria-current="page">Progress</a>
+      <a href="../pages/downloads.html">Download Apps</a>
       <a href="../pages/about.html">About</a>
     </nav>
     <div class="nav-actions">
@@ -45,6 +49,8 @@
   <a href="../pages/quick-glance.html">Quick Glance</a>
   <a href="../pages/pyq.html">Previous Year Papers</a>
   <a href="../pages/progress.html">Progress Dashboard</a>
+  <a href="../pages/downloads.html">Download Apps</a>
+  <a href="../pages/account.html">Student Account</a>
   <a href="../pages/about.html">About / How to Use</a>
 </nav>
 <main id="main">
@@ -117,6 +123,16 @@
     </div>
 
     <div class="card">
+      <h2>CIE + SEE Grade Target &amp; 75% Attendance Safe-Zone Calculator</h2>
+      <div id="marksAttHost"></div>
+    </div>
+
+    <div class="card">
+      <h2>Smart Mistake Vault &amp; Spaced Re-Testing</h2>
+      <div id="mistakeVaultHost"></div>
+    </div>
+
+    <div class="card">
       <h2>Pre-Exam Revision Planner</h2>
       <div id="plannerHost"></div>
     </div>
@@ -167,7 +183,9 @@
         <ul class="footer-list">
           <li><a href="../pages/quick-glance.html">Quick Glance Sheets</a></li>
           <li><a href="../pages/pyq.html">Previous Year Papers</a></li>
-          <li><a href="../pages/progress.html">Progress Dashboard</a></li>
+          <li><a href="../pages/progress.html">Progress Dashboard</a>
+  <a href="../pages/account.html">Student Account</a></li>
+          <li><a href="../pages/downloads.html">Download PC &amp; Mobile Apps</a></li>
           <li><a href="../pages/about.html">About &amp; Syllabus Audit</a></li>
           <li><a href="../pages/studio.html">Content Authoring Studio</a></li>
         </ul>
@@ -179,7 +197,11 @@
     </div>
   </div>
 </footer>
+<script src="../js/platform-bridge.js"></script>
+<script src="../js/feature-registry.js"></script>
 <script src="../js/common.js"></script>
+<script src="../js/cloud-sync.js"></script>
+<script src="../js/mobile-reader.js" defer></script>
 <script src="../js/pages.js"></script>
 </body>
 </html>

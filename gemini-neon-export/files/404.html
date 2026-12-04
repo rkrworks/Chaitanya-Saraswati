@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Page Not Found (404) — Chaitanya Saraswati</title>
   <meta name="description" content="The requested page could not be found in Chaitanya Saraswati. Search or jump directly to any of the 10 CBIT R26 Semester-1 courses.">
-  <meta name="theme-color" content="#f7f9fa">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://rkrworks.github.io/chaitanya-saraswati/404.html">
   <meta property="og:title" content="Page Not Found (404) — Chaitanya Saraswati">
   <meta property="og:description" content="Search or jump directly to any of the 10 CBIT R26 Semester-1 courses.">
@@ -13,6 +13,9 @@
   <meta name="twitter:card" content="summary">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="404">
@@ -30,6 +33,7 @@
       <a href="pages/quick-glance.html">Quick Glance</a>
       <a href="pages/pyq.html">PYQs</a>
       <a href="pages/progress.html">Progress</a>
+      <a href="pages/downloads.html">Download Apps</a>
       <a href="pages/about.html">About</a>
     </nav>
     <div class="nav-actions">
@@ -40,9 +44,12 @@
 </header>
 <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
   <a href="index.html#courses">Courses</a>
+  <a href="pages/materials.html">Study Materials</a>
   <a href="pages/quick-glance.html">Quick Glance</a>
   <a href="pages/pyq.html">Previous Year Papers</a>
   <a href="pages/progress.html">Progress Dashboard</a>
+  <a href="pages/downloads.html">Download Apps</a>
+  <a href="pages/account.html">Student Account</a>
   <a href="pages/about.html">About / How to Use</a>
 </nav>
 <main id="main">
@@ -80,12 +87,10 @@
     </div>
   </div>
 </footer>
+<script src="js/platform-bridge.js"></script>
+<script src="js/feature-registry.js"></script>
 <script src="js/common.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  var b = document.getElementById("open404SearchBtn");
-  if (b && window.CS) b.addEventListener("click", window.CS.openCmdPalette);
-});
-</script>
+<script src="js/cloud-sync.js"></script>
+<script src="js/mobile-reader.js" defer></script>
 </body>
 </html>

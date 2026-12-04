@@ -1,0 +1,265 @@
+{
+  "course": "26MTC01",
+  "units": [
+    {
+      "unit": 1,
+      "title": "UNIT-I: Differential Calculus",
+      "syllabusTopics": "Rolle's Theorem, Lagrange's Mean value theorem, Cauchy's Mean value theorem (without proofs) and their geometrical interpretations. Curvature, Radius of curvature, Centre of curvature, Evolute and Involute (Cartesian curves).",
+      "summary": "Mean Value Theorems connect a function's global change over an interval to its instantaneous derivative at an interior point. Curvature measures how rapidly a Cartesian curve bends at any point, defining its osculating circle (radius and centre of curvature), while the locus of centres of curvature forms the evolute.",
+      "keyConcepts": [
+        "Rolle's Theorem: If f is continuous on [a,b], differentiable on (a,b), and f(a) = f(b), there exists c in (a,b) with f'(c) = 0 (horizontal tangent).",
+        "Lagrange's MVT (LMVT): If f is continuous on [a,b] and differentiable on (a,b), there exists c in (a,b) with f'(c) = [f(b) - f(a)] / (b - a) (tangent parallel to secant chord).",
+        "Cauchy's MVT (CMVT): For f, g continuous on [a,b], differentiable on (a,b), and g'(x) != 0 on (a,b), there exists c in (a,b) with f'(c)/g'(c) = [f(b)-f(a)]/[g(b)-g(a)].",
+        "Radius of Curvature (Cartesian): rho = [1 + (y1)^2]^(3/2) / |y2|, where y1 = dy/dx and y2 = d^2y/dx^2. Curvature kappa = 1 / rho.",
+        "Centre of Curvature (x_bar, y_bar): x_bar = x - y1*(1 + y1^2)/y2 and y_bar = y + (1 + y1^2)/y2.",
+        "Evolute: Locus of centre of curvature (eliminate parameter x to relate x_bar and y_bar). Involute: The original curve relative to its evolute."
+      ],
+      "workedExample": "Find the radius of curvature of y = x^2 at the origin (0,0). Solution: y1 = 2x -> at x=0, y1 = 0. y2 = 2. Therefore rho = (1 + 0^2)^(3/2) / |2| = 1/2 = 0.5 units.",
+      "quickGlance": [
+        "Rolle's Theorem requires 3 conditions: continuity on [a,b], differentiability on (a,b), and f(a)=f(b).",
+        "LMVT is a generalization of Rolle's Theorem; CMVT generalizes LMVT with two functions.",
+        "Geometrically, LMVT guarantees a tangent parallel to the chord joining (a,f(a)) and (b,f(b)).",
+        "Curvature of a straight line is 0 (rho = infinity); curvature of a circle of radius R is 1/R.",
+        "Cartesian radius of curvature: rho = (1 + y1^2)^(3/2) / |y2|.",
+        "Evolute of parabola y^2 = 4ax is the semicubical parabola 27a y^2 = 4(x - 2a)^3."
+      ],
+      "questionBank": [
+        {
+          "id": "26MTC01-QB-U1-01",
+          "unit": 1,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "State Rolle's Theorem and explain its geometrical meaning.",
+          "hint": "Continuity on [a,b], differentiability on (a,b), f(a)=f(b) => horizontal tangent at some c in (a,b)."
+        },
+        {
+          "id": "26MTC01-QB-U1-02",
+          "unit": 1,
+          "type": "Numerical",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "Verify Lagrange's Mean Value Theorem for f(x) = x^2 - 3x + 2 on [1, 3].",
+          "hint": "f'(c) = 2c - 3 = (f(3)-f(1))/(3-1) = (2-0)/2 = 1 => c = 2 in (1,3)."
+        },
+        {
+          "id": "26MTC01-QB-U1-03",
+          "unit": 1,
+          "type": "Long Answer",
+          "difficulty": "Hard",
+          "source": "syllabus",
+          "question": "Find the centre of curvature and evolute of the parabola y^2 = 4ax.",
+          "hint": "Use parametric form x = at^2, y = 2at; get x_bar = 2a + 3at^2, y_bar = -2at^3; eliminate t."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "UNIT-II: Partial Differentiation and Its Applications",
+      "syllabusTopics": "Functions of two or more variables, Partial derivatives, Higher order partial derivatives, Total derivative, Differentiation of implicit functions, Jacobian, Taylor's expansion of functions of two variables, Maxima and minima of functions of two variables.",
+      "summary": "Partial differentiation extends single-variable calculus to multivariable functions z = f(x,y). Total derivatives handle composite dependencies, Jacobians measure local area/volume scaling and functional dependence, Taylor's theorem approximates smooth surfaces locally, and the Hessian (rt - s^2 test) classifies stationary points.",
+      "keyConcepts": [
+        "Partial derivatives: fx = partial f / partial x (holding y constant); Clairaut's theorem: fxy = fyx for continuous second partials.",
+        "Total derivative: du/dt = (du/dx)(dx/dt) + (du/dy)(dy/dt); Implicit differentiation: dy/dx = -fx / fy (when fy != 0).",
+        "Jacobian: J(u,v / x,y) = det([[ux, uy], [vx, vy]]). Property: J * J' = 1; J = 0 implies u and v are functionally dependent.",
+        "Taylor's expansion about (a,b): f(a+h, b+k) = f(a,b) + (h fx + k fy) + (1/2!)(h^2 fxx + 2hk fxy + k^2 fyy) + ...",
+        "Maxima & Minima: Solve p = fx = 0, q = fy = 0 for stationary points. Compute r = fxx, s = fxy, t = fyy.",
+        "Classification: rt - s^2 > 0 & r < 0 => Maximum; rt - s^2 > 0 & r > 0 => Minimum; rt - s^2 < 0 => Saddle point; rt - s^2 = 0 => Doubtful."
+      ],
+      "workedExample": "Find the Jacobian of polar coordinates x = r cos(theta), y = r sin(theta). Solution: J = det([[cos t, -r sin t], [sin t, r cos t]]) = r(cos^2 t + sin^2 t) = r.",
+      "quickGlance": [
+        "Implicit function f(x,y)=0 has slope dy/dx = -fx/fy.",
+        "Jacobian for polar (r, theta) is r; for spherical (r, theta, phi) is r^2 sin(theta).",
+        "Functional dependence between u(x,y) and v(x,y) holds iff J(u,v/x,y) = 0.",
+        "Stationary points satisfy both fx = 0 and fy = 0 simultaneously.",
+        "Second derivative test: rt - s^2 > 0 gives extremum (r>0 min, r<0 max); rt - s^2 < 0 gives saddle point.",
+        "Taylor series at (0,0) reduces to the two-variable Maclaurin series."
+      ],
+      "questionBank": [
+        {
+          "id": "26MTC01-QB-U2-01",
+          "unit": 2,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "State the condition for two functions u(x,y) and v(x,y) to be functionally dependent.",
+          "hint": "Their Jacobian J(u,v / x,y) must vanish identically."
+        },
+        {
+          "id": "26MTC01-QB-U2-02",
+          "unit": 2,
+          "type": "Numerical",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "Expand f(x,y) = e^x cos(y) using Taylor's series about (0,0) up to second-degree terms.",
+          "hint": "f(0,0)=1, fx=1, fy=0, fxx=1, fxy=0, fyy=-1 => 1 + x + (x^2 - y^2)/2."
+        },
+        {
+          "id": "26MTC01-QB-U2-03",
+          "unit": 2,
+          "type": "Long Answer",
+          "difficulty": "Hard",
+          "source": "syllabus",
+          "question": "Find the extreme values of f(x,y) = x^3 + y^3 - 3axy (a > 0).",
+          "hint": "Stationary points: (0,0) saddle point; (a,a) local minimum with value -a^3."
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "UNIT-III: Differential Equations",
+      "syllabusTopics": "Differential Equation of Order one: Exact Differential Equations, Differential Equations Reducible to Exact Equations, Linear Equations, Bernoulli's Equations. Higher order Linear Differential Equations: Higher order linear differential equations with constant coefficients, rules for finding Complementary function, Particular Integral and General solution.",
+      "summary": "First-order ODEs are solved via exactness tests, integrating factors, Leibnitz linear form, and Bernoulli substitution. Higher-order linear ODEs with constant coefficients split into the Complementary Function (from auxiliary equation roots) and the Particular Integral (from the forcing function via operator 1/f(D) rules).",
+      "keyConcepts": [
+        "Exact DE: M dx + N dy = 0 is exact iff dM/dy = dN/dx. Solution: integral(M dx, y const) + integral(terms of N free from x dy) = C.",
+        "Integrating Factors (IF) for non-exact DEs: Homogeneous => 1/(Mx+Ny); y f(xy)dx + x g(xy)dy=0 => 1/(Mx-Ny); (My-Nx)/N = f(x) => e^(int f(x)dx); (Nx-My)/M = g(y) => e^(int g(y)dy).",
+        "Linear DE: dy/dx + P(x)y = Q(x), IF = e^(int P dx), solution: y*IF = int(Q*IF dx) + C.",
+        "Bernoulli's DE: dy/dx + P(x)y = Q(x)y^n; divide by y^n and substitute z = y^(1-n) to make it linear.",
+        "Higher Order Constant-Coefficient DE f(D)y = X: General solution y = CF + PI.",
+        "PI Operator Rules: 1/f(D) e^(ax) = e^(ax)/f(a); 1/f(D^2) sin(ax) = sin(ax)/f(-a^2); 1/f(D) x^m via binomial expansion; 1/f(D) [e^(ax) V] = e^(ax) [1/f(D+a)] V."
+      ],
+      "workedExample": "Solve (D^2 - 5D + 6)y = e^(4x). Auxiliary eq: m^2 - 5m + 6 = 0 => m = 2, 3 => CF = C1 e^(2x) + C2 e^(3x). PI = e^(4x)/(16 - 20 + 6) = e^(4x)/2. General solution: y = C1 e^(2x) + C2 e^(3x) + (1/2)e^(4x).",
+      "quickGlance": [
+        "Exactness check: partial M / partial y == partial N / partial x.",
+        "Bernoulli substitution z = y^(1-n) converts nonlinear order-1 ODE to linear ODE.",
+        "Auxiliary roots: distinct real -> C1 e^(m1 x) + C2 e^(m2 x); repeated -> (C1 + C2 x) e^(mx); complex a +/- ib -> e^(ax)(C1 cos bx + C2 sin bx).",
+        "If f(a) = 0 for e^(ax), multiply by x and differentiate denominator: x e^(ax) / f'(a).",
+        "For sin(ax) or cos(ax), replace D^2 by -a^2 (not D by a!).",
+        "General solution of non-homogeneous linear ODE is always y = CF + PI."
+      ],
+      "questionBank": [
+        {
+          "id": "26MTC01-QB-U3-01",
+          "unit": 3,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "Check whether (2xy + 3)dx + (x^2 - 1)dy = 0 is exact and solve it.",
+          "hint": "dM/dy = 2x = dN/dx (exact). Solution: x^2 y + 3x - y = C."
+        },
+        {
+          "id": "26MTC01-QB-U3-02",
+          "unit": 3,
+          "type": "Numerical",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "Solve Bernoulli's equation dy/dx + y/x = x^2 y^3.",
+          "hint": "Divide by y^3, set z = y^(-2), dz/dx - (2/x)z = -2x^2, IF = x^(-2)."
+        },
+        {
+          "id": "26MTC01-QB-U3-03",
+          "unit": 3,
+          "type": "Long Answer",
+          "difficulty": "Hard",
+          "source": "syllabus",
+          "question": "Find the general solution of (D^2 + 4)y = cos(2x) + x^2.",
+          "hint": "CF = C1 cos 2x + C2 sin 2x; PI for cos 2x is (x/4) sin 2x; PI for x^2 is (x^2/4 - 1/8)."
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "UNIT-IV: Numerical Methods",
+      "syllabusTopics": "Numerical solution of algebraic and transcendental equations by Bisection method, Regula-falsi method and Newton-Raphson's method, Numerical Solution of first order Differential Equations by Taylor's series method, Euler's method, Modified Euler's method & Runge-Kutta fourth order method.",
+      "summary": "When analytical solutions are intractable, iterative root-finding methods locate solutions of f(x) = 0, while step-by-step numerical integrators approximate initial value problems dy/dx = f(x,y), y(x0) = y0 with increasing orders of accuracy from Euler to RK4.",
+      "keyConcepts": [
+        "Bisection Method: If f(a)*f(b) < 0, midpoint x1 = (a+b)/2. Guaranteed convergence (linear, order 1), halves interval each step.",
+        "Regula-Falsi (False Position): x1 = [a f(b) - b f(a)] / [f(b) - f(a)]. Faster than bisection, always stays bracketed.",
+        "Newton-Raphson Method: x_{n+1} = x_n - f(x_n)/f'(x_n). Quadratic convergence (order 2), fails if f'(x_n) = 0.",
+        "Taylor's Series Method: y(x0 + h) = y0 + h y0' + (h^2/2!) y0'' + (h^3/3!) y0''' + ...",
+        "Euler's Method: y_{n+1} = y_n + h f(x_n, y_n). Modified Euler (Heun's): predictor-corrector averaging slopes at start and end of step.",
+        "Runge-Kutta 4th Order (RK4): k1 = h f(x,y); k2 = h f(x+h/2, y+k1/2); k3 = h f(x+h/2, y+k2/2); k4 = h f(x+h, y+k3); y_{n+1} = y_n + (k1 + 2k2 + 2k3 + k4)/6."
+      ],
+      "workedExample": "Apply one step of Newton-Raphson to f(x) = x^2 - 5 = 0 starting at x0 = 2. Solution: f(2) = -1, f'(x) = 2x => f'(2) = 4. x1 = 2 - (-1)/4 = 2.25 (exact sqrt(5) = 2.2361).",
+      "quickGlance": [
+        "Intermediate Value Property: f(a)*f(b) < 0 guarantees at least one real root in (a,b).",
+        "Order of convergence: Bisection = 1, Regula-Falsi ~ 1.618 (superlinear/linear), Newton-Raphson = 2 (quadratic).",
+        "Newton-Raphson is an open method (1 initial guess); Bisection and Regula-Falsi are bracketing methods (2 guesses).",
+        "Euler's method has local truncation error O(h^2) and global error O(h).",
+        "RK4 requires 4 function evaluations per step and has global accuracy O(h^4) without needing symbolic derivatives.",
+        "In RK4 weighted sum, middle slopes k2 and k3 have weight 2 each; total divisor is 6."
+      ],
+      "questionBank": [
+        {
+          "id": "26MTC01-QB-U4-01",
+          "unit": 4,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "Compare Bisection, Regula-Falsi, and Newton-Raphson methods in terms of convergence and initial guesses.",
+          "hint": "Bisection/Regula-Falsi need bracket [a,b]; NR needs 1 guess and has quadratic convergence."
+        },
+        {
+          "id": "26MTC01-QB-U4-02",
+          "unit": 4,
+          "type": "Numerical",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "Find a real root of x^3 - x - 1 = 0 correct to 3 decimal places using Newton-Raphson starting at x0 = 1.5.",
+          "hint": "x1 = 1.3478, x2 = 1.3252, x3 = 1.3247."
+        },
+        {
+          "id": "26MTC01-QB-U4-03",
+          "unit": 4,
+          "type": "Long Answer",
+          "difficulty": "Hard",
+          "source": "syllabus",
+          "question": "Solve dy/dx = x + y^2, y(0) = 1 to find y(0.1) using Runge-Kutta 4th order method with h = 0.1.",
+          "hint": "k1=0.1, k2=0.11525, k3=0.11689, k4=0.13480 => y(0.1) ~ 1.1165."
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "UNIT-V: Interpolation and Numerical Differentiation",
+      "syllabusTopics": "Forward, Backward differences, Newton's forward and backward interpolation formulae, Lagrange's interpolation for unequal intervals, Numerical differentiation at the tabulated points using Newton's forward and backward differences, interpolating Polynomials.",
+      "summary": "Interpolation constructs a polynomial passing exactly through tabulated data points to estimate intermediate values and derivatives. Newton's forward and backward formulas serve equally spaced tables near the start or end, while Lagrange's formula handles arbitrarily spaced nodes.",
+      "keyConcepts": [
+        "Forward difference operator: Delta y_i = y_{i+1} - y_i. Backward difference operator: nabla y_i = y_i - y_{i-1}. Shift operator E y_i = y_{i+1}, E = 1 + Delta.",
+        "Newton's Forward Interpolation (near beginning of table): y(x) = y0 + p Delta y0 + [p(p-1)/2!] Delta^2 y0 + ..., where p = (x - x0)/h.",
+        "Newton's Backward Interpolation (near end of table): y(x) = yn + p nabla yn + [p(p+1)/2!] nabla^2 yn + ..., where p = (x - xn)/h.",
+        "Lagrange's Interpolation (unequal intervals): y(x) = sum_i y_i * prod_{j!=i} [(x - x_j)/(x_i - x_j)].",
+        "Numerical Differentiation (Forward at x = x0): (dy/dx)_{x0} = (1/h)[Delta y0 - (1/2)Delta^2 y0 + (1/3)Delta^3 y0 - ...]; (d^2y/dx^2)_{x0} = (1/h^2)[Delta^2 y0 - Delta^3 y0 + (11/12)Delta^4 y0 - ...].",
+        "Numerical Differentiation (Backward at x = xn): (dy/dx)_{xn} = (1/h)[nabla yn + (1/2)nabla^2 yn + (1/3)nabla^3 yn + ...]."
+      ],
+      "workedExample": "Given (0,1), (1,3), (3,13), find y(2) by Lagrange interpolation. Solution: L0(2) = (2-1)(2-3)/((0-1)(0-3)) = -1/3; L1(2) = (2-0)(2-3)/((1-0)(1-3)) = 1; L2(2) = (2-0)(2-1)/((3-0)(3-1)) = 1/3. y(2) = 1(-1/3) + 3(1) + 13(1/3) = 7.",
+      "quickGlance": [
+        "nth forward difference of an nth-degree polynomial is constant; (n+1)th difference is 0.",
+        "Use Newton's Forward near x0, Newton's Backward near xn, and Lagrange for unequal spacing.",
+        "In Newton's Forward, p = (x - x0)/h is positive; in Backward, p = (x - xn)/h is negative for interior points.",
+        "Forward differentiation at x0 has alternating signs (+, -, +, -); backward at xn has all positive signs (+, +, +, +).",
+        "Lagrange basis polynomials satisfy L_i(x_j) = 1 if i=j else 0.",
+        "The interpolating polynomial of degree <= n through n+1 distinct points is unique."
+      ],
+      "questionBank": [
+        {
+          "id": "26MTC01-QB-U5-01",
+          "unit": 5,
+          "type": "Short Answer",
+          "difficulty": "Easy",
+          "source": "syllabus",
+          "question": "Prove that the nth forward difference of a polynomial of degree n is constant.",
+          "hint": "Delta(x^n) reduces degree by 1 each step; after n steps, Delta^n(a_n x^n) = a_n * n! * h^n."
+        },
+        {
+          "id": "26MTC01-QB-U5-02",
+          "unit": 5,
+          "type": "Numerical",
+          "difficulty": "Medium",
+          "source": "syllabus",
+          "question": "Use Newton's forward formula to find y(1.5) from (1,1), (2,8), (3,27), (4,64).",
+          "hint": "p = 0.5; Delta y0=7, Delta^2 y0=12, Delta^3 y0=6 => y(1.5) = 1 + 3.5 - 1.5 + 0.375 = 3.375."
+        },
+        {
+          "id": "26MTC01-QB-U5-03",
+          "unit": 5,
+          "type": "Long Answer",
+          "difficulty": "Hard",
+          "source": "syllabus",
+          "question": "Compute dy/dx and d^2y/dx^2 at x = 1.0 from tabulated data using Newton's forward differentiation formulas.",
+          "hint": "Construct full forward difference table and substitute into (1/h)[Delta - Delta^2/2 + ...] and (1/h^2)[Delta^2 - Delta^3 + ...]."
+        }
+      ]
+    }
+  ]
+}

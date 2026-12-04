@@ -98,6 +98,7 @@ def main():
 
     ET.parse(os.path.join(ROOT, "sitemap.xml"))
 
+    approved_rasters = {"icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"}
     assets_dir = os.path.join(ROOT, "assets")
     for fn in os.listdir(assets_dir):
         full = os.path.join(assets_dir, fn)
@@ -105,7 +106,7 @@ def main():
             sz = os.path.getsize(full)
             if sz >= 4096:
                 errors.append(f"assets/{fn}: SVG size {sz} >= 4096 bytes")
-        elif fn.lower().endswith((".png", ".jpg", ".jpeg", ".bmp", ".webp")):
+        elif fn.lower().endswith((".png", ".jpg", ".jpeg", ".bmp", ".webp")) and fn not in approved_rasters:
             errors.append(f"assets/{fn}: unapproved raster asset found")
 
     if errors:

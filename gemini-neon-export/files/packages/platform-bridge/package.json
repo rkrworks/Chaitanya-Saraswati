@@ -1,0 +1,8 @@
+{
+  "name": "@chaitanya-saraswati/platform-bridge",
+  "version": "3.3.0",
+  "private": true,
+  "type": "module",
+  "main": "./platform-bridge.js",
+  "description": "Cross-platform runtime bridge for Chaitanya Saraswati (Web, Capacitor Android/iOS, Tauri v2 Windows/macOS/Linux)"
+}

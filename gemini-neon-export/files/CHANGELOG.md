@@ -1,5 +1,53 @@
 # Changelog
 
+## [3.5.1] - 2026-12-04
+### Changed
+- **Visual refresh: warm paper + ink-teal + ochre palette** (`css/styles.css`, `CHANGELOG.md`, `README.md`):
+  - Restyled Light mode to Warm Paper (`#faf7f2` / `#f1ece3` / `#ffffff`) with deep ink (`#1c2b30`), Ink-Teal primary action tokens (`#1f5f5b` / `#174a47`), and Warm Ochre highlight/progress/streak accent tokens (`#b7791f` / `#8a5a12`); restyled Dark mode to Obsidian Ink-Teal (`#12191c` / `#1a2428` / `#5cc2b5` / `#e0a94a`); and kept High-Contrast pure `#ffffff` / `#000000` with `#004c54`.
+  - Removed all magenta/rose tints, gradient washes, and card box-shadows, keeping clean flat hairline elevation and hierarchical border radii.
+
+## [3.5.0] - 2026-12-04
+### Changed
+- **Aesthetic Editorial Magenta & White UI Polish (`css/styles.css`, `assets/favicon.svg`, `manifest.webmanifest`, `sw.js`)**:
+  - Replaced the yellow accent family with an editorial **White & Rose-Magenta** system (`#FFFFFF` / `#FDF9FB` / `#C81668` primary CTAs with `#FFFFFF` ink / `#9E1152` WCAG AA+ links, obsidian velvet `#120E10` + luminous rose `#FF69A8` Dark Mode, `#8A0045` AAA High-Contrast Mode, zero violet/lavender).
+  - Added refined visual hierarchy: `3px` magenta header hairline rule, subtle corner radial glow behind `.hero`, top-accented `.stat-panel`, subtle elevation + soft magenta hover shadows on cards/buttons, updated Canvas/SVG visuals, regenerated PWA/Desktop/Mobile icons (`scripts/generate_store_assets.py`), and bumped `sw.js` to `cs-r26-v3.5.0`.
+
+## [3.4.0] - 2026-12-04
+### Added & Redesigned
+- **Editorial Yellow & White Primary UI Redesign (`css/styles.css`, `assets/favicon.svg`, `manifest.webmanifest`)**:
+  - Rebuilt the Taste-Skill visual system around crisp Editorial White (`#FFFFFF`) & Warm Paper (`#FAF9F5`) surfaces with deep charcoal ink (`#16140F`), rich academic yellow primary buttons (`#F4B400` hover `#DDA200` paired with `#16140F` dark text), WCAG AA+ amber-ochre text links (`#8F5B00` on white, `>= 5.5:1`), zero violet/lavender anywhere, warm Obsidian + Luminous Gold Dark Mode (`#12110E` / `#F8C938`), and WCAG AAA (`>= 7:1`) High-Contrast Mode.
+  - Updated SVG favicons, Canvas study cards (`js/study-tools.js`), interactive SVG curve plots (`js/simulators.js`), Android styles (`apps/mobile/`), Capacitor status bar sync (`packages/platform-bridge/`), and regenerated all PNG/ICO/ICNS/Splash store assets (`scripts/generate_store_assets.py`).
+- **Dedicated PC & Mobile App Download Hub (`pages/downloads.html`, `js/downloads.js`, `index.html`)**:
+  - Added auto OS-detecting download center featuring cards for **Windows** (`.exe`, `.msi`), **macOS** Universal (`.dmg`), **Linux** (`.AppImage`, `.deb`, `.rpm`), **Android** (`.apk`, Play Store `.aab`), **iOS / Safari Offline PWA**, and **Portable Offline ZIP** with on-demand & production GitHub Releases API lookup (`vercel.json` CSP updated for `https://api.github.com`).
+  - Wired `"Download Apps"` links into top navigation, mobile drawers, footers, Home hero & OS-aware download strip (`js/home.js`), `sitemap.xml`, and `sw.js` (`cs-r26-v3.4.0`).
+
+## [3.3.0] - 2026-12-04
+### Added
+- **Multi-Platform Monorepo Architecture**: Organized canonical data into `packages/shared-data/`, cross-platform native adapters into `packages/platform-bridge/`, and core UI + `CSFeatures` plugin registry (`packages/web-core/js/feature-registry.js`) alongside dedicated targets `apps/web/`, `apps/mobile/` (Android & iOS), and `apps/desktop/` (Windows, macOS, Linux).
+- **Native Runtime Bridge (`window.CSPlatform`)**: Added Web (`localStorage` + IndexedDB mirror), Capacitor 6 (`@capacitor/preferences`, SQLite mirror, native `FileOpener`/QuickLook for `.dwg`/Office/PDF, `@capacitor/app` backButton, StatusBar sync, Haptics, Local Notifications), and Tauri v2 (`src-tauri` AppData JSON + rolling `.bak` backups, `tauri-plugin-opener`, live System Tray Pomodoro timer, OS menu bar, native notifications).
+- **Store & OS Packaging, Legal & Assets**: Added Android Gradle/Manifest (`in.cbit.chaitanyasaraswati`, SDK 35, edge-to-edge, ProGuard, env-var signing), iOS `Info.plist`, `PrivacyInfo.xcprivacy`, `ExportOptions.plist`, Tauri Rust workspace + `windows/`/`macos/`/`linux/` configs, `scripts/generate_store_assets.py` (PNG/ICO/ICNS/Splash), `store-assets/*listing.md`, `legal/privacy-policy.html`, `legal/terms-of-use.html`, `.github/workflows/build-mobile.yml`, `.github/workflows/build-desktop.yml`, and `tests/test_platform_bridge.mjs`.
+
+## [3.2.0] - 2026-12-04
+### Added
+- **Exam-Eve "Panic Mode" Sprint (`pages/cram.html`, `js/cram.js`)**: Timed 30m/60m/3h swipeable cram feed ranked dynamically by weakest R26 units, formulas, Quick Glance recall points, and Question Bank hints.
+- **Interactive STEM Simulators (`js/simulators.js`)**: Added CSP-safe Numerical Methods Stepper (`26MTC01`: Bisection, Regula-Falsi, Newton-Raphson, Trapezoidal, Simpson's 1/3 & 3/8), C Memory & Call-Stack Visualizer (`26CSC01`/`26CSC02`: 6 R26 traces), Quantum Gate & Qubit Bloch Simulator (`26PYC01`), and Rectifier/Sensor Curve Explorer (`26ECC40`/`26ECC41`).
+- **Smart Mistake Vault & CBIT R26 Grade/Attendance Calculators (`js/common.js`, `js/pages.js`, `pages/progress.html`)**: Automatic missed-question capture with `"Formula"`/`"Concept"`/`"Silly Mistake"` tags, `1d/3d/7d` re-tests that auto-graduate after 2 consecutive passes, CIE+SEE grade target table, and 75%/65% attendance calculator.
+- **Shareable Canvas Cards, Speech Audio & Daily 5 (`js/study-tools.js`, `js/home.js`, `sw.js`, `sitemap.xml`)**: Added 1080x1350 Canvas PNG study/score cards, Web Speech hands-free readout bars on Quick Glance/Units/Viva drills, date-seeded cross-subject Daily 5 with WhatsApp copy format, and bumped `sw.js` (`cs-r26-v3.2.0`) to Network-First for `.json`/`.html`/`.js`/`.css`.
+
+## [3.1.0] - 2026-12-04
+### Added
+- **Mobile Layout, Overflow & iOS Zoom Fixes (`css/styles.css`, `pages/materials.html`)**: Added `.span-2-desktop` responsive filter grid class, enforced `max(16px, 1rem)` input/select/textarea font sizes below 768px to stop iOS auto-zoom, added `overflow-wrap: anywhere`, smooth horizontal container scroll hints, `100dvh` modals/drawers, and full `env(safe-area-inset-*)` support.
+- **Thumb-First Mobile Navigation & Scroll Rails (`js/common.js`, `js/subject.js`)**: Injected sticky 5-tab `.mobile-bottom-nav` (`Home`, `Materials`, `Glance`, `Progress`, `Account`), compacted header on `<= 720px` (short brand title `< 380px`, tools in `#mobileDrawer`), converted `.tabs` and `.unit-toc` into single-row scroll-snap rails, and elevated `.toast-container` / `.back-to-top` cleanly above the bottom bar.
+- **Mobile-Native PDF Reader & Reading Comfort (`js/mobile-reader.js`, `assets/vendor/pdfjs/`)**: Vendored offline `pdf.min.mjs` + `pdf.worker.min.mjs`, built `100dvh` full-screen canvas reader with Fit/Zoom/Paging, Night Reader invert toggle, hardware Back button closing, top scroll progress indicator, Focus Reading Mode, and debounced Auto-Resume (`cs_resume_reading_v1`).
+- **Quiz, Flashcard & PWA Offline Packs (`js/study-tools.js`, `js/subject.js`, `js/pages.js`, `sw.js`, `manifest.webmanifest`)**: Added touch swipe gestures on Leitner flashcards (`60px` threshold), Exam Simulation sticky bar + slide-up Question Palette bottom sheet, `inputmode="decimal"` on lab observation cells, Pillow-generated PNG PWA icons (`192`, `512`, maskable `512`, `180` apple-touch), polite install banners, per-course `cs-offline-materials-v1` offline saving + storage manager, and `tests/test_mobile.mjs` across `320px`–`430px` in CI.
+
+## [3.0.0] - 2026-12-04
+### Added
+- **Unit-Wise Materials Audit & Reclassification (`scripts/classify_scans.py`)**: Audited all 183 study materials against R26 Semester-1 syllabi, relocated 9 misclassified files out of `materials/26MTC01/` into `26ECC40`, `26CSC01`, `26CSC02`, `26PYC01`, and `26PYC02`, fixed unit/title metadata (`sensor_interfacing.pptx` -> `Unit V`, `BES_Unit_-_2.pdf`, `22ECC36_2`/`3`, `Reading_task_I-V_material.pdf`, `CBIT_CT1_Units_I_II_Study_Guide_2.pdf`, `BE-B.Tech-I-Sem-Main-R26-December-2026.pdf`), and visually inspected & categorized all 16 generic scan PDFs and WhatsApp images.
+- **Unit-Card Embedded Materials & Read Tracking**: Added `readMaterials` (`schemaVersion: 3`), `CS.toggleMaterialRead`, and `CS.isMaterialRead` in `js/common.js`; embedded expandable `Unit Study Materials & Notes` drawers inside `#unit-1`..`#unit-5` cards in `js/subject.js` (including LabVIEW cross-surfacing in `26ECC40` Unit V and canonical R26 resource sorting); added Read/Unread filter and subject coverage bar in `pages/materials.html`.
+- **Full-Stack Student Accounts & Cloud Autosave (Supabase + Vercel)**: Added idempotent PostgreSQL + strict `FORCE ROW LEVEL SECURITY` schema (`supabase/migrations/001_student_accounts_and_progress.sql`), Node ESM serverless functions (`api/config.js`, `api/progress/sync.js`, `api/account/profile.js`, `api/account/export.js`, `api/account/delete.js`), conflict-free deterministic progress merger (`api/_lib/merge.js`), offline-resilient autosave engine & Header sync pill (`js/cloud-sync.js`), and Student Account UI (`pages/account.html`, `js/auth.js`).
+- **Security Hardening & Tests**: Added `vercel.json` CSP/HSTS/OWASP security headers, `.env.example`, `.gitignore` secret guards, `sw.js` (`cs-r26-v3.0.0`) bypassing `/api/*` and `*.supabase.co`, `tests/check_security.py`, `tests/test_sync_merge.mjs`, and `api/**/*.js` lint coverage in `tests/check_js.mjs` + `.github/workflows/ci.yml`.
+
 ## [2.0.0] - 2026-12-03
 ### Added
 - **Study Tools & Active Learning (1–10)**: Leitner Spaced-Repetition Flashcard Deck, Formula Sheet Filter & Copy (`26MTC01`/`26PYC01`/`26ECC40`), Header Pomodoro Study Timer, Unit Personal Notes Pad, Bookmark & Star System, Lab Viva Flash-Drill Mode, C Code Syntax Highlighter (`26CSC01`/`26CSC02`), AutoCAD Command Cheat-Sheet (`26MEC02`), 4-Band Resistor & Zener Regulator Calculator (`26ECC40`/`26ECC41`), and Reading Passage WPM Timer (`26EGC01`).

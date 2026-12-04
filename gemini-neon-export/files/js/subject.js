@@ -74,6 +74,29 @@
     window.CS.saveProgress(p);
   }
 
+  function saveResumeState(code, tabName, unitId, scrollY) {
+    try {
+      const payload = {
+        course: code,
+        tab: tabName || "overview",
+        unitId: unitId || "",
+        scrollY: Math.max(0, Math.round(scrollY || 0)),
+        ts: Date.now()
+      };
+      localStorage.setItem("cs_resume_reading_v1", JSON.stringify(payload));
+      localStorage.setItem("cs_resume_reading_" + code, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function getResumeState(code) {
+    try {
+      const raw = localStorage.getItem("cs_resume_reading_" + code);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function initSubject() {
     window.CS.whenReady(function (data) {
       if (!data || !data.courses) return;
@@ -107,7 +130,7 @@
               '<div class="eyebrow"><span class="mono">' + esc(course.code) + '</span> · ' + esc(course.type) + ' · R26 Semester-1</div>' +
               '<h1>' + esc(course.title) + '</h1>' +
             '</div>' +
-            '<div class="no-print" style="min-width:240px">' +
+            '<div class="no-print subject-switch-wrap" style="min-width:min(240px,100%);width:100%;max-width:340px">' +
               '<label for="courseQuickSwitch" class="muted" style="display:block;font-size:0.8125rem;margin-bottom:4px">Switch Course (keeps tab)</label>' +
               '<select id="courseQuickSwitch" class="select-input" style="width:100%">' + switchOpts + '</select>' +
             '</div>' +
@@ -119,7 +142,11 @@
             '<span class="badge badge--neutral">SEE Duration: ' + esc(course.seeDuration) + '</span>' +
             '<span class="badge ' + (ready.score >= 70 ? "badge--ok" : "badge--warn") + '">Readiness: ' + ready.score + '/100</span>' +
           '</div>' +
-          '<p class="muted" style="margin-top:10px;font-size:0.875rem"><strong>Next recommended action:</strong> ' + esc(ready.nextAction) + '</p>' +
+          '<div class="row-wrap no-print" style="margin-top:10px;justify-content:space-between">' +
+            '<p class="muted" style="font-size:0.875rem"><strong>Next recommended action:</strong> ' + esc(ready.nextAction) + '</p>' +
+            '<button type="button" id="subjFocusBtn" class="btn btn--sm btn--secondary">Focus Mode</button>' +
+          '</div>' +
+          '<div id="resumeBannerHost" class="no-print" style="margin-top:10px"></div>' +
           (course.minExperiments ? '<div class="callout callout--ok" style="margin-top:14px"><strong>Requirement:</strong> ' + esc(course.minExperiments) + '</div>' : '') +
           (course.sourceNote ? '<div class="callout callout--warn" style="margin-top:12px"><strong>Source audit note:</strong> ' + esc(course.sourceNote) + '</div>' : '');
 
@@ -128,6 +155,19 @@
           swSel.addEventListener("change", function () {
             const tab = (location.hash || "#overview").split("-")[0];
             location.href = swSel.value + ".html" + (tab || "#overview");
+          });
+        }
+        const fBtn = document.getElementById("subjFocusBtn");
+        if (fBtn && window.CS.toggleFocusMode) {
+          const syncFBtn = function () {
+            const active = document.documentElement.getAttribute("data-focus-mode") === "true";
+            fBtn.textContent = active ? "Exit Focus Mode" : "Focus Mode";
+            fBtn.setAttribute("aria-pressed", active ? "true" : "false");
+          };
+          syncFBtn();
+          fBtn.addEventListener("click", function () {
+            window.CS.toggleFocusMode();
+            syncFBtn();
           });
         }
       }
@@ -177,6 +217,54 @@
       }
       renderOverview();
 
+      const allMats = (data.materials && data.materials.materials) ? data.materials.materials : [];
+      const CANON_UNITS = [
+        "Unit I", "Unit I & II", "Units I–II", "Unit II", "Unit III", "Unit IV", "Unit V",
+        "Module 1 (Curves & Points)", "Module 1 (Projections)",
+        "Module 2 (Solids & Sections)", "Module 2 (Isometric)",
+        "All Units", "Lab"
+      ];
+
+      function getMaterialsForUnit(unitNum) {
+        const list = allMats.filter(function (m) {
+          const isLabViewCross = code === "26ECC40" && unitNum === 5 && (m.fileName === "labview.pptx" || m.fileName === "labview_myrio_my_DAQ.pptx");
+          if (isLabViewCross) return true;
+          if (m.course !== code) return false;
+          const u = m.unit || "";
+          if (unitNum === 1) return u === "Unit I" || u === "Unit I & II" || u === "Units I–II" || u.indexOf("Module 1") === 0 || (unitData.isLab && u === "Lab");
+          if (unitNum === 2) return u === "Unit II" || u === "Unit I & II" || u === "Units I–II" || u.indexOf("Module 2") === 0;
+          if (unitNum === 3) return u === "Unit III";
+          if (unitNum === 4) return u === "Unit IV";
+          if (unitNum === 5) return u === "Unit V";
+          return false;
+        });
+        list.sort(function (a, b) {
+          const ga = a.category === "Study Guide" ? 0 : 1;
+          const gb = b.category === "Study Guide" ? 0 : 1;
+          return ga - gb;
+        });
+        return list;
+      }
+
+      function renderMaterialCardHtml(m, readAttr) {
+        const mb = m.sizeBytes >= 1048576 ? (m.sizeBytes / 1048576).toFixed(2) + " MB" : Math.max(1, Math.round(m.sizeBytes / 1024)) + " KB";
+        const isRead = window.CS.isMaterialRead(m.id);
+        const viewLabel = m.format === "PDF" ? "View PDF" : "Read Online";
+        return '<div class="glance-box">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">' +
+            '<div class="row-wrap"><span class="badge badge--accent">' + esc(m.unit) + '</span><span class="badge badge--neutral">' + esc(m.category) + '</span></div>' +
+            '<span class="badge badge--neutral mono">' + esc(m.format) + ' · ' + mb + '</span>' +
+          '</div>' +
+          '<strong>' + esc(m.title) + '</strong>' +
+          '<p class="muted" style="font-size:0.875rem;margin-top:4px">' + esc(m.topic) + '</p>' +
+          '<div class="row-wrap no-print" style="margin-top:10px">' +
+            (m.previewFile ? '<button type="button" class="btn btn--sm btn--primary" ' + readAttr + '="' + esc(m.id) + '">' + viewLabel + '</button>' : '') +
+            '<a class="btn btn--sm btn--secondary" href="../' + esc(m.file) + '" download="' + esc(m.fileName) + '">Download</a>' +
+            '<button type="button" class="btn btn--sm ' + (isRead ? "btn--primary" : "btn--secondary") + '" data-toggle-mat-read="' + esc(m.id) + '" aria-pressed="' + (isRead ? "true" : "false") + '">' + (isRead ? "Read" : "Mark Read") + '</button>' +
+          '</div>' +
+        '</div>';
+      }
+
       const unitsPanel = document.getElementById("panel-units");
       function renderUnits() {
         if (!unitsPanel) return;
@@ -207,6 +295,7 @@
         if (code === "26EGC01") {
           html += '<div id="wpmMount"></div>';
         }
+        html += '<div id="simMount"></div>';
 
         unitData.units.forEach(function (u) {
           const done = window.CS.isUnitComplete(code, u.unit);
@@ -219,15 +308,28 @@
             '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">' +
               '<h3>' + esc(u.title) + '</h3>' +
               '<div class="row-wrap no-print">' +
+                '<button type="button" class="btn btn--sm btn--secondary" data-share-unit="' + u.unit + '">Share Card</button>' +
                 '<button type="button" class="btn btn--sm btn--secondary" data-bm="' + esc(bmKey) + '" aria-pressed="' + (bmed ? "true" : "false") + '">' + (bmed ? "Starred" : "Star") + '</button>' +
                 '<button type="button" class="btn btn--sm ' + (done ? "btn--primary" : "btn--secondary") + '" data-complete-unit="' + u.unit + '">' + (done ? "Completed" : "Mark Unit Complete") + '</button>' +
               '</div>' +
             '</div>' +
+            '<div id="unitAudioMount-' + u.unit + '" class="no-print"></div>' +
             '<p class="muted" style="font-size:0.9375rem"><strong>Syllabus topics:</strong> ' + fmt(u.syllabusTopics) + '</p>' +
             '<p class="measure">' + fmt(u.summary) + '</p>' +
             '<div><h4 style="margin-bottom:8px">Key Concepts &amp; Formulas</h4><ul class="concept-list">' + u.keyConcepts.map(function (k) { return '<li>' + fmt(k) + '</li>'; }).join("") + '</ul></div>' +
             renderWorkedSteps(u.workedExample, fmt) +
             '<div class="glance-box"><h4>Quick Glance (Recall Points)</h4><ul>' + u.quickGlance.map(function (g) { return '<li>' + fmt(g) + '</li>'; }).join("") + '</ul></div>' +
+            (function () {
+              const uMats = getMaterialsForUnit(u.unit);
+              if (!uMats.length) return "";
+              return '<details class="card no-print" open style="padding:14px">' +
+                '<summary style="cursor:pointer;font-weight:600;color:var(--action)">Unit Study Materials &amp; Notes (' + uMats.length + ')</summary>' +
+                '<div id="unitMatReader-' + u.unit + '" hidden style="margin-top:10px"></div>' +
+                '<div class="grid-2" style="margin-top:10px">' +
+                  uMats.map(function (m) { return renderMaterialCardHtml(m, 'data-unit-read="' + u.unit + '" data-mat-id'); }).join("") +
+                '</div>' +
+              '</details>';
+            })() +
             '<details class="no-print">' +
               '<summary style="cursor:pointer;color:var(--action);font-weight:600;min-height:44px;display:flex;align-items:center">Personal Notes Pad (Autosaved)' + (noteVal ? ' · Saved' : '') + '</summary>' +
               '<div class="stack" style="margin-top:8px">' +
@@ -288,6 +390,34 @@
         window.CS_TOOLS.renderElectronicsCalc(document.getElementById("elecCalcMount"), code);
         window.CS_TOOLS.renderWpmTimer(document.getElementById("wpmMount"), code);
         window.CS_TOOLS.renderVivaDrill(document.getElementById("vivaDrillMount"), code, unitData);
+        if (window.CS_SIMS) {
+          const simMount = document.getElementById("simMount");
+          window.CS_SIMS.renderNumericalStepper(simMount, code);
+          window.CS_SIMS.renderCMemoryVisualizer(simMount, code);
+          window.CS_SIMS.renderQuantumSimulator(simMount, code);
+          window.CS_SIMS.renderElectronicsExplorer(simMount, code);
+        }
+        unitData.units.forEach(function (u) {
+          const aHost = document.getElementById("unitAudioMount-" + u.unit);
+          if (aHost && window.CS_TOOLS.renderAudioBar) {
+            window.CS_TOOLS.renderAudioBar(aHost, [u.title + ". " + u.summary].concat(u.quickGlance || []), { label: "Listen Unit" });
+          }
+        });
+        unitsPanel.querySelectorAll("[data-share-unit]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            const uNum = Number(b.getAttribute("data-share-unit"));
+            const uObj = unitData.units.find(function (x) { return Number(x.unit) === uNum; });
+            if (uObj && window.CS_TOOLS.shareStudyCard) {
+              window.CS_TOOLS.shareStudyCard({
+                badge: code + " · Unit " + uObj.unit,
+                title: uObj.title,
+                lines: (uObj.quickGlance || []).slice(0, 6),
+                url: location.href.split("#")[0] + "#unit-" + uObj.unit,
+                filename: code + "-unit-" + uObj.unit
+              });
+            }
+          });
+        });
         if (unitData.isLab && unitData.experiments) {
           window.CS_TOOLS.wireObservationSheets(unitsPanel, code, unitData.experiments);
         }
@@ -308,6 +438,67 @@
           btn.addEventListener("click", function () {
             window.CS.toggleBookmark(btn.getAttribute("data-bm"));
             renderUnits();
+          });
+        });
+        unitsPanel.querySelectorAll("button[data-toggle-mat-read]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            window.CS.toggleMaterialRead(btn.getAttribute("data-toggle-mat-read"));
+            renderUnits();
+          });
+        });
+        unitsPanel.querySelectorAll("button[data-unit-read]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const uNum = btn.getAttribute("data-unit-read");
+            const matId = btn.getAttribute("data-mat-id");
+            const item = allMats.find(function (x) { return x.id === matId; });
+            const rHost = document.getElementById("unitMatReader-" + uNum);
+            if (!item || !rHost) return;
+            if (window.CS_READER && window.innerWidth <= 900) {
+              window.CS_READER.open({
+                url: "../" + item.previewFile,
+                downloadUrl: "../" + item.file,
+                fileName: item.fileName,
+                title: item.title,
+                matId: item.id
+              });
+              return;
+            }
+            const isImg = /\.(jpe?g|png|webp)$/i.test(item.previewFile);
+            rHost.hidden = false;
+            rHost.innerHTML =
+              '<div class="callout">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+                  '<strong>Reading: ' + esc(item.title) + ' (' + esc(item.format) + ')</strong>' +
+                  '<div class="row-wrap">' +
+                    '<button type="button" class="btn btn--sm btn--secondary open-mobile-unit-reader">Full-Screen Reader</button>' +
+                    '<a class="btn btn--sm btn--primary" href="../' + esc(item.file) + '" download="' + esc(item.fileName) + '">Download Original</a>' +
+                    '<button type="button" class="btn btn--sm btn--secondary close-unit-reader">Close Reader</button>' +
+                  '</div>' +
+                '</div>' +
+                (isImg
+                  ? '<img src="../' + esc(item.previewFile) + '" alt="' + esc(item.title) + '" style="max-width:100%;height:auto">'
+                  : '<iframe class="pyq-frame" style="height:560px" title="' + esc(item.title) + '" src="../' + esc(item.previewFile) + '"></iframe>') +
+              '</div>';
+            const mobBtn = rHost.querySelector(".open-mobile-unit-reader");
+            if (mobBtn && window.CS_READER) {
+              mobBtn.addEventListener("click", function () {
+                window.CS_READER.open({
+                  url: "../" + item.previewFile,
+                  downloadUrl: "../" + item.file,
+                  fileName: item.fileName,
+                  title: item.title,
+                  matId: item.id
+                });
+              });
+            }
+            rHost.querySelector(".close-unit-reader").addEventListener("click", function () { rHost.hidden = true; rHost.innerHTML = ""; });
+            rHost.scrollIntoView({ behavior: "smooth" });
+          });
+        });
+
+        unitsPanel.querySelectorAll(".unit-toc-link").forEach(function (lnk) {
+          lnk.addEventListener("click", function () {
+            lnk.scrollIntoView({ inline: "center", block: "nearest" });
           });
         });
 
@@ -331,7 +522,8 @@
       renderUnits();
 
       const resPanel = document.getElementById("panel-resources");
-      if (resPanel) {
+      function renderResources() {
+        if (!resPanel) return;
         const tb = course.textbooks.length ? '<ol class="concept-list">' + course.textbooks.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol>' : '<p class="muted">No separate textbooks listed in R26 syllabus PDF for this course.</p>';
         const sr = course.suggestedReading.length ? '<ol class="concept-list">' + course.suggestedReading.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>' : '<p class="muted">No suggested readings listed in R26 syllabus PDF.</p>';
         const ol = course.onlineResources.length ? '<ul class="concept-list">' + course.onlineResources.map(function (r) {
@@ -344,15 +536,42 @@
           "26EGC01": "26EGC02", "26EGC02": "26EGC01",
           "26ECC40": "26ECC41", "26ECC41": "26ECC40"
         };
-        const allMats = (data.materials && data.materials.materials) ? data.materials.materials : [];
         const courseMats = allMats.filter(function (m) {
           return m.course === code || (pairMap[code] && m.course === pairMap[code]);
         });
         const matByUnit = {};
         courseMats.forEach(function (m) {
-          if (!matByUnit[m.unit]) matByUnit[m.unit] = [];
-          matByUnit[m.unit].push(m);
+          const uKey = (code === "26ECC40" && (m.fileName === "labview.pptx" || m.fileName === "labview_myrio_my_DAQ.pptx")) ? "Unit V" : m.unit;
+          if (!matByUnit[uKey]) matByUnit[uKey] = [];
+          matByUnit[uKey].push(m);
         });
+        const orderedUnits = Object.keys(matByUnit).sort(function (a, b) {
+          const ia = CANON_UNITS.indexOf(a);
+          const ib = CANON_UNITS.indexOf(b);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return a.localeCompare(b);
+        });
+        const savedOffline = window.CS_OFFLINE ? window.CS_OFFLINE.isCourseSaved(code) : null;
+        const offlinePackCard =
+          '<div class="card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">' +
+              '<div>' +
+                '<h3>Offline Course Pack (' + esc(code) + ')</h3>' +
+                '<p class="muted" style="font-size:0.875rem">Cache JSON syllabus, MCQs, and all ' + courseMats.length + ' unit PDFs/slides for offline study on phone or bus.</p>' +
+              '</div>' +
+              '<div class="row-wrap">' +
+                (savedOffline ? '<span class="badge badge--ok">Available Offline (' + esc(savedOffline.files) + ' files)</span>' : '') +
+                '<button type="button" id="saveCourseOfflineBtn" class="btn btn--sm btn--primary">' + (savedOffline ? "Update Offline Pack" : "Save Offline") + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="offlinePackStatus" hidden style="margin-top:8px">' +
+              '<div class="progress-track"><div id="offlinePackBar" class="progress-fill" style="width:0%"></div></div>' +
+              '<p id="offlinePackText" class="muted mono" style="font-size:0.8125rem;margin-top:6px"></p>' +
+            '</div>' +
+          '</div>';
+
         const matHtml = courseMats.length ? (
           '<div class="card">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
@@ -360,25 +579,11 @@
               '<a class="btn btn--sm btn--secondary" href="materials.html?course=' + esc(code) + '">Open Full Archive</a>' +
             '</div>' +
             '<div id="subjMatReader" hidden style="margin-top:8px"></div>' +
-            Object.keys(matByUnit).map(function (uName) {
+            orderedUnits.map(function (uName) {
               return '<div class="stack" style="margin-top:12px">' +
                 '<h4 style="color:var(--action)">' + esc(uName) + ' (' + matByUnit[uName].length + ')</h4>' +
                 '<div class="grid-2">' +
-                  matByUnit[uName].map(function (m) {
-                    const mb = m.sizeBytes >= 1048576 ? (m.sizeBytes / 1048576).toFixed(2) + " MB" : Math.max(1, Math.round(m.sizeBytes / 1024)) + " KB";
-                    return '<div class="glance-box">' +
-                      '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">' +
-                        '<span class="badge badge--accent">' + esc(m.category) + '</span>' +
-                        '<span class="badge badge--neutral mono">' + esc(m.format) + ' · ' + mb + '</span>' +
-                      '</div>' +
-                      '<strong>' + esc(m.title) + '</strong>' +
-                      '<p class="muted" style="font-size:0.875rem;margin-top:4px">' + esc(m.topic) + '</p>' +
-                      '<div class="row-wrap" style="margin-top:10px">' +
-                        (m.previewFile ? '<button type="button" class="btn btn--sm btn--primary" data-subj-read="' + esc(m.id) + '">Read Online</button>' : '') +
-                        '<a class="btn btn--sm btn--secondary" href="../' + esc(m.file) + '" download="' + esc(m.fileName) + '">Download</a>' +
-                      '</div>' +
-                    '</div>';
-                  }).join("") +
+                  matByUnit[uName].map(function (m) { return renderMaterialCardHtml(m, "data-subj-read"); }).join("") +
                 '</div>' +
               '</div>';
             }).join("") +
@@ -386,17 +591,60 @@
         ) : "";
 
         resPanel.innerHTML = '<div class="stack-lg">' +
+          offlinePackCard +
           matHtml +
           '<div class="card"><h3>Text Books (R26 Syllabus)</h3>' + tb + '</div>' +
           '<div class="card"><h3>Suggested Reading</h3>' + sr + '</div>' +
           '<div class="card"><h3>Online Resources &amp; Virtual Labs</h3>' + ol + '</div>' +
         '</div>';
 
+        const offlineBtn = document.getElementById("saveCourseOfflineBtn");
+        if (offlineBtn && window.CS_OFFLINE) {
+          offlineBtn.addEventListener("click", function () {
+            const stBox = document.getElementById("offlinePackStatus");
+            const stBar = document.getElementById("offlinePackBar");
+            const stTxt = document.getElementById("offlinePackText");
+            offlineBtn.disabled = true;
+            if (stBox) stBox.hidden = false;
+            window.CS_OFFLINE.saveCoursePack(code, function (prog) {
+              const pct = prog.total ? Math.round((prog.done / prog.total) * 100) : 0;
+              const mb = (prog.bytes / 1048576).toFixed(1);
+              if (stBar) stBar.style.width = pct + "%";
+              if (stTxt) stTxt.textContent = "Caching " + prog.done + " / " + prog.total + " files · " + mb + " MB";
+            }).then(function (res) {
+              window.CS.toast(code + " saved for offline reading (" + res.files + " files)");
+              renderResources();
+            }).catch(function () {
+              offlineBtn.disabled = false;
+              if (stTxt) stTxt.textContent = "Offline Cache Storage requires HTTPS or localhost.";
+              window.CS.toast("Offline pack unavailable over file://");
+            });
+          });
+        }
+
+        resPanel.querySelectorAll("[data-toggle-mat-read]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            window.CS.toggleMaterialRead(btn.getAttribute("data-toggle-mat-read"));
+            renderResources();
+            renderUnits();
+          });
+        });
+
         resPanel.querySelectorAll("[data-subj-read]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             const item = courseMats.find(function (x) { return x.id === btn.getAttribute("data-subj-read"); });
             const rHost = document.getElementById("subjMatReader");
             if (!item || !rHost) return;
+            if (window.CS_READER && window.innerWidth <= 900) {
+              window.CS_READER.open({
+                url: "../" + item.previewFile,
+                downloadUrl: "../" + item.file,
+                fileName: item.fileName,
+                title: item.title,
+                matId: item.id
+              });
+              return;
+            }
             const isImg = /\.(jpe?g|png|webp)$/i.test(item.previewFile);
             rHost.hidden = false;
             rHost.innerHTML =
@@ -404,6 +652,7 @@
                 '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
                   '<strong>Reading: ' + esc(item.title) + ' (' + esc(item.format) + ')</strong>' +
                   '<div class="row-wrap">' +
+                    '<button type="button" id="openMobSubjReader" class="btn btn--sm btn--secondary">Full-Screen Reader</button>' +
                     '<a class="btn btn--sm btn--primary" href="../' + esc(item.file) + '" download="' + esc(item.fileName) + '">Download Original</a>' +
                     '<button type="button" id="closeSubjReader" class="btn btn--sm btn--secondary">Close Reader</button>' +
                   '</div>' +
@@ -412,10 +661,28 @@
                   ? '<img src="../' + esc(item.previewFile) + '" alt="' + esc(item.title) + '" style="max-width:100%;height:auto">'
                   : '<iframe class="pyq-frame" style="height:600px" title="' + esc(item.title) + '" src="../' + esc(item.previewFile) + '"></iframe>') +
               '</div>';
+            const mobBtn = document.getElementById("openMobSubjReader");
+            if (mobBtn && window.CS_READER) {
+              mobBtn.addEventListener("click", function () {
+                window.CS_READER.open({
+                  url: "../" + item.previewFile,
+                  downloadUrl: "../" + item.file,
+                  fileName: item.fileName,
+                  title: item.title,
+                  matId: item.id
+                });
+              });
+            }
             document.getElementById("closeSubjReader").addEventListener("click", function () { rHost.hidden = true; rHost.innerHTML = ""; });
             rHost.scrollIntoView({ behavior: "smooth" });
           });
         });
+      }
+      renderResources();
+
+      const fcPanel = document.getElementById("panel-flashcards");
+      if (fcPanel && code === "26EGC01" && window.CS_EGC_FLASHCARDS) {
+        window.CS_EGC_FLASHCARDS.render(fcPanel);
       }
 
       const qbPanel = document.getElementById("panel-qb");
@@ -709,7 +976,10 @@
                   expEl.innerHTML = '<span style="color:var(--ok)">' + CHECK_SVG + '</span><div><strong style="color:var(--ok)">Correct.</strong> ' + fmt(q.explanation) + '</div>';
                 } else {
                   const orig = mcqData.questions.find(function (m) { return m.id === q.id; });
-                  if (orig) wrongOriginals.push(orig);
+                  if (orig) {
+                    wrongOriginals.push(orig);
+                    if (window.CS.recordMistake) window.CS.recordMistake(Object.assign({ course: code }, orig));
+                  }
                   if (confidenceMode && conf === "sure") confidentMistakes.push(q.topic);
                   expEl.innerHTML = '<span style="color:var(--err)">' + CROSS_SVG + '</span><div><strong style="color:var(--err)">Incorrect.</strong> Correct answer: <strong>' + fmt(q.options[q.answer]) + '</strong>. ' + fmt(q.explanation) + '</div>';
                 }
@@ -728,14 +998,36 @@
                 date: new Date().toISOString()
               });
               window.CS.announce("Quiz scored " + score + " out of " + qs.length + ", " + pct + " percent.");
+              if (window.CSPlatform && window.CSPlatform.haptic) {
+                window.CSPlatform.haptic("success");
+              }
 
               const resEl = document.getElementById("mcqResult");
               resEl.innerHTML =
                 '<div class="callout ' + (pct >= 70 ? "callout--ok" : "callout--warn") + '">' +
                   '<h3>Score: ' + score + ' / ' + qs.length + ' (' + pct + '%) · Time: ' + window.CS.formatDuration(elapsed) + '</h3>' +
                   (confidenceMode ? '<p style="margin-top:8px">Confidence breakdown: <strong>' + confidentMistakes.length + ' Confident Mistakes</strong> · <strong>' + luckyGuesses.length + ' Lucky Guesses</strong>.</p>' : '') +
-                  (wrongOriginals.length ? '<div style="margin-top:10px"><button type="button" id="retryMissedMcqBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + wrongOriginals.length + ')</button></div>' : '<p style="margin-top:8px">All answers correct. Saved to Progress Dashboard.</p>') +
+                  '<div class="row-wrap" style="margin-top:10px">' +
+                    (wrongOriginals.length ? '<button type="button" id="retryMissedMcqBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + wrongOriginals.length + ')</button>' : '<span>All answers correct. Saved to Progress Dashboard.</span>') +
+                    '<button type="button" id="shareMcqCardBtn" class="btn btn--sm btn--secondary">Share Score Card</button>' +
+                  '</div>' +
                 '</div>';
+              const shareMcqBtn = document.getElementById("shareMcqCardBtn");
+              if (shareMcqBtn && window.CS_TOOLS && window.CS_TOOLS.shareStudyCard) {
+                shareMcqBtn.addEventListener("click", function () {
+                  window.CS_TOOLS.shareStudyCard({
+                    badge: code + " MCQ QUIZ",
+                    title: course.title,
+                    highlight: score + "/" + qs.length + " (" + pct + "%)",
+                    lines: [
+                      "Duration: " + window.CS.formatDuration(elapsed),
+                      wrongOriginals.length ? ("Mistake Vault updated: " + wrongOriginals.length + " item(s)") : "Zero mistakes recorded!"
+                    ],
+                    url: location.href,
+                    filename: code + "-mcq-score"
+                  });
+                });
+              }
 
               const retryBtn = document.getElementById("retryMissedMcqBtn");
               if (retryBtn) {
@@ -794,8 +1086,15 @@
               b.addEventListener("click", function () {
                 activeQ = Number(b.getAttribute("data-pal-idx"));
                 syncStrictVisibility();
+                const sheet = document.getElementById("examPaletteSheet");
+                if (sheet && window.innerWidth <= 720) sheet.hidden = true;
               });
             });
+            const palToggle = document.getElementById("togglePaletteSheetBtn");
+            if (palToggle) {
+              const answeredCount = Object.keys(answers).length;
+              palToggle.textContent = "Palette (" + answeredCount + "/" + qs.length + ")";
+            }
           }
 
           function syncStrictVisibility() {
@@ -803,6 +1102,10 @@
             revPanel.querySelectorAll(".rev-q-card").forEach(function (el, i) {
               el.hidden = i !== activeQ;
             });
+            const sMark = document.getElementById("stickyMarkRevBtn");
+            if (sMark) {
+              sMark.textContent = marked[activeQ] ? "Marked" : "Mark";
+            }
             renderPalette();
           }
 
@@ -811,7 +1114,7 @@
               '<strong>' + esc(revData.title) + (strictMode ? " (Exam Simulation)" : "") + ' (' + qs.length + ' Qs)</strong>' +
               '<span id="revTimer" class="badge badge--accent mono" style="font-size:1rem">Time left: ' + window.CS.formatDuration(remaining) + '</span>' +
             '</div>' +
-            (strictMode ? '<div class="card" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><strong>Question Palette</strong><span class="muted" style="font-size:0.8125rem">Green = Answered · Amber = Marked for Review</span></div><div id="examPalette" class="q-palette"></div></div>' : '') +
+            (strictMode ? '<div id="examPaletteSheet" class="card exam-palette-sheet" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><strong>Question Palette</strong><span class="muted" style="font-size:0.8125rem">Green = Answered · Amber = Marked</span></div><div id="examPalette" class="q-palette"></div></div>' : '') +
             '<form id="revForm">' +
               qs.map(function (q, idx) {
                 return '<div class="quiz-card rev-q-card" data-rqid="' + esc(q.id) + '">' +
@@ -831,15 +1134,35 @@
                   '<div class="quiz-exp" hidden></div>' +
                 '</div>';
               }).join("") +
-              (strictMode ? '<div class="row-wrap" style="margin-bottom:16px"><button type="button" id="strictPrevBtn" class="btn btn--sm btn--secondary">Previous</button><button type="button" id="strictNextBtn" class="btn btn--sm btn--secondary">Next</button></div>' : '') +
-              '<div style="display:flex;gap:12px;flex-wrap:wrap">' +
-                '<button type="submit" class="btn btn--primary">Submit Revision Test</button>' +
-                '<button type="button" id="cancelRevBtn" class="btn btn--secondary">Restart</button>' +
-              '</div>' +
+              (strictMode ? '<div id="examStickyBar" class="exam-sticky-bar no-print">' +
+                '<button type="button" id="strictPrevBtn" class="btn btn--sm btn--secondary">Prev</button>' +
+                '<button type="button" id="togglePaletteSheetBtn" class="btn btn--sm btn--secondary">Palette (0/' + qs.length + ')</button>' +
+                '<button type="button" id="stickyMarkRevBtn" class="btn btn--sm btn--secondary">Mark</button>' +
+                '<button type="button" id="strictNextBtn" class="btn btn--sm btn--secondary">Next</button>' +
+                '<button type="submit" class="btn btn--sm btn--primary">Submit</button>' +
+              '</div>' : '<div style="display:flex;gap:12px;flex-wrap:wrap"><button type="submit" class="btn btn--primary">Submit Revision Test</button><button type="button" id="cancelRevBtn" class="btn btn--secondary">Restart</button></div>') +
+              (strictMode ? '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px"><button type="submit" class="btn btn--primary">Submit Revision Test</button><button type="button" id="cancelRevBtn" class="btn btn--secondary">Restart</button></div>' : '') +
             '</form>' +
             '<div id="revResult" style="margin-top:24px"></div>';
 
           if (strictMode) {
+            const sheet = document.getElementById("examPaletteSheet");
+            if (sheet && window.innerWidth <= 720) sheet.hidden = true;
+            const sheetToggle = document.getElementById("togglePaletteSheetBtn");
+            if (sheetToggle && sheet) {
+              sheetToggle.addEventListener("click", function () {
+                sheet.hidden = !sheet.hidden;
+              });
+            }
+            const stickyMark = document.getElementById("stickyMarkRevBtn");
+            if (stickyMark) {
+              stickyMark.addEventListener("click", function () {
+                marked[activeQ] = !marked[activeQ];
+                const qBtn = revPanel.querySelector('.mark-rev-btn[data-m-idx="' + activeQ + '"]');
+                if (qBtn) qBtn.textContent = marked[activeQ] ? "Marked" : "Mark for Review";
+                syncStrictVisibility();
+              });
+            }
             revPanel.querySelectorAll('input[type="radio"]').forEach(function (r) {
               r.addEventListener("change", function () {
                 const idx = Number(r.name.split("_")[1]);
@@ -852,7 +1175,7 @@
                 const idx = Number(b.getAttribute("data-m-idx"));
                 marked[idx] = !marked[idx];
                 b.textContent = marked[idx] ? "Marked" : "Mark for Review";
-                renderPalette();
+                syncStrictVisibility();
               });
             });
             document.getElementById("strictPrevBtn").addEventListener("click", function () {
@@ -889,6 +1212,7 @@
                 expEl.innerHTML = '<span style="color:var(--ok)">' + CHECK_SVG + '</span><div><strong style="color:var(--ok)">Correct.</strong> ' + fmt(q.explanation) + '</div>';
               } else {
                 missedQs.push(q);
+                if (window.CS.recordMistake) window.CS.recordMistake(Object.assign({ course: code }, q));
                 const key = "Unit " + q.unit + ": " + q.topic;
                 topicMiss[key] = (topicMiss[key] || 0) + 1;
                 expEl.innerHTML = '<span style="color:var(--err)">' + CROSS_SVG + '</span><div><strong style="color:var(--err)">Incorrect.</strong> Correct: <strong>' + fmt(q.options[q.answer]) + '</strong>. ' + fmt(q.explanation) + '</div>';
@@ -911,8 +1235,24 @@
               '<div class="callout ' + (pct >= 70 ? "callout--ok" : "callout--warn") + '">' +
                 '<h3>Revision Test Score: ' + score + ' / ' + qs.length + ' (' + pct + '%) · Time: ' + window.CS.formatDuration(elapsed) + '</h3>' +
                 (reviseTopics.length ? '<div style="margin-top:12px"><strong>Topics to Revise:</strong><ul class="concept-list" style="margin-top:6px">' + reviseTopics.map(function (t) { return '<li>' + esc(t) + ' (' + topicMiss[t] + ' missed)</li>'; }).join("") + '</ul></div>' : '<p style="margin-top:8px">Zero weak topics detected — strong full-syllabus command.</p>') +
-                (missedQs.length ? '<div style="margin-top:12px"><button type="button" id="retryRevMissedBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + missedQs.length + ')</button></div>' : '') +
+                '<div class="row-wrap" style="margin-top:12px">' +
+                  (missedQs.length ? '<button type="button" id="retryRevMissedBtn" class="btn btn--sm btn--primary">Retry Missed Questions (' + missedQs.length + ')</button>' : '') +
+                  '<button type="button" id="shareRevCardBtn" class="btn btn--sm btn--secondary">Share Score Card</button>' +
+                '</div>' +
               '</div>';
+            const shareRevBtn = document.getElementById("shareRevCardBtn");
+            if (shareRevBtn && window.CS_TOOLS && window.CS_TOOLS.shareStudyCard) {
+              shareRevBtn.addEventListener("click", function () {
+                window.CS_TOOLS.shareStudyCard({
+                  badge: code + " REVISION TEST",
+                  title: revData.title,
+                  highlight: score + "/" + qs.length + " (" + pct + "%)",
+                  lines: ["Duration: " + window.CS.formatDuration(elapsed)].concat(reviseTopics.slice(0, 4)),
+                  url: location.href,
+                  filename: code + "-revision-score"
+                });
+              });
+            }
             const rBtn = document.getElementById("retryRevMissedBtn");
             if (rBtn) {
               rBtn.addEventListener("click", function () {
@@ -954,10 +1294,16 @@
       }
 
       const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+      let currentTabName = "overview";
       function activateTab(tabName, shouldFocus) {
+        currentTabName = tabName;
         tabBtns.forEach(function (b) {
           const match = b.getAttribute("data-tab") === tabName;
           b.setAttribute("aria-selected", match ? "true" : "false");
+          if (match) {
+            const red = document.documentElement.getAttribute("data-reduce-motion") === "true";
+            b.scrollIntoView({ inline: "center", block: "nearest", behavior: red ? "auto" : "smooth" });
+          }
           const panel = document.getElementById("panel-" + b.getAttribute("data-tab"));
           if (panel) {
             panel.hidden = !match;
@@ -990,31 +1336,81 @@
       });
 
       function handleDeepLink() {
+        const params = new URLSearchParams(location.search);
+        const wantResume = params.get("resume") === "1";
         const rawHash = (location.hash || "").replace("#", "");
         const validTabs = tabBtns.map(function (b) { return b.getAttribute("data-tab"); });
         if (!rawHash) {
           activateTab("overview", false);
-          return;
-        }
-        if (validTabs.indexOf(rawHash) !== -1) {
+        } else if (validTabs.indexOf(rawHash) !== -1) {
           activateTab(rawHash, false);
-          return;
+        } else {
+          let targetTab = "overview";
+          if (rawHash.indexOf("unit-") === 0 || rawHash.indexOf("exp-") === 0) targetTab = "units";
+          else if (rawHash.indexOf("qb-") === 0) targetTab = "qb";
+          else if (rawHash.indexOf("mcq-") === 0) targetTab = "mcq";
+          activateTab(targetTab, true);
+          setTimeout(function () {
+            const targetEl = document.getElementById(rawHash);
+            if (targetEl) {
+              targetEl.classList.add("is-targeted");
+              targetEl.scrollIntoView({ block: "center" });
+            }
+          }, 40);
         }
-        let targetTab = "overview";
-        if (rawHash.indexOf("unit-") === 0 || rawHash.indexOf("exp-") === 0) targetTab = "units";
-        else if (rawHash.indexOf("qb-") === 0) targetTab = "qb";
-        else if (rawHash.indexOf("mcq-") === 0) targetTab = "mcq";
-        activateTab(targetTab, true);
-        setTimeout(function () {
-          const targetEl = document.getElementById(rawHash);
-          if (targetEl) {
-            targetEl.classList.add("is-targeted");
-            targetEl.scrollIntoView({ block: "center" });
+        const savedPos = getResumeState(code);
+        if (wantResume && savedPos) {
+          activateTab(savedPos.tab || "units", false);
+          setTimeout(function () {
+            window.scrollTo({ top: savedPos.scrollY || 0, behavior: "auto" });
+          }, 60);
+        } else if (!rawHash && savedPos && savedPos.scrollY > 180 && (Date.now() - savedPos.ts) < 7 * 86400000) {
+          const rHost = document.getElementById("resumeBannerHost");
+          if (rHost) {
+            const unitLabel = savedPos.unitId ? savedPos.unitId.replace("unit-", "Unit ") : ("#" + (savedPos.tab || "units"));
+            rHost.innerHTML =
+              '<div class="callout" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+                '<span>Resume where you left off (<strong>' + esc(unitLabel) + '</strong>)</span>' +
+                '<div class="row-wrap">' +
+                  '<button type="button" id="jumpResumeBtn" class="btn btn--sm btn--primary">Resume</button>' +
+                  '<button type="button" id="dismissResumeBtn" class="btn btn--sm btn--secondary">Dismiss</button>' +
+                '</div>' +
+              '</div>';
+            document.getElementById("jumpResumeBtn").addEventListener("click", function () {
+              rHost.innerHTML = "";
+              activateTab(savedPos.tab || "units", false);
+              setTimeout(function () { window.scrollTo({ top: savedPos.scrollY || 0, behavior: "smooth" }); }, 40);
+            });
+            document.getElementById("dismissResumeBtn").addEventListener("click", function () { rHost.innerHTML = ""; });
           }
-        }, 40);
+        }
       }
       handleDeepLink();
       window.addEventListener("hashchange", handleDeepLink);
+
+      let resumeTimer = null;
+      window.addEventListener("scroll", function () {
+        clearTimeout(resumeTimer);
+        resumeTimer = setTimeout(function () {
+          let activeUnitId = "";
+          if (currentTabName === "units") {
+            const cards = Array.from(document.querySelectorAll('#panel-units article[id^="unit-"]'));
+            for (let i = 0; i < cards.length; i++) {
+              const rect = cards[i].getBoundingClientRect();
+              if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= 80) {
+                activeUnitId = cards[i].id;
+                break;
+              }
+            }
+          }
+          saveResumeState(code, currentTabName, activeUnitId, window.scrollY);
+        }, 800);
+      }, { passive: true });
+
+      window.addEventListener("cs:material-read-changed", function () {
+        renderUnits();
+        renderResources();
+      });
     });
   }
 

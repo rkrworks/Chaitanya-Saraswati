@@ -1,0 +1,407 @@
+{
+  "course": "26PYC01",
+  "title": "26PYC01 Full-Syllabus Revision Test",
+  "durationMinutes": 30,
+  "questions": [
+    {
+      "id": "26PYC01-U1-Q01",
+      "unit": 1,
+      "topic": "Interference",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Newton's rings are formed by interference due to:",
+      "options": [
+        "Wavefront splitting",
+        "Amplitude splitting",
+        "Polarization",
+        "Total internal reflection"
+      ],
+      "answer": 1,
+      "explanation": "Thin-film interference and Newton's rings split the amplitude of incident light via partial reflection/transmission."
+    },
+    {
+      "id": "26PYC01-U1-Q02",
+      "unit": 1,
+      "topic": "Thin Films",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "When light reflects from an optically denser medium, it undergoes an additional phase change of:",
+      "options": [
+        "0",
+        "pi/2",
+        "pi",
+        "2 pi"
+      ],
+      "answer": 2,
+      "explanation": "Stokes' law gives a phase shift of pi (equivalent to path difference lambda/2) on reflection from a denser medium."
+    },
+    {
+      "id": "26PYC01-U1-Q03",
+      "unit": 1,
+      "topic": "Newton's Rings",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In reflected light, the central spot of Newton's rings is normally:",
+      "options": [
+        "Bright",
+        "Dark",
+        "Coloured",
+        "Invisible"
+      ],
+      "answer": 1,
+      "explanation": "At the contact point t = 0, the effective path difference is lambda/2, causing destructive interference (dark center)."
+    },
+    {
+      "id": "26PYC01-U1-Q04",
+      "unit": 1,
+      "topic": "Newton's Rings",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In Newton's rings, the diameter of the nth dark ring is proportional to:",
+      "options": [
+        "n",
+        "sqrt(n)",
+        "n^2",
+        "1/n"
+      ],
+      "answer": 1,
+      "explanation": "D_n = sqrt(4 n lambda R), so D_n is proportional to sqrt(n)."
+    },
+    {
+      "id": "26PYC01-U1-Q05",
+      "unit": 1,
+      "topic": "Mach-Zehnder",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "A Mach-Zehnder interferometer typically consists of:",
+      "options": [
+        "One mirror and one prism",
+        "Two beam splitters and two mirrors",
+        "A single convex lens",
+        "Two polarizers"
+      ],
+      "answer": 1,
+      "explanation": "It splits the beam at BS1, reflects both arms via two mirrors, and recombines them at BS2."
+    },
+    {
+      "id": "26PYC01-U2-Q01",
+      "unit": 2,
+      "topic": "Lasers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The process responsible for light amplification in a laser is:",
+      "options": [
+        "Spontaneous emission",
+        "Stimulated emission",
+        "Stimulated absorption",
+        "Rayleigh scattering"
+      ],
+      "answer": 1,
+      "explanation": "Stimulated emission yields coherent photons identical to the triggering photon."
+    },
+    {
+      "id": "26PYC01-U2-Q02",
+      "unit": 2,
+      "topic": "Lasers",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Population inversion means:",
+      "options": [
+        "More atoms in ground state than excited state",
+        "More atoms in excited state than lower state",
+        "Equal atoms in all states",
+        "Zero atoms in metastable state"
+      ],
+      "answer": 1,
+      "explanation": "Population inversion requires N2 > N1 so stimulated emission exceeds absorption."
+    },
+    {
+      "id": "26PYC01-U2-Q03",
+      "unit": 2,
+      "topic": "Metastable State",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The typical lifetime of an atom in a metastable state compared to an ordinary excited state (~10^-8 s) is:",
+      "options": [
+        "~10^-12 s",
+        "~10^-3 s",
+        "~10^-9 s",
+        "Infinite"
+      ],
+      "answer": 1,
+      "explanation": "Metastable states have relatively long lifetimes (~10^-3 s), allowing atoms to accumulate for population inversion."
+    },
+    {
+      "id": "26PYC01-U2-Q04",
+      "unit": 2,
+      "topic": "Einstein Coefficients",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "According to Einstein's relations at thermal equilibrium, the ratio B12 / B21 is:",
+      "options": [
+        "0",
+        "1",
+        "h nu",
+        "8 pi h nu^3 / c^3"
+      ],
+      "answer": 1,
+      "explanation": "For non-degenerate states, the probabilities of stimulated absorption and stimulated emission are equal: B12 = B21."
+    },
+    {
+      "id": "26PYC01-U2-Q05",
+      "unit": 2,
+      "topic": "Ruby Laser",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "The Ruby laser is a:",
+      "options": [
+        "4-level continuous gas laser",
+        "3-level pulsed solid-state laser",
+        "Semiconductor diode laser",
+        "2-level liquid laser"
+      ],
+      "answer": 1,
+      "explanation": "Ruby (Cr3+ doped Al2O3) is a 3-level solid-state pulsed laser emitting at 694.3 nm."
+    },
+    {
+      "id": "26PYC01-U3-Q01",
+      "unit": 3,
+      "topic": "de-Broglie",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "According to de-Broglie's hypothesis, the wavelength of a particle of momentum p is:",
+      "options": [
+        "h * p",
+        "h / p",
+        "p / h",
+        "h / p^2"
+      ],
+      "answer": 1,
+      "explanation": "de-Broglie relation: lambda = h / p = h / (mv)."
+    },
+    {
+      "id": "26PYC01-U3-Q02",
+      "unit": 3,
+      "topic": "de-Broglie",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The de-Broglie wavelength of an electron accelerated through a potential of 100 V is approximately:",
+      "options": [
+        "12.27 A",
+        "1.227 A",
+        "0.1227 A",
+        "122.7 A"
+      ],
+      "answer": 1,
+      "explanation": "lambda = 12.27 / sqrt(100) = 1.227 Angstrom."
+    },
+    {
+      "id": "26PYC01-U3-Q03",
+      "unit": 3,
+      "topic": "Uncertainty Principle",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Heisenberg's position-momentum uncertainty relation is:",
+      "options": [
+        "Delta x * Delta p >= h / (4 pi)",
+        "Delta x * Delta p = 0",
+        "Delta x / Delta p >= h",
+        "Delta x * Delta p <= h"
+      ],
+      "answer": 0,
+      "explanation": "Delta x * Delta p >= hbar/2 = h/(4 pi)."
+    },
+    {
+      "id": "26PYC01-U3-Q04",
+      "unit": 3,
+      "topic": "Born Interpretation",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In Born's interpretation, |psi(x,t)|^2 represents:",
+      "options": [
+        "Wave amplitude",
+        "Probability density",
+        "Total energy",
+        "Particle velocity"
+      ],
+      "answer": 1,
+      "explanation": "|psi|^2 gives probability per unit length/volume of locating the particle."
+    },
+    {
+      "id": "26PYC01-U3-Q05",
+      "unit": 3,
+      "topic": "Particle in a Box",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The energy eigenvalues of a particle in a 1D infinite square well of width L are:",
+      "options": [
+        "n h^2 / (8mL^2)",
+        "n^2 h^2 / (8mL^2)",
+        "n^2 h^2 / (2mL^2)",
+        "h^2 / (n^2 8mL^2)"
+      ],
+      "answer": 1,
+      "explanation": "Quantization k_n = n pi / L gives E_n = n^2 h^2 / (8 m L^2)."
+    },
+    {
+      "id": "26PYC01-U4-Q01",
+      "unit": 4,
+      "topic": "Intrinsic Semiconductors",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In an intrinsic semiconductor at thermal equilibrium:",
+      "options": [
+        "n > p",
+        "n < p",
+        "n = p = n_i",
+        "n = 0"
+      ],
+      "answer": 2,
+      "explanation": "Every thermally excited electron leaves behind one hole, so n = p = n_i."
+    },
+    {
+      "id": "26PYC01-U4-Q02",
+      "unit": 4,
+      "topic": "Fermi Distribution",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "At any temperature T > 0 K, the Fermi-Dirac probability f(E) at E = E_F is:",
+      "options": [
+        "0",
+        "0.5",
+        "1",
+        "0.25"
+      ],
+      "answer": 1,
+      "explanation": "f(E_F) = 1 / (1 + e^0) = 1/2 = 0.5."
+    },
+    {
+      "id": "26PYC01-U4-Q03",
+      "unit": 4,
+      "topic": "Extrinsic Semiconductors",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "Doping pure Silicon with a pentavalent impurity like Phosphorus produces:",
+      "options": [
+        "p-type semiconductor",
+        "n-type semiconductor",
+        "Insulator",
+        "Superconductor"
+      ],
+      "answer": 1,
+      "explanation": "Pentavalent donor atoms contribute free electrons, forming an n-type semiconductor."
+    },
+    {
+      "id": "26PYC01-U4-Q04",
+      "unit": 4,
+      "topic": "Fermi Level",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "In a p-type semiconductor, the Fermi level lies:",
+      "options": [
+        "At the exact center of the band gap",
+        "Closer to the valence band",
+        "Closer to the conduction band",
+        "Inside the conduction band"
+      ],
+      "answer": 1,
+      "explanation": "Acceptor states near the valence band pull the Fermi level downward toward E_v."
+    },
+    {
+      "id": "26PYC01-U4-Q05",
+      "unit": 4,
+      "topic": "Carrier Concentration",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "According to the mass action law in thermal equilibrium, n * p equals:",
+      "options": [
+        "n_i",
+        "n_i^2",
+        "2 n_i",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "The product of electron and hole concentrations remains constant at n * p = n_i^2."
+    },
+    {
+      "id": "26PYC01-U5-Q01",
+      "unit": 5,
+      "topic": "Dirac Notation",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "In Dirac notation, the conjugate transpose (row vector) of a ket |psi> is written as:",
+      "options": [
+        "|psi^*>",
+        "<psi|",
+        "[psi]",
+        "|psi)^T"
+      ],
+      "answer": 1,
+      "explanation": "The dual row vector (Hermitian conjugate) of ket |psi> is the bra <psi|."
+    },
+    {
+      "id": "26PYC01-U5-Q02",
+      "unit": 5,
+      "topic": "Qubit",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "For a valid normalized qubit |psi> = alpha|0> + beta|1>, the amplitudes must satisfy:",
+      "options": [
+        "alpha + beta = 1",
+        "|alpha|^2 + |beta|^2 = 1",
+        "alpha^2 - beta^2 = 1",
+        "|alpha| + |beta| = 1"
+      ],
+      "answer": 1,
+      "explanation": "Total measurement probability must equal 1: |alpha|^2 + |beta|^2 = 1."
+    },
+    {
+      "id": "26PYC01-U5-Q03",
+      "unit": 5,
+      "topic": "Hilbert Space",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "The dimension of the Hilbert space for a system of 4 qubits is:",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
+      "answer": 2,
+      "explanation": "n qubits span a 2^n-dimensional complex Hilbert space; for n = 4, 2^4 = 16."
+    },
+    {
+      "id": "26PYC01-U5-Q04",
+      "unit": 5,
+      "topic": "Bloch Sphere",
+      "difficulty": "Easy",
+      "source": "generated",
+      "question": "On the standard Bloch sphere, the basis states |0> and |1> lie at:",
+      "options": [
+        "The equator",
+        "North and South poles respectively",
+        "The center of the sphere",
+        "East and West poles"
+      ],
+      "answer": 1,
+      "explanation": "theta = 0 gives |0> (North Pole) and theta = pi gives |1> (South Pole)."
+    },
+    {
+      "id": "26PYC01-U5-Q05",
+      "unit": 5,
+      "topic": "Quantum Measurement",
+      "difficulty": "Medium",
+      "source": "generated",
+      "question": "If |psi> = (1/sqrt(2))|0> + (1/sqrt(2))|1> is measured in the computational basis, the probability of obtaining 1 is:",
+      "options": [
+        "0.25",
+        "0.5",
+        "0.707",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "P(1) = |1/sqrt(2)|^2 = 1/2 = 0.5."
+    }
+  ]
+}

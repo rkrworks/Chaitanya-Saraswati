@@ -1,0 +1,12 @@
+{
+  "platforms": ["x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc"],
+  "installers": ["nsis", "msi"],
+  "webview2": {
+    "installMode": "downloadBootstrapper",
+    "minimumVersion": "10.0.19041.0"
+  },
+  "nsis": {
+    "installMode": "currentUser",
+    "languages": ["English"]
+  }
+}

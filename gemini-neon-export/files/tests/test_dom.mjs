@@ -10,10 +10,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function findBrowser() {
   const candidates = [
     process.env.CHROME_BIN,
-    "/usr/bin/chromium-browser",
-    "/usr/bin/chromium",
+    process.env.CHROME_PATH,
     "/usr/bin/google-chrome",
-    "/usr/bin/google-chrome-stable"
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser"
   ].filter(Boolean);
   for (const c of candidates) {
     if (fs.existsSync(c)) return c;
@@ -124,8 +125,11 @@ async function run() {
   const proc = spawn(browserBin, [
     "--headless=new",
     "--no-sandbox",
+    "--disable-setuid-sandbox",
     "--disable-gpu",
     "--disable-dev-shm-usage",
+    "--no-first-run",
+    "--no-default-browser-check",
     "--remote-debugging-port=0",
     `--user-data-dir=${userDataDir}`,
     "about:blank"
@@ -141,7 +145,20 @@ async function run() {
   });
 
   try {
-    await waitFor(() => cdpPort, 10000);
+    await waitFor(() => {
+      if (cdpPort) return cdpPort;
+      const portFile = path.join(userDataDir, "DevToolsActivePort");
+      if (fs.existsSync(portFile)) {
+        const lines = fs.readFileSync(portFile, "utf8").trim().split(/\r?\n/);
+        if (lines[0] && /^\d+$/.test(lines[0])) {
+          cdpPort = Number(lines[0]);
+          return cdpPort;
+        }
+      }
+      return null;
+    }, 25000).catch((e) => {
+      throw new Error(e.message + " (browser=" + browserBin + ", stderr=" + stderrChunks.join("") + ")");
+    });
     const targets = await (await fetch(`http://127.0.0.1:${cdpPort}/json/list`)).json();
     const pageTarget = targets.find((t) => t.type === "page") || targets[0];
     const client = new CDPClient(pageTarget.webSocketDebuggerUrl);
@@ -291,15 +308,95 @@ async function run() {
     await client.evalExpr("document.querySelector('[data-read-mat]').click()");
     await waitFor(() => client.evalExpr("document.getElementById('matReaderHost') && !document.getElementById('matReaderHost').hidden"));
 
+    await goto(`${baseUrl}/pages/26MTC01.html#unit-1`);
+    await waitFor(() => client.evalExpr("document.getElementById('unitMatReader-1') !== null && document.querySelectorAll('#unit-1 [data-toggle-mat-read]').length > 0"));
+    await client.evalExpr("document.querySelector('#unit-1 [data-toggle-mat-read]').click()");
+    const matMarked = await client.evalExpr("Object.keys(JSON.parse(localStorage.getItem('cs_progress_v1')).readMaterials || {}).length > 0");
+    assert(matMarked, "Unit material Mark Read did not persist to localStorage");
+
+    const nmRows = await client.evalExpr("document.querySelectorAll('#nmTableHost tbody tr').length");
+    assert(nmRows >= 6, `Expected Numerical Methods stepper rows, got ${nmRows}`);
+    const nmSvg = await client.evalExpr("document.querySelector('#nmPlotHost svg') !== null");
+    assert(nmSvg, "Numerical Methods SVG plot missing");
+    const canvasOk = await client.evalExpr("(function(){ var c = window.CS_TOOLS.renderCardCanvas({ badge: 'TEST', title: 'Canvas Test', lines: ['Formula 1'] }); return c.width === 1080 && c.height === 1350; })()");
+    assert(canvasOk, "Shareable Canvas card generator dimensions invalid");
+
+    await goto(`${baseUrl}/pages/26CSC01.html#units`);
+    await waitFor(() => client.evalExpr("document.getElementById('cVisNext') !== null"));
+    await client.evalExpr("document.getElementById('cVisNext').click()");
+    const cStepTxt = await client.evalExpr("document.getElementById('simMount').textContent");
+    assert(cStepTxt.indexOf("Step 2 /") !== -1, "C Memory visualizer did not advance step");
+
+    await goto(`${baseUrl}/pages/26PYC01.html#units`);
+    await waitFor(() => client.evalExpr("document.getElementById('qBellBtn') !== null"));
+    await client.evalExpr("document.getElementById('qBellBtn').click()");
+    const bellTxt = await client.evalExpr("document.getElementById('simMount').textContent");
+    assert(bellTxt.indexOf("Bell State") !== -1 && bellTxt.indexOf("50.0%") !== -1, "Quantum simulator Bell State failed");
+
+    await goto(`${baseUrl}/pages/26ECC40.html#units`);
+    await waitFor(() => client.evalExpr("document.querySelector('[data-em=\"sensor\"]') !== null"));
+    await client.evalExpr("document.querySelector('[data-em=\"sensor\"]').click()");
+    const sensOk = await client.evalExpr("document.querySelector('#simMount svg') !== null && document.getElementById('simMount').textContent.indexOf('NTC Thermistor') !== -1");
+    assert(sensOk, "Electronics & Sensor curve explorer failed");
+
+    await goto(`${baseUrl}/pages/cram.html`);
+    await waitFor(() => client.evalExpr("document.getElementById('cramCardBox') !== null"));
+    await client.evalExpr("document.getElementById('cramGotItBtn').click()");
+    const cramTxt = await client.evalExpr("document.getElementById('cramMount').textContent");
+    assert(cramTxt.indexOf("1 / ") !== -1, "Panic Mode Cram Sprint checkoff failed");
+
+    await goto(`${baseUrl}/index.html`);
+    await waitFor(() => client.evalExpr("document.getElementById('daily5Form') !== null"));
+    await client.evalExpr("document.querySelectorAll('#daily5Form .quiz-card input[type=\"radio\"][value=\"0\"]').forEach(function(r){ r.checked = true; })");
+    await client.evalExpr("document.getElementById('daily5Form').requestSubmit()");
+    await waitFor(() => client.evalExpr("document.getElementById('d5ShareLiveBtn') !== null"));
+
+    await goto(`${baseUrl}/pages/progress.html`);
+    await waitFor(() => client.evalExpr("document.getElementById('marksAttHost') !== null && document.getElementById('mistakeVaultHost') !== null"));
+    const attText = await client.evalExpr("document.getElementById('marksAttHost').textContent");
+    assert(attText.indexOf("Safe Zone") !== -1, "Attendance Safe Zone calculator did not render");
+    const vaultHasBtn = await client.evalExpr("document.getElementById('mvStartRetestBtn') !== null");
+    assert(vaultHasBtn, "Mistake Vault did not populate from missed quiz items");
+
+    await goto(`${baseUrl}/pages/account.html`);
+    await waitFor(() => client.evalExpr("document.getElementById('accountHost') && document.getElementById('accountHost').textContent.indexOf('100% Offline Local Mode Active') !== -1"));
+
+    await goto(`${baseUrl}/pages/downloads.html`);
+    await waitFor(() => client.evalExpr("document.querySelectorAll('#downloadPlatformGrid .download-card').length === 6 && document.querySelector('#detectedOsBanner .download-strip') !== null"));
+    const dlCheck = await client.evalExpr("document.querySelectorAll('#downloadPlatformGrid .download-card.is-recommended').length >= 1 && document.querySelectorAll('#downloadPlatformGrid a.btn--primary').length === 6");
+    assert(dlCheck, "Downloads page missing recommended card or primary CTAs");
+
+    await goto(`${baseUrl}/pages/26EGC01.html#flashcards`);
+    await waitFor(() => client.evalExpr("document.getElementById('egcFcCardTap') !== null"));
+    const fcTotalText = await client.evalExpr("document.getElementById('egcFcCounter').textContent");
+    assert(fcTotalText === "Card 1 of 45", `Expected 45 flashcards on 26EGC01, got ${fcTotalText}`);
+    await client.evalExpr("document.querySelector('[data-fc-unit=\"4\"]').click()");
+    const fcU4Text = await client.evalExpr("document.getElementById('egcFcCounter').textContent");
+    assert(fcU4Text === "Card 1 of 15", `Expected 15 Unit IV flashcards, got ${fcU4Text}`);
+    await client.evalExpr("document.getElementById('egcFcCardTap').click()");
+    const isFlipped = await client.evalExpr("document.getElementById('egcFcCardTap').classList.contains('is-flipped')");
+    assert(isFlipped, "26EGC01 flashcard 3D flip failed on click");
+    await client.evalExpr("document.querySelector('[data-fc-rate=\"mastered\"]').click()");
+    const masteredTxt = await client.evalExpr("document.getElementById('panel-flashcards').textContent");
+    assert(masteredTxt.indexOf("1 / 45 Mastered") !== -1, "26EGC01 flashcard mastery persistence failed");
+    await client.evalExpr("document.getElementById('egcFcResetBtn').click()");
+    const resetTxt = await client.evalExpr("document.getElementById('panel-flashcards').textContent");
+    assert(resetTxt.indexOf("0 / 45 Mastered") !== -1, "26EGC01 flashcard reset failed");
+
+    await goto(`${baseUrl}/pages/materials.html?course=26EGC01`);
+    await waitFor(() => client.evalExpr("document.getElementById('matListHost').textContent.indexOf('unit3_introduction_to_writing_skills.pdf') !== -1 || document.getElementById('matListHost').textContent.indexOf('Unit III Study Guide') !== -1"));
+    const hasAllThreeGuides = await client.evalExpr("(function(){ var t = document.getElementById('matListHost').textContent; return t.indexOf('Unit III Study Guide') !== -1 && t.indexOf('Unit IV Study Guide') !== -1 && t.indexOf('Unit V Study Guide') !== -1; })()");
+    assert(hasAllThreeGuides, "All 3 new 26EGC01 Study Guide PDFs must appear under 26EGC01 on materials.html");
+
     await goto(`file://${path.join(ROOT, "index.html")}`);
     await waitFor(() => client.evalExpr("window.CS_DATA && document.querySelectorAll('#theoryGrid .card').length === 5"));
 
     client.close();
     console.log(`Headless DOM & 4-breakpoint viewport tests passed across all ${htmlFiles.length} pages + file:// mode.`);
   } finally {
-    proc.kill("SIGKILL");
+    try { proc.kill("SIGKILL"); } catch {}
     server.close();
-    fs.rmSync(userDataDir, { recursive: true, force: true });
+    try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch {}
   }
 }
 
