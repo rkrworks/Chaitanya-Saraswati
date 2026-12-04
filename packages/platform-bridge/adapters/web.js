@@ -51,13 +51,17 @@
     setStorageItem: function (key, val) {
       try {
         if (typeof localStorage !== "undefined") localStorage.setItem(key, val);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("web-storage:set", e);
+      }
       return idbSet(key, val);
     },
     removeStorageItem: function (key) {
       try {
         if (typeof localStorage !== "undefined") localStorage.removeItem(key);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("web-storage:remove", e);
+      }
       return openIdb().then(function (db) {
         const tx = db.transaction("kv", "readwrite");
         tx.objectStore("kv").delete(key);
@@ -86,13 +90,23 @@
     scheduleReminder: function (opts) {
       if (typeof Notification === "undefined" || !opts) return Promise.resolve(false);
       if (Notification.permission === "granted") {
-        try { new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" }); } catch (e) {}
+        try {
+          new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" });
+        } catch (e) {
+          if (root.CS && root.CS.reportError) root.CS.reportError("notify:create", e);
+          return Promise.resolve(false);
+        }
         return Promise.resolve(true);
       }
       if (Notification.requestPermission) {
         return Notification.requestPermission().then(function (perm) {
           if (perm === "granted") {
-            try { new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" }); } catch (e) {}
+            try {
+              new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" });
+            } catch (e) {
+              if (root.CS && root.CS.reportError) root.CS.reportError("notify:create", e);
+              return false;
+            }
             return true;
           }
           return false;

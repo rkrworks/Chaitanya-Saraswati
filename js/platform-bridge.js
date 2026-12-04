@@ -51,13 +51,17 @@
     setStorageItem: function (key, val) {
       try {
         if (typeof localStorage !== "undefined") localStorage.setItem(key, val);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("web-storage:set", e);
+      }
       return idbSet(key, val);
     },
     removeStorageItem: function (key) {
       try {
         if (typeof localStorage !== "undefined") localStorage.removeItem(key);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("web-storage:remove", e);
+      }
       return openIdb().then(function (db) {
         const tx = db.transaction("kv", "readwrite");
         tx.objectStore("kv").delete(key);
@@ -86,13 +90,23 @@
     scheduleReminder: function (opts) {
       if (typeof Notification === "undefined" || !opts) return Promise.resolve(false);
       if (Notification.permission === "granted") {
-        try { new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" }); } catch (e) {}
+        try {
+          new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" });
+        } catch (e) {
+          if (root.CS && root.CS.reportError) root.CS.reportError("notify:create", e);
+          return Promise.resolve(false);
+        }
         return Promise.resolve(true);
       }
       if (Notification.requestPermission) {
         return Notification.requestPermission().then(function (perm) {
           if (perm === "granted") {
-            try { new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" }); } catch (e) {}
+            try {
+              new Notification(opts.title || "Chaitanya Saraswati", { body: opts.body || "" });
+            } catch (e) {
+              if (root.CS && root.CS.reportError) root.CS.reportError("notify:create", e);
+              return false;
+            }
             return true;
           }
           return false;
@@ -128,11 +142,15 @@
     setStorageItem: function (key, val) {
       try {
         if (typeof localStorage !== "undefined") localStorage.setItem(key, val);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("cap-storage:set", e);
+      }
       const pl = capPlugins();
       const tasks = [];
       if (pl.Preferences && typeof pl.Preferences.set === "function") {
-        tasks.push(pl.Preferences.set({ key: key, value: String(val) }).catch(function () {}));
+        tasks.push(pl.Preferences.set({ key: key, value: String(val) }).catch(function (err) {
+          if (root.CS && root.CS.reportError) root.CS.reportError("cap-prefs:set", err);
+        }));
       }
       if (pl.CapacitorSQLite && typeof pl.CapacitorSQLite.execute === "function") {
         const escapedKey = String(key).replace(/'/g, "''");
@@ -141,7 +159,9 @@
           pl.CapacitorSQLite.execute({
             database: "cs_local",
             statements: "INSERT OR REPLACE INTO cs_kv (k, v) VALUES ('" + escapedKey + "', '" + escapedVal + "');"
-          }).catch(function () {})
+          }).catch(function (err) {
+            if (root.CS && root.CS.reportError) root.CS.reportError("cap-sqlite:set", err);
+          })
         );
       }
       return Promise.all(tasks).then(function () { return true; });
@@ -149,7 +169,9 @@
     removeStorageItem: function (key) {
       try {
         if (typeof localStorage !== "undefined") localStorage.removeItem(key);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("cap-storage:remove", e);
+      }
       const pl = capPlugins();
       if (pl.Preferences && typeof pl.Preferences.remove === "function") {
         return pl.Preferences.remove({ key: key }).then(function () { return true; }).catch(function () { return false; });
@@ -180,10 +202,14 @@
       const isDark = theme === "dark";
       const jobs = [];
       if (typeof pl.StatusBar.setStyle === "function") {
-        jobs.push(pl.StatusBar.setStyle({ style: isDark ? "DARK" : "LIGHT" }).catch(function () {}));
+        jobs.push(pl.StatusBar.setStyle({ style: isDark ? "DARK" : "LIGHT" }).catch(function (err) {
+          if (root.CS && root.CS.reportError) root.CS.reportError("cap-statusbar:style", err);
+        }));
       }
       if (typeof pl.StatusBar.setBackgroundColor === "function") {
-        jobs.push(pl.StatusBar.setBackgroundColor({ color: isDark ? "#120e10" : "#ffffff" }).catch(function () {}));
+        jobs.push(pl.StatusBar.setBackgroundColor({ color: isDark ? "#12191c" : "#faf7f2" }).catch(function (err) {
+          if (root.CS && root.CS.reportError) root.CS.reportError("cap-statusbar:bg", err);
+        }));
       }
       return Promise.all(jobs).then(function () { return true; });
     },
@@ -254,7 +280,9 @@
     setStorageItem: function (key, val) {
       try {
         if (typeof localStorage !== "undefined") localStorage.setItem(key, val);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("tauri-storage:set", e);
+      }
       const t = tauriObj();
       if (t && t.core && typeof t.core.invoke === "function") {
         return t.core.invoke("write_app_kv_backup", { key: key, value: String(val) }).then(function () {
@@ -266,7 +294,9 @@
     removeStorageItem: function (key) {
       try {
         if (typeof localStorage !== "undefined") localStorage.removeItem(key);
-      } catch (e) {}
+      } catch (e) {
+        if (root.CS && root.CS.reportError) root.CS.reportError("tauri-storage:remove", e);
+      }
       const t = tauriObj();
       if (t && t.core && typeof t.core.invoke === "function") {
         return t.core.invoke("remove_app_kv", { key: key }).then(function () { return true; }).catch(function () { return false; });
@@ -302,7 +332,10 @@
             body: (opts && opts.body) || "Time for your next R26 study sprint."
           });
           return Promise.resolve(true);
-        } catch (e) {}
+        } catch (e) {
+          if (root.CS && root.CS.reportError) root.CS.reportError("tauri-notify:send", e);
+          return Promise.resolve(false);
+        }
       }
       return Promise.resolve(false);
     },
