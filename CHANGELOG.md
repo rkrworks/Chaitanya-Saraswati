@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.5.0] - 2026-12-04
+### Changed
+- **Aesthetic Editorial Magenta & White UI Polish (`css/styles.css`, `assets/favicon.svg`, `manifest.webmanifest`, `sw.js`)**:
+  - Replaced the yellow accent family with an editorial **White & Rose-Magenta** system (`#FFFFFF` / `#FDF9FB` / `#C81668` primary CTAs with `#FFFFFF` ink / `#9E1152` WCAG AA+ links, obsidian velvet `#120E10` + luminous rose `#FF69A8` Dark Mode, `#8A0045` AAA High-Contrast Mode, zero violet/lavender).
+  - Added refined visual hierarchy: `3px` magenta header hairline rule, subtle corner radial glow behind `.hero`, top-accented `.stat-panel`, subtle elevation + soft magenta hover shadows on cards/buttons, updated Canvas/SVG visuals, regenerated PWA/Desktop/Mobile icons (`scripts/generate_store_assets.py`), and bumped `sw.js` to `cs-r26-v3.5.0`.
+
 ## [3.4.0] - 2026-12-04
 ### Added & Redesigned
 - **Editorial Yellow & White Primary UI Redesign (`css/styles.css`, `assets/favicon.svg`, `manifest.webmanifest`)**:

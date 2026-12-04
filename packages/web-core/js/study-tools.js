@@ -631,29 +631,29 @@
     canvas.width = 1080;
     canvas.height = 1350;
     const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#12110e";
+    ctx.fillStyle = "#120e10";
     ctx.fillRect(0, 0, 1080, 1350);
 
-    ctx.strokeStyle = "#f5be0b";
+    ctx.strokeStyle = "#ff4d97";
     ctx.lineWidth = 4;
     ctx.strokeRect(36, 36, 1008, 1278);
 
-    ctx.fillStyle = "#1a1814";
+    ctx.fillStyle = "#1b1518";
     ctx.fillRect(64, 64, 952, 1222);
 
-    ctx.fillStyle = "#f8c938";
+    ctx.fillStyle = "#ff69a8";
     ctx.font = "600 28px sans-serif";
     ctx.fillText("CHAITANYA SARASWATI · CBIT R26", 104, 136);
 
     if (opts.badge) {
-      ctx.fillStyle = "rgba(248, 201, 56, 0.16)";
+      ctx.fillStyle = "rgba(255, 105, 168, 0.16)";
       ctx.fillRect(104, 168, 420, 48);
-      ctx.fillStyle = "#f8c938";
+      ctx.fillStyle = "#ff69a8";
       ctx.font = "600 24px monospace";
       ctx.fillText(String(opts.badge).slice(0, 32), 122, 200);
     }
 
-    ctx.fillStyle = "#f5f2ea";
+    ctx.fillStyle = "#f7f1f4";
     ctx.font = "700 44px sans-serif";
     let y = 286;
     wrapCanvasLines(ctx, opts.title || "Study Card", 870).slice(0, 3).forEach(function (ln) {
@@ -663,7 +663,7 @@
 
     if (opts.highlight) {
       y += 14;
-      ctx.fillStyle = "#f8c938";
+      ctx.fillStyle = "#ff69a8";
       ctx.font = "700 58px monospace";
       ctx.fillText(String(opts.highlight).slice(0, 26), 104, y);
       y += 66;
@@ -671,7 +671,7 @@
       y += 20;
     }
 
-    ctx.strokeStyle = "rgba(245, 242, 234, 0.18)";
+    ctx.strokeStyle = "rgba(247, 241, 244, 0.18)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(104, y);
@@ -679,7 +679,7 @@
     ctx.stroke();
     y += 46;
 
-    ctx.fillStyle = "#f5f2ea";
+    ctx.fillStyle = "#f7f1f4";
     ctx.font = "400 29px sans-serif";
     const items = Array.isArray(opts.lines) ? opts.lines : [];
     for (let i = 0; i < items.length && y < 1140; i++) {
@@ -691,7 +691,7 @@
       y += 12;
     }
 
-    ctx.fillStyle = "#b8b0a0";
+    ctx.fillStyle = "#bfa9b4";
     ctx.font = "500 24px monospace";
     const deepUrl = opts.url || location.href;
     ctx.fillText(String(deepUrl).slice(0, 68), 104, 1236);
