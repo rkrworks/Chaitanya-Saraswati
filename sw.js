@@ -1,13 +1,21 @@
-const CACHE_NAME = "cs-r26-v3.0.0";
+const CACHE_NAME = "cs-r26-v3.1.0";
+const OFFLINE_PACK_CACHE = "cs-offline-materials-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./404.html",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png",
+  "./assets/icon-maskable-512.png",
+  "./assets/apple-touch-icon.png",
+  "./assets/vendor/pdfjs/pdf.min.mjs",
+  "./assets/vendor/pdfjs/pdf.worker.min.mjs",
   "./css/styles.css",
   "./js/common.js",
   "./js/cloud-sync.js",
+  "./js/mobile-reader.js",
   "./js/auth.js",
   "./js/home.js",
   "./js/subject.js",
@@ -50,7 +58,7 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(
-        keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); })
+        keys.filter(function (k) { return k !== CACHE_NAME && k !== OFFLINE_PACK_CACHE; }).map(function (k) { return caches.delete(k); })
       );
     }).then(function () {
       return self.clients.claim();
@@ -70,17 +78,17 @@ self.addEventListener("fetch", function (event) {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.open(CACHE_NAME).then(function (cache) {
-      return cache.match(event.request).then(function (cached) {
+    caches.match(event.request).then(function (anyCached) {
+      return caches.open(CACHE_NAME).then(function (cache) {
         const fetched = fetch(event.request).then(function (resp) {
           if (resp && resp.status === 200) {
             cache.put(event.request, resp.clone());
           }
           return resp;
         }).catch(function () {
-          return cached;
+          return anyCached;
         });
-        return cached || fetched;
+        return anyCached || fetched;
       });
     })
   );

@@ -42,5 +42,7 @@ jobs:
           node tests/check_js.mjs
           node tests/test_sync_merge.mjs
 
-      - name: Run headless Chromium DOM and viewport tests
-        run: node tests/test_dom.mjs
+      - name: Run headless Chromium DOM, desktop & mobile viewport tests
+        run: |
+          node tests/test_dom.mjs
+          node tests/test_mobile.mjs

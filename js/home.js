@@ -26,13 +26,26 @@
           return { code: code, date: p.examDates[code], days: days };
         }).sort(function (a, b) { return a.days - b.days; });
 
-        const recentHtml = recent.length ? (
+        let resumeBtnHtml = "";
+        try {
+          const rRaw = localStorage.getItem("cs_resume_reading_v1");
+          if (rRaw) {
+            const rObj = JSON.parse(rRaw);
+            if (rObj && rObj.course && (Date.now() - rObj.ts) < 7 * 86400000) {
+              const rLbl = rObj.unitId ? rObj.unitId.replace("unit-", "Unit ") : ("#" + (rObj.tab || "units"));
+              resumeBtnHtml = '<a class="btn btn--sm btn--primary" href="pages/' + esc(rObj.course) + '.html?resume=1">Resume ' + esc(rObj.course) + ' · ' + esc(rLbl) + '</a>';
+            }
+          }
+        } catch (e) {}
+
+        const recentHtml = (recent.length || resumeBtnHtml) ? (
           '<div class="card">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
               '<h3>Continue Studying</h3>' +
               '<span class="muted" style="font-size:0.8125rem">Last ' + recent.length + ' visited</span>' +
             '</div>' +
             '<div class="row-wrap">' +
+              resumeBtnHtml +
               recent.map(function (r) {
                 return '<a class="btn btn--sm btn--secondary" href="' + esc(r.href) + '">' + esc(r.code) + ' · #' + esc(r.tab) + '</a>';
               }).join("") +
