@@ -6,8 +6,23 @@
   <title>Chaitanya Saraswati — CBIT BE/B.Tech Semester-1 Study Portal (R26)</title>
   <meta name="description" content="Offline-capable R26 Semester-1 study portal for CBIT students covering all 10 courses, unit notes, question banks, 400 MCQs, timed revision tests, and PYQs.">
   <meta name="theme-color" content="#f7f9fa">
+  <link rel="canonical" href="https://rkrworks.github.io/chaitanya-saraswati/index.html">
+  <meta property="og:title" content="Chaitanya Saraswati — CBIT BE/B.Tech Semester-1 Study Portal (R26)">
+  <meta property="og:description" content="Offline-capable R26 Semester-1 study portal for CBIT students covering all 10 courses, unit notes, question banks, 400 MCQs, timed revision tests, and PYQs.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Chaitanya Saraswati — CBIT R26 Semester-1 Study Portal",
+    "description": "Offline-capable R26 Semester-1 study portal for Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad.",
+    "url": "https://rkrworks.github.io/chaitanya-saraswati/"
+  }
+  </script>
 </head>
 <body data-page="home">
 <header class="site-header">
@@ -21,6 +36,7 @@
 </svg><span>Chaitanya Saraswati</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="index.html#courses" aria-current="page">Courses</a>
+      <a href="pages/materials.html">Materials</a>
       <a href="pages/quick-glance.html">Quick Glance</a>
       <a href="pages/pyq.html">PYQs</a>
       <a href="pages/progress.html">Progress</a>
@@ -34,10 +50,12 @@
 </header>
 <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
   <a href="index.html#courses">Courses</a>
+  <a href="pages/materials.html">Study Materials</a>
   <a href="pages/quick-glance.html">Quick Glance</a>
   <a href="pages/pyq.html">Previous Year Papers</a>
   <a href="pages/progress.html">Progress Dashboard</a>
   <a href="pages/about.html">About / How to Use</a>
+  <a href="pages/studio.html">Authoring Studio</a>
 </nav>
 <main id="main">
 
@@ -52,14 +70,14 @@
         <a class="btn btn--secondary" href="pages/quick-glance.html">Open Quick Glance</a>
       </div>
       <div class="search-bar">
-        <label for="globalSearch">Search across all 10 courses, units, question banks, and 400 MCQs</label>
-        <input id="globalSearch" class="search-input" type="search" placeholder="Try: Newton-Raphson, Hall effect, pointers, myRIO, Johari Window..." autocomplete="off">
+        <label for="globalSearch">Search across all 10 courses, units, question banks, 400 MCQs, and PYQs</label>
+        <input id="globalSearch" class="search-input" type="search" placeholder="Try: Newton-Raphson, Hall effect, evolute, SAR ADC, pointers..." autocomplete="off">
         <div id="searchResults" class="search-results" role="region" aria-label="Search results"></div>
       </div>
     </div>
     <aside class="stat-panel" aria-label="Semester-1 summary">
       <div class="eyebrow">R26 Semester-1 At a Glance</div>
-      <h2 style="font-size:1.35rem">B.E. Information Technology & Allied Branches</h2>
+      <h2 style="font-size:1.35rem">B.E. Information Technology &amp; Allied Branches</h2>
       <div class="stat-grid">
         <div class="stat-item"><div class="stat-val">20.5</div><div class="stat-label">Total Credits</div></div>
         <div class="stat-item"><div class="stat-val">27</div><div class="stat-label">Clock Hours / Week</div></div>
@@ -72,8 +90,8 @@
 </section>
 
 <section class="section section--alt" id="branches">
-  <div class="wrap">
-    <div class="section-head">
+  <div class="wrap stack">
+    <div class="section-head" style="margin-bottom:0">
       <div>
         <div class="eyebrow">Select Your Branch</div>
         <h2>BE / B.Tech Semester-1 Branches</h2>
@@ -81,17 +99,20 @@
       <p class="muted" style="max-width:46ch;font-size:0.9375rem">All 6 branches (CSE, IT, CIC, CSM, CSE-IoT, AI&amp;DS) share the same loaded CBIT R26 Semester-1 curriculum (20.5 credits, 27 hours/week).</p>
     </div>
     <div id="branchGrid" class="grid-3"></div>
+    <div id="branchComparisonHost"></div>
   </div>
 </section>
 
 <section class="section" id="courses">
   <div class="wrap stack-lg">
+    <div id="homeWidgetsHost"></div>
     <div class="section-head" style="margin-bottom:0">
       <div>
         <div class="eyebrow">Curriculum Directory</div>
         <h2>Semester-1 Courses (20.5 Credits · 27 Hours/Week)</h2>
       </div>
       <div class="quick-links">
+        <a class="btn btn--sm btn--primary" href="pages/materials.html">Study Materials Library</a>
         <a class="btn btn--sm btn--secondary" href="pages/26MTC01.html#qb">Question Banks</a>
         <a class="btn btn--sm btn--secondary" href="pages/26CSC01.html#mcq">MCQ Quizzes</a>
         <a class="btn btn--sm btn--secondary" href="pages/26PYC01.html#revision">Revision Tests</a>
@@ -104,7 +125,7 @@
       <div id="theoryGrid" class="grid-3"></div>
     </div>
     <div class="stack">
-      <h3>Practical & Drawing Courses (5 Courses · 6.5 Credits · 13 P/D Hours/Week)</h3>
+      <h3>Practical &amp; Drawing Courses (5 Courses · 6.5 Credits · 13 P/D Hours/Week)</h3>
       <div id="practicalGrid" class="grid-3"></div>
     </div>
   </div>
@@ -117,7 +138,7 @@
         <div class="eyebrow">Exam Preparation</div>
         <h2>Previous Year Question Papers (PYQ)</h2>
       </div>
-      <a class="btn btn--secondary" href="pages/pyq.html">View All 14 Official PYQs & R26 Samples</a>
+      <a class="btn btn--secondary" href="pages/pyq.html">View All 14 Official PYQs &amp; R26 Samples</a>
     </div>
     <div id="homePyqGrid" class="grid-3"></div>
   </div>
@@ -139,20 +160,22 @@
       <div>
         <h3>Theory Courses</h3>
         <ul class="footer-list">
-          <li><a href="pages/26MTC01.html">26MTC01 Calculus & Numerical Methods</a></li>
-          <li><a href="pages/26PYC01.html">26PYC01 Optics & Quantum Tech</a></li>
+          <li><a href="pages/26MTC01.html">26MTC01 Calculus &amp; Numerical Methods</a></li>
+          <li><a href="pages/26PYC01.html">26PYC01 Optics &amp; Quantum Tech</a></li>
           <li><a href="pages/26CSC01.html">26CSC01 Programming using C</a></li>
           <li><a href="pages/26EGC01.html">26EGC01 Communicative English</a></li>
-          <li><a href="pages/26ECC40.html">26ECC40 Basic Electronics & Sensors</a></li>
+          <li><a href="pages/26ECC40.html">26ECC40 Basic Electronics &amp; Sensors</a></li>
         </ul>
       </div>
       <div>
         <h3>Study Tools</h3>
         <ul class="footer-list">
+          <li><a href="pages/materials.html">Study Materials Library</a></li>
           <li><a href="pages/quick-glance.html">Quick Glance Sheets</a></li>
           <li><a href="pages/pyq.html">Previous Year Papers</a></li>
           <li><a href="pages/progress.html">Progress Dashboard</a></li>
-          <li><a href="pages/about.html">About & Syllabus Audit</a></li>
+          <li><a href="pages/about.html">About &amp; Syllabus Audit</a></li>
+          <li><a href="pages/studio.html">Content Authoring Studio</a></li>
         </ul>
       </div>
     </div>
@@ -162,7 +185,6 @@
     </div>
   </div>
 </footer>
-<script src="data/bundle.js"></script>
 <script src="js/common.js"></script>
 <script src="js/home.js"></script>
 </body>

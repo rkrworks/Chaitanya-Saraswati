@@ -236,7 +236,8 @@
           "label": "NPTEL noc26_ma20 Preview (Unit-IV: Week-6&11; Unit-V: Week-8)",
           "url": "https://onlinecourses.nptel.ac.in/noc26_ma20/preview"
         }
-      ]
+      ],
+      "unitCount": 5
     },
     {
       "code": "26PYC01",
@@ -415,7 +416,8 @@
           "label": "PhET Interactive Simulations (URL not specified in PDF)",
           "url": ""
         }
-      ]
+      ],
+      "unitCount": 5
     },
     {
       "code": "26CSC01",
@@ -586,7 +588,8 @@
           "label": "NPTEL Archive Course 106105171",
           "url": "https://archive.nptel.ac.in/courses/106/105/106105171/"
         }
-      ]
+      ],
+      "unitCount": 5
     },
     {
       "code": "26EGC01",
@@ -751,7 +754,8 @@
         "Meenakshi Raman and Sangeetha Sharma, Technical Communication: Principles and Practice, 3rd Edition, Oxford University Press, 2015.",
         "Dr. B. Vijaya, Communicative English and Employability Skills, Orient Blackswan, 2026."
       ],
-      "onlineResources": []
+      "onlineResources": [],
+      "unitCount": 5
     },
     {
       "code": "26ECC40",
@@ -927,7 +931,8 @@
           "label": "Basic Electronics and Lab, IIT Madras (NPTEL 122106025)",
           "url": "https://nptel.ac.in/courses/122106025"
         }
-      ]
+      ],
+      "unitCount": 5
     },
     {
       "code": "26PYC02",
@@ -1102,7 +1107,8 @@
           "label": "oPhysics: Interactive Physics Simulations (URL not specified in PDF)",
           "url": ""
         }
-      ]
+      ],
+      "unitCount": 2
     },
     {
       "code": "26EGC02",
@@ -1275,7 +1281,8 @@
           "label": "Suggested Software: K-VAN Multi-Media Language Lab; TOEFL & GRE (KAPLAN, AARCO & BARRONS, Cracking GRE by CLIFFS); Digital All; Orell Digital Language Lab (Licensed Version)",
           "url": ""
         }
-      ]
+      ],
+      "unitCount": 2
     },
     {
       "code": "26CSC02",
@@ -1447,7 +1454,8 @@
           "label": "NPTEL Archive Course 106105171",
           "url": "https://archive.nptel.ac.in/courses/106/105/106105171/"
         }
-      ]
+      ],
+      "unitCount": 2
     },
     {
       "code": "26MEC02",
@@ -1612,7 +1620,8 @@
         "Shaw M.B. and Rana B.C., Engineering Drawing, 2/e, Pearson, 2009.",
         "K.L. Narayana and P.K. Kannaiah, Text Book of Engineering Drawing, Scitech Publications, 2011."
       ],
-      "onlineResources": []
+      "onlineResources": [],
+      "unitCount": 2
     },
     {
       "code": "26ECC41",
@@ -1782,7 +1791,8 @@
           "label": "IIT Kharagpur Microelectronics & VLSI Virtual Lab",
           "url": "https://mevlsi-iitkgp.vlabs.ac.in/List%20of%20experiments.html"
         }
-      ]
+      ],
+      "unitCount": 2
     }
   ]
 }

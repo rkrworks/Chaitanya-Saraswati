@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Progress Dashboard — Chaitanya Saraswati</title>
-  <meta name="description" content="Track completed Semester-1 units, MCQ quiz scores, timed revision tests, and weak topics locally in your browser.">
+  <meta name="description" content="Track completed Semester-1 units, accuracy heatmap, SGPA predictor, study planner, bookmarks, and offline sync codes locally.">
   <meta name="theme-color" content="#f7f9fa">
+  <link rel="canonical" href="https://rkrworks.github.io/chaitanya-saraswati/pages/progress.html">
+  <meta property="og:title" content="Progress Dashboard — Chaitanya Saraswati">
+  <meta property="og:description" content="Track completed Semester-1 units, accuracy heatmap, SGPA predictor, study planner, and offline sync codes locally.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
@@ -21,6 +27,7 @@
 </svg><span>Chaitanya Saraswati</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="../index.html#courses">Courses</a>
+      <a href="../pages/materials.html">Materials</a>
       <a href="../pages/quick-glance.html">Quick Glance</a>
       <a href="../pages/pyq.html">PYQs</a>
       <a href="../pages/progress.html" aria-current="page">Progress</a>
@@ -34,6 +41,7 @@
 </header>
 <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
   <a href="../index.html#courses">Courses</a>
+  <a href="../pages/materials.html">Study Materials</a>
   <a href="../pages/quick-glance.html">Quick Glance</a>
   <a href="../pages/pyq.html">Previous Year Papers</a>
   <a href="../pages/progress.html">Progress Dashboard</a>
@@ -43,29 +51,88 @@
 
 <section class="section">
   <div class="wrap stack-lg">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span>/</span><span aria-current="page">Progress Dashboard</span>
+    </nav>
     <div class="section-head" style="margin-bottom:0">
       <div>
         <div class="eyebrow">Local Study Analytics</div>
         <h1>Progress Dashboard</h1>
-        <p class="muted measure" style="margin-top:8px">All unit completions, MCQ scores, and weak topics are stored locally in your browser via <code>localStorage</code> with zero login required.</p>
+        <p class="muted measure" style="margin-top:8px">All unit completions, notes, Pomodoro focus minutes, MCQ scores, and weak topics are stored locally in your browser via <code>localStorage</code> with zero login required.</p>
       </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div class="row-wrap">
         <button type="button" id="exportProgBtn" class="btn btn--secondary">Export Progress JSON</button>
         <button type="button" id="resetProgBtn" class="btn btn--secondary">Reset Progress</button>
       </div>
     </div>
+
     <div id="progSummary" class="grid-4"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Backup, Import &amp; Daily Goal</h3>
+        <div class="row-wrap">
+          <label for="dailyGoalInput" class="muted">Daily Goal (units/quizzes):</label>
+          <input id="dailyGoalInput" type="number" min="1" max="20" class="text-input" style="width:90px">
+          <button type="button" id="saveGoalBtn" class="btn btn--sm btn--secondary">Save Goal</button>
+        </div>
+        <div class="row-wrap">
+          <label for="importModeSel" class="muted">Import Mode:</label>
+          <select id="importModeSel" class="select-input">
+            <option value="merge">Merge with existing</option>
+            <option value="replace">Replace existing</option>
+          </select>
+          <label for="importProgInput" class="sr-only">Import Progress JSON file</label>
+          <input id="importProgInput" type="file" accept=".json" class="text-input">
+        </div>
+      </div>
+      <div class="card">
+        <h3>Offline 35-Bit Unit Sync Code (Laptop &harr; Phone)</h3>
+        <div class="row-wrap">
+          <label for="syncCodeDisplay" class="sr-only">Your current sync code</label>
+          <input id="syncCodeDisplay" type="text" readonly class="text-input mono" style="flex:1">
+          <button type="button" id="copySyncCodeBtn" class="btn btn--sm btn--secondary">Copy Code</button>
+        </div>
+        <div class="row-wrap">
+          <label for="syncCodeInput" class="sr-only">Restore from sync code</label>
+          <input id="syncCodeInput" type="text" placeholder="Paste CS1-... sync code" class="text-input mono" style="flex:1">
+          <button type="button" id="applySyncCodeBtn" class="btn btn--sm btn--primary">Restore Units</button>
+        </div>
+      </div>
+    </div>
+
     <div class="stack">
       <h2>Subject-by-Subject Completion</h2>
       <div id="progCourses" class="grid-3"></div>
     </div>
+
+    <div class="card">
+      <h2>Per-Unit Accuracy Heatmap (All 35 Units)</h2>
+      <div id="progHeatmap"></div>
+    </div>
+
+    <div class="card">
+      <h2>CBIT R26 Semester-1 SGPA Predictor (20.5 Credits)</h2>
+      <div id="sgpaHost"></div>
+    </div>
+
+    <div class="card">
+      <h2>Pre-Exam Revision Planner</h2>
+      <div id="plannerHost"></div>
+    </div>
+
+    <div class="card">
+      <h3>Bookmarked Items &amp; Flagged MCQs</h3>
+      <div id="progBookmarks"></div>
+    </div>
+
     <div class="grid-2">
       <div class="card">
         <h3>Weak Topics to Revise</h3>
         <div id="progWeak"></div>
       </div>
       <div class="card">
-        <h3>Recent Quiz & Revision History</h3>
+        <h3>Recent Quiz &amp; Revision History</h3>
         <div id="progHistory"></div>
       </div>
     </div>
@@ -88,11 +155,11 @@
       <div>
         <h3>Theory Courses</h3>
         <ul class="footer-list">
-          <li><a href="../pages/26MTC01.html">26MTC01 Calculus & Numerical Methods</a></li>
-          <li><a href="../pages/26PYC01.html">26PYC01 Optics & Quantum Tech</a></li>
+          <li><a href="../pages/26MTC01.html">26MTC01 Calculus &amp; Numerical Methods</a></li>
+          <li><a href="../pages/26PYC01.html">26PYC01 Optics &amp; Quantum Tech</a></li>
           <li><a href="../pages/26CSC01.html">26CSC01 Programming using C</a></li>
           <li><a href="../pages/26EGC01.html">26EGC01 Communicative English</a></li>
-          <li><a href="../pages/26ECC40.html">26ECC40 Basic Electronics & Sensors</a></li>
+          <li><a href="../pages/26ECC40.html">26ECC40 Basic Electronics &amp; Sensors</a></li>
         </ul>
       </div>
       <div>
@@ -101,7 +168,8 @@
           <li><a href="../pages/quick-glance.html">Quick Glance Sheets</a></li>
           <li><a href="../pages/pyq.html">Previous Year Papers</a></li>
           <li><a href="../pages/progress.html">Progress Dashboard</a></li>
-          <li><a href="../pages/about.html">About & Syllabus Audit</a></li>
+          <li><a href="../pages/about.html">About &amp; Syllabus Audit</a></li>
+          <li><a href="../pages/studio.html">Content Authoring Studio</a></li>
         </ul>
       </div>
     </div>
@@ -111,7 +179,6 @@
     </div>
   </div>
 </footer>
-<script src="../data/bundle.js"></script>
 <script src="../js/common.js"></script>
 <script src="../js/pages.js"></script>
 </body>

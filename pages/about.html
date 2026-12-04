@@ -3,9 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>About & How to Use — Chaitanya Saraswati</title>
-  <meta name="description" content="Offline usage instructions, R26 syllabus source audit highlights, and content authoring guide for Chaitanya Saraswati.">
+  <title>About &amp; How to Use — Chaitanya Saraswati</title>
+  <meta name="description" content="Offline usage instructions, R26 syllabus source-gap tracker, and content authoring studio guide for Chaitanya Saraswati.">
   <meta name="theme-color" content="#f7f9fa">
+  <link rel="canonical" href="https://rkrworks.github.io/chaitanya-saraswati/pages/about.html">
+  <meta property="og:title" content="About &amp; How to Use — Chaitanya Saraswati">
+  <meta property="og:description" content="Offline usage instructions, R26 syllabus source audit highlights, and content authoring guide.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
@@ -21,6 +27,7 @@
 </svg><span>Chaitanya Saraswati</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="../index.html#courses">Courses</a>
+      <a href="../pages/materials.html">Materials</a>
       <a href="../pages/quick-glance.html">Quick Glance</a>
       <a href="../pages/pyq.html">PYQs</a>
       <a href="../pages/progress.html">Progress</a>
@@ -34,6 +41,7 @@
 </header>
 <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
   <a href="../index.html#courses">Courses</a>
+  <a href="../pages/materials.html">Study Materials</a>
   <a href="../pages/quick-glance.html">Quick Glance</a>
   <a href="../pages/pyq.html">Previous Year Papers</a>
   <a href="../pages/progress.html">Progress Dashboard</a>
@@ -43,8 +51,11 @@
 
 <section class="section">
   <div class="wrap stack-lg">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span>/</span><span aria-current="page">About</span>
+    </nav>
     <div>
-      <div class="eyebrow">Portal Guide & Source Audit</div>
+      <div class="eyebrow">Portal Guide &amp; Source Audit</div>
       <h1>About Chaitanya Saraswati</h1>
       <p class="muted measure" style="margin-top:8px">Built for Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad — BE/B.Tech Semester-1 students under the R26 Scheme (effective AY 2026–27).</p>
     </div>
@@ -54,8 +65,8 @@
         <ol class="concept-list">
           <li>Unzip <code>chaitanya-saraswati.zip</code> anywhere on your laptop or phone.</li>
           <li>Double-click <code>index.html</code> to open directly in any modern browser — no internet, server, or login needed.</li>
-          <li>Select your branch and open any of the 10 Semester-1 courses to study unit notes, Quick Glance recall points, Question Banks, MCQ Quizzes, and timed Revision Tests.</li>
-          <li>Your progress saves automatically in <code>localStorage</code> and can be exported anytime from the Progress Dashboard.</li>
+          <li>Select your branch and open any of the 10 Semester-1 courses to study unit notes, flashcards, Quick Glance recall points, Question Banks, MCQ Quizzes, and timed Revision Tests.</li>
+          <li>Your progress saves automatically in <code>localStorage</code> and can be exported or synced via <code>CS1-...</code> codes anytime from the Progress Dashboard.</li>
         </ol>
       </div>
       <div class="card">
@@ -69,8 +80,10 @@
         </ul>
       </div>
     </div>
-    <div class="callout">
-      <strong>Adding New Content or PYQs:</strong> Edit JSON files inside <code>data/</code> (such as <code>data/pyq/index.json</code> or <code>data/mcq/26MTC01.json</code>), drop PDFs in <code>pyq/&lt;CODE&gt;/</code>, and run <code>python3 scripts/sync-bundle.py</code> to refresh the offline bundle.
+    <div id="sourceGapTracker"></div>
+    <div class="callout" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <span><strong>Adding New Content or PYQs:</strong> Edit JSON files inside <code>data/</code>, drop PDFs in <code>pyq/&lt;CODE&gt;/</code>, and run <code>python3 scripts/sync-bundle.py</code>.</span>
+      <a class="btn btn--sm btn--primary" href="studio.html">Open Content Authoring Studio</a>
     </div>
   </div>
 </section>
@@ -91,11 +104,11 @@
       <div>
         <h3>Theory Courses</h3>
         <ul class="footer-list">
-          <li><a href="../pages/26MTC01.html">26MTC01 Calculus & Numerical Methods</a></li>
-          <li><a href="../pages/26PYC01.html">26PYC01 Optics & Quantum Tech</a></li>
+          <li><a href="../pages/26MTC01.html">26MTC01 Calculus &amp; Numerical Methods</a></li>
+          <li><a href="../pages/26PYC01.html">26PYC01 Optics &amp; Quantum Tech</a></li>
           <li><a href="../pages/26CSC01.html">26CSC01 Programming using C</a></li>
           <li><a href="../pages/26EGC01.html">26EGC01 Communicative English</a></li>
-          <li><a href="../pages/26ECC40.html">26ECC40 Basic Electronics & Sensors</a></li>
+          <li><a href="../pages/26ECC40.html">26ECC40 Basic Electronics &amp; Sensors</a></li>
         </ul>
       </div>
       <div>
@@ -104,7 +117,8 @@
           <li><a href="../pages/quick-glance.html">Quick Glance Sheets</a></li>
           <li><a href="../pages/pyq.html">Previous Year Papers</a></li>
           <li><a href="../pages/progress.html">Progress Dashboard</a></li>
-          <li><a href="../pages/about.html">About & Syllabus Audit</a></li>
+          <li><a href="../pages/about.html">About &amp; Syllabus Audit</a></li>
+          <li><a href="../pages/studio.html">Content Authoring Studio</a></li>
         </ul>
       </div>
     </div>
@@ -114,7 +128,7 @@
     </div>
   </div>
 </footer>
-<script src="../data/bundle.js"></script>
 <script src="../js/common.js"></script>
+<script src="../js/pages.js"></script>
 </body>
 </html>
