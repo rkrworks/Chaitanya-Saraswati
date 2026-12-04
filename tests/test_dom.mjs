@@ -366,6 +366,28 @@ async function run() {
     const dlCheck = await client.evalExpr("document.querySelectorAll('#downloadPlatformGrid .download-card.is-recommended').length >= 1 && document.querySelectorAll('#downloadPlatformGrid a.btn--primary').length === 6");
     assert(dlCheck, "Downloads page missing recommended card or primary CTAs");
 
+    await goto(`${baseUrl}/pages/26EGC01.html#flashcards`);
+    await waitFor(() => client.evalExpr("document.getElementById('egcFcCardTap') !== null"));
+    const fcTotalText = await client.evalExpr("document.getElementById('egcFcCounter').textContent");
+    assert(fcTotalText === "Card 1 of 45", `Expected 45 flashcards on 26EGC01, got ${fcTotalText}`);
+    await client.evalExpr("document.querySelector('[data-fc-unit=\"4\"]').click()");
+    const fcU4Text = await client.evalExpr("document.getElementById('egcFcCounter').textContent");
+    assert(fcU4Text === "Card 1 of 15", `Expected 15 Unit IV flashcards, got ${fcU4Text}`);
+    await client.evalExpr("document.getElementById('egcFcCardTap').click()");
+    const isFlipped = await client.evalExpr("document.getElementById('egcFcCardTap').classList.contains('is-flipped')");
+    assert(isFlipped, "26EGC01 flashcard 3D flip failed on click");
+    await client.evalExpr("document.querySelector('[data-fc-rate=\"mastered\"]').click()");
+    const masteredTxt = await client.evalExpr("document.getElementById('panel-flashcards').textContent");
+    assert(masteredTxt.indexOf("1 / 45 Mastered") !== -1, "26EGC01 flashcard mastery persistence failed");
+    await client.evalExpr("document.getElementById('egcFcResetBtn').click()");
+    const resetTxt = await client.evalExpr("document.getElementById('panel-flashcards').textContent");
+    assert(resetTxt.indexOf("0 / 45 Mastered") !== -1, "26EGC01 flashcard reset failed");
+
+    await goto(`${baseUrl}/pages/materials.html?course=26EGC01`);
+    await waitFor(() => client.evalExpr("document.getElementById('matListHost').textContent.indexOf('unit3_introduction_to_writing_skills.pdf') !== -1 || document.getElementById('matListHost').textContent.indexOf('Unit III Study Guide') !== -1"));
+    const hasAllThreeGuides = await client.evalExpr("(function(){ var t = document.getElementById('matListHost').textContent; return t.indexOf('Unit III Study Guide') !== -1 && t.indexOf('Unit IV Study Guide') !== -1 && t.indexOf('Unit V Study Guide') !== -1; })()");
+    assert(hasAllThreeGuides, "All 3 new 26EGC01 Study Guide PDFs must appear under 26EGC01 on materials.html");
+
     await goto(`file://${path.join(ROOT, "index.html")}`);
     await waitFor(() => client.evalExpr("window.CS_DATA && document.querySelectorAll('#theoryGrid .card').length === 5"));
 

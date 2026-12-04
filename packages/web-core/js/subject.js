@@ -238,21 +238,27 @@
           if (unitNum === 5) return u === "Unit V";
           return false;
         });
+        list.sort(function (a, b) {
+          const ga = a.category === "Study Guide" ? 0 : 1;
+          const gb = b.category === "Study Guide" ? 0 : 1;
+          return ga - gb;
+        });
         return list;
       }
 
       function renderMaterialCardHtml(m, readAttr) {
         const mb = m.sizeBytes >= 1048576 ? (m.sizeBytes / 1048576).toFixed(2) + " MB" : Math.max(1, Math.round(m.sizeBytes / 1024)) + " KB";
         const isRead = window.CS.isMaterialRead(m.id);
+        const viewLabel = m.format === "PDF" ? "View PDF" : "Read Online";
         return '<div class="glance-box">' +
           '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">' +
-            '<span class="badge badge--accent">' + esc(m.category) + '</span>' +
+            '<div class="row-wrap"><span class="badge badge--accent">' + esc(m.unit) + '</span><span class="badge badge--neutral">' + esc(m.category) + '</span></div>' +
             '<span class="badge badge--neutral mono">' + esc(m.format) + ' · ' + mb + '</span>' +
           '</div>' +
           '<strong>' + esc(m.title) + '</strong>' +
           '<p class="muted" style="font-size:0.875rem;margin-top:4px">' + esc(m.topic) + '</p>' +
           '<div class="row-wrap no-print" style="margin-top:10px">' +
-            (m.previewFile ? '<button type="button" class="btn btn--sm btn--primary" ' + readAttr + '="' + esc(m.id) + '">Read Online</button>' : '') +
+            (m.previewFile ? '<button type="button" class="btn btn--sm btn--primary" ' + readAttr + '="' + esc(m.id) + '">' + viewLabel + '</button>' : '') +
             '<a class="btn btn--sm btn--secondary" href="../' + esc(m.file) + '" download="' + esc(m.fileName) + '">Download</a>' +
             '<button type="button" class="btn btn--sm ' + (isRead ? "btn--primary" : "btn--secondary") + '" data-toggle-mat-read="' + esc(m.id) + '" aria-pressed="' + (isRead ? "true" : "false") + '">' + (isRead ? "Read" : "Mark Read") + '</button>' +
           '</div>' +
@@ -673,6 +679,11 @@
         });
       }
       renderResources();
+
+      const fcPanel = document.getElementById("panel-flashcards");
+      if (fcPanel && code === "26EGC01" && window.CS_EGC_FLASHCARDS) {
+        window.CS_EGC_FLASHCARDS.render(fcPanel);
+      }
 
       const qbPanel = document.getElementById("panel-qb");
       if (qbPanel) {

@@ -1,5 +1,5 @@
 {
-  "totalFiles": 183,
+  "totalFiles": 186,
   "materials": [
     {
       "id": "mat-001-26mec02-lab-manual-computer-aided-engine",
@@ -2562,6 +2562,48 @@
       "file": "materials/26PYC01/wave_optics_questions.pdf",
       "previewFile": "materials/26PYC01/wave_optics_questions.pdf",
       "drivePath": "Sem-1/wave_optics_questions.pdf"
+    },
+    {
+      "id": "mat-184-egc-unit3-writing-skills-pdf",
+      "title": "Unit III Study Guide: Introduction to Writing Skills",
+      "fileName": "unit3_introduction_to_writing_skills.pdf",
+      "course": "26EGC01",
+      "unit": "Unit III",
+      "topic": "Paragraph Writing, Précis Writing, Discourse Markers, Cohesion & Coherence, Rudyard Kipling's \"If—\"",
+      "category": "Study Guide",
+      "format": "PDF",
+      "sizeBytes": 292425,
+      "file": "materials/26EGC01/unit3_introduction_to_writing_skills.pdf",
+      "previewFile": "materials/26EGC01/unit3_introduction_to_writing_skills.pdf",
+      "drivePath": "English/unit3_introduction_to_writing_skills.pdf"
+    },
+    {
+      "id": "mat-185-egc-unit4-professional-writing-pdf",
+      "title": "Unit IV Study Guide: Professional Writing Skills",
+      "fileName": "unit4_professional_writing_skills.pdf",
+      "course": "26EGC01",
+      "unit": "Unit IV",
+      "topic": "Formal Letters (Request & Response), Drafting Emails & Email Etiquette, Phrasal Verbs, Subject-Verb Agreement, Chetan Bhagat's \"The Cut-off\"",
+      "category": "Study Guide",
+      "format": "PDF",
+      "sizeBytes": 286017,
+      "file": "materials/26EGC01/unit4_professional_writing_skills.pdf",
+      "previewFile": "materials/26EGC01/unit4_professional_writing_skills.pdf",
+      "drivePath": "English/unit4_professional_writing_skills.pdf"
+    },
+    {
+      "id": "mat-186-egc-unit5-engineering-report-pdf",
+      "title": "Unit V Study Guide: Professional Writing Skills (Engineering Specific Input)",
+      "fileName": "unit5_engineering_report_writing.pdf",
+      "course": "26EGC01",
+      "unit": "Unit V",
+      "topic": "Report Writing (Importance, Structure, Elements, Styles), Words Often Confused, Common Errors, Sarojini Naidu's \"Nightfall in the City of Hyderabad\"",
+      "category": "Study Guide",
+      "format": "PDF",
+      "sizeBytes": 285336,
+      "file": "materials/26EGC01/unit5_engineering_report_writing.pdf",
+      "previewFile": "materials/26EGC01/unit5_engineering_report_writing.pdf",
+      "drivePath": "English/unit5_engineering_report_writing.pdf"
     }
   ]
 }

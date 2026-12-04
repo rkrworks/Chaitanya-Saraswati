@@ -1332,21 +1332,26 @@
       });
 
       listHost.innerHTML = Object.keys(byUnit).map(function (grp) {
-        const items = byUnit[grp];
+        const items = byUnit[grp].slice().sort(function (a, b) {
+          const ga = a.category === "Study Guide" ? 0 : 1;
+          const gb = b.category === "Study Guide" ? 0 : 1;
+          return ga - gb;
+        });
         return '<section class="stack">' +
           '<h2 style="font-size:1.25rem">' + esc(grp) + ' (' + items.length + ')</h2>' +
           '<div class="grid-3">' +
             items.map(function (m) {
               const isRead = window.CS.isMaterialRead(m.id);
+              const viewLabel = m.format === "PDF" ? "View PDF" : "Read Online";
               return '<article class="card">' +
                 '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
-                  '<span class="mono badge badge--accent">' + esc(m.course) + '</span>' +
+                  '<div class="row-wrap"><span class="mono badge badge--accent">' + esc(m.course) + '</span><span class="badge badge--neutral">' + esc(m.unit) + '</span></div>' +
                   '<span class="badge badge--neutral">' + esc(m.category) + ' · ' + esc(m.format) + '</span>' +
                 '</div>' +
                 '<h3 style="font-size:1.05rem">' + esc(m.title) + '</h3>' +
-                '<p class="muted" style="font-size:0.875rem"><strong>Unit:</strong> ' + esc(m.unit) + '<br><strong>Topic:</strong> ' + esc(m.topic) + '<br><strong>Size:</strong> ' + formatSize(m.sizeBytes) + '</p>' +
+                '<p class="muted" style="font-size:0.875rem"><strong>Topic:</strong> ' + esc(m.topic) + '<br><strong>Size:</strong> ' + formatSize(m.sizeBytes) + '</p>' +
                 '<div class="row-wrap" style="margin-top:auto">' +
-                  (m.previewFile ? '<button type="button" class="btn btn--sm btn--primary" data-read-mat="' + esc(m.id) + '">Read Online</button>' : '') +
+                  (m.previewFile ? '<button type="button" class="btn btn--sm btn--primary" data-read-mat="' + esc(m.id) + '">' + viewLabel + '</button>' : '') +
                   '<a class="btn btn--sm btn--secondary" href="../' + esc(m.file) + '" download="' + esc(m.fileName) + '">Download</a>' +
                   '<button type="button" class="btn btn--sm ' + (isRead ? "btn--primary" : "btn--secondary") + '" data-mat-read-toggle="' + esc(m.id) + '" aria-pressed="' + (isRead ? "true" : "false") + '">' + (isRead ? "Read" : "Mark Read") + '</button>' +
                 '</div>' +
