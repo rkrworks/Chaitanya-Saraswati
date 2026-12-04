@@ -40,9 +40,11 @@
 </header>
 <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
   <a href="index.html#courses">Courses</a>
+  <a href="pages/materials.html">Study Materials</a>
   <a href="pages/quick-glance.html">Quick Glance</a>
   <a href="pages/pyq.html">Previous Year Papers</a>
   <a href="pages/progress.html">Progress Dashboard</a>
+  <a href="pages/account.html">Student Account</a>
   <a href="pages/about.html">About / How to Use</a>
 </nav>
 <main id="main">
@@ -81,11 +83,6 @@
   </div>
 </footer>
 <script src="js/common.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  var b = document.getElementById("open404SearchBtn");
-  if (b && window.CS) b.addEventListener("click", window.CS.openCmdPalette);
-});
-</script>
+<script src="js/cloud-sync.js"></script>
 </body>
 </html>

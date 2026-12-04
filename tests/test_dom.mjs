@@ -291,6 +291,15 @@ async function run() {
     await client.evalExpr("document.querySelector('[data-read-mat]').click()");
     await waitFor(() => client.evalExpr("document.getElementById('matReaderHost') && !document.getElementById('matReaderHost').hidden"));
 
+    await goto(`${baseUrl}/pages/26MTC01.html#unit-1`);
+    await waitFor(() => client.evalExpr("document.getElementById('unitMatReader-1') !== null && document.querySelectorAll('#unit-1 [data-toggle-mat-read]').length > 0"));
+    await client.evalExpr("document.querySelector('#unit-1 [data-toggle-mat-read]').click()");
+    const matMarked = await client.evalExpr("Object.keys(JSON.parse(localStorage.getItem('cs_progress_v1')).readMaterials || {}).length > 0");
+    assert(matMarked, "Unit material Mark Read did not persist to localStorage");
+
+    await goto(`${baseUrl}/pages/account.html`);
+    await waitFor(() => client.evalExpr("document.getElementById('accountHost') && document.getElementById('accountHost').textContent.indexOf('100% Offline Local Mode Active') !== -1"));
+
     await goto(`file://${path.join(ROOT, "index.html")}`);
     await waitFor(() => client.evalExpr("window.CS_DATA && document.querySelectorAll('#theoryGrid .card').length === 5"));
 

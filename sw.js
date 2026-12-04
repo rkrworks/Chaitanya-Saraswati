@@ -1,4 +1,4 @@
-const CACHE_NAME = "cs-r26-v2.0.0";
+const CACHE_NAME = "cs-r26-v3.0.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,8 @@ const CORE_ASSETS = [
   "./assets/favicon.svg",
   "./css/styles.css",
   "./js/common.js",
+  "./js/cloud-sync.js",
+  "./js/auth.js",
   "./js/home.js",
   "./js/subject.js",
   "./js/study-tools.js",
@@ -29,6 +31,7 @@ const CORE_ASSETS = [
   "./pages/quick-glance.html",
   "./pages/pyq.html",
   "./pages/progress.html",
+  "./pages/account.html",
   "./pages/about.html",
   "./pages/studio.html"
 ];
@@ -58,6 +61,12 @@ self.addEventListener("activate", function (event) {
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
+
+  if (url.hostname.endsWith(".supabase.co") || url.pathname.indexOf("/api/") === 0) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(

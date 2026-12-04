@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.0] - 2026-12-04
+### Added
+- **Unit-Wise Materials Audit & Reclassification (`scripts/classify_scans.py`)**: Audited all 183 study materials against R26 Semester-1 syllabi, relocated 9 misclassified files out of `materials/26MTC01/` into `26ECC40`, `26CSC01`, `26CSC02`, `26PYC01`, and `26PYC02`, fixed unit/title metadata (`sensor_interfacing.pptx` -> `Unit V`, `BES_Unit_-_2.pdf`, `22ECC36_2`/`3`, `Reading_task_I-V_material.pdf`, `CBIT_CT1_Units_I_II_Study_Guide_2.pdf`, `BE-B.Tech-I-Sem-Main-R26-December-2026.pdf`), and visually inspected & categorized all 16 generic scan PDFs and WhatsApp images.
+- **Unit-Card Embedded Materials & Read Tracking**: Added `readMaterials` (`schemaVersion: 3`), `CS.toggleMaterialRead`, and `CS.isMaterialRead` in `js/common.js`; embedded expandable `Unit Study Materials & Notes` drawers inside `#unit-1`..`#unit-5` cards in `js/subject.js` (including LabVIEW cross-surfacing in `26ECC40` Unit V and canonical R26 resource sorting); added Read/Unread filter and subject coverage bar in `pages/materials.html`.
+- **Full-Stack Student Accounts & Cloud Autosave (Supabase + Vercel)**: Added idempotent PostgreSQL + strict `FORCE ROW LEVEL SECURITY` schema (`supabase/migrations/001_student_accounts_and_progress.sql`), Node ESM serverless functions (`api/config.js`, `api/progress/sync.js`, `api/account/profile.js`, `api/account/export.js`, `api/account/delete.js`), conflict-free deterministic progress merger (`api/_lib/merge.js`), offline-resilient autosave engine & Header sync pill (`js/cloud-sync.js`), and Student Account UI (`pages/account.html`, `js/auth.js`).
+- **Security Hardening & Tests**: Added `vercel.json` CSP/HSTS/OWASP security headers, `.env.example`, `.gitignore` secret guards, `sw.js` (`cs-r26-v3.0.0`) bypassing `/api/*` and `*.supabase.co`, `tests/check_security.py`, `tests/test_sync_merge.mjs`, and `api/**/*.js` lint coverage in `tests/check_js.mjs` + `.github/workflows/ci.yml`.
+
 ## [2.0.0] - 2026-12-03
 ### Added
 - **Study Tools & Active Learning (1–10)**: Leitner Spaced-Repetition Flashcard Deck, Formula Sheet Filter & Copy (`26MTC01`/`26PYC01`/`26ECC40`), Header Pomodoro Study Timer, Unit Personal Notes Pad, Bookmark & Star System, Lab Viva Flash-Drill Mode, C Code Syntax Highlighter (`26CSC01`/`26CSC02`), AutoCAD Command Cheat-Sheet (`26MEC02`), 4-Band Resistor & Zener Regulator Calculator (`26ECC40`/`26ECC41`), and Reading Passage WPM Timer (`26EGC01`).
