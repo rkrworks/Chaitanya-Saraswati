@@ -1,0 +1,759 @@
+=== BRANCH & COMMIT ===
+7234229 Merge pull request #1 from rkrworks/stabilise-v3.6
+
+=== JS LINE COUNTS (js/, api/, packages/) ===
+ 1810  packages/web-core/js/subject.js
+ 1810  js/subject.js
+ 1724  packages/web-core/js/common.js
+ 1724  js/common.js
+ 1691  packages/web-core/js/pages.js
+ 1691  js/pages.js
+ 1646  packages/web-core/css/styles.css
+  960  packages/web-core/js/study-tools.js
+  960  js/study-tools.js
+  859  packages/web-core/js/home.js
+  859  js/home.js
+  746  packages/web-core/js/cloud-sync.js
+  746  js/cloud-sync.js
+  736  packages/web-core/js/simulators.js
+  736  js/simulators.js
+  483  packages/web-core/js/auth.js
+  483  js/auth.js
+  433  js/platform-bridge.js
+  369  packages/web-core/js/mobile-reader.js
+  369  js/mobile-reader.js
+  318  packages/web-core/js/downloads.js
+  318  js/downloads.js
+  310  packages/web-core/js/egc-flashcards.js
+  310  js/egc-flashcards.js
+  235  api/_lib/merge.js
+  234  packages/web-core/js/cram.js
+  234  js/cram.js
+  185  api/progress/sync.js
+  148  api/_lib/supabase.js
+  138  packages/platform-bridge/adapters/capacitor.js
+  121  packages/platform-bridge/adapters/web.js
+  105  packages/web-core/js/feature-registry.js
+  105  js/feature-registry.js
+   97  packages/platform-bridge/adapters/tauri.js
+   77  packages/platform-bridge/platform-bridge.js
+   69  api/account/profile.js
+   47  api/account/delete.js
+   35  api/account/export.js
+    8  api/config.js
+
+=== LOCKFILES ===
+NONE (0 lockfiles)
+
+=== DUPLICATE SHA256 GROUPS ===
+Total duplicate hash groups: 417
+  [2x 45d9bfa018f5] ./.github/workflows/build-desktop.yml | ./gemini-neon-export/files/.github/workflows/build-desktop.yml
+  [2x 7f6549fc950a] ./.github/workflows/build-mobile.yml | ./gemini-neon-export/files/.github/workflows/build-mobile.yml
+  [2x 6327cb49e561] ./.gitignore | ./gemini-neon-export/files/.gitignore
+  [5x 4db8f5d3bf71] ./404.html | ./apps/desktop/dist/404.html | ./apps/mobile/www/404.html | ./apps/web/dist/404.html | ./gemini-neon-export/files/404.html
+  [2x e3e72bfbe6c4] ./LICENSE | ./gemini-neon-export/files/LICENSE
+  [2x a789efac7081] ./api/_lib/merge.js | ./gemini-neon-export/files/api/_lib/merge.js
+  [2x e0b904d293a2] ./api/account/delete.js | ./gemini-neon-export/files/api/account/delete.js
+  [2x f3432f99e7f7] ./api/account/export.js | ./gemini-neon-export/files/api/account/export.js
+  [2x 95d817785661] ./api/account/profile.js | ./gemini-neon-export/files/api/account/profile.js
+  [2x 8bac150f000e] ./api/config.js | ./gemini-neon-export/files/api/config.js
+  [5x c17b80994b15] ./apps/desktop/dist/assets/apple-touch-icon.png | ./apps/mobile/www/assets/apple-touch-icon.png | ./apps/web/dist/assets/apple-touch-icon.png | ./assets/apple-touch-icon.png | ./gemini-neon-export/files/assets/apple-touch-icon.png
+  [5x 2b91e4979787] ./apps/desktop/dist/assets/favicon.svg | ./apps/mobile/www/assets/favicon.svg | ./apps/web/dist/assets/favicon.svg | ./assets/favicon.svg | ./gemini-neon-export/files/assets/favicon.svg
+  [5x 84c3f12648c8] ./apps/desktop/dist/assets/icon-192.png | ./apps/mobile/www/assets/icon-192.png | ./apps/web/dist/assets/icon-192.png | ./assets/icon-192.png | ./gemini-neon-export/files/assets/icon-192.png
+  [7x 7e6148a476cc] ./apps/desktop/dist/assets/icon-512.png | ./apps/mobile/www/assets/icon-512.png | ./apps/web/dist/assets/icon-512.png | ./assets/icon-512.png | ./gemini-neon-export/files/assets/icon-512.png | ./gemini-neon-export/files/store-assets/android/play-icon-512.png | ./store-assets/android/play-icon-512.png
+  [5x a3f4df5522c2] ./apps/desktop/dist/assets/icon-maskable-512.png | ./apps/mobile/www/assets/icon-maskable-512.png | ./apps/web/dist/assets/icon-maskable-512.png | ./assets/icon-maskable-512.png | ./gemini-neon-export/files/assets/icon-maskable-512.png
+  [5x 0d542e0c8804] ./apps/desktop/dist/assets/vendor/pdfjs/LICENSE | ./apps/mobile/www/assets/vendor/pdfjs/LICENSE | ./apps/web/dist/assets/vendor/pdfjs/LICENSE | ./assets/vendor/pdfjs/LICENSE | ./gemini-neon-export/files/assets/vendor/pdfjs/LICENSE
+  [5x 27fc2a057a00] ./apps/desktop/dist/assets/vendor/pdfjs/pdf.min.mjs | ./apps/mobile/www/assets/vendor/pdfjs/pdf.min.mjs | ./apps/web/dist/assets/vendor/pdfjs/pdf.min.mjs | ./assets/vendor/pdfjs/pdf.min.mjs | ./gemini-neon-export/files/assets/vendor/pdfjs/pdf.min.mjs
+  [5x 1baa1844c89c] ./apps/desktop/dist/assets/vendor/pdfjs/pdf.worker.min.mjs | ./apps/mobile/www/assets/vendor/pdfjs/pdf.worker.min.mjs | ./apps/web/dist/assets/vendor/pdfjs/pdf.worker.min.mjs | ./assets/vendor/pdfjs/pdf.worker.min.mjs | ./gemini-neon-export/files/assets/vendor/pdfjs/pdf.worker.min.mjs
+  [5x 73b1941819a9] ./apps/desktop/dist/css/styles.css | ./apps/mobile/www/css/styles.css | ./apps/web/dist/css/styles.css | ./css/styles.css | ./packages/web-core/css/styles.css
+  [5x e893a6828c5a] ./apps/desktop/dist/data/bundle.js | ./apps/mobile/www/data/bundle.js | ./apps/web/dist/data/bundle.js | ./data/bundle.js | ./gemini-neon-export/files/data/bundle.js
+  [7x f81a3a9b4487] ./apps/desktop/dist/data/courses.json | ./apps/mobile/www/data/courses.json | ./apps/web/dist/data/courses.json | ./data/courses.json | ./gemini-neon-export/files/data/courses.json | ./gemini-neon-export/files/packages/shared-data/courses.json | ./packages/shared-data/courses.json
+  [5x 3aa3b21f435c] ./apps/desktop/dist/data/flashcards-26egc01.js | ./apps/mobile/www/data/flashcards-26egc01.js | ./apps/web/dist/data/flashcards-26egc01.js | ./data/flashcards-26egc01.js | ./gemini-neon-export/files/data/flashcards-26egc01.js
+  [7x 775812878595] ./apps/desktop/dist/data/materials/index.json | ./apps/mobile/www/data/materials/index.json | ./apps/web/dist/data/materials/index.json | ./data/materials/index.json | ./gemini-neon-export/files/data/materials/index.json | ./gemini-neon-export/files/packages/shared-data/materials/index.json | ./packages/shared-data/materials/index.json
+  [7x 2afccbe4470c] ./apps/desktop/dist/data/mcq/26CSC01.json | ./apps/mobile/www/data/mcq/26CSC01.json | ./apps/web/dist/data/mcq/26CSC01.json | ./data/mcq/26CSC01.json | ./gemini-neon-export/files/data/mcq/26CSC01.json | ./gemini-neon-export/files/packages/shared-data/mcq/26CSC01.json | ./packages/shared-data/mcq/26CSC01.json
+  [7x 36525b28a82d] ./apps/desktop/dist/data/mcq/26CSC02.json | ./apps/mobile/www/data/mcq/26CSC02.json | ./apps/web/dist/data/mcq/26CSC02.json | ./data/mcq/26CSC02.json | ./gemini-neon-export/files/data/mcq/26CSC02.json | ./gemini-neon-export/files/packages/shared-data/mcq/26CSC02.json | ./packages/shared-data/mcq/26CSC02.json
+  [7x 4c6089649b39] ./apps/desktop/dist/data/mcq/26ECC40.json | ./apps/mobile/www/data/mcq/26ECC40.json | ./apps/web/dist/data/mcq/26ECC40.json | ./data/mcq/26ECC40.json | ./gemini-neon-export/files/data/mcq/26ECC40.json | ./gemini-neon-export/files/packages/shared-data/mcq/26ECC40.json | ./packages/shared-data/mcq/26ECC40.json
+  [7x 5bd22b7fe94f] ./apps/desktop/dist/data/mcq/26ECC41.json | ./apps/mobile/www/data/mcq/26ECC41.json | ./apps/web/dist/data/mcq/26ECC41.json | ./data/mcq/26ECC41.json | ./gemini-neon-export/files/data/mcq/26ECC41.json | ./gemini-neon-export/files/packages/shared-data/mcq/26ECC41.json | ./packages/shared-data/mcq/26ECC41.json
+  [7x 90c0f7810aad] ./apps/desktop/dist/data/mcq/26EGC01.json | ./apps/mobile/www/data/mcq/26EGC01.json | ./apps/web/dist/data/mcq/26EGC01.json | ./data/mcq/26EGC01.json | ./gemini-neon-export/files/data/mcq/26EGC01.json | ./gemini-neon-export/files/packages/shared-data/mcq/26EGC01.json | ./packages/shared-data/mcq/26EGC01.json
+  [7x a1dac9b1742c] ./apps/desktop/dist/data/mcq/26EGC02.json | ./apps/mobile/www/data/mcq/26EGC02.json | ./apps/web/dist/data/mcq/26EGC02.json | ./data/mcq/26EGC02.json | ./gemini-neon-export/files/data/mcq/26EGC02.json | ./gemini-neon-export/files/packages/shared-data/mcq/26EGC02.json | ./packages/shared-data/mcq/26EGC02.json
+  [7x 359f3e0f9da0] ./apps/desktop/dist/data/mcq/26MEC02.json | ./apps/mobile/www/data/mcq/26MEC02.json | ./apps/web/dist/data/mcq/26MEC02.json | ./data/mcq/26MEC02.json | ./gemini-neon-export/files/data/mcq/26MEC02.json | ./gemini-neon-export/files/packages/shared-data/mcq/26MEC02.json | ./packages/shared-data/mcq/26MEC02.json
+  [7x 52e19a20ad28] ./apps/desktop/dist/data/mcq/26MTC01.json | ./apps/mobile/www/data/mcq/26MTC01.json | ./apps/web/dist/data/mcq/26MTC01.json | ./data/mcq/26MTC01.json | ./gemini-neon-export/files/data/mcq/26MTC01.json | ./gemini-neon-export/files/packages/shared-data/mcq/26MTC01.json | ./packages/shared-data/mcq/26MTC01.json
+  [7x c2d3f96a3636] ./apps/desktop/dist/data/mcq/26PYC01.json | ./apps/mobile/www/data/mcq/26PYC01.json | ./apps/web/dist/data/mcq/26PYC01.json | ./data/mcq/26PYC01.json | ./gemini-neon-export/files/data/mcq/26PYC01.json | ./gemini-neon-export/files/packages/shared-data/mcq/26PYC01.json | ./packages/shared-data/mcq/26PYC01.json
+  [7x 443dfbcb1b1a] ./apps/desktop/dist/data/mcq/26PYC02.json | ./apps/mobile/www/data/mcq/26PYC02.json | ./apps/web/dist/data/mcq/26PYC02.json | ./data/mcq/26PYC02.json | ./gemini-neon-export/files/data/mcq/26PYC02.json | ./gemini-neon-export/files/packages/shared-data/mcq/26PYC02.json | ./packages/shared-data/mcq/26PYC02.json
+  [7x 5ea94624ad11] ./apps/desktop/dist/data/pyq/index.json | ./apps/mobile/www/data/pyq/index.json | ./apps/web/dist/data/pyq/index.json | ./data/pyq/index.json | ./gemini-neon-export/files/data/pyq/index.json | ./gemini-neon-export/files/packages/shared-data/pyq/index.json | ./packages/shared-data/pyq/index.json
+  [7x 74f879e9956f] ./apps/desktop/dist/data/revision/26CSC01.json | ./apps/mobile/www/data/revision/26CSC01.json | ./apps/web/dist/data/revision/26CSC01.json | ./data/revision/26CSC01.json | ./gemini-neon-export/files/data/revision/26CSC01.json | ./gemini-neon-export/files/packages/shared-data/revision/26CSC01.json | ./packages/shared-data/revision/26CSC01.json
+  [7x 7711144e21b2] ./apps/desktop/dist/data/revision/26CSC02.json | ./apps/mobile/www/data/revision/26CSC02.json | ./apps/web/dist/data/revision/26CSC02.json | ./data/revision/26CSC02.json | ./gemini-neon-export/files/data/revision/26CSC02.json | ./gemini-neon-export/files/packages/shared-data/revision/26CSC02.json | ./packages/shared-data/revision/26CSC02.json
+  [7x 7b062083ee8e] ./apps/desktop/dist/data/revision/26ECC40.json | ./apps/mobile/www/data/revision/26ECC40.json | ./apps/web/dist/data/revision/26ECC40.json | ./data/revision/26ECC40.json | ./gemini-neon-export/files/data/revision/26ECC40.json | ./gemini-neon-export/files/packages/shared-data/revision/26ECC40.json | ./packages/shared-data/revision/26ECC40.json
+  [7x 45b1950e3074] ./apps/desktop/dist/data/revision/26ECC41.json | ./apps/mobile/www/data/revision/26ECC41.json | ./apps/web/dist/data/revision/26ECC41.json | ./data/revision/26ECC41.json | ./gemini-neon-export/files/data/revision/26ECC41.json | ./gemini-neon-export/files/packages/shared-data/revision/26ECC41.json | ./packages/shared-data/revision/26ECC41.json
+  [7x 50f9dcd6c16b] ./apps/desktop/dist/data/revision/26EGC01.json | ./apps/mobile/www/data/revision/26EGC01.json | ./apps/web/dist/data/revision/26EGC01.json | ./data/revision/26EGC01.json | ./gemini-neon-export/files/data/revision/26EGC01.json | ./gemini-neon-export/files/packages/shared-data/revision/26EGC01.json | ./packages/shared-data/revision/26EGC01.json
+  [7x 29a1b38f4990] ./apps/desktop/dist/data/revision/26EGC02.json | ./apps/mobile/www/data/revision/26EGC02.json | ./apps/web/dist/data/revision/26EGC02.json | ./data/revision/26EGC02.json | ./gemini-neon-export/files/data/revision/26EGC02.json | ./gemini-neon-export/files/packages/shared-data/revision/26EGC02.json | ./packages/shared-data/revision/26EGC02.json
+  [7x bde3537c9b43] ./apps/desktop/dist/data/revision/26MEC02.json | ./apps/mobile/www/data/revision/26MEC02.json | ./apps/web/dist/data/revision/26MEC02.json | ./data/revision/26MEC02.json | ./gemini-neon-export/files/data/revision/26MEC02.json | ./gemini-neon-export/files/packages/shared-data/revision/26MEC02.json | ./packages/shared-data/revision/26MEC02.json
+  [7x 2dd7f55c31a0] ./apps/desktop/dist/data/revision/26MTC01.json | ./apps/mobile/www/data/revision/26MTC01.json | ./apps/web/dist/data/revision/26MTC01.json | ./data/revision/26MTC01.json | ./gemini-neon-export/files/data/revision/26MTC01.json | ./gemini-neon-export/files/packages/shared-data/revision/26MTC01.json | ./packages/shared-data/revision/26MTC01.json
+  [7x 8bb616a903c2] ./apps/desktop/dist/data/revision/26PYC01.json | ./apps/mobile/www/data/revision/26PYC01.json | ./apps/web/dist/data/revision/26PYC01.json | ./data/revision/26PYC01.json | ./gemini-neon-export/files/data/revision/26PYC01.json | ./gemini-neon-export/files/packages/shared-data/revision/26PYC01.json | ./packages/shared-data/revision/26PYC01.json
+  [7x 686f4a8cae26] ./apps/desktop/dist/data/revision/26PYC02.json | ./apps/mobile/www/data/revision/26PYC02.json | ./apps/web/dist/data/revision/26PYC02.json | ./data/revision/26PYC02.json | ./gemini-neon-export/files/data/revision/26PYC02.json | ./gemini-neon-export/files/packages/shared-data/revision/26PYC02.json | ./packages/shared-data/revision/26PYC02.json
+  [7x be549ff33373] ./apps/desktop/dist/data/schemas/courses.schema.json | ./apps/mobile/www/data/schemas/courses.schema.json | ./apps/web/dist/data/schemas/courses.schema.json | ./data/schemas/courses.schema.json | ./gemini-neon-export/files/data/schemas/courses.schema.json | ./gemini-neon-export/files/packages/shared-data/schemas/courses.schema.json | ./packages/shared-data/schemas/courses.schema.json
+  [7x 89b9611ad330] ./apps/desktop/dist/data/schemas/materials.schema.json | ./apps/mobile/www/data/schemas/materials.schema.json | ./apps/web/dist/data/schemas/materials.schema.json | ./data/schemas/materials.schema.json | ./gemini-neon-export/files/data/schemas/materials.schema.json | ./gemini-neon-export/files/packages/shared-data/schemas/materials.schema.json | ./packages/shared-data/schemas/materials.schema.json
+  [7x 44aa91437883] ./apps/desktop/dist/data/schemas/mcq.schema.json | ./apps/mobile/www/data/schemas/mcq.schema.json | ./apps/web/dist/data/schemas/mcq.schema.json | ./data/schemas/mcq.schema.json | ./gemini-neon-export/files/data/schemas/mcq.schema.json | ./gemini-neon-export/files/packages/shared-data/schemas/mcq.schema.json | ./packages/shared-data/schemas/mcq.schema.json
+  [7x 6e8145d8471b] ./apps/desktop/dist/data/schemas/pyq.schema.json | ./apps/mobile/www/data/schemas/pyq.schema.json | ./apps/web/dist/data/schemas/pyq.schema.json | ./data/schemas/pyq.schema.json | ./gemini-neon-export/files/data/schemas/pyq.schema.json | ./gemini-neon-export/files/packages/shared-data/schemas/pyq.schema.json | ./packages/shared-data/schemas/pyq.schema.json
+  [7x c11417d537d6] ./apps/desktop/dist/data/schemas/revision.schema.json | ./apps/mobile/www/data/schemas/revision.schema.json | ./apps/web/dist/data/schemas/revision.schema.json | ./data/schemas/revision.schema.json | ./gemini-neon-export/files/data/schemas/revision.schema.json | ./gemini-neon-export/files/packages/shared-data/schemas/revision.schema.json | ./packages/shared-data/schemas/revision.schema.json
+  [7x 5a1235306419] ./apps/desktop/dist/data/schemas/units.schema.json | ./apps/mobile/www/data/schemas/units.schema.json | ./apps/web/dist/data/schemas/units.schema.json | ./data/schemas/units.schema.json | ./gemini-neon-export/files/data/schemas/units.schema.json | ./gemini-neon-export/files/packages/shared-data/schemas/units.schema.json | ./packages/shared-data/schemas/units.schema.json
+  [5x 600a03b952a2] ./apps/desktop/dist/data/search-index.json | ./apps/mobile/www/data/search-index.json | ./apps/web/dist/data/search-index.json | ./data/search-index.json | ./gemini-neon-export/files/data/search-index.json
+  [7x 2b2dc390a98d] ./apps/desktop/dist/data/units/26CSC01.json | ./apps/mobile/www/data/units/26CSC01.json | ./apps/web/dist/data/units/26CSC01.json | ./data/units/26CSC01.json | ./gemini-neon-export/files/data/units/26CSC01.json | ./gemini-neon-export/files/packages/shared-data/units/26CSC01.json | ./packages/shared-data/units/26CSC01.json
+  [7x 66f123d1066f] ./apps/desktop/dist/data/units/26CSC02.json | ./apps/mobile/www/data/units/26CSC02.json | ./apps/web/dist/data/units/26CSC02.json | ./data/units/26CSC02.json | ./gemini-neon-export/files/data/units/26CSC02.json | ./gemini-neon-export/files/packages/shared-data/units/26CSC02.json | ./packages/shared-data/units/26CSC02.json
+  [7x eb75252d1e9f] ./apps/desktop/dist/data/units/26ECC40.json | ./apps/mobile/www/data/units/26ECC40.json | ./apps/web/dist/data/units/26ECC40.json | ./data/units/26ECC40.json | ./gemini-neon-export/files/data/units/26ECC40.json | ./gemini-neon-export/files/packages/shared-data/units/26ECC40.json | ./packages/shared-data/units/26ECC40.json
+  [7x c4bc113ac552] ./apps/desktop/dist/data/units/26ECC41.json | ./apps/mobile/www/data/units/26ECC41.json | ./apps/web/dist/data/units/26ECC41.json | ./data/units/26ECC41.json | ./gemini-neon-export/files/data/units/26ECC41.json | ./gemini-neon-export/files/packages/shared-data/units/26ECC41.json | ./packages/shared-data/units/26ECC41.json
+  [7x e1822b3bc5b7] ./apps/desktop/dist/data/units/26EGC01.json | ./apps/mobile/www/data/units/26EGC01.json | ./apps/web/dist/data/units/26EGC01.json | ./data/units/26EGC01.json | ./gemini-neon-export/files/data/units/26EGC01.json | ./gemini-neon-export/files/packages/shared-data/units/26EGC01.json | ./packages/shared-data/units/26EGC01.json
+  [7x 847d1b2e0578] ./apps/desktop/dist/data/units/26EGC02.json | ./apps/mobile/www/data/units/26EGC02.json | ./apps/web/dist/data/units/26EGC02.json | ./data/units/26EGC02.json | ./gemini-neon-export/files/data/units/26EGC02.json | ./gemini-neon-export/files/packages/shared-data/units/26EGC02.json | ./packages/shared-data/units/26EGC02.json
+  [7x 9fbcd85dbf4d] ./apps/desktop/dist/data/units/26MEC02.json | ./apps/mobile/www/data/units/26MEC02.json | ./apps/web/dist/data/units/26MEC02.json | ./data/units/26MEC02.json | ./gemini-neon-export/files/data/units/26MEC02.json | ./gemini-neon-export/files/packages/shared-data/units/26MEC02.json | ./packages/shared-data/units/26MEC02.json
+  [7x 2a701a837f15] ./apps/desktop/dist/data/units/26MTC01.json | ./apps/mobile/www/data/units/26MTC01.json | ./apps/web/dist/data/units/26MTC01.json | ./data/units/26MTC01.json | ./gemini-neon-export/files/data/units/26MTC01.json | ./gemini-neon-export/files/packages/shared-data/units/26MTC01.json | ./packages/shared-data/units/26MTC01.json
+  [7x e932080fe21a] ./apps/desktop/dist/data/units/26PYC01.json | ./apps/mobile/www/data/units/26PYC01.json | ./apps/web/dist/data/units/26PYC01.json | ./data/units/26PYC01.json | ./gemini-neon-export/files/data/units/26PYC01.json | ./gemini-neon-export/files/packages/shared-data/units/26PYC01.json | ./packages/shared-data/units/26PYC01.json
+  [7x dc1b08f78ba9] ./apps/desktop/dist/data/units/26PYC02.json | ./apps/mobile/www/data/units/26PYC02.json | ./apps/web/dist/data/units/26PYC02.json | ./data/units/26PYC02.json | ./gemini-neon-export/files/data/units/26PYC02.json | ./gemini-neon-export/files/packages/shared-data/units/26PYC02.json | ./packages/shared-data/units/26PYC02.json
+  [4x 27ddbc9bc28c] ./apps/desktop/dist/index.html | ./apps/mobile/www/index.html | ./apps/web/dist/index.html | ./index.html
+  [5x d6cb52183188] ./apps/desktop/dist/js/auth.js | ./apps/mobile/www/js/auth.js | ./apps/web/dist/js/auth.js | ./js/auth.js | ./packages/web-core/js/auth.js
+  [5x 2cdcffbe6077] ./apps/desktop/dist/js/cloud-sync.js | ./apps/mobile/www/js/cloud-sync.js | ./apps/web/dist/js/cloud-sync.js | ./js/cloud-sync.js | ./packages/web-core/js/cloud-sync.js
+  [5x bfd3e4eaf6d3] ./apps/desktop/dist/js/common.js | ./apps/mobile/www/js/common.js | ./apps/web/dist/js/common.js | ./js/common.js | ./packages/web-core/js/common.js
+  [5x 951af6c5b998] ./apps/desktop/dist/js/cram.js | ./apps/mobile/www/js/cram.js | ./apps/web/dist/js/cram.js | ./js/cram.js | ./packages/web-core/js/cram.js
+  [5x f101ef766809] ./apps/desktop/dist/js/downloads.js | ./apps/mobile/www/js/downloads.js | ./apps/web/dist/js/downloads.js | ./js/downloads.js | ./packages/web-core/js/downloads.js
+  [5x ce758538f761] ./apps/desktop/dist/js/egc-flashcards.js | ./apps/mobile/www/js/egc-flashcards.js | ./apps/web/dist/js/egc-flashcards.js | ./js/egc-flashcards.js | ./packages/web-core/js/egc-flashcards.js
+  [5x 7c4c591ecb8a] ./apps/desktop/dist/js/feature-registry.js | ./apps/mobile/www/js/feature-registry.js | ./apps/web/dist/js/feature-registry.js | ./js/feature-registry.js | ./packages/web-core/js/feature-registry.js
+  [5x 879867f550ef] ./apps/desktop/dist/js/home.js | ./apps/mobile/www/js/home.js | ./apps/web/dist/js/home.js | ./js/home.js | ./packages/web-core/js/home.js
+  [5x 90d04217fa14] ./apps/desktop/dist/js/mobile-reader.js | ./apps/mobile/www/js/mobile-reader.js | ./apps/web/dist/js/mobile-reader.js | ./js/mobile-reader.js | ./packages/web-core/js/mobile-reader.js
+  [5x fe87bd795383] ./apps/desktop/dist/js/pages.js | ./apps/mobile/www/js/pages.js | ./apps/web/dist/js/pages.js | ./js/pages.js | ./packages/web-core/js/pages.js
+  [4x e1fc86dfdcac] ./apps/desktop/dist/js/platform-bridge.js | ./apps/mobile/www/js/platform-bridge.js | ./apps/web/dist/js/platform-bridge.js | ./js/platform-bridge.js
+  [7x a5f4fc1b7803] ./apps/desktop/dist/js/simulators.js | ./apps/mobile/www/js/simulators.js | ./apps/web/dist/js/simulators.js | ./gemini-neon-export/files/js/simulators.js | ./gemini-neon-export/files/packages/web-core/js/simulators.js | ./js/simulators.js | ./packages/web-core/js/simulators.js
+  [5x 1174a986fc30] ./apps/desktop/dist/js/study-tools.js | ./apps/mobile/www/js/study-tools.js | ./apps/web/dist/js/study-tools.js | ./js/study-tools.js | ./packages/web-core/js/study-tools.js
+  [5x f7eaec2c95a5] ./apps/desktop/dist/js/subject.js | ./apps/mobile/www/js/subject.js | ./apps/web/dist/js/subject.js | ./js/subject.js | ./packages/web-core/js/subject.js
+  [5x d79db51c624f] ./apps/desktop/dist/legal/privacy-policy.html | ./apps/mobile/www/legal/privacy-policy.html | ./apps/web/dist/legal/privacy-policy.html | ./gemini-neon-export/files/legal/privacy-policy.html | ./legal/privacy-policy.html
+  [5x 8a383931229d] ./apps/desktop/dist/legal/terms-of-use.html | ./apps/mobile/www/legal/terms-of-use.html | ./apps/web/dist/legal/terms-of-use.html | ./gemini-neon-export/files/legal/terms-of-use.html | ./legal/terms-of-use.html
+  [5x b0d5adac2656] ./apps/desktop/dist/manifest.webmanifest | ./apps/mobile/www/manifest.webmanifest | ./apps/web/dist/manifest.webmanifest | ./gemini-neon-export/files/manifest.webmanifest | ./manifest.webmanifest
+  [4x 4a6db76c468b] ./apps/desktop/dist/materials/26CSC01/1._Control_Statements.pdf | ./apps/mobile/www/materials/26CSC01/1._Control_Statements.pdf | ./apps/web/dist/materials/26CSC01/1._Control_Statements.pdf | ./materials/26CSC01/1._Control_Statements.pdf
+  [4x dab7c0eaa580] ./apps/desktop/dist/materials/26CSC01/1._Introduction_to_Computers.pdf | ./apps/mobile/www/materials/26CSC01/1._Introduction_to_Computers.pdf | ./apps/web/dist/materials/26CSC01/1._Introduction_to_Computers.pdf | ./materials/26CSC01/1._Introduction_to_Computers.pdf
+  [4x 31d06b91d5d6] ./apps/desktop/dist/materials/26CSC01/1._Strings_PPT.pdf | ./apps/mobile/www/materials/26CSC01/1._Strings_PPT.pdf | ./apps/web/dist/materials/26CSC01/1._Strings_PPT.pdf | ./materials/26CSC01/1._Strings_PPT.pdf
+  [4x 59c3fd313713] ./apps/desktop/dist/materials/26CSC01/2._Arrays_Memory_PPT.pdf | ./apps/mobile/www/materials/26CSC01/2._Arrays_Memory_PPT.pdf | ./apps/web/dist/materials/26CSC01/2._Arrays_Memory_PPT.pdf | ./materials/26CSC01/2._Arrays_Memory_PPT.pdf
+  [4x b5f368aa3dbc] ./apps/desktop/dist/materials/26CSC01/2._Problem_Solving_Techniques.pdf | ./apps/mobile/www/materials/26CSC01/2._Problem_Solving_Techniques.pdf | ./apps/web/dist/materials/26CSC01/2._Problem_Solving_Techniques.pdf | ./materials/26CSC01/2._Problem_Solving_Techniques.pdf
+  [4x 3af87f36fa86] ./apps/desktop/dist/materials/26CSC01/22CSC01N_Detailed_Solutions.pdf | ./apps/mobile/www/materials/26CSC01/22CSC01N_Detailed_Solutions.pdf | ./apps/web/dist/materials/26CSC01/22CSC01N_Detailed_Solutions.pdf | ./materials/26CSC01/22CSC01N_Detailed_Solutions.pdf
+  [4x 4454b04168be] ./apps/desktop/dist/materials/26CSC01/3._Introduction_to_C_Language.pdf | ./apps/mobile/www/materials/26CSC01/3._Introduction_to_C_Language.pdf | ./apps/web/dist/materials/26CSC01/3._Introduction_to_C_Language.pdf | ./materials/26CSC01/3._Introduction_to_C_Language.pdf
+  [4x 907a22162040] ./apps/desktop/dist/materials/26CSC01/4._Data_Types_and_Variables.pdf | ./apps/mobile/www/materials/26CSC01/4._Data_Types_and_Variables.pdf | ./apps/web/dist/materials/26CSC01/4._Data_Types_and_Variables.pdf | ./materials/26CSC01/4._Data_Types_and_Variables.pdf
+  [4x b3fc8118fd13] ./apps/desktop/dist/materials/26CSC01/5._Input_and_Output.pdf | ./apps/mobile/www/materials/26CSC01/5._Input_and_Output.pdf | ./apps/web/dist/materials/26CSC01/5._Input_and_Output.pdf | ./materials/26CSC01/5._Input_and_Output.pdf
+  [4x 010de0a46384] ./apps/desktop/dist/materials/26CSC01/6._Operators_and_Expressions.pdf | ./apps/mobile/www/materials/26CSC01/6._Operators_and_Expressions.pdf | ./apps/web/dist/materials/26CSC01/6._Operators_and_Expressions.pdf | ./materials/26CSC01/6._Operators_and_Expressions.pdf
+  [4x e9f24b30ede1] ./apps/desktop/dist/materials/26CSC01/7.Operator_Precedence_and_associativity.pdf | ./apps/mobile/www/materials/26CSC01/7.Operator_Precedence_and_associativity.pdf | ./apps/web/dist/materials/26CSC01/7.Operator_Precedence_and_associativity.pdf | ./materials/26CSC01/7.Operator_Precedence_and_associativity.pdf
+  [4x 61740b658a97] ./apps/desktop/dist/materials/26CSC01/Algorithms_Flowcharts_C_Programs.pdf | ./apps/mobile/www/materials/26CSC01/Algorithms_Flowcharts_C_Programs.pdf | ./apps/web/dist/materials/26CSC01/Algorithms_Flowcharts_C_Programs.pdf | ./materials/26CSC01/Algorithms_Flowcharts_C_Programs.pdf
+  [4x 0e926b1c0414] ./apps/desktop/dist/materials/26CSC01/CBIT_R26_C_PROGRAMMING_ALL_IN_ONE_TEXTBOOK_1.pdf | ./apps/mobile/www/materials/26CSC01/CBIT_R26_C_PROGRAMMING_ALL_IN_ONE_TEXTBOOK_1.pdf | ./apps/web/dist/materials/26CSC01/CBIT_R26_C_PROGRAMMING_ALL_IN_ONE_TEXTBOOK_1.pdf | ./materials/26CSC01/CBIT_R26_C_PROGRAMMING_ALL_IN_ONE_TEXTBOOK_1.pdf
+  [4x b86d12efad64] ./apps/desktop/dist/materials/26CSC01/CBIT_R26_SELECTED_60_QUESTIONS_WITH_SOLUTIONS.pdf | ./apps/mobile/www/materials/26CSC01/CBIT_R26_SELECTED_60_QUESTIONS_WITH_SOLUTIONS.pdf | ./apps/web/dist/materials/26CSC01/CBIT_R26_SELECTED_60_QUESTIONS_WITH_SOLUTIONS.pdf | ./materials/26CSC01/CBIT_R26_SELECTED_60_QUESTIONS_WITH_SOLUTIONS.pdf
+  [4x 27185a9ddd9c] ./apps/desktop/dist/materials/26CSC01/C_Programming_Complete_Problems_Workbook.pdf | ./apps/mobile/www/materials/26CSC01/C_Programming_Complete_Problems_Workbook.pdf | ./apps/web/dist/materials/26CSC01/C_Programming_Complete_Problems_Workbook.pdf | ./materials/26CSC01/C_Programming_Complete_Problems_Workbook.pdf
+  [4x da1754f029d2] ./apps/desktop/dist/materials/26CSC01/C_Programming_Complete_Solutions_Manual.pdf | ./apps/mobile/www/materials/26CSC01/C_Programming_Complete_Solutions_Manual.pdf | ./apps/web/dist/materials/26CSC01/C_Programming_Complete_Solutions_Manual.pdf | ./materials/26CSC01/C_Programming_Complete_Solutions_Manual.pdf
+  [4x 886451093bcf] ./apps/desktop/dist/materials/26CSC01/C_Programming_Master_Guide_and_98_Solutions_1.pdf | ./apps/mobile/www/materials/26CSC01/C_Programming_Master_Guide_and_98_Solutions_1.pdf | ./apps/web/dist/materials/26CSC01/C_Programming_Master_Guide_and_98_Solutions_1.pdf | ./materials/26CSC01/C_Programming_Master_Guide_and_98_Solutions_1.pdf
+  [4x d47de57248a5] ./apps/desktop/dist/materials/26CSC01/C_Programming_Notes.pdf | ./apps/mobile/www/materials/26CSC01/C_Programming_Notes.pdf | ./apps/web/dist/materials/26CSC01/C_Programming_Notes.pdf | ./materials/26CSC01/C_Programming_Notes.pdf
+  [4x 72eb77c66553] ./apps/desktop/dist/materials/26CSC01/C_Programming_summarised_notes.pdf | ./apps/mobile/www/materials/26CSC01/C_Programming_summarised_notes.pdf | ./apps/web/dist/materials/26CSC01/C_Programming_summarised_notes.pdf | ./materials/26CSC01/C_Programming_summarised_notes.pdf
+  [4x d92a2d57cba2] ./apps/desktop/dist/materials/26CSC01/Class_Test-1_Answers.docx | ./apps/mobile/www/materials/26CSC01/Class_Test-1_Answers.docx | ./apps/web/dist/materials/26CSC01/Class_Test-1_Answers.docx | ./materials/26CSC01/Class_Test-1_Answers.docx
+  [4x aff57eec6879] ./apps/desktop/dist/materials/26CSC01/Class_Test-1_Question_paper.pdf | ./apps/mobile/www/materials/26CSC01/Class_Test-1_Question_paper.pdf | ./apps/web/dist/materials/26CSC01/Class_Test-1_Question_paper.pdf | ./materials/26CSC01/Class_Test-1_Question_paper.pdf
+  [4x 4886e6291397] ./apps/desktop/dist/materials/26CSC01/Deli_D-82MS_Scientific_Calculator_in_C__stdio.h___main_only.pdf | ./apps/mobile/www/materials/26CSC01/Deli_D-82MS_Scientific_Calculator_in_C__stdio.h___main_only.pdf | ./apps/web/dist/materials/26CSC01/Deli_D-82MS_Scientific_Calculator_in_C__stdio.h___main_only.pdf | ./materials/26CSC01/Deli_D-82MS_Scientific_Calculator_in_C__stdio.h___main_only.pdf
+  [4x e573b1d59c0b] ./apps/desktop/dist/materials/26CSC01/Files_and_Preprocessor.pdf | ./apps/mobile/www/materials/26CSC01/Files_and_Preprocessor.pdf | ./apps/web/dist/materials/26CSC01/Files_and_Preprocessor.pdf | ./materials/26CSC01/Files_and_Preprocessor.pdf
+  [4x 7ed24bb4539b] ./apps/desktop/dist/materials/26CSC01/Functions.pdf | ./apps/mobile/www/materials/26CSC01/Functions.pdf | ./apps/web/dist/materials/26CSC01/Functions.pdf | ./materials/26CSC01/Functions.pdf
+  [4x d62f0259d1b3] ./apps/desktop/dist/materials/26CSC01/IT-PSPC-_CLASS_TEST1_QP.docx | ./apps/mobile/www/materials/26CSC01/IT-PSPC-_CLASS_TEST1_QP.docx | ./apps/web/dist/materials/26CSC01/IT-PSPC-_CLASS_TEST1_QP.docx | ./materials/26CSC01/IT-PSPC-_CLASS_TEST1_QP.docx
+  [4x 35d5ea5864fd] ./apps/desktop/dist/materials/26CSC01/PSPCMasterRevisionHandbook.pdf | ./apps/mobile/www/materials/26CSC01/PSPCMasterRevisionHandbook.pdf | ./apps/web/dist/materials/26CSC01/PSPCMasterRevisionHandbook.pdf | ./materials/26CSC01/PSPCMasterRevisionHandbook.pdf
+  [4x 4c11ad34d7ed] ./apps/desktop/dist/materials/26CSC01/PSPC_Solutions_to_Class_Test-I.pdf | ./apps/mobile/www/materials/26CSC01/PSPC_Solutions_to_Class_Test-I.pdf | ./apps/web/dist/materials/26CSC01/PSPC_Solutions_to_Class_Test-I.pdf | ./materials/26CSC01/PSPC_Solutions_to_Class_Test-I.pdf
+  [4x 4d4eb1345c82] ./apps/desktop/dist/materials/26CSC01/PSPC_Ultimate_Study_Guide_REMASTERED.pdf | ./apps/mobile/www/materials/26CSC01/PSPC_Ultimate_Study_Guide_REMASTERED.pdf | ./apps/web/dist/materials/26CSC01/PSPC_Ultimate_Study_Guide_REMASTERED.pdf | ./materials/26CSC01/PSPC_Ultimate_Study_Guide_REMASTERED.pdf
+  [4x 1cc591e96155] ./apps/desktop/dist/materials/26CSC01/Pointers.pdf | ./apps/mobile/www/materials/26CSC01/Pointers.pdf | ./apps/web/dist/materials/26CSC01/Pointers.pdf | ./materials/26CSC01/Pointers.pdf
+  [4x 15be272fa60b] ./apps/desktop/dist/materials/26CSC01/Previous_Q.P_S_2.pdf | ./apps/mobile/www/materials/26CSC01/Previous_Q.P_S_2.pdf | ./apps/web/dist/materials/26CSC01/Previous_Q.P_S_2.pdf | ./materials/26CSC01/Previous_Q.P_S_2.pdf
+  [4x b3842dce5dfe] ./apps/desktop/dist/materials/26CSC01/Programming_with_C_-_Exercise_Solutions.pdf | ./apps/mobile/www/materials/26CSC01/Programming_with_C_-_Exercise_Solutions.pdf | ./apps/web/dist/materials/26CSC01/Programming_with_C_-_Exercise_Solutions.pdf | ./materials/26CSC01/Programming_with_C_-_Exercise_Solutions.pdf
+  [4x 6aed56bd9872] ./apps/desktop/dist/materials/26CSC01/Searching_and_Sorting.pdf | ./apps/mobile/www/materials/26CSC01/Searching_and_Sorting.pdf | ./apps/web/dist/materials/26CSC01/Searching_and_Sorting.pdf | ./materials/26CSC01/Searching_and_Sorting.pdf
+  [4x b7f53800c85c] ./apps/desktop/dist/materials/26CSC01/Structures_Unions_Enums.pdf | ./apps/mobile/www/materials/26CSC01/Structures_Unions_Enums.pdf | ./apps/web/dist/materials/26CSC01/Structures_Unions_Enums.pdf | ./materials/26CSC01/Structures_Unions_Enums.pdf
+  [4x 0447d5b8c882] ./apps/desktop/dist/materials/26CSC01/Unit-II_Control_Statements_and_Arrays.pdf | ./apps/mobile/www/materials/26CSC01/Unit-II_Control_Statements_and_Arrays.pdf | ./apps/web/dist/materials/26CSC01/Unit-II_Control_Statements_and_Arrays.pdf | ./materials/26CSC01/Unit-II_Control_Statements_and_Arrays.pdf
+  [4x bd52ea7ca98f] ./apps/desktop/dist/materials/26CSC02/CBITR2626CSC02LABRECORDBYEXPERIMENT.pdf | ./apps/mobile/www/materials/26CSC02/CBITR2626CSC02LABRECORDBYEXPERIMENT.pdf | ./apps/web/dist/materials/26CSC02/CBITR2626CSC02LABRECORDBYEXPERIMENT.pdf | ./materials/26CSC02/CBITR2626CSC02LABRECORDBYEXPERIMENT.pdf
+  [4x 21778a3a2899] ./apps/desktop/dist/materials/26CSC02/CLAB_Guidelines.pdf | ./apps/mobile/www/materials/26CSC02/CLAB_Guidelines.pdf | ./apps/web/dist/materials/26CSC02/CLAB_Guidelines.pdf | ./materials/26CSC02/CLAB_Guidelines.pdf
+  [4x f99634715b95] ./apps/desktop/dist/materials/26CSC02/Doc_29-08-2026_05-11_PM.pdf | ./apps/mobile/www/materials/26CSC02/Doc_29-08-2026_05-11_PM.pdf | ./apps/web/dist/materials/26CSC02/Doc_29-08-2026_05-11_PM.pdf | ./materials/26CSC02/Doc_29-08-2026_05-11_PM.pdf
+  [4x 53d307801ff9] ./apps/desktop/dist/materials/26CSC02/Informal_Solutions_C_Lab_7th_Sept_2026_2.pdf | ./apps/mobile/www/materials/26CSC02/Informal_Solutions_C_Lab_7th_Sept_2026_2.pdf | ./apps/web/dist/materials/26CSC02/Informal_Solutions_C_Lab_7th_Sept_2026_2.pdf | ./materials/26CSC02/Informal_Solutions_C_Lab_7th_Sept_2026_2.pdf
+  [4x d089c806c863] ./apps/desktop/dist/materials/26CSC02/PSPC_Lab_2_11_26_Solutions.pdf | ./apps/mobile/www/materials/26CSC02/PSPC_Lab_2_11_26_Solutions.pdf | ./apps/web/dist/materials/26CSC02/PSPC_Lab_2_11_26_Solutions.pdf | ./materials/26CSC02/PSPC_Lab_2_11_26_Solutions.pdf
+  [4x 55dbdf459c05] ./apps/desktop/dist/materials/26ECC40/1000090496_2.pdf | ./apps/mobile/www/materials/26ECC40/1000090496_2.pdf | ./apps/web/dist/materials/26ECC40/1000090496_2.pdf | ./materials/26ECC40/1000090496_2.pdf
+  [4x 6b50aab5fb3d] ./apps/desktop/dist/materials/26ECC40/1_Electronic_Devices_and_Circuit_Theory_-_11th_Edition.pdf | ./apps/mobile/www/materials/26ECC40/1_Electronic_Devices_and_Circuit_Theory_-_11th_Edition.pdf | ./apps/web/dist/materials/26ECC40/1_Electronic_Devices_and_Circuit_Theory_-_11th_Edition.pdf | ./materials/26ECC40/1_Electronic_Devices_and_Circuit_Theory_-_11th_Edition.pdf
+  [4x 7a21764ddf9f] ./apps/desktop/dist/materials/26ECC40/BES_Assignment_1.pdf | ./apps/mobile/www/materials/26ECC40/BES_Assignment_1.pdf | ./apps/web/dist/materials/26ECC40/BES_Assignment_1.pdf | ./materials/26ECC40/BES_Assignment_1.pdf
+  [4x 8a1320323629] ./apps/desktop/dist/materials/26ECC40/BES_Assignment_1_Solutions.pdf | ./apps/mobile/www/materials/26ECC40/BES_Assignment_1_Solutions.pdf | ./apps/web/dist/materials/26ECC40/BES_Assignment_1_Solutions.pdf | ./materials/26ECC40/BES_Assignment_1_Solutions.pdf
+  [4x c55a540fec88] ./apps/desktop/dist/materials/26ECC40/BES_Notes.pdf | ./apps/mobile/www/materials/26ECC40/BES_Notes.pdf | ./apps/web/dist/materials/26ECC40/BES_Notes.pdf | ./materials/26ECC40/BES_Notes.pdf
+  [4x 07ce3f708d16] ./apps/desktop/dist/materials/26ECC40/BES_Unit_-_1_2.pdf | ./apps/mobile/www/materials/26ECC40/BES_Unit_-_1_2.pdf | ./apps/web/dist/materials/26ECC40/BES_Unit_-_1_2.pdf | ./materials/26ECC40/BES_Unit_-_1_2.pdf
+  [4x 877f1d0da9cd] ./apps/desktop/dist/materials/26ECC40/BES_Unit_-_2.pdf | ./apps/mobile/www/materials/26ECC40/BES_Unit_-_2.pdf | ./apps/web/dist/materials/26ECC40/BES_Unit_-_2.pdf | ./materials/26ECC40/BES_Unit_-_2.pdf
+  [4x 9649159ab558] ./apps/desktop/dist/materials/26ECC40/BES_Unit_I_II_Solutions.pdf | ./apps/mobile/www/materials/26ECC40/BES_Unit_I_II_Solutions.pdf | ./apps/web/dist/materials/26ECC40/BES_Unit_I_II_Solutions.pdf | ./materials/26ECC40/BES_Unit_I_II_Solutions.pdf
+  [4x 3e44c4afb5dd] ./apps/desktop/dist/materials/26ECC40/Basic_Electronics_Detailed_Answers.pdf | ./apps/mobile/www/materials/26ECC40/Basic_Electronics_Detailed_Answers.pdf | ./apps/web/dist/materials/26ECC40/Basic_Electronics_Detailed_Answers.pdf | ./materials/26ECC40/Basic_Electronics_Detailed_Answers.pdf
+  [4x b7ed53e26928] ./apps/desktop/dist/materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_2.pdf | ./apps/mobile/www/materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_2.pdf | ./apps/web/dist/materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_2.pdf | ./materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_2.pdf
+  [4x c0599284b33f] ./apps/desktop/dist/materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_3.pdf | ./apps/mobile/www/materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_3.pdf | ./apps/web/dist/materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_3.pdf | ./materials/26ECC40/Basic_Electronics_and_Sensors_22ECC36_3.pdf
+  [4x a604317a76d4] ./apps/desktop/dist/materials/26ECC40/Course_pack__BES_CSE1.docx | ./apps/mobile/www/materials/26ECC40/Course_pack__BES_CSE1.docx | ./apps/web/dist/materials/26ECC40/Course_pack__BES_CSE1.docx | ./materials/26ECC40/Course_pack__BES_CSE1.docx
+  [4x 6bc62d0823b1] ./apps/desktop/dist/materials/26ECC40/Doc_12_Nov.pdf | ./apps/mobile/www/materials/26ECC40/Doc_12_Nov.pdf | ./apps/web/dist/materials/26ECC40/Doc_12_Nov.pdf | ./materials/26ECC40/Doc_12_Nov.pdf
+  [4x 2b26b4a4b093] ./apps/desktop/dist/materials/26ECC40/Electronics_Question_Bank.pdf | ./apps/mobile/www/materials/26ECC40/Electronics_Question_Bank.pdf | ./apps/web/dist/materials/26ECC40/Electronics_Question_Bank.pdf | ./materials/26ECC40/Electronics_Question_Bank.pdf
+  [4x 513acf766d17] ./apps/desktop/dist/materials/26ECC40/ProximitySensors_1.pptx | ./apps/mobile/www/materials/26ECC40/ProximitySensors_1.pptx | ./apps/web/dist/materials/26ECC40/ProximitySensors_1.pptx | ./materials/26ECC40/ProximitySensors_1.pptx
+  [4x 89ece5bc0744] ./apps/desktop/dist/materials/26ECC40/QuestionBank_Unit-I_II.docx.pdf | ./apps/mobile/www/materials/26ECC40/QuestionBank_Unit-I_II.docx.pdf | ./apps/web/dist/materials/26ECC40/QuestionBank_Unit-I_II.docx.pdf | ./materials/26ECC40/QuestionBank_Unit-I_II.docx.pdf
+  [4x df997682dfbc] ./apps/desktop/dist/materials/26ECC40/Resistor_Color_Code.pdf | ./apps/mobile/www/materials/26ECC40/Resistor_Color_Code.pdf | ./apps/web/dist/materials/26ECC40/Resistor_Color_Code.pdf | ./materials/26ECC40/Resistor_Color_Code.pdf
+  [4x f0a44637edc5] ./apps/desktop/dist/materials/26ECC40/UNIT1_introduction_to_semiconductors.pptx | ./apps/mobile/www/materials/26ECC40/UNIT1_introduction_to_semiconductors.pptx | ./apps/web/dist/materials/26ECC40/UNIT1_introduction_to_semiconductors.pptx | ./materials/26ECC40/UNIT1_introduction_to_semiconductors.pptx
+  [4x 673de7f9dfd0] ./apps/desktop/dist/materials/26ECC40/UNIT1_zener_diode_and_voltage_regulator.pptx | ./apps/mobile/www/materials/26ECC40/UNIT1_zener_diode_and_voltage_regulator.pptx | ./apps/web/dist/materials/26ECC40/UNIT1_zener_diode_and_voltage_regulator.pptx | ./materials/26ECC40/UNIT1_zener_diode_and_voltage_regulator.pptx
+  [4x 73f2986709e1] ./apps/desktop/dist/materials/26ECC40/UNIT2_B_ZENER_DIODE_REGULATOR_INVERTERS_CSE_4_SEM_2.pdf | ./apps/mobile/www/materials/26ECC40/UNIT2_B_ZENER_DIODE_REGULATOR_INVERTERS_CSE_4_SEM_2.pdf | ./apps/web/dist/materials/26ECC40/UNIT2_B_ZENER_DIODE_REGULATOR_INVERTERS_CSE_4_SEM_2.pdf | ./materials/26ECC40/UNIT2_B_ZENER_DIODE_REGULATOR_INVERTERS_CSE_4_SEM_2.pdf
+  [4x e30d4faf07be] ./apps/desktop/dist/materials/26ECC40/Unit_2C_Fet_Mos_CSE_4_SEM.pdf | ./apps/mobile/www/materials/26ECC40/Unit_2C_Fet_Mos_CSE_4_SEM.pdf | ./apps/web/dist/materials/26ECC40/Unit_2C_Fet_Mos_CSE_4_SEM.pdf | ./materials/26ECC40/Unit_2C_Fet_Mos_CSE_4_SEM.pdf
+  [4x b6feb7f9b287] ./apps/desktop/dist/materials/26ECC40/Unit_4_Sensors_-_Top_5_Long_Answer_Questions_and_Solutions.pdf | ./apps/mobile/www/materials/26ECC40/Unit_4_Sensors_-_Top_5_Long_Answer_Questions_and_Solutions.pdf | ./apps/web/dist/materials/26ECC40/Unit_4_Sensors_-_Top_5_Long_Answer_Questions_and_Solutions.pdf | ./materials/26ECC40/Unit_4_Sensors_-_Top_5_Long_Answer_Questions_and_Solutions.pdf
+  [4x 9499c20fc872] ./apps/desktop/dist/materials/26ECC40/force_sensors.pptx | ./apps/mobile/www/materials/26ECC40/force_sensors.pptx | ./apps/web/dist/materials/26ECC40/force_sensors.pptx | ./materials/26ECC40/force_sensors.pptx
+  [4x 3ee026414f02] ./apps/desktop/dist/materials/26ECC40/light_sensor-_photo_diode.pptx | ./apps/mobile/www/materials/26ECC40/light_sensor-_photo_diode.pptx | ./apps/web/dist/materials/26ECC40/light_sensor-_photo_diode.pptx | ./materials/26ECC40/light_sensor-_photo_diode.pptx
+  [4x e148738150a4] ./apps/desktop/dist/materials/26ECC40/sensor_interfacing.pptx | ./apps/mobile/www/materials/26ECC40/sensor_interfacing.pptx | ./apps/web/dist/materials/26ECC40/sensor_interfacing.pptx | ./materials/26ECC40/sensor_interfacing.pptx
+  [4x e2ec2675edd2] ./apps/desktop/dist/materials/26ECC40/sensors_unit_4_1.pptx | ./apps/mobile/www/materials/26ECC40/sensors_unit_4_1.pptx | ./apps/web/dist/materials/26ECC40/sensors_unit_4_1.pptx | ./materials/26ECC40/sensors_unit_4_1.pptx
+  [4x d1578eec7ab6] ./apps/desktop/dist/materials/26ECC40/unit1-rectifiers.pdf | ./apps/mobile/www/materials/26ECC40/unit1-rectifiers.pdf | ./apps/web/dist/materials/26ECC40/unit1-rectifiers.pdf | ./materials/26ECC40/unit1-rectifiers.pdf
+  [4x f007a619a906] ./apps/desktop/dist/materials/26ECC40/unit_2_Basic_Electronics_CSE_4_sem.pdf | ./apps/mobile/www/materials/26ECC40/unit_2_Basic_Electronics_CSE_4_sem.pdf | ./apps/web/dist/materials/26ECC40/unit_2_Basic_Electronics_CSE_4_sem.pdf | ./materials/26ECC40/unit_2_Basic_Electronics_CSE_4_sem.pdf
+  [4x 711d9c81e793] ./apps/desktop/dist/materials/26ECC40/velocity_or_motion_sensor.pptx | ./apps/mobile/www/materials/26ECC40/velocity_or_motion_sensor.pptx | ./apps/web/dist/materials/26ECC40/velocity_or_motion_sensor.pptx | ./materials/26ECC40/velocity_or_motion_sensor.pptx
+  [4x 068632347186] ./apps/desktop/dist/materials/26ECC41/CBIT_R26_Basic_Electronics_Lab_Ultimate_Reference_Guide.pdf | ./apps/mobile/www/materials/26ECC41/CBIT_R26_Basic_Electronics_Lab_Ultimate_Reference_Guide.pdf | ./apps/web/dist/materials/26ECC41/CBIT_R26_Basic_Electronics_Lab_Ultimate_Reference_Guide.pdf | ./materials/26ECC41/CBIT_R26_Basic_Electronics_Lab_Ultimate_Reference_Guide.pdf
+  [4x 4c1b21ff48ac] ./apps/desktop/dist/materials/26ECC41/DocScanner_Aug_27_2026_7-36_PM.pdf | ./apps/mobile/www/materials/26ECC41/DocScanner_Aug_27_2026_7-36_PM.pdf | ./apps/web/dist/materials/26ECC41/DocScanner_Aug_27_2026_7-36_PM.pdf | ./materials/26ECC41/DocScanner_Aug_27_2026_7-36_PM.pdf
+  [4x 5d899df57865] ./apps/desktop/dist/materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_27Aug2026.pdf | ./apps/mobile/www/materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_27Aug2026.pdf | ./apps/web/dist/materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_27Aug2026.pdf | ./materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_27Aug2026.pdf
+  [4x e6aa49bb9657] ./apps/desktop/dist/materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_with_sheets_2.pdf | ./apps/mobile/www/materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_with_sheets_2.pdf | ./apps/web/dist/materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_with_sheets_2.pdf | ./materials/26ECC41/R-26_Basic_Electronics_Lab_Observation_Notes_with_sheets_2.pdf
+  [4x 2b48fb0a4b83] ./apps/desktop/dist/materials/26ECC41/labview.pptx | ./apps/mobile/www/materials/26ECC41/labview.pptx | ./apps/web/dist/materials/26ECC41/labview.pptx | ./materials/26ECC41/labview.pptx
+  [4x 524a9c70277b] ./apps/desktop/dist/materials/26ECC41/labview_myrio_my_DAQ.pptx | ./apps/mobile/www/materials/26ECC41/labview_myrio_my_DAQ.pptx | ./apps/web/dist/materials/26ECC41/labview_myrio_my_DAQ.pptx | ./materials/26ECC41/labview_myrio_my_DAQ.pptx
+  [4x 53c7afeb0075] ./apps/desktop/dist/materials/26ECC41/myRIO_project_essentials_guide__Feb_09_2016___optimized.pdf | ./apps/mobile/www/materials/26ECC41/myRIO_project_essentials_guide__Feb_09_2016___optimized.pdf | ./apps/web/dist/materials/26ECC41/myRIO_project_essentials_guide__Feb_09_2016___optimized.pdf | ./materials/26ECC41/myRIO_project_essentials_guide__Feb_09_2016___optimized.pdf
+  [4x b54349fefe83] ./apps/desktop/dist/materials/26EGC01/Abbreviations.ppt | ./apps/mobile/www/materials/26EGC01/Abbreviations.ppt | ./apps/web/dist/materials/26EGC01/Abbreviations.ppt | ./materials/26EGC01/Abbreviations.ppt
+  [4x 10e53a819149] ./apps/desktop/dist/materials/26EGC01/Adobe_Scan_07-Dec-2022.pdf | ./apps/mobile/www/materials/26EGC01/Adobe_Scan_07-Dec-2022.pdf | ./apps/web/dist/materials/26EGC01/Adobe_Scan_07-Dec-2022.pdf | ./materials/26EGC01/Adobe_Scan_07-Dec-2022.pdf
+  [4x b5ccc34f6ef0] ./apps/desktop/dist/materials/26EGC01/Adobe_Scan_09-Dec-2022.pdf | ./apps/mobile/www/materials/26EGC01/Adobe_Scan_09-Dec-2022.pdf | ./apps/web/dist/materials/26EGC01/Adobe_Scan_09-Dec-2022.pdf | ./materials/26EGC01/Adobe_Scan_09-Dec-2022.pdf
+  [4x bb34bc3cc192] ./apps/desktop/dist/materials/26EGC01/Andoju_QP_MID1_14032026.docx | ./apps/mobile/www/materials/26EGC01/Andoju_QP_MID1_14032026.docx | ./apps/web/dist/materials/26EGC01/Andoju_QP_MID1_14032026.docx | ./materials/26EGC01/Andoju_QP_MID1_14032026.docx
+  [4x 04a4c1604bd8] ./apps/desktop/dist/materials/26EGC01/Andoju_QP_MID1_14032026_1.docx | ./apps/mobile/www/materials/26EGC01/Andoju_QP_MID1_14032026_1.docx | ./apps/web/dist/materials/26EGC01/Andoju_QP_MID1_14032026_1.docx | ./materials/26EGC01/Andoju_QP_MID1_14032026_1.docx
+  [4x bcac23e6dee4] ./apps/desktop/dist/materials/26EGC01/Communicative_English-_Study_Material.pdf | ./apps/mobile/www/materials/26EGC01/Communicative_English-_Study_Material.pdf | ./apps/web/dist/materials/26EGC01/Communicative_English-_Study_Material.pdf | ./materials/26EGC01/Communicative_English-_Study_Material.pdf
+  [4x fa17fde77eac] ./apps/desktop/dist/materials/26EGC01/Communicative_English_Course_Pack.docx | ./apps/mobile/www/materials/26EGC01/Communicative_English_Course_Pack.docx | ./apps/web/dist/materials/26EGC01/Communicative_English_Course_Pack.docx | ./materials/26EGC01/Communicative_English_Course_Pack.docx
+  [4x e8faf2393511] ./apps/desktop/dist/materials/26EGC01/Johari_Window_Presentation-1.pptx | ./apps/mobile/www/materials/26EGC01/Johari_Window_Presentation-1.pptx | ./apps/web/dist/materials/26EGC01/Johari_Window_Presentation-1.pptx | ./materials/26EGC01/Johari_Window_Presentation-1.pptx
+  [4x 16b9487b9484] ./apps/desktop/dist/materials/26EGC01/Notes_on_Communication.docx | ./apps/mobile/www/materials/26EGC01/Notes_on_Communication.docx | ./apps/web/dist/materials/26EGC01/Notes_on_Communication.docx | ./materials/26EGC01/Notes_on_Communication.docx
+  [4x 140e34adda29] ./apps/desktop/dist/materials/26EGC01/Prefixes_and_Suffixes.pdf | ./apps/mobile/www/materials/26EGC01/Prefixes_and_Suffixes.pdf | ./apps/web/dist/materials/26EGC01/Prefixes_and_Suffixes.pdf | ./materials/26EGC01/Prefixes_and_Suffixes.pdf
+  [4x 2b8d6ae3b9d4] ./apps/desktop/dist/materials/26EGC01/READING_NOTES-1.pdf | ./apps/mobile/www/materials/26EGC01/READING_NOTES-1.pdf | ./apps/web/dist/materials/26EGC01/READING_NOTES-1.pdf | ./materials/26EGC01/READING_NOTES-1.pdf
+  [4x 055644206bc6] ./apps/desktop/dist/materials/26EGC01/READING_NOTES.pdf | ./apps/mobile/www/materials/26EGC01/READING_NOTES.pdf | ./apps/web/dist/materials/26EGC01/READING_NOTES.pdf | ./materials/26EGC01/READING_NOTES.pdf
+  [4x 05ca99a2f376] ./apps/desktop/dist/materials/26EGC01/Reading_Skills_I.pptx | ./apps/mobile/www/materials/26EGC01/Reading_Skills_I.pptx | ./apps/web/dist/materials/26EGC01/Reading_Skills_I.pptx | ./materials/26EGC01/Reading_Skills_I.pptx
+  [4x 733ca32aa873] ./apps/desktop/dist/materials/26EGC01/Reading_skills_II.pptx | ./apps/mobile/www/materials/26EGC01/Reading_skills_II.pptx | ./apps/web/dist/materials/26EGC01/Reading_skills_II.pptx | ./materials/26EGC01/Reading_skills_II.pptx
+  [4x 9a9729ce81f5] ./apps/desktop/dist/materials/26EGC01/Reading_task_I-V_material.pdf | ./apps/mobile/www/materials/26EGC01/Reading_task_I-V_material.pdf | ./apps/web/dist/materials/26EGC01/Reading_task_I-V_material.pdf | ./materials/26EGC01/Reading_task_I-V_material.pdf
+  [4x c2edfefddac4] ./apps/desktop/dist/materials/26EGC01/Report_Writing.pptx | ./apps/mobile/www/materials/26EGC01/Report_Writing.pptx | ./apps/web/dist/materials/26EGC01/Report_Writing.pptx | ./materials/26EGC01/Report_Writing.pptx
+  [4x 2a1c11485a72] ./apps/desktop/dist/materials/26EGC01/Root_Words.pdf | ./apps/mobile/www/materials/26EGC01/Root_Words.pdf | ./apps/web/dist/materials/26EGC01/Root_Words.pdf | ./materials/26EGC01/Root_Words.pdf
+  [4x 797a171e675f] ./apps/desktop/dist/materials/26EGC01/Structure_of_a_report.pptx | ./apps/mobile/www/materials/26EGC01/Structure_of_a_report.pptx | ./apps/web/dist/materials/26EGC01/Structure_of_a_report.pptx | ./materials/26EGC01/Structure_of_a_report.pptx
+  [4x f2ad21b1f7e7] ./apps/desktop/dist/materials/26EGC01/Vocabulary__Synonyms_Antonyms.pdf | ./apps/mobile/www/materials/26EGC01/Vocabulary__Synonyms_Antonyms.pdf | ./apps/web/dist/materials/26EGC01/Vocabulary__Synonyms_Antonyms.pdf | ./materials/26EGC01/Vocabulary__Synonyms_Antonyms.pdf
+  [4x 46e6361f6aee] ./apps/desktop/dist/materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM.jpeg | ./apps/mobile/www/materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM.jpeg | ./apps/web/dist/materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM.jpeg | ./materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM.jpeg
+  [4x 052f68d025d9] ./apps/desktop/dist/materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM_1.jpeg | ./apps/mobile/www/materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM_1.jpeg | ./apps/web/dist/materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM_1.jpeg | ./materials/26EGC01/WhatsApp_Image_2026-09-24_at_1.32.21_PM_1.jpeg
+  [4x 91907a909c19] ./apps/desktop/dist/materials/26EGC01/barriers_to_communication.docx | ./apps/mobile/www/materials/26EGC01/barriers_to_communication.docx | ./apps/web/dist/materials/26EGC01/barriers_to_communication.docx | ./materials/26EGC01/barriers_to_communication.docx
+  [4x 575e8b91c5c1] ./apps/desktop/dist/materials/26EGC01/cohesioncoherence-180213142708_1_-converted.pptx | ./apps/mobile/www/materials/26EGC01/cohesioncoherence-180213142708_1_-converted.pptx | ./apps/web/dist/materials/26EGC01/cohesioncoherence-180213142708_1_-converted.pptx | ./materials/26EGC01/cohesioncoherence-180213142708_1_-converted.pptx
+  [4x 35e0b558451c] ./apps/desktop/dist/materials/26EGC01/emailettiquettefinal-151014120106-lva1-app6891-converted.pptx | ./apps/mobile/www/materials/26EGC01/emailettiquettefinal-151014120106-lva1-app6891-converted.pptx | ./apps/web/dist/materials/26EGC01/emailettiquettefinal-151014120106-lva1-app6891-converted.pptx | ./materials/26EGC01/emailettiquettefinal-151014120106-lva1-app6891-converted.pptx
+  [4x 25fb1a7ae3c4] ./apps/desktop/dist/materials/26EGC01/inter_and_intra_personal_communication.pdf | ./apps/mobile/www/materials/26EGC01/inter_and_intra_personal_communication.pdf | ./apps/web/dist/materials/26EGC01/inter_and_intra_personal_communication.pdf | ./materials/26EGC01/inter_and_intra_personal_communication.pdf
+  [4x 188dbd603a76] ./apps/desktop/dist/materials/26EGC01/mobileetiquettedosdontsneomobile-130703040723-phpapp02-converted.pptx | ./apps/mobile/www/materials/26EGC01/mobileetiquettedosdontsneomobile-130703040723-phpapp02-converted.pptx | ./apps/web/dist/materials/26EGC01/mobileetiquettedosdontsneomobile-130703040723-phpapp02-converted.pptx | ./materials/26EGC01/mobileetiquettedosdontsneomobile-130703040723-phpapp02-converted.pptx
+  [4x 65097c0fb7a9] ./apps/desktop/dist/materials/26EGC01/synonym_and_antonym.pdf | ./apps/mobile/www/materials/26EGC01/synonym_and_antonym.pdf | ./apps/web/dist/materials/26EGC01/synonym_and_antonym.pdf | ./materials/26EGC01/synonym_and_antonym.pdf
+  [5x 9e28d6027331] ./apps/desktop/dist/materials/26EGC01/unit3_introduction_to_writing_skills.pdf | ./apps/mobile/www/materials/26EGC01/unit3_introduction_to_writing_skills.pdf | ./apps/web/dist/materials/26EGC01/unit3_introduction_to_writing_skills.pdf | ./gemini-neon-export/files/materials/26EGC01/unit3_introduction_to_writing_skills.pdf | ./materials/26EGC01/unit3_introduction_to_writing_skills.pdf
+  [5x 85ba4d5ef57c] ./apps/desktop/dist/materials/26EGC01/unit4_professional_writing_skills.pdf | ./apps/mobile/www/materials/26EGC01/unit4_professional_writing_skills.pdf | ./apps/web/dist/materials/26EGC01/unit4_professional_writing_skills.pdf | ./gemini-neon-export/files/materials/26EGC01/unit4_professional_writing_skills.pdf | ./materials/26EGC01/unit4_professional_writing_skills.pdf
+  [5x 80f9226c9f6a] ./apps/desktop/dist/materials/26EGC01/unit5_engineering_report_writing.pdf | ./apps/mobile/www/materials/26EGC01/unit5_engineering_report_writing.pdf | ./apps/web/dist/materials/26EGC01/unit5_engineering_report_writing.pdf | ./gemini-neon-export/files/materials/26EGC01/unit5_engineering_report_writing.pdf | ./materials/26EGC01/unit5_engineering_report_writing.pdf
+  [4x 1dcf959509e3] ./apps/desktop/dist/materials/26EGC01/verbal_and_non_verbal_communication.docx | ./apps/mobile/www/materials/26EGC01/verbal_and_non_verbal_communication.docx | ./apps/web/dist/materials/26EGC01/verbal_and_non_verbal_communication.docx | ./materials/26EGC01/verbal_and_non_verbal_communication.docx
+  [4x a7155258e739] ./apps/desktop/dist/materials/26EGC02/ENGLISH_LAB_MANUAL_1_2.doc | ./apps/mobile/www/materials/26EGC02/ENGLISH_LAB_MANUAL_1_2.doc | ./apps/web/dist/materials/26EGC02/ENGLISH_LAB_MANUAL_1_2.doc | ./materials/26EGC02/ENGLISH_LAB_MANUAL_1_2.doc
+  [4x 9f20a27ea86a] ./apps/desktop/dist/materials/26EGC02/WhatsApp_Image_2026-09-24_at_1.32.17_PM.jpeg | ./apps/mobile/www/materials/26EGC02/WhatsApp_Image_2026-09-24_at_1.32.17_PM.jpeg | ./apps/web/dist/materials/26EGC02/WhatsApp_Image_2026-09-24_at_1.32.17_PM.jpeg | ./materials/26EGC02/WhatsApp_Image_2026-09-24_at_1.32.17_PM.jpeg
+  [4x 77fa2f1ccbb5] ./apps/desktop/dist/materials/26MEC02/26MEC02_Lab_Manual_Computer_Aided_Engineering_Drawing_Lab-10-08-2026_1.pdf | ./apps/mobile/www/materials/26MEC02/26MEC02_Lab_Manual_Computer_Aided_Engineering_Drawing_Lab-10-08-2026_1.pdf | ./apps/web/dist/materials/26MEC02/26MEC02_Lab_Manual_Computer_Aided_Engineering_Drawing_Lab-10-08-2026_1.pdf | ./materials/26MEC02/26MEC02_Lab_Manual_Computer_Aided_Engineering_Drawing_Lab-10-08-2026_1.pdf
+  [4x 930cf7ef2f13] ./apps/desktop/dist/materials/26MEC02/CAED_Lab_Internal_Exam_Instructions_14Oct2026.pdf | ./apps/mobile/www/materials/26MEC02/CAED_Lab_Internal_Exam_Instructions_14Oct2026.pdf | ./apps/web/dist/materials/26MEC02/CAED_Lab_Internal_Exam_Instructions_14Oct2026.pdf | ./materials/26MEC02/CAED_Lab_Internal_Exam_Instructions_14Oct2026.pdf
+  [4x 5505bf88ec16] ./apps/desktop/dist/materials/26MEC02/CAED_Planes.pdf | ./apps/mobile/www/materials/26MEC02/CAED_Planes.pdf | ./apps/web/dist/materials/26MEC02/CAED_Planes.pdf | ./materials/26MEC02/CAED_Planes.pdf
+  [4x f0f77543efeb] ./apps/desktop/dist/materials/26MEC02/CAED_lab_record_2.pdf | ./apps/mobile/www/materials/26MEC02/CAED_lab_record_2.pdf | ./apps/web/dist/materials/26MEC02/CAED_lab_record_2.pdf | ./materials/26MEC02/CAED_lab_record_2.pdf
+  [4x 1d9fb2b509e0] ./apps/desktop/dist/materials/26MEC02/Conics.pptx | ./apps/mobile/www/materials/26MEC02/Conics.pptx | ./apps/web/dist/materials/26MEC02/Conics.pptx | ./materials/26MEC02/Conics.pptx
+  [4x 88d089d5279b] ./apps/desktop/dist/materials/26MEC02/Drawing3_5_6.dwg | ./apps/mobile/www/materials/26MEC02/Drawing3_5_6.dwg | ./apps/web/dist/materials/26MEC02/Drawing3_5_6.dwg | ./materials/26MEC02/Drawing3_5_6.dwg
+  [4x 8c7c333c2e45] ./apps/desktop/dist/materials/26MEC02/Drawing4.dwg | ./apps/mobile/www/materials/26MEC02/Drawing4.dwg | ./apps/web/dist/materials/26MEC02/Drawing4.dwg | ./materials/26MEC02/Drawing4.dwg
+  [4x 69ab17a17481] ./apps/desktop/dist/materials/26MEC02/Drawingq-1_2.dwg | ./apps/mobile/www/materials/26MEC02/Drawingq-1_2.dwg | ./apps/web/dist/materials/26MEC02/Drawingq-1_2.dwg | ./materials/26MEC02/Drawingq-1_2.dwg
+  [4x a3191c8cc9e0] ./apps/desktop/dist/materials/26MEC02/Isometric_Projections_Assignment_Questions.pdf | ./apps/mobile/www/materials/26MEC02/Isometric_Projections_Assignment_Questions.pdf | ./apps/web/dist/materials/26MEC02/Isometric_Projections_Assignment_Questions.pdf | ./materials/26MEC02/Isometric_Projections_Assignment_Questions.pdf
+  [4x c58efe331175] ./apps/desktop/dist/materials/26MEC02/PROJECTION_OF_Lines_simple_position_Practice_Questions.pdf | ./apps/mobile/www/materials/26MEC02/PROJECTION_OF_Lines_simple_position_Practice_Questions.pdf | ./apps/web/dist/materials/26MEC02/PROJECTION_OF_Lines_simple_position_Practice_Questions.pdf | ./materials/26MEC02/PROJECTION_OF_Lines_simple_position_Practice_Questions.pdf
+  [4x d6fb59825b35] ./apps/desktop/dist/materials/26MEC02/PROJECTION_OF_POINTS_Practice_Questions_1.pptx | ./apps/mobile/www/materials/26MEC02/PROJECTION_OF_POINTS_Practice_Questions_1.pptx | ./apps/web/dist/materials/26MEC02/PROJECTION_OF_POINTS_Practice_Questions_1.pptx | ./materials/26MEC02/PROJECTION_OF_POINTS_Practice_Questions_1.pptx
+  [4x 233a6eb2bae2] ./apps/desktop/dist/materials/26MEC02/Sections_Of_Prisms_and_Pyramids_Assignment.pdf | ./apps/mobile/www/materials/26MEC02/Sections_Of_Prisms_and_Pyramids_Assignment.pdf | ./apps/web/dist/materials/26MEC02/Sections_Of_Prisms_and_Pyramids_Assignment.pdf | ./materials/26MEC02/Sections_Of_Prisms_and_Pyramids_Assignment.pdf
+  [4x a6f5feb19277] ./apps/desktop/dist/materials/26MEC02/Solids_Inclined_to_one_plane.pdf | ./apps/mobile/www/materials/26MEC02/Solids_Inclined_to_one_plane.pdf | ./apps/web/dist/materials/26MEC02/Solids_Inclined_to_one_plane.pdf | ./materials/26MEC02/Solids_Inclined_to_one_plane.pdf
+  [4x 811fa4de49d7] ./apps/desktop/dist/materials/26MEC02/Solids_Simple_position.pdf | ./apps/mobile/www/materials/26MEC02/Solids_Simple_position.pdf | ./apps/web/dist/materials/26MEC02/Solids_Simple_position.pdf | ./materials/26MEC02/Solids_Simple_position.pdf
+  [4x cb8ee7eced4a] ./apps/desktop/dist/materials/26MTC01/CBIT_CT1_Units_I_II_Study_Guide_2.pdf | ./apps/mobile/www/materials/26MTC01/CBIT_CT1_Units_I_II_Study_Guide_2.pdf | ./apps/web/dist/materials/26MTC01/CBIT_CT1_Units_I_II_Study_Guide_2.pdf | ./materials/26MTC01/CBIT_CT1_Units_I_II_Study_Guide_2.pdf
+  [4x 77d7daf5731a] ./apps/desktop/dist/materials/26MTC01/CSM-1_assignment_modified.pdf | ./apps/mobile/www/materials/26MTC01/CSM-1_assignment_modified.pdf | ./apps/web/dist/materials/26MTC01/CSM-1_assignment_modified.pdf | ./materials/26MTC01/CSM-1_assignment_modified.pdf
+  [4x dd2118e939be] ./apps/desktop/dist/materials/26MTC01/CT1_Math_Solutions.pdf | ./apps/mobile/www/materials/26MTC01/CT1_Math_Solutions.pdf | ./apps/web/dist/materials/26MTC01/CT1_Math_Solutions.pdf | ./materials/26MTC01/CT1_Math_Solutions.pdf
+  [4x edd27b2ef6a7] ./apps/desktop/dist/materials/26MTC01/Calculus_Numerical_Methods_26MTC01_-_Complete_Solutions_Handbook_2.pdf | ./apps/mobile/www/materials/26MTC01/Calculus_Numerical_Methods_26MTC01_-_Complete_Solutions_Handbook_2.pdf | ./apps/web/dist/materials/26MTC01/Calculus_Numerical_Methods_26MTC01_-_Complete_Solutions_Handbook_2.pdf | ./materials/26MTC01/Calculus_Numerical_Methods_26MTC01_-_Complete_Solutions_Handbook_2.pdf
+  [4x cc2ce8c4e5cb] ./apps/desktop/dist/materials/26MTC01/DOC-20260820-WA0013.pdf | ./apps/mobile/www/materials/26MTC01/DOC-20260820-WA0013.pdf | ./apps/web/dist/materials/26MTC01/DOC-20260820-WA0013.pdf | ./materials/26MTC01/DOC-20260820-WA0013.pdf
+  [4x 4c334629c534] ./apps/desktop/dist/materials/26MTC01/Doc_07_Sep_4.pdf | ./apps/mobile/www/materials/26MTC01/Doc_07_Sep_4.pdf | ./apps/web/dist/materials/26MTC01/Doc_07_Sep_4.pdf | ./materials/26MTC01/Doc_07_Sep_4.pdf
+  [4x 21968c598bd6] ./apps/desktop/dist/materials/26MTC01/Doc_11_Nov_2.pdf | ./apps/mobile/www/materials/26MTC01/Doc_11_Nov_2.pdf | ./apps/web/dist/materials/26MTC01/Doc_11_Nov_2.pdf | ./materials/26MTC01/Doc_11_Nov_2.pdf
+  [4x 4fad6e382984] ./apps/desktop/dist/materials/26MTC01/Doc_25_Nov.pdf | ./apps/mobile/www/materials/26MTC01/Doc_25_Nov.pdf | ./apps/web/dist/materials/26MTC01/Doc_25_Nov.pdf | ./materials/26MTC01/Doc_25_Nov.pdf
+  [4x bc2bc43699c6] ./apps/desktop/dist/materials/26MTC01/IT-1__Assignment_cnm_MODIFIED.pdf | ./apps/mobile/www/materials/26MTC01/IT-1__Assignment_cnm_MODIFIED.pdf | ./apps/web/dist/materials/26MTC01/IT-1__Assignment_cnm_MODIFIED.pdf | ./materials/26MTC01/IT-1__Assignment_cnm_MODIFIED.pdf
+  [4x 61a9a59b1680] ./apps/desktop/dist/materials/26MTC01/Partial_Differentiation_Solutions_2.pdf | ./apps/mobile/www/materials/26MTC01/Partial_Differentiation_Solutions_2.pdf | ./apps/web/dist/materials/26MTC01/Partial_Differentiation_Solutions_2.pdf | ./materials/26MTC01/Partial_Differentiation_Solutions_2.pdf
+  [4x af221696eaa8] ./apps/desktop/dist/materials/26MTC01/SEE_model_paper.pdf | ./apps/mobile/www/materials/26MTC01/SEE_model_paper.pdf | ./apps/web/dist/materials/26MTC01/SEE_model_paper.pdf | ./materials/26MTC01/SEE_model_paper.pdf
+  [4x c44f141fabbd] ./apps/desktop/dist/materials/26MTC01/Sample_Model_for_Class_Test_I.pdf | ./apps/mobile/www/materials/26MTC01/Sample_Model_for_Class_Test_I.pdf | ./apps/web/dist/materials/26MTC01/Sample_Model_for_Class_Test_I.pdf | ./materials/26MTC01/Sample_Model_for_Class_Test_I.pdf
+  [4x 535fdfd7fd91] ./apps/desktop/dist/materials/26MTC01/Unit-I_Differential_Calculus_Printable_Notes.pdf | ./apps/mobile/www/materials/26MTC01/Unit-I_Differential_Calculus_Printable_Notes.pdf | ./apps/web/dist/materials/26MTC01/Unit-I_Differential_Calculus_Printable_Notes.pdf | ./materials/26MTC01/Unit-I_Differential_Calculus_Printable_Notes.pdf
+  [4x f62cbef02682] ./apps/desktop/dist/materials/26MTC01/question_bank_pdf.pdf | ./apps/mobile/www/materials/26MTC01/question_bank_pdf.pdf | ./apps/web/dist/materials/26MTC01/question_bank_pdf.pdf | ./materials/26MTC01/question_bank_pdf.pdf
+  [4x b78039ea6ca5] ./apps/desktop/dist/materials/26MTC01/solutions.pdf | ./apps/mobile/www/materials/26MTC01/solutions.pdf | ./apps/web/dist/materials/26MTC01/solutions.pdf | ./materials/26MTC01/solutions.pdf
+  [4x 829decf099dc] ./apps/desktop/dist/materials/26MTC01/solutions_18XxH.pdf | ./apps/mobile/www/materials/26MTC01/solutions_18XxH.pdf | ./apps/web/dist/materials/26MTC01/solutions_18XxH.pdf | ./materials/26MTC01/solutions_18XxH.pdf
+  [4x b025bd8c3ee9] ./apps/desktop/dist/materials/26MTC01/u-1_Differential_calculus.pdf | ./apps/mobile/www/materials/26MTC01/u-1_Differential_calculus.pdf | ./apps/web/dist/materials/26MTC01/u-1_Differential_calculus.pdf | ./materials/26MTC01/u-1_Differential_calculus.pdf
+  [4x 6f2dc5faee73] ./apps/desktop/dist/materials/26MTC01/u-3_Differential_Equations__first_order.pdf | ./apps/mobile/www/materials/26MTC01/u-3_Differential_Equations__first_order.pdf | ./apps/web/dist/materials/26MTC01/u-3_Differential_Equations__first_order.pdf | ./materials/26MTC01/u-3_Differential_Equations__first_order.pdf
+  [4x 5694df6ccdd7] ./apps/desktop/dist/materials/26MTC01/unit_1_part_2_evolute_problemspdf.pdf | ./apps/mobile/www/materials/26MTC01/unit_1_part_2_evolute_problemspdf.pdf | ./apps/web/dist/materials/26MTC01/unit_1_part_2_evolute_problemspdf.pdf | ./materials/26MTC01/unit_1_part_2_evolute_problemspdf.pdf
+  [4x be42cafb96cb] ./apps/desktop/dist/materials/26MTC01/unit_1_tutorial_solution.pdf | ./apps/mobile/www/materials/26MTC01/unit_1_tutorial_solution.pdf | ./apps/web/dist/materials/26MTC01/unit_1_tutorial_solution.pdf | ./materials/26MTC01/unit_1_tutorial_solution.pdf
+  [4x 8d8504a72d80] ./apps/desktop/dist/materials/26MTC01/unit_2_notes_pdf.pdf | ./apps/mobile/www/materials/26MTC01/unit_2_notes_pdf.pdf | ./apps/web/dist/materials/26MTC01/unit_2_notes_pdf.pdf | ./materials/26MTC01/unit_2_notes_pdf.pdf
+  [4x 0a3168b44da0] ./apps/desktop/dist/materials/26MTC01/unit_2_tutorial_solutions.pdf | ./apps/mobile/www/materials/26MTC01/unit_2_tutorial_solutions.pdf | ./apps/web/dist/materials/26MTC01/unit_2_tutorial_solutions.pdf | ./materials/26MTC01/unit_2_tutorial_solutions.pdf
+  [4x 334be299f560] ./apps/desktop/dist/materials/26MTC01/unit_3_solutions_r.pdf | ./apps/mobile/www/materials/26MTC01/unit_3_solutions_r.pdf | ./apps/web/dist/materials/26MTC01/unit_3_solutions_r.pdf | ./materials/26MTC01/unit_3_solutions_r.pdf
+  [4x 66b955f4f34b] ./apps/desktop/dist/materials/26MTC01/unit_4_solutions.pdf | ./apps/mobile/www/materials/26MTC01/unit_4_solutions.pdf | ./apps/web/dist/materials/26MTC01/unit_4_solutions.pdf | ./materials/26MTC01/unit_4_solutions.pdf
+  [4x 422169745b1a] ./apps/desktop/dist/materials/26MTC01/unit_5_solutions.pdf | ./apps/mobile/www/materials/26MTC01/unit_5_solutions.pdf | ./apps/web/dist/materials/26MTC01/unit_5_solutions.pdf | ./materials/26MTC01/unit_5_solutions.pdf
+  [4x dedd455a5f92] ./apps/desktop/dist/materials/26PYC01/CBIT_Unit_1_Physics_Notes.pdf | ./apps/mobile/www/materials/26PYC01/CBIT_Unit_1_Physics_Notes.pdf | ./apps/web/dist/materials/26PYC01/CBIT_Unit_1_Physics_Notes.pdf | ./materials/26PYC01/CBIT_Unit_1_Physics_Notes.pdf
+  [4x c06c1d2882e7] ./apps/desktop/dist/materials/26PYC01/Doc_07_Sep_2.pdf | ./apps/mobile/www/materials/26PYC01/Doc_07_Sep_2.pdf | ./apps/web/dist/materials/26PYC01/Doc_07_Sep_2.pdf | ./materials/26PYC01/Doc_07_Sep_2.pdf
+  [4x b9a645b14345] ./apps/desktop/dist/materials/26PYC01/Doc_19_Nov.pdf | ./apps/mobile/www/materials/26PYC01/Doc_19_Nov.pdf | ./apps/web/dist/materials/26PYC01/Doc_19_Nov.pdf | ./materials/26PYC01/Doc_19_Nov.pdf
+  [4x 1bd9fa5c1a94] ./apps/desktop/dist/materials/26PYC01/Fiber_Optics.pdf | ./apps/mobile/www/materials/26PYC01/Fiber_Optics.pdf | ./apps/web/dist/materials/26PYC01/Fiber_Optics.pdf | ./materials/26PYC01/Fiber_Optics.pdf
+  [4x 2323376736c5] ./apps/desktop/dist/materials/26PYC01/Fibre_Optics_Summary_2M_5M_Questions.pdf | ./apps/mobile/www/materials/26PYC01/Fibre_Optics_Summary_2M_5M_Questions.pdf | ./apps/web/dist/materials/26PYC01/Fibre_Optics_Summary_2M_5M_Questions.pdf | ./materials/26PYC01/Fibre_Optics_Summary_2M_5M_Questions.pdf
+  [4x 4ccb035f2aff] ./apps/desktop/dist/materials/26PYC01/Hilbert_Space_1.pptx | ./apps/mobile/www/materials/26PYC01/Hilbert_Space_1.pptx | ./apps/web/dist/materials/26PYC01/Hilbert_Space_1.pptx | ./materials/26PYC01/Hilbert_Space_1.pptx
+  [4x 67331ac1769b] ./apps/desktop/dist/materials/26PYC01/Multi_qubit_Gates.pptx | ./apps/mobile/www/materials/26PYC01/Multi_qubit_Gates.pptx | ./apps/web/dist/materials/26PYC01/Multi_qubit_Gates.pptx | ./materials/26PYC01/Multi_qubit_Gates.pptx
+  [4x a4183456590b] ./apps/desktop/dist/materials/26PYC01/Numerical_Problems_on_Debroglie_wavelength.pdf | ./apps/mobile/www/materials/26PYC01/Numerical_Problems_on_Debroglie_wavelength.pdf | ./apps/web/dist/materials/26PYC01/Numerical_Problems_on_Debroglie_wavelength.pdf | ./materials/26PYC01/Numerical_Problems_on_Debroglie_wavelength.pdf
+  [4x 2fe423347ddc] ./apps/desktop/dist/materials/26PYC01/OQT_-_QUESTION_BANK_2026-27.pdf | ./apps/mobile/www/materials/26PYC01/OQT_-_QUESTION_BANK_2026-27.pdf | ./apps/web/dist/materials/26PYC01/OQT_-_QUESTION_BANK_2026-27.pdf | ./materials/26PYC01/OQT_-_QUESTION_BANK_2026-27.pdf
+  [4x e295a941ed13] ./apps/desktop/dist/materials/26PYC01/OQT_26PYC01_Assignment_Solutions.pdf | ./apps/mobile/www/materials/26PYC01/OQT_26PYC01_Assignment_Solutions.pdf | ./apps/web/dist/materials/26PYC01/OQT_26PYC01_Assignment_Solutions.pdf | ./materials/26PYC01/OQT_26PYC01_Assignment_Solutions.pdf
+  [4x eb0ccf7be9e8] ./apps/desktop/dist/materials/26PYC01/OQT_Question_Bank_Solutions_2026-27.pdf | ./apps/mobile/www/materials/26PYC01/OQT_Question_Bank_Solutions_2026-27.pdf | ./apps/web/dist/materials/26PYC01/OQT_Question_Bank_Solutions_2026-27.pdf | ./materials/26PYC01/OQT_Question_Bank_Solutions_2026-27.pdf
+  [4x ef75b073b5ce] ./apps/desktop/dist/materials/26PYC01/OQT_Unit-1.pdf | ./apps/mobile/www/materials/26PYC01/OQT_Unit-1.pdf | ./apps/web/dist/materials/26PYC01/OQT_Unit-1.pdf | ./materials/26PYC01/OQT_Unit-1.pdf
+  [4x 81981324c959] ./apps/desktop/dist/materials/26PYC01/OQT_Unit-2.pdf | ./apps/mobile/www/materials/26PYC01/OQT_Unit-2.pdf | ./apps/web/dist/materials/26PYC01/OQT_Unit-2.pdf | ./materials/26PYC01/OQT_Unit-2.pdf
+  [4x 8bbba510b76d] ./apps/desktop/dist/materials/26PYC01/OQT_Unit5_Quantum_Computing_2.pdf | ./apps/mobile/www/materials/26PYC01/OQT_Unit5_Quantum_Computing_2.pdf | ./apps/web/dist/materials/26PYC01/OQT_Unit5_Quantum_Computing_2.pdf | ./materials/26PYC01/OQT_Unit5_Quantum_Computing_2.pdf
+  [4x f0421dd98d25] ./apps/desktop/dist/materials/26PYC01/OQT_quantum_computing_gates.pdf | ./apps/mobile/www/materials/26PYC01/OQT_quantum_computing_gates.pdf | ./apps/web/dist/materials/26PYC01/OQT_quantum_computing_gates.pdf | ./materials/26PYC01/OQT_quantum_computing_gates.pdf
+  [4x 5db89f1a2aa0] ./apps/desktop/dist/materials/26PYC01/Physics_Wave_Optics_Notes_2.pdf | ./apps/mobile/www/materials/26PYC01/Physics_Wave_Optics_Notes_2.pdf | ./apps/web/dist/materials/26PYC01/Physics_Wave_Optics_Notes_2.pdf | ./materials/26PYC01/Physics_Wave_Optics_Notes_2.pdf
+  [4x f224c989b75a] ./apps/desktop/dist/materials/26PYC01/Quantum_Computing.pdf | ./apps/mobile/www/materials/26PYC01/Quantum_Computing.pdf | ./apps/web/dist/materials/26PYC01/Quantum_Computing.pdf | ./materials/26PYC01/Quantum_Computing.pdf
+  [4x 1b427760ecfc] ./apps/desktop/dist/materials/26PYC01/wave_optics_qa_detailed.pdf | ./apps/mobile/www/materials/26PYC01/wave_optics_qa_detailed.pdf | ./apps/web/dist/materials/26PYC01/wave_optics_qa_detailed.pdf | ./materials/26PYC01/wave_optics_qa_detailed.pdf
+  [4x d91bbaba1cad] ./apps/desktop/dist/materials/26PYC01/wave_optics_questions.pdf | ./apps/mobile/www/materials/26PYC01/wave_optics_questions.pdf | ./apps/web/dist/materials/26PYC01/wave_optics_questions.pdf | ./materials/26PYC01/wave_optics_questions.pdf
+  [4x 255c7b4c7ac5] ./apps/desktop/dist/materials/26PYC02/OQT_LAB_Manul_26PYC02_2.pdf | ./apps/mobile/www/materials/26PYC02/OQT_LAB_Manul_26PYC02_2.pdf | ./apps/web/dist/materials/26PYC02/OQT_LAB_Manul_26PYC02_2.pdf | ./materials/26PYC02/OQT_LAB_Manul_26PYC02_2.pdf
+  [4x cbc4112bf136] ./apps/desktop/dist/materials/26PYC02/OQT_Lab__26PYC02__-_Theory_Summaries___Viva-Voce_Solutions.pdf | ./apps/mobile/www/materials/26PYC02/OQT_Lab__26PYC02__-_Theory_Summaries___Viva-Voce_Solutions.pdf | ./apps/web/dist/materials/26PYC02/OQT_Lab__26PYC02__-_Theory_Summaries___Viva-Voce_Solutions.pdf | ./materials/26PYC02/OQT_Lab__26PYC02__-_Theory_Summaries___Viva-Voce_Solutions.pdf
+  [4x 18a32dd14bd4] ./apps/desktop/dist/materials/26PYC02/Optics_and_Quantum_Technologies_Lab_Q_A.pdf | ./apps/mobile/www/materials/26PYC02/Optics_and_Quantum_Technologies_Lab_Q_A.pdf | ./apps/web/dist/materials/26PYC02/Optics_and_Quantum_Technologies_Lab_Q_A.pdf | ./materials/26PYC02/Optics_and_Quantum_Technologies_Lab_Q_A.pdf
+  [4x 925d1974ce9b] ./apps/desktop/dist/materials/GENERAL/B.E_B.Tech-I-semester-Main_Schedule-DEC_2026_R26.pdf | ./apps/mobile/www/materials/GENERAL/B.E_B.Tech-I-semester-Main_Schedule-DEC_2026_R26.pdf | ./apps/web/dist/materials/GENERAL/B.E_B.Tech-I-semester-Main_Schedule-DEC_2026_R26.pdf | ./materials/GENERAL/B.E_B.Tech-I-semester-Main_Schedule-DEC_2026_R26.pdf
+  [4x dedc97427f7c] ./apps/desktop/dist/materials/GENERAL/BE-B.Tech-I-Sem-Main-R26-December-2026.pdf | ./apps/mobile/www/materials/GENERAL/BE-B.Tech-I-Sem-Main-R26-December-2026.pdf | ./apps/web/dist/materials/GENERAL/BE-B.Tech-I-Sem-Main-R26-December-2026.pdf | ./materials/GENERAL/BE-B.Tech-I-Sem-Main-R26-December-2026.pdf
+  [4x 3ff74fd99b94] ./apps/desktop/dist/materials/GENERAL/BE-IT-R26-Scheme-Syllabi-05.08.26-Final.pdf | ./apps/mobile/www/materials/GENERAL/BE-IT-R26-Scheme-Syllabi-05.08.26-Final.pdf | ./apps/web/dist/materials/GENERAL/BE-IT-R26-Scheme-Syllabi-05.08.26-Final.pdf | ./materials/GENERAL/BE-IT-R26-Scheme-Syllabi-05.08.26-Final.pdf
+  [4x d4e40acee31c] ./apps/desktop/dist/materials/GENERAL/BE_B.Tech_I_Sem_Main_R26_Examination_Dec-26.xlsx | ./apps/mobile/www/materials/GENERAL/BE_B.Tech_I_Sem_Main_R26_Examination_Dec-26.xlsx | ./apps/web/dist/materials/GENERAL/BE_B.Tech_I_Sem_Main_R26_Examination_Dec-26.xlsx | ./materials/GENERAL/BE_B.Tech_I_Sem_Main_R26_Examination_Dec-26.xlsx
+  [4x 84bf00ab818e] ./apps/desktop/dist/materials/GENERAL/BE_BTECH_I_SEM_CLASS_TEST_-_II_TIME_TABLE.pdf | ./apps/mobile/www/materials/GENERAL/BE_BTECH_I_SEM_CLASS_TEST_-_II_TIME_TABLE.pdf | ./apps/web/dist/materials/GENERAL/BE_BTECH_I_SEM_CLASS_TEST_-_II_TIME_TABLE.pdf | ./materials/GENERAL/BE_BTECH_I_SEM_CLASS_TEST_-_II_TIME_TABLE.pdf
+  [4x bdddee5d5c86] ./apps/desktop/dist/materials/GENERAL/CBIT_Sem1_CT1_Study_Guide.pdf | ./apps/mobile/www/materials/GENERAL/CBIT_Sem1_CT1_Study_Guide.pdf | ./apps/web/dist/materials/GENERAL/CBIT_Sem1_CT1_Study_Guide.pdf | ./materials/GENERAL/CBIT_Sem1_CT1_Study_Guide.pdf
+  [4x 740bc7d792e7] ./apps/desktop/dist/materials/GENERAL/CLASS_TEST_-1_BE_B.TECH_1-SEMESTER-TIME_TABLE_2.pdf | ./apps/mobile/www/materials/GENERAL/CLASS_TEST_-1_BE_B.TECH_1-SEMESTER-TIME_TABLE_2.pdf | ./apps/web/dist/materials/GENERAL/CLASS_TEST_-1_BE_B.TECH_1-SEMESTER-TIME_TABLE_2.pdf | ./materials/GENERAL/CLASS_TEST_-1_BE_B.TECH_1-SEMESTER-TIME_TABLE_2.pdf
+  [4x 381d99496532] ./apps/desktop/dist/materials/GENERAL/Circular_reg._declaration_of_holiday_in_view_of_Ganesh_Idol_Immersion_Procession_-_24.09.2026.pdf | ./apps/mobile/www/materials/GENERAL/Circular_reg._declaration_of_holiday_in_view_of_Ganesh_Idol_Immersion_Procession_-_24.09.2026.pdf | ./apps/web/dist/materials/GENERAL/Circular_reg._declaration_of_holiday_in_view_of_Ganesh_Idol_Immersion_Procession_-_24.09.2026.pdf | ./materials/GENERAL/Circular_reg._declaration_of_holiday_in_view_of_Ganesh_Idol_Immersion_Procession_-_24.09.2026.pdf
+  [4x 0756e7cd964a] ./apps/desktop/dist/materials/GENERAL/INF-1_Practical_Examination_Timetable__Dec_2026.pdf | ./apps/mobile/www/materials/GENERAL/INF-1_Practical_Examination_Timetable__Dec_2026.pdf | ./apps/web/dist/materials/GENERAL/INF-1_Practical_Examination_Timetable__Dec_2026.pdf | ./materials/GENERAL/INF-1_Practical_Examination_Timetable__Dec_2026.pdf
+  [4x e0226018481c] ./apps/desktop/dist/materials/GENERAL/IT_Sec1_Faculty_Free_Slots_AY2026-27.pdf | ./apps/mobile/www/materials/GENERAL/IT_Sec1_Faculty_Free_Slots_AY2026-27.pdf | ./apps/web/dist/materials/GENERAL/IT_Sec1_Faculty_Free_Slots_AY2026-27.pdf | ./materials/GENERAL/IT_Sec1_Faculty_Free_Slots_AY2026-27.pdf
+  [4x d672af9c146a] ./apps/desktop/dist/materials/GENERAL/Instructions-to-patents-Students-about-Transport-2026-27.pdf | ./apps/mobile/www/materials/GENERAL/Instructions-to-patents-Students-about-Transport-2026-27.pdf | ./apps/web/dist/materials/GENERAL/Instructions-to-patents-Students-about-Transport-2026-27.pdf | ./materials/GENERAL/Instructions-to-patents-Students-about-Transport-2026-27.pdf
+  [4x 639889b25328] ./apps/desktop/dist/materials/GENERAL/Notification_for_B.EB.Tech_I_Sem_Main_R26.pdf | ./apps/mobile/www/materials/GENERAL/Notification_for_B.EB.Tech_I_Sem_Main_R26.pdf | ./apps/web/dist/materials/GENERAL/Notification_for_B.EB.Tech_I_Sem_Main_R26.pdf | ./materials/GENERAL/Notification_for_B.EB.Tech_I_Sem_Main_R26.pdf
+  [4x 2da9f63b9662] ./apps/desktop/dist/materials/GENERAL/Parent_Teacher_meeting_schedule_on_07-11-2026_I_Sem-2026-27_.docx.pdf | ./apps/mobile/www/materials/GENERAL/Parent_Teacher_meeting_schedule_on_07-11-2026_I_Sem-2026-27_.docx.pdf | ./apps/web/dist/materials/GENERAL/Parent_Teacher_meeting_schedule_on_07-11-2026_I_Sem-2026-27_.docx.pdf | ./materials/GENERAL/Parent_Teacher_meeting_schedule_on_07-11-2026_I_Sem-2026-27_.docx.pdf
+  [4x 88e3541b60da] ./apps/desktop/dist/materials/GENERAL/Procedure_to_Log_in_to_Microsoft_Outlook_Campx.pdf | ./apps/mobile/www/materials/GENERAL/Procedure_to_Log_in_to_Microsoft_Outlook_Campx.pdf | ./apps/web/dist/materials/GENERAL/Procedure_to_Log_in_to_Microsoft_Outlook_Campx.pdf | ./materials/GENERAL/Procedure_to_Log_in_to_Microsoft_Outlook_Campx.pdf
+  [4x 75fab6e68c74] ./apps/desktop/dist/materials/GENERAL/REVISED_BE_BTECH_CLASS_TEST_-_I_TIME_TABLE.pdf | ./apps/mobile/www/materials/GENERAL/REVISED_BE_BTECH_CLASS_TEST_-_I_TIME_TABLE.pdf | ./apps/web/dist/materials/GENERAL/REVISED_BE_BTECH_CLASS_TEST_-_I_TIME_TABLE.pdf | ./materials/GENERAL/REVISED_BE_BTECH_CLASS_TEST_-_I_TIME_TABLE.pdf
+  [4x 0839cfafadf1] ./apps/desktop/dist/materials/GENERAL/Remedial_Classes_Cicular_I_Sem_2026-27.docx.pdf | ./apps/mobile/www/materials/GENERAL/Remedial_Classes_Cicular_I_Sem_2026-27.docx.pdf | ./apps/web/dist/materials/GENERAL/Remedial_Classes_Cicular_I_Sem_2026-27.docx.pdf | ./materials/GENERAL/Remedial_Classes_Cicular_I_Sem_2026-27.docx.pdf
+  [4x 18efffa725e6] ./apps/desktop/dist/materials/GENERAL/SIH_problem_Statements_Hardware_and_Software.pdf | ./apps/mobile/www/materials/GENERAL/SIH_problem_Statements_Hardware_and_Software.pdf | ./apps/web/dist/materials/GENERAL/SIH_problem_Statements_Hardware_and_Software.pdf | ./materials/GENERAL/SIH_problem_Statements_Hardware_and_Software.pdf
+  [4x 6f496454e151] ./apps/desktop/dist/materials/previews/mat-003-conics-pptx.pdf | ./apps/mobile/www/materials/previews/mat-003-conics-pptx.pdf | ./apps/web/dist/materials/previews/mat-003-conics-pptx.pdf | ./materials/previews/mat-003-conics-pptx.pdf
+  [4x d73082833405] ./apps/desktop/dist/materials/previews/mat-006-projection-of-points-practice-questions-.pdf | ./apps/mobile/www/materials/previews/mat-006-projection-of-points-practice-questions-.pdf | ./apps/web/dist/materials/previews/mat-006-projection-of-points-practice-questions-.pdf | ./materials/previews/mat-006-projection-of-points-practice-questions-.pdf
+  [4x 1f2542b22571] ./apps/desktop/dist/materials/previews/mat-011-andoju-qp-mid1-14032026-1-docx.pdf | ./apps/mobile/www/materials/previews/mat-011-andoju-qp-mid1-14032026-1-docx.pdf | ./apps/web/dist/materials/previews/mat-011-andoju-qp-mid1-14032026-1-docx.pdf | ./materials/previews/mat-011-andoju-qp-mid1-14032026-1-docx.pdf
+  [4x a3b3c025db77] ./apps/desktop/dist/materials/previews/mat-012-andoju-qp-mid1-14032026-docx.pdf | ./apps/mobile/www/materials/previews/mat-012-andoju-qp-mid1-14032026-docx.pdf | ./apps/web/dist/materials/previews/mat-012-andoju-qp-mid1-14032026-docx.pdf | ./materials/previews/mat-012-andoju-qp-mid1-14032026-docx.pdf
+  [4x 17c2d690fabf] ./apps/desktop/dist/materials/previews/mat-014-communicative-english-course-pack-docx.pdf | ./apps/mobile/www/materials/previews/mat-014-communicative-english-course-pack-docx.pdf | ./apps/web/dist/materials/previews/mat-014-communicative-english-course-pack-docx.pdf | ./materials/previews/mat-014-communicative-english-course-pack-docx.pdf
+  [4x c461f682dd1e] ./apps/desktop/dist/materials/previews/mat-015-english-lab-manual-1-2-doc.pdf | ./apps/mobile/www/materials/previews/mat-015-english-lab-manual-1-2-doc.pdf | ./apps/web/dist/materials/previews/mat-015-english-lab-manual-1-2-doc.pdf | ./materials/previews/mat-015-english-lab-manual-1-2-doc.pdf
+  [4x 40086b646899] ./apps/desktop/dist/materials/previews/mat-018-reading-skills-i-pptx.pdf | ./apps/mobile/www/materials/previews/mat-018-reading-skills-i-pptx.pdf | ./apps/web/dist/materials/previews/mat-018-reading-skills-i-pptx.pdf | ./materials/previews/mat-018-reading-skills-i-pptx.pdf
+  [4x 8e7275f5c263] ./apps/desktop/dist/materials/previews/mat-019-reading-skills-ii-pptx.pdf | ./apps/mobile/www/materials/previews/mat-019-reading-skills-ii-pptx.pdf | ./apps/web/dist/materials/previews/mat-019-reading-skills-ii-pptx.pdf | ./materials/previews/mat-019-reading-skills-ii-pptx.pdf
+  [4x a638f79ce7d5] ./apps/desktop/dist/materials/previews/mat-021-report-writing-pptx.pdf | ./apps/mobile/www/materials/previews/mat-021-report-writing-pptx.pdf | ./apps/web/dist/materials/previews/mat-021-report-writing-pptx.pdf | ./materials/previews/mat-021-report-writing-pptx.pdf
+  [4x ad1d2b6022de] ./apps/desktop/dist/materials/previews/mat-022-structure-of-a-report-pptx.pdf | ./apps/mobile/www/materials/previews/mat-022-structure-of-a-report-pptx.pdf | ./apps/web/dist/materials/previews/mat-022-structure-of-a-report-pptx.pdf | ./materials/previews/mat-022-structure-of-a-report-pptx.pdf
+  [4x d59318d06fe0] ./apps/desktop/dist/materials/previews/mat-023-abbreviations-ppt.pdf | ./apps/mobile/www/materials/previews/mat-023-abbreviations-ppt.pdf | ./apps/web/dist/materials/previews/mat-023-abbreviations-ppt.pdf | ./materials/previews/mat-023-abbreviations-ppt.pdf
+  [4x f07a86564367] ./apps/desktop/dist/materials/previews/mat-024-johari-window-presentation-1-pptx.pdf | ./apps/mobile/www/materials/previews/mat-024-johari-window-presentation-1-pptx.pdf | ./apps/web/dist/materials/previews/mat-024-johari-window-presentation-1-pptx.pdf | ./materials/previews/mat-024-johari-window-presentation-1-pptx.pdf
+  [4x 4a8c2f9fe935] ./apps/desktop/dist/materials/previews/mat-025-notes-on-communication-docx.pdf | ./apps/mobile/www/materials/previews/mat-025-notes-on-communication-docx.pdf | ./apps/web/dist/materials/previews/mat-025-notes-on-communication-docx.pdf | ./materials/previews/mat-025-notes-on-communication-docx.pdf
+  [4x 28191204d0df] ./apps/desktop/dist/materials/previews/mat-028-barriers-to-communication-docx.pdf | ./apps/mobile/www/materials/previews/mat-028-barriers-to-communication-docx.pdf | ./apps/web/dist/materials/previews/mat-028-barriers-to-communication-docx.pdf | ./materials/previews/mat-028-barriers-to-communication-docx.pdf
+  [4x ef7591233294] ./apps/desktop/dist/materials/previews/mat-030-verbal-and-non-verbal-communication-docx.pdf | ./apps/mobile/www/materials/previews/mat-030-verbal-and-non-verbal-communication-docx.pdf | ./apps/web/dist/materials/previews/mat-030-verbal-and-non-verbal-communication-docx.pdf | ./materials/previews/mat-030-verbal-and-non-verbal-communication-docx.pdf
+  [4x e343ce529ea4] ./apps/desktop/dist/materials/previews/mat-035-cohesioncoherence-180213142708-1-convert.pdf | ./apps/mobile/www/materials/previews/mat-035-cohesioncoherence-180213142708-1-convert.pdf | ./apps/web/dist/materials/previews/mat-035-cohesioncoherence-180213142708-1-convert.pdf | ./materials/previews/mat-035-cohesioncoherence-180213142708-1-convert.pdf
+  [4x 732d443af75e] ./apps/desktop/dist/materials/previews/mat-036-emailettiquettefinal-151014120106-lva1-a.pdf | ./apps/mobile/www/materials/previews/mat-036-emailettiquettefinal-151014120106-lva1-a.pdf | ./apps/web/dist/materials/previews/mat-036-emailettiquettefinal-151014120106-lva1-a.pdf | ./materials/previews/mat-036-emailettiquettefinal-151014120106-lva1-a.pdf
+  [4x 22d0f0bfc047] ./apps/desktop/dist/materials/previews/mat-037-mobileetiquettedosdontsneomobile-1307030.pdf | ./apps/mobile/www/materials/previews/mat-037-mobileetiquettedosdontsneomobile-1307030.pdf | ./apps/web/dist/materials/previews/mat-037-mobileetiquettedosdontsneomobile-1307030.pdf | ./materials/previews/mat-037-mobileetiquettedosdontsneomobile-1307030.pdf
+  [4x f78591004850] ./apps/desktop/dist/materials/previews/mat-045-course-pack-bes-cse1-docx.pdf | ./apps/mobile/www/materials/previews/mat-045-course-pack-bes-cse1-docx.pdf | ./apps/web/dist/materials/previews/mat-045-course-pack-bes-cse1-docx.pdf | ./materials/previews/mat-045-course-pack-bes-cse1-docx.pdf
+  [4x 00698f0a6ef9] ./apps/desktop/dist/materials/previews/mat-046-proximitysensors-1-pptx.pdf | ./apps/mobile/www/materials/previews/mat-046-proximitysensors-1-pptx.pdf | ./apps/web/dist/materials/previews/mat-046-proximitysensors-1-pptx.pdf | ./materials/previews/mat-046-proximitysensors-1-pptx.pdf
+  [4x 96ce232826b1] ./apps/desktop/dist/materials/previews/mat-047-unit1-introduction-to-semiconductors-ppt.pdf | ./apps/mobile/www/materials/previews/mat-047-unit1-introduction-to-semiconductors-ppt.pdf | ./apps/web/dist/materials/previews/mat-047-unit1-introduction-to-semiconductors-ppt.pdf | ./materials/previews/mat-047-unit1-introduction-to-semiconductors-ppt.pdf
+  [4x 453629615986] ./apps/desktop/dist/materials/previews/mat-048-unit1-zener-diode-and-voltage-regulator-.pdf | ./apps/mobile/www/materials/previews/mat-048-unit1-zener-diode-and-voltage-regulator-.pdf | ./apps/web/dist/materials/previews/mat-048-unit1-zener-diode-and-voltage-regulator-.pdf | ./materials/previews/mat-048-unit1-zener-diode-and-voltage-regulator-.pdf
+  [4x 280f4f82a0f3] ./apps/desktop/dist/materials/previews/mat-049-force-sensors-pptx.pdf | ./apps/mobile/www/materials/previews/mat-049-force-sensors-pptx.pdf | ./apps/web/dist/materials/previews/mat-049-force-sensors-pptx.pdf | ./materials/previews/mat-049-force-sensors-pptx.pdf
+  [4x 28ea83381916] ./apps/desktop/dist/materials/previews/mat-050-labview-myrio-my-daq-pptx.pdf | ./apps/mobile/www/materials/previews/mat-050-labview-myrio-my-daq-pptx.pdf | ./apps/web/dist/materials/previews/mat-050-labview-myrio-my-daq-pptx.pdf | ./materials/previews/mat-050-labview-myrio-my-daq-pptx.pdf
+  [4x 32a36c185a85] ./apps/desktop/dist/materials/previews/mat-051-labview-pptx.pdf | ./apps/mobile/www/materials/previews/mat-051-labview-pptx.pdf | ./apps/web/dist/materials/previews/mat-051-labview-pptx.pdf | ./materials/previews/mat-051-labview-pptx.pdf
+  [4x ed0f57dd8648] ./apps/desktop/dist/materials/previews/mat-052-light-sensor-photo-diode-pptx.pdf | ./apps/mobile/www/materials/previews/mat-052-light-sensor-photo-diode-pptx.pdf | ./apps/web/dist/materials/previews/mat-052-light-sensor-photo-diode-pptx.pdf | ./materials/previews/mat-052-light-sensor-photo-diode-pptx.pdf
+  [4x ef908456108f] ./apps/desktop/dist/materials/previews/mat-054-sensor-interfacing-pptx.pdf | ./apps/mobile/www/materials/previews/mat-054-sensor-interfacing-pptx.pdf | ./apps/web/dist/materials/previews/mat-054-sensor-interfacing-pptx.pdf | ./materials/previews/mat-054-sensor-interfacing-pptx.pdf
+  [4x fd60c63d78b2] ./apps/desktop/dist/materials/previews/mat-055-sensors-unit-4-1-pptx.pdf | ./apps/mobile/www/materials/previews/mat-055-sensors-unit-4-1-pptx.pdf | ./apps/web/dist/materials/previews/mat-055-sensors-unit-4-1-pptx.pdf | ./materials/previews/mat-055-sensors-unit-4-1-pptx.pdf
+  [4x fff8ede0b7f2] ./apps/desktop/dist/materials/previews/mat-057-velocity-or-motion-sensor-pptx.pdf | ./apps/mobile/www/materials/previews/mat-057-velocity-or-motion-sensor-pptx.pdf | ./apps/web/dist/materials/previews/mat-057-velocity-or-motion-sensor-pptx.pdf | ./materials/previews/mat-057-velocity-or-motion-sensor-pptx.pdf
+  [4x 441b90490de5] ./apps/desktop/dist/materials/previews/mat-101-be-b-tech-i-sem-main-r26-examination-dec.pdf | ./apps/mobile/www/materials/previews/mat-101-be-b-tech-i-sem-main-r26-examination-dec.pdf | ./apps/web/dist/materials/previews/mat-101-be-b-tech-i-sem-main-r26-examination-dec.pdf | ./materials/previews/mat-101-be-b-tech-i-sem-main-r26-examination-dec.pdf
+  [4x 677dbf8474e5] ./apps/desktop/dist/materials/previews/mat-125-class-test-1-answers-docx.pdf | ./apps/mobile/www/materials/previews/mat-125-class-test-1-answers-docx.pdf | ./apps/web/dist/materials/previews/mat-125-class-test-1-answers-docx.pdf | ./materials/previews/mat-125-class-test-1-answers-docx.pdf
+  [4x b2ea77ecbc49] ./apps/desktop/dist/materials/previews/mat-142-hilbert-space-1-pptx.pdf | ./apps/mobile/www/materials/previews/mat-142-hilbert-space-1-pptx.pdf | ./apps/web/dist/materials/previews/mat-142-hilbert-space-1-pptx.pdf | ./materials/previews/mat-142-hilbert-space-1-pptx.pdf
+  [4x 341347c00dde] ./apps/desktop/dist/materials/previews/mat-144-it-pspc-class-test1-qp-docx.pdf | ./apps/mobile/www/materials/previews/mat-144-it-pspc-class-test1-qp-docx.pdf | ./apps/web/dist/materials/previews/mat-144-it-pspc-class-test1-qp-docx.pdf | ./materials/previews/mat-144-it-pspc-class-test1-qp-docx.pdf
+  [4x 3a42b0eea39b] ./apps/desktop/dist/materials/previews/mat-148-multi-qubit-gates-pptx.pdf | ./apps/mobile/www/materials/previews/mat-148-multi-qubit-gates-pptx.pdf | ./apps/web/dist/materials/previews/mat-148-multi-qubit-gates-pptx.pdf | ./materials/previews/mat-148-multi-qubit-gates-pptx.pdf
+  [5x 6e66636fefa7] ./apps/desktop/dist/pages/26CSC01.html | ./apps/mobile/www/pages/26CSC01.html | ./apps/web/dist/pages/26CSC01.html | ./gemini-neon-export/files/pages/26CSC01.html | ./pages/26CSC01.html
+  [4x 9a911daa0352] ./apps/desktop/dist/pages/26CSC02.html | ./apps/mobile/www/pages/26CSC02.html | ./apps/web/dist/pages/26CSC02.html | ./pages/26CSC02.html
+  [5x 08d6d2078e6b] ./apps/desktop/dist/pages/26ECC40.html | ./apps/mobile/www/pages/26ECC40.html | ./apps/web/dist/pages/26ECC40.html | ./gemini-neon-export/files/pages/26ECC40.html | ./pages/26ECC40.html
+  [4x 9861f6249cce] ./apps/desktop/dist/pages/26ECC41.html | ./apps/mobile/www/pages/26ECC41.html | ./apps/web/dist/pages/26ECC41.html | ./pages/26ECC41.html
+  [5x e70080f06687] ./apps/desktop/dist/pages/26EGC01.html | ./apps/mobile/www/pages/26EGC01.html | ./apps/web/dist/pages/26EGC01.html | ./gemini-neon-export/files/pages/26EGC01.html | ./pages/26EGC01.html
+  [4x a5b14aef2418] ./apps/desktop/dist/pages/26EGC02.html | ./apps/mobile/www/pages/26EGC02.html | ./apps/web/dist/pages/26EGC02.html | ./pages/26EGC02.html
+  [4x f2553d09347d] ./apps/desktop/dist/pages/26MEC02.html | ./apps/mobile/www/pages/26MEC02.html | ./apps/web/dist/pages/26MEC02.html | ./pages/26MEC02.html
+  [5x f1b646928190] ./apps/desktop/dist/pages/26MTC01.html | ./apps/mobile/www/pages/26MTC01.html | ./apps/web/dist/pages/26MTC01.html | ./gemini-neon-export/files/pages/26MTC01.html | ./pages/26MTC01.html
+  [5x 20df43f47acd] ./apps/desktop/dist/pages/26PYC01.html | ./apps/mobile/www/pages/26PYC01.html | ./apps/web/dist/pages/26PYC01.html | ./gemini-neon-export/files/pages/26PYC01.html | ./pages/26PYC01.html
+  [4x 7a0fa7b6b9a9] ./apps/desktop/dist/pages/26PYC02.html | ./apps/mobile/www/pages/26PYC02.html | ./apps/web/dist/pages/26PYC02.html | ./pages/26PYC02.html
+  [4x be7ad9c81411] ./apps/desktop/dist/pages/about.html | ./apps/mobile/www/pages/about.html | ./apps/web/dist/pages/about.html | ./pages/about.html
+  [5x 0cea7d9b102a] ./apps/desktop/dist/pages/account.html | ./apps/mobile/www/pages/account.html | ./apps/web/dist/pages/account.html | ./gemini-neon-export/files/pages/account.html | ./pages/account.html
+  [5x 974abffa137e] ./apps/desktop/dist/pages/cram.html | ./apps/mobile/www/pages/cram.html | ./apps/web/dist/pages/cram.html | ./gemini-neon-export/files/pages/cram.html | ./pages/cram.html
+  [5x 86ac4de31eed] ./apps/desktop/dist/pages/downloads.html | ./apps/mobile/www/pages/downloads.html | ./apps/web/dist/pages/downloads.html | ./gemini-neon-export/files/pages/downloads.html | ./pages/downloads.html
+  [5x 92c3cbb67439] ./apps/desktop/dist/pages/materials.html | ./apps/mobile/www/pages/materials.html | ./apps/web/dist/pages/materials.html | ./gemini-neon-export/files/pages/materials.html | ./pages/materials.html
+  [4x 9c6bceb03f67] ./apps/desktop/dist/pages/progress.html | ./apps/mobile/www/pages/progress.html | ./apps/web/dist/pages/progress.html | ./pages/progress.html
+  [5x 3278d9bee976] ./apps/desktop/dist/pages/pyq.html | ./apps/mobile/www/pages/pyq.html | ./apps/web/dist/pages/pyq.html | ./gemini-neon-export/files/pages/pyq.html | ./pages/pyq.html
+  [5x 6404f7b8fccd] ./apps/desktop/dist/pages/quick-glance.html | ./apps/mobile/www/pages/quick-glance.html | ./apps/web/dist/pages/quick-glance.html | ./gemini-neon-export/files/pages/quick-glance.html | ./pages/quick-glance.html
+  [5x a98b76205aa0] ./apps/desktop/dist/pages/studio.html | ./apps/mobile/www/pages/studio.html | ./apps/web/dist/pages/studio.html | ./gemini-neon-export/files/pages/studio.html | ./pages/studio.html
+  [5x 537c141d5446] ./apps/desktop/dist/pyq/26CSC01/2022-Apr_20CSC01_PPS-Set1.pdf | ./apps/mobile/www/pyq/26CSC01/2022-Apr_20CSC01_PPS-Set1.pdf | ./apps/web/dist/pyq/26CSC01/2022-Apr_20CSC01_PPS-Set1.pdf | ./gemini-neon-export/files/pyq/26CSC01/2022-Apr_20CSC01_PPS-Set1.pdf | ./pyq/26CSC01/2022-Apr_20CSC01_PPS-Set1.pdf
+  [5x 17c30b5d8eb8] ./apps/desktop/dist/pyq/26CSC01/2023-Mar_22CSC01_PSP.pdf | ./apps/mobile/www/pyq/26CSC01/2023-Mar_22CSC01_PSP.pdf | ./apps/web/dist/pyq/26CSC01/2023-Mar_22CSC01_PSP.pdf | ./gemini-neon-export/files/pyq/26CSC01/2023-Mar_22CSC01_PSP.pdf | ./pyq/26CSC01/2023-Mar_22CSC01_PSP.pdf
+  [5x fb340d155456] ./apps/desktop/dist/pyq/26CSC01/2025-Jan_22CSC01N_PSPC.pdf | ./apps/mobile/www/pyq/26CSC01/2025-Jan_22CSC01N_PSPC.pdf | ./apps/web/dist/pyq/26CSC01/2025-Jan_22CSC01N_PSPC.pdf | ./gemini-neon-export/files/pyq/26CSC01/2025-Jan_22CSC01N_PSPC.pdf | ./pyq/26CSC01/2025-Jan_22CSC01N_PSPC.pdf
+  [5x 9f9f46c2df87] ./apps/desktop/dist/pyq/26EGC01/2022-Apr_20EGC01_English.pdf | ./apps/mobile/www/pyq/26EGC01/2022-Apr_20EGC01_English.pdf | ./apps/web/dist/pyq/26EGC01/2022-Apr_20EGC01_English.pdf | ./gemini-neon-export/files/pyq/26EGC01/2022-Apr_20EGC01_English.pdf | ./pyq/26EGC01/2022-Apr_20EGC01_English.pdf
+  [5x 05f9e465fe14] ./apps/desktop/dist/pyq/26EGC01/2023-Mar_22EGC01_English.pdf | ./apps/mobile/www/pyq/26EGC01/2023-Mar_22EGC01_English.pdf | ./apps/web/dist/pyq/26EGC01/2023-Mar_22EGC01_English.pdf | ./gemini-neon-export/files/pyq/26EGC01/2023-Mar_22EGC01_English.pdf | ./pyq/26EGC01/2023-Mar_22EGC01_English.pdf
+  [5x e05ed919d521] ./apps/desktop/dist/pyq/26EGC01/2025-Jan_22EGC01N_English.pdf | ./apps/mobile/www/pyq/26EGC01/2025-Jan_22EGC01N_English.pdf | ./apps/web/dist/pyq/26EGC01/2025-Jan_22EGC01N_English.pdf | ./gemini-neon-export/files/pyq/26EGC01/2025-Jan_22EGC01N_English.pdf | ./pyq/26EGC01/2025-Jan_22EGC01N_English.pdf
+  [5x 8eb917542a7e] ./apps/desktop/dist/pyq/26MTC01/2022-Apr_20MTC01_Linear-Algebra-and-Calculus.pdf | ./apps/mobile/www/pyq/26MTC01/2022-Apr_20MTC01_Linear-Algebra-and-Calculus.pdf | ./apps/web/dist/pyq/26MTC01/2022-Apr_20MTC01_Linear-Algebra-and-Calculus.pdf | ./gemini-neon-export/files/pyq/26MTC01/2022-Apr_20MTC01_Linear-Algebra-and-Calculus.pdf | ./pyq/26MTC01/2022-Apr_20MTC01_Linear-Algebra-and-Calculus.pdf
+  [5x df5d807faf53] ./apps/desktop/dist/pyq/26MTC01/2022-Apr_20MTC05_Calculus.pdf | ./apps/mobile/www/pyq/26MTC01/2022-Apr_20MTC05_Calculus.pdf | ./apps/web/dist/pyq/26MTC01/2022-Apr_20MTC05_Calculus.pdf | ./gemini-neon-export/files/pyq/26MTC01/2022-Apr_20MTC05_Calculus.pdf | ./pyq/26MTC01/2022-Apr_20MTC05_Calculus.pdf
+  [5x d488e5a836ce] ./apps/desktop/dist/pyq/26MTC01/2023-Mar_22MTC01_Linear-Algebra-and-Calculus.pdf | ./apps/mobile/www/pyq/26MTC01/2023-Mar_22MTC01_Linear-Algebra-and-Calculus.pdf | ./apps/web/dist/pyq/26MTC01/2023-Mar_22MTC01_Linear-Algebra-and-Calculus.pdf | ./gemini-neon-export/files/pyq/26MTC01/2023-Mar_22MTC01_Linear-Algebra-and-Calculus.pdf | ./pyq/26MTC01/2023-Mar_22MTC01_Linear-Algebra-and-Calculus.pdf
+  [5x 399e1e9be95d] ./apps/desktop/dist/pyq/26MTC01/2023-Mar_22MTC02_Calculus.pdf | ./apps/mobile/www/pyq/26MTC01/2023-Mar_22MTC02_Calculus.pdf | ./apps/web/dist/pyq/26MTC01/2023-Mar_22MTC02_Calculus.pdf | ./gemini-neon-export/files/pyq/26MTC01/2023-Mar_22MTC02_Calculus.pdf | ./pyq/26MTC01/2023-Mar_22MTC02_Calculus.pdf
+  [5x 7a6938c7cb79] ./apps/desktop/dist/pyq/26MTC01/2025-Jan_22MTC01_Linear-Algebra-and-Calculus.pdf | ./apps/mobile/www/pyq/26MTC01/2025-Jan_22MTC01_Linear-Algebra-and-Calculus.pdf | ./apps/web/dist/pyq/26MTC01/2025-Jan_22MTC01_Linear-Algebra-and-Calculus.pdf | ./gemini-neon-export/files/pyq/26MTC01/2025-Jan_22MTC01_Linear-Algebra-and-Calculus.pdf | ./pyq/26MTC01/2025-Jan_22MTC01_Linear-Algebra-and-Calculus.pdf
+  [5x f5e50f671070] ./apps/desktop/dist/pyq/26MTC01/2025-Jan_22MTC02_Calculus.pdf | ./apps/mobile/www/pyq/26MTC01/2025-Jan_22MTC02_Calculus.pdf | ./apps/web/dist/pyq/26MTC01/2025-Jan_22MTC02_Calculus.pdf | ./gemini-neon-export/files/pyq/26MTC01/2025-Jan_22MTC02_Calculus.pdf | ./pyq/26MTC01/2025-Jan_22MTC02_Calculus.pdf
+  [5x 0a4079a83b27] ./apps/desktop/dist/pyq/26PYC01/2023-Mar_22PYC01_Optics-and-Semiconductor-Physics.pdf | ./apps/mobile/www/pyq/26PYC01/2023-Mar_22PYC01_Optics-and-Semiconductor-Physics.pdf | ./apps/web/dist/pyq/26PYC01/2023-Mar_22PYC01_Optics-and-Semiconductor-Physics.pdf | ./gemini-neon-export/files/pyq/26PYC01/2023-Mar_22PYC01_Optics-and-Semiconductor-Physics.pdf | ./pyq/26PYC01/2023-Mar_22PYC01_Optics-and-Semiconductor-Physics.pdf
+  [5x 30ca77b268a2] ./apps/desktop/dist/pyq/26PYC01/2025-Jan_22PYC01_Optics-and-Semiconductor-Physics.pdf | ./apps/mobile/www/pyq/26PYC01/2025-Jan_22PYC01_Optics-and-Semiconductor-Physics.pdf | ./apps/web/dist/pyq/26PYC01/2025-Jan_22PYC01_Optics-and-Semiconductor-Physics.pdf | ./gemini-neon-export/files/pyq/26PYC01/2025-Jan_22PYC01_Optics-and-Semiconductor-Physics.pdf | ./pyq/26PYC01/2025-Jan_22PYC01_Optics-and-Semiconductor-Physics.pdf
+  [5x 35fd2b4a0f34] ./apps/desktop/dist/robots.txt | ./apps/mobile/www/robots.txt | ./apps/web/dist/robots.txt | ./gemini-neon-export/files/robots.txt | ./robots.txt
+  [5x 4e73e3dedf86] ./apps/desktop/dist/sitemap.xml | ./apps/mobile/www/sitemap.xml | ./apps/web/dist/sitemap.xml | ./gemini-neon-export/files/sitemap.xml | ./sitemap.xml
+  [4x 6a06ee772376] ./apps/desktop/dist/sw.js | ./apps/mobile/www/sw.js | ./apps/web/dist/sw.js | ./sw.js
+  [2x 15afc811e563] ./apps/desktop/linux/chaitanya-saraswati.desktop | ./gemini-neon-export/files/apps/desktop/linux/chaitanya-saraswati.desktop
+  [2x 53829d0b2046] ./apps/desktop/linux/packaging.json | ./gemini-neon-export/files/apps/desktop/linux/packaging.json
+  [2x bbc3508dd516] ./apps/desktop/macos/Info.plist | ./gemini-neon-export/files/apps/desktop/macos/Info.plist
+  [2x ab33e63b5e66] ./apps/desktop/macos/entitlements.plist | ./gemini-neon-export/files/apps/desktop/macos/entitlements.plist
+  [2x a982eae49d15] ./apps/desktop/package.json | ./gemini-neon-export/files/apps/desktop/package.json
+  [2x 08733d440a1e] ./apps/desktop/src-tauri/Cargo.toml | ./gemini-neon-export/files/apps/desktop/src-tauri/Cargo.toml
+  [2x 6aeeab41bc35] ./apps/desktop/src-tauri/build.rs | ./gemini-neon-export/files/apps/desktop/src-tauri/build.rs
+  [2x b505bff000d8] ./apps/desktop/src-tauri/capabilities/default.json | ./gemini-neon-export/files/apps/desktop/src-tauri/capabilities/default.json
+  [2x ae07f4a78a5a] ./apps/desktop/src-tauri/icons/128x128.png | ./gemini-neon-export/files/apps/desktop/src-tauri/icons/128x128.png
+  [2x 1c58559ad156] ./apps/desktop/src-tauri/icons/128x128@2x.png | ./gemini-neon-export/files/apps/desktop/src-tauri/icons/128x128@2x.png
+  [2x 3b8efeab1460] ./apps/desktop/src-tauri/icons/32x32.png | ./gemini-neon-export/files/apps/desktop/src-tauri/icons/32x32.png
+  [2x 82c3666313cf] ./apps/desktop/src-tauri/icons/icon.icns | ./gemini-neon-export/files/apps/desktop/src-tauri/icons/icon.icns
+  [2x 2733f77c3783] ./apps/desktop/src-tauri/icons/icon.ico | ./gemini-neon-export/files/apps/desktop/src-tauri/icons/icon.ico
+  [2x 3fd0650d3ee2] ./apps/desktop/src-tauri/src/lib.rs | ./gemini-neon-export/files/apps/desktop/src-tauri/src/lib.rs
+  [2x ccd260a469b8] ./apps/desktop/src-tauri/src/main.rs | ./gemini-neon-export/files/apps/desktop/src-tauri/src/main.rs
+  [2x dc7fb7879b44] ./apps/desktop/src-tauri/tauri.conf.json | ./gemini-neon-export/files/apps/desktop/src-tauri/tauri.conf.json
+  [2x 6c56fdc29bd5] ./apps/desktop/windows/installer-config.json | ./gemini-neon-export/files/apps/desktop/windows/installer-config.json
+  [2x 4510ab5930bb] ./apps/mobile/android/app/build.gradle | ./gemini-neon-export/files/apps/mobile/android/app/build.gradle
+  [2x 0181c94f0931] ./apps/mobile/android/app/proguard-rules.pro | ./gemini-neon-export/files/apps/mobile/android/app/proguard-rules.pro
+  [2x 92c896b0d062] ./apps/mobile/android/app/src/main/AndroidManifest.xml | ./gemini-neon-export/files/apps/mobile/android/app/src/main/AndroidManifest.xml
+  [2x e2365d7651c4] ./apps/mobile/android/app/src/main/java/in/cbit/chaitanyasaraswati/MainActivity.java | ./gemini-neon-export/files/apps/mobile/android/app/src/main/java/in/cbit/chaitanyasaraswati/MainActivity.java
+  [4x 5056b7226b3f] ./apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml | ./apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+  [2x c0f8e7bd96c0] ./apps/mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png
+  [2x e7975930304a] ./apps/mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png
+  [2x fd5969b24b91] ./apps/mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png
+  [2x ee699e02b5a4] ./apps/mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png
+  [2x 3137ebfd5795] ./apps/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+  [2x 2f19beaad3a8] ./apps/mobile/android/app/src/main/res/values/ic_launcher_background.xml | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/values/ic_launcher_background.xml
+  [2x f81e5ad96384] ./apps/mobile/android/app/src/main/res/values/strings.xml | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/values/strings.xml
+  [2x d23048c020c5] ./apps/mobile/android/app/src/main/res/values/styles.xml | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/values/styles.xml
+  [2x c1773b3c37b8] ./apps/mobile/android/app/src/main/res/xml/file_paths.xml | ./gemini-neon-export/files/apps/mobile/android/app/src/main/res/xml/file_paths.xml
+  [2x 5f6ccffe0baf] ./apps/mobile/android/build.gradle | ./gemini-neon-export/files/apps/mobile/android/build.gradle
+  [2x f3a3de3ef708] ./apps/mobile/android/gradle.properties | ./gemini-neon-export/files/apps/mobile/android/gradle.properties
+  [2x 63da9ce75bfb] ./apps/mobile/android/settings.gradle | ./gemini-neon-export/files/apps/mobile/android/settings.gradle
+  [2x 9a9a9fb2e1b7] ./apps/mobile/android/variables.gradle | ./gemini-neon-export/files/apps/mobile/android/variables.gradle
+  [2x fe15ed17121c] ./apps/mobile/capacitor.config.json | ./gemini-neon-export/files/apps/mobile/capacitor.config.json
+  [2x f09eefe4cbb0] ./apps/mobile/ios/App/App/AppDelegate.swift | ./gemini-neon-export/files/apps/mobile/ios/App/App/AppDelegate.swift
+  [2x e402d9f75d37] ./apps/mobile/ios/App/App/Info.plist | ./gemini-neon-export/files/apps/mobile/ios/App/App/Info.plist
+  [2x 29461da88f4c] ./apps/mobile/ios/App/App/PrivacyInfo.xcprivacy | ./gemini-neon-export/files/apps/mobile/ios/App/App/PrivacyInfo.xcprivacy
+  [2x 7c82a4482e08] ./apps/mobile/ios/App/Podfile | ./gemini-neon-export/files/apps/mobile/ios/App/Podfile
+  [2x 99fcb034fc1c] ./apps/mobile/ios/ExportOptions.plist | ./gemini-neon-export/files/apps/mobile/ios/ExportOptions.plist
+  [2x d1698cd9fec2] ./apps/mobile/package.json | ./gemini-neon-export/files/apps/mobile/package.json
+  [2x 6384bde16b1b] ./apps/web/package.json | ./gemini-neon-export/files/apps/web/package.json
+  [2x 146ac7e042f3] ./docs/analysis_report.md | ./gemini-neon-export/files/docs/analysis_report.md
+  [2x fa9dcd83efba] ./gemini-neon-export/files/js/auth.js | ./gemini-neon-export/files/packages/web-core/js/auth.js
+  [2x 502cd579e6f0] ./gemini-neon-export/files/js/cloud-sync.js | ./gemini-neon-export/files/packages/web-core/js/cloud-sync.js
+  [2x 7667f8c1513d] ./gemini-neon-export/files/js/common.js | ./gemini-neon-export/files/packages/web-core/js/common.js
+  [2x 0afe76cb271a] ./gemini-neon-export/files/js/cram.js | ./gemini-neon-export/files/packages/web-core/js/cram.js
+  [2x ff33cc96c6bc] ./gemini-neon-export/files/js/downloads.js | ./gemini-neon-export/files/packages/web-core/js/downloads.js
+  [2x 04362911158e] ./gemini-neon-export/files/js/egc-flashcards.js | ./gemini-neon-export/files/packages/web-core/js/egc-flashcards.js
+  [2x ae8525a502c2] ./gemini-neon-export/files/js/feature-registry.js | ./gemini-neon-export/files/packages/web-core/js/feature-registry.js
+  [2x 183dbedd7143] ./gemini-neon-export/files/js/home.js | ./gemini-neon-export/files/packages/web-core/js/home.js
+  [2x 419a1555d00c] ./gemini-neon-export/files/js/mobile-reader.js | ./gemini-neon-export/files/packages/web-core/js/mobile-reader.js
+  [2x 8ac2e4098b46] ./gemini-neon-export/files/js/pages.js | ./gemini-neon-export/files/packages/web-core/js/pages.js
+  [2x 5cfc8ec189ff] ./gemini-neon-export/files/js/study-tools.js | ./gemini-neon-export/files/packages/web-core/js/study-tools.js
+  [2x b90761a93e0a] ./gemini-neon-export/files/js/subject.js | ./gemini-neon-export/files/packages/web-core/js/subject.js
+  [2x 9aeb98352e0a] ./gemini-neon-export/files/packages/platform-bridge/package.json | ./packages/platform-bridge/package.json
+  [2x 62dd0e351c91] ./gemini-neon-export/files/packages/platform-bridge/platform-bridge.js | ./packages/platform-bridge/platform-bridge.js
+  [2x cd6a244b4330] ./gemini-neon-export/files/packages/web-core/package.json | ./packages/web-core/package.json
+  [2x 69b9bb89a382] ./gemini-neon-export/files/scripts/build-dist.py | ./scripts/build-dist.py
+  [2x 18f67d843fb8] ./gemini-neon-export/files/scripts/build-platforms.py | ./scripts/build-platforms.py
+  [2x f8084fee5b4d] ./gemini-neon-export/files/scripts/classify_scans.py | ./scripts/classify_scans.py
+  [2x 52791a5636c9] ./gemini-neon-export/files/scripts/generate_store_assets.py | ./scripts/generate_store_assets.py
+  [2x 62615482bb60] ./gemini-neon-export/files/scripts/sync-bundle.py | ./scripts/sync-bundle.py
+  [2x 78b1a33f43b3] ./gemini-neon-export/files/store-assets/android/feature-graphic-1024x500.png | ./store-assets/android/feature-graphic-1024x500.png
+  [2x a3c3e8344cdd] ./gemini-neon-export/files/store-assets/app-store-listing.md | ./store-assets/app-store-listing.md
+  [2x 5d410958d40d] ./gemini-neon-export/files/store-assets/ios/AppIcon-1024.png | ./store-assets/ios/AppIcon-1024.png
+  [2x c6bacf1a2832] ./gemini-neon-export/files/store-assets/play-store-listing.md | ./store-assets/play-store-listing.md
+  [2x a08f7508f1fa] ./gemini-neon-export/files/store-assets/splash-2732x2732.png | ./store-assets/splash-2732x2732.png
+  [2x 852301e34556] ./gemini-neon-export/files/supabase/migrations/001_student_accounts_and_progress.sql | ./supabase/migrations/001_student_accounts_and_progress.sql
+  [2x a639c1325dff] ./gemini-neon-export/files/tests/check_bundle.py | ./tests/check_bundle.py
+  [2x 4537593ff32f] ./gemini-neon-export/files/tests/check_contrast.py | ./tests/check_contrast.py
+  [2x 8efd2976de73] ./gemini-neon-export/files/tests/check_links.py | ./tests/check_links.py
+  [2x d855fe91782b] ./gemini-neon-export/files/tests/check_mcq.py | ./tests/check_mcq.py
+  [2x ae918150b30e] ./gemini-neon-export/files/tests/check_schemas_and_seo.py | ./tests/check_schemas_and_seo.py
+  [2x c3895230f237] ./gemini-neon-export/files/tests/check_security.py | ./tests/check_security.py
+  [2x a28749b66305] ./gemini-neon-export/files/tests/check_syllabus.py | ./tests/check_syllabus.py
+  [2x 0e6ab8e52987] ./gemini-neon-export/files/tests/check_taste.py | ./tests/check_taste.py
+  [2x 8e031a58a4fc] ./gemini-neon-export/files/tests/test_dom.mjs | ./tests/test_dom.mjs
+  [2x ab359f19151b] ./gemini-neon-export/files/tests/test_mobile.mjs | ./tests/test_mobile.mjs
+  [2x dd4ae5ec3996] ./gemini-neon-export/files/tests/test_sync_merge.mjs | ./tests/test_sync_merge.mjs
+  [2x 84e8f115491a] ./gemini-neon-export/files/vercel.json | ./vercel.json
+
+=== TESTS INVENTORY ===
+Total test scripts in tests/: 17 -> check_bundle.py, check_contrast.py, check_feature_visibility.mjs, check_js.mjs, check_links.py, check_mcq.py, check_schemas_and_seo.py, check_security.py, check_syllabus.py, check_taste.py, crawl_all_pages.mjs, test_conflict_ui.mjs, test_dom.mjs, test_mobile.mjs, test_platform_bridge.mjs, test_sync_merge.mjs, test_sync_race.mjs
+Unit test spec files (*.test.mjs / *.spec.mjs): 0
+
+=== GIT-TRACKED DUPLICATE SHA256 GROUPS (190) ===
+  [2x 45d9bfa018f5] .github/workflows/build-desktop.yml | gemini-neon-export/files/.github/workflows/build-desktop.yml
+  [2x 7f6549fc950a] .github/workflows/build-mobile.yml | gemini-neon-export/files/.github/workflows/build-mobile.yml
+  [2x 6327cb49e561] .gitignore | gemini-neon-export/files/.gitignore
+  [2x 4db8f5d3bf71] 404.html | gemini-neon-export/files/404.html
+  [2x e3e72bfbe6c4] LICENSE | gemini-neon-export/files/LICENSE
+  [2x a789efac7081] api/_lib/merge.js | gemini-neon-export/files/api/_lib/merge.js
+  [2x e0b904d293a2] api/account/delete.js | gemini-neon-export/files/api/account/delete.js
+  [2x f3432f99e7f7] api/account/export.js | gemini-neon-export/files/api/account/export.js
+  [2x 95d817785661] api/account/profile.js | gemini-neon-export/files/api/account/profile.js
+  [2x 8bac150f000e] api/config.js | gemini-neon-export/files/api/config.js
+  [2x 15afc811e563] apps/desktop/linux/chaitanya-saraswati.desktop | gemini-neon-export/files/apps/desktop/linux/chaitanya-saraswati.desktop
+  [2x 53829d0b2046] apps/desktop/linux/packaging.json | gemini-neon-export/files/apps/desktop/linux/packaging.json
+  [2x bbc3508dd516] apps/desktop/macos/Info.plist | gemini-neon-export/files/apps/desktop/macos/Info.plist
+  [2x ab33e63b5e66] apps/desktop/macos/entitlements.plist | gemini-neon-export/files/apps/desktop/macos/entitlements.plist
+  [2x a982eae49d15] apps/desktop/package.json | gemini-neon-export/files/apps/desktop/package.json
+  [2x 08733d440a1e] apps/desktop/src-tauri/Cargo.toml | gemini-neon-export/files/apps/desktop/src-tauri/Cargo.toml
+  [2x 6aeeab41bc35] apps/desktop/src-tauri/build.rs | gemini-neon-export/files/apps/desktop/src-tauri/build.rs
+  [2x b505bff000d8] apps/desktop/src-tauri/capabilities/default.json | gemini-neon-export/files/apps/desktop/src-tauri/capabilities/default.json
+  [2x ae07f4a78a5a] apps/desktop/src-tauri/icons/128x128.png | gemini-neon-export/files/apps/desktop/src-tauri/icons/128x128.png
+  [2x 1c58559ad156] apps/desktop/src-tauri/icons/128x128@2x.png | gemini-neon-export/files/apps/desktop/src-tauri/icons/128x128@2x.png
+  [2x 3b8efeab1460] apps/desktop/src-tauri/icons/32x32.png | gemini-neon-export/files/apps/desktop/src-tauri/icons/32x32.png
+  [2x 82c3666313cf] apps/desktop/src-tauri/icons/icon.icns | gemini-neon-export/files/apps/desktop/src-tauri/icons/icon.icns
+  [2x 2733f77c3783] apps/desktop/src-tauri/icons/icon.ico | gemini-neon-export/files/apps/desktop/src-tauri/icons/icon.ico
+  [2x 3fd0650d3ee2] apps/desktop/src-tauri/src/lib.rs | gemini-neon-export/files/apps/desktop/src-tauri/src/lib.rs
+  [2x ccd260a469b8] apps/desktop/src-tauri/src/main.rs | gemini-neon-export/files/apps/desktop/src-tauri/src/main.rs
+  [2x dc7fb7879b44] apps/desktop/src-tauri/tauri.conf.json | gemini-neon-export/files/apps/desktop/src-tauri/tauri.conf.json
+  [2x 6c56fdc29bd5] apps/desktop/windows/installer-config.json | gemini-neon-export/files/apps/desktop/windows/installer-config.json
+  [2x 4510ab5930bb] apps/mobile/android/app/build.gradle | gemini-neon-export/files/apps/mobile/android/app/build.gradle
+  [2x 0181c94f0931] apps/mobile/android/app/proguard-rules.pro | gemini-neon-export/files/apps/mobile/android/app/proguard-rules.pro
+  [2x 92c896b0d062] apps/mobile/android/app/src/main/AndroidManifest.xml | gemini-neon-export/files/apps/mobile/android/app/src/main/AndroidManifest.xml
+  [2x e2365d7651c4] apps/mobile/android/app/src/main/java/in/cbit/chaitanyasaraswati/MainActivity.java | gemini-neon-export/files/apps/mobile/android/app/src/main/java/in/cbit/chaitanyasaraswati/MainActivity.java
+  [4x 5056b7226b3f] apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml | apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml | gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml | gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+  [2x c0f8e7bd96c0] apps/mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png | gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png
+  [2x e7975930304a] apps/mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png | gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png
+  [2x fd5969b24b91] apps/mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png | gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png
+  [2x ee699e02b5a4] apps/mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png | gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png
+  [2x 3137ebfd5795] apps/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png | gemini-neon-export/files/apps/mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+  [2x 2f19beaad3a8] apps/mobile/android/app/src/main/res/values/ic_launcher_background.xml | gemini-neon-export/files/apps/mobile/android/app/src/main/res/values/ic_launcher_background.xml
+  [2x f81e5ad96384] apps/mobile/android/app/src/main/res/values/strings.xml | gemini-neon-export/files/apps/mobile/android/app/src/main/res/values/strings.xml
+  [2x d23048c020c5] apps/mobile/android/app/src/main/res/values/styles.xml | gemini-neon-export/files/apps/mobile/android/app/src/main/res/values/styles.xml
+  [2x c1773b3c37b8] apps/mobile/android/app/src/main/res/xml/file_paths.xml | gemini-neon-export/files/apps/mobile/android/app/src/main/res/xml/file_paths.xml
+  [2x 5f6ccffe0baf] apps/mobile/android/build.gradle | gemini-neon-export/files/apps/mobile/android/build.gradle
+  [2x f3a3de3ef708] apps/mobile/android/gradle.properties | gemini-neon-export/files/apps/mobile/android/gradle.properties
+  [2x 63da9ce75bfb] apps/mobile/android/settings.gradle | gemini-neon-export/files/apps/mobile/android/settings.gradle
+  [2x 9a9a9fb2e1b7] apps/mobile/android/variables.gradle | gemini-neon-export/files/apps/mobile/android/variables.gradle
+  [2x fe15ed17121c] apps/mobile/capacitor.config.json | gemini-neon-export/files/apps/mobile/capacitor.config.json
+  [2x f09eefe4cbb0] apps/mobile/ios/App/App/AppDelegate.swift | gemini-neon-export/files/apps/mobile/ios/App/App/AppDelegate.swift
+  [2x e402d9f75d37] apps/mobile/ios/App/App/Info.plist | gemini-neon-export/files/apps/mobile/ios/App/App/Info.plist
+  [2x 29461da88f4c] apps/mobile/ios/App/App/PrivacyInfo.xcprivacy | gemini-neon-export/files/apps/mobile/ios/App/App/PrivacyInfo.xcprivacy
+  [2x 7c82a4482e08] apps/mobile/ios/App/Podfile | gemini-neon-export/files/apps/mobile/ios/App/Podfile
+  [2x 99fcb034fc1c] apps/mobile/ios/ExportOptions.plist | gemini-neon-export/files/apps/mobile/ios/ExportOptions.plist
+  [2x d1698cd9fec2] apps/mobile/package.json | gemini-neon-export/files/apps/mobile/package.json
+  [2x 6384bde16b1b] apps/web/package.json | gemini-neon-export/files/apps/web/package.json
+  [2x c17b80994b15] assets/apple-touch-icon.png | gemini-neon-export/files/assets/apple-touch-icon.png
+  [2x 2b91e4979787] assets/favicon.svg | gemini-neon-export/files/assets/favicon.svg
+  [2x 84c3f12648c8] assets/icon-192.png | gemini-neon-export/files/assets/icon-192.png
+  [4x 7e6148a476cc] assets/icon-512.png | gemini-neon-export/files/assets/icon-512.png | gemini-neon-export/files/store-assets/android/play-icon-512.png | store-assets/android/play-icon-512.png
+  [2x a3f4df5522c2] assets/icon-maskable-512.png | gemini-neon-export/files/assets/icon-maskable-512.png
+  [2x 0d542e0c8804] assets/vendor/pdfjs/LICENSE | gemini-neon-export/files/assets/vendor/pdfjs/LICENSE
+  [2x 27fc2a057a00] assets/vendor/pdfjs/pdf.min.mjs | gemini-neon-export/files/assets/vendor/pdfjs/pdf.min.mjs
+  [2x 1baa1844c89c] assets/vendor/pdfjs/pdf.worker.min.mjs | gemini-neon-export/files/assets/vendor/pdfjs/pdf.worker.min.mjs
+  [2x 73b1941819a9] css/styles.css | packages/web-core/css/styles.css
+  [2x e893a6828c5a] data/bundle.js | gemini-neon-export/files/data/bundle.js
+  [4x f81a3a9b4487] data/courses.json | gemini-neon-export/files/data/courses.json | gemini-neon-export/files/packages/shared-data/courses.json | packages/shared-data/courses.json
+  [2x 3aa3b21f435c] data/flashcards-26egc01.js | gemini-neon-export/files/data/flashcards-26egc01.js
+  [4x 775812878595] data/materials/index.json | gemini-neon-export/files/data/materials/index.json | gemini-neon-export/files/packages/shared-data/materials/index.json | packages/shared-data/materials/index.json
+  [4x 2afccbe4470c] data/mcq/26CSC01.json | gemini-neon-export/files/data/mcq/26CSC01.json | gemini-neon-export/files/packages/shared-data/mcq/26CSC01.json | packages/shared-data/mcq/26CSC01.json
+  [4x 36525b28a82d] data/mcq/26CSC02.json | gemini-neon-export/files/data/mcq/26CSC02.json | gemini-neon-export/files/packages/shared-data/mcq/26CSC02.json | packages/shared-data/mcq/26CSC02.json
+  [4x 4c6089649b39] data/mcq/26ECC40.json | gemini-neon-export/files/data/mcq/26ECC40.json | gemini-neon-export/files/packages/shared-data/mcq/26ECC40.json | packages/shared-data/mcq/26ECC40.json
+  [4x 5bd22b7fe94f] data/mcq/26ECC41.json | gemini-neon-export/files/data/mcq/26ECC41.json | gemini-neon-export/files/packages/shared-data/mcq/26ECC41.json | packages/shared-data/mcq/26ECC41.json
+  [4x 90c0f7810aad] data/mcq/26EGC01.json | gemini-neon-export/files/data/mcq/26EGC01.json | gemini-neon-export/files/packages/shared-data/mcq/26EGC01.json | packages/shared-data/mcq/26EGC01.json
+  [4x a1dac9b1742c] data/mcq/26EGC02.json | gemini-neon-export/files/data/mcq/26EGC02.json | gemini-neon-export/files/packages/shared-data/mcq/26EGC02.json | packages/shared-data/mcq/26EGC02.json
+  [4x 359f3e0f9da0] data/mcq/26MEC02.json | gemini-neon-export/files/data/mcq/26MEC02.json | gemini-neon-export/files/packages/shared-data/mcq/26MEC02.json | packages/shared-data/mcq/26MEC02.json
+  [4x 52e19a20ad28] data/mcq/26MTC01.json | gemini-neon-export/files/data/mcq/26MTC01.json | gemini-neon-export/files/packages/shared-data/mcq/26MTC01.json | packages/shared-data/mcq/26MTC01.json
+  [4x c2d3f96a3636] data/mcq/26PYC01.json | gemini-neon-export/files/data/mcq/26PYC01.json | gemini-neon-export/files/packages/shared-data/mcq/26PYC01.json | packages/shared-data/mcq/26PYC01.json
+  [4x 443dfbcb1b1a] data/mcq/26PYC02.json | gemini-neon-export/files/data/mcq/26PYC02.json | gemini-neon-export/files/packages/shared-data/mcq/26PYC02.json | packages/shared-data/mcq/26PYC02.json
+  [4x 5ea94624ad11] data/pyq/index.json | gemini-neon-export/files/data/pyq/index.json | gemini-neon-export/files/packages/shared-data/pyq/index.json | packages/shared-data/pyq/index.json
+  [4x 74f879e9956f] data/revision/26CSC01.json | gemini-neon-export/files/data/revision/26CSC01.json | gemini-neon-export/files/packages/shared-data/revision/26CSC01.json | packages/shared-data/revision/26CSC01.json
+  [4x 7711144e21b2] data/revision/26CSC02.json | gemini-neon-export/files/data/revision/26CSC02.json | gemini-neon-export/files/packages/shared-data/revision/26CSC02.json | packages/shared-data/revision/26CSC02.json
+  [4x 7b062083ee8e] data/revision/26ECC40.json | gemini-neon-export/files/data/revision/26ECC40.json | gemini-neon-export/files/packages/shared-data/revision/26ECC40.json | packages/shared-data/revision/26ECC40.json
+  [4x 45b1950e3074] data/revision/26ECC41.json | gemini-neon-export/files/data/revision/26ECC41.json | gemini-neon-export/files/packages/shared-data/revision/26ECC41.json | packages/shared-data/revision/26ECC41.json
+  [4x 50f9dcd6c16b] data/revision/26EGC01.json | gemini-neon-export/files/data/revision/26EGC01.json | gemini-neon-export/files/packages/shared-data/revision/26EGC01.json | packages/shared-data/revision/26EGC01.json
+  [4x 29a1b38f4990] data/revision/26EGC02.json | gemini-neon-export/files/data/revision/26EGC02.json | gemini-neon-export/files/packages/shared-data/revision/26EGC02.json | packages/shared-data/revision/26EGC02.json
+  [4x bde3537c9b43] data/revision/26MEC02.json | gemini-neon-export/files/data/revision/26MEC02.json | gemini-neon-export/files/packages/shared-data/revision/26MEC02.json | packages/shared-data/revision/26MEC02.json
+  [4x 2dd7f55c31a0] data/revision/26MTC01.json | gemini-neon-export/files/data/revision/26MTC01.json | gemini-neon-export/files/packages/shared-data/revision/26MTC01.json | packages/shared-data/revision/26MTC01.json
+  [4x 8bb616a903c2] data/revision/26PYC01.json | gemini-neon-export/files/data/revision/26PYC01.json | gemini-neon-export/files/packages/shared-data/revision/26PYC01.json | packages/shared-data/revision/26PYC01.json
+  [4x 686f4a8cae26] data/revision/26PYC02.json | gemini-neon-export/files/data/revision/26PYC02.json | gemini-neon-export/files/packages/shared-data/revision/26PYC02.json | packages/shared-data/revision/26PYC02.json
+  [4x be549ff33373] data/schemas/courses.schema.json | gemini-neon-export/files/data/schemas/courses.schema.json | gemini-neon-export/files/packages/shared-data/schemas/courses.schema.json | packages/shared-data/schemas/courses.schema.json
+  [4x 89b9611ad330] data/schemas/materials.schema.json | gemini-neon-export/files/data/schemas/materials.schema.json | gemini-neon-export/files/packages/shared-data/schemas/materials.schema.json | packages/shared-data/schemas/materials.schema.json
+  [4x 44aa91437883] data/schemas/mcq.schema.json | gemini-neon-export/files/data/schemas/mcq.schema.json | gemini-neon-export/files/packages/shared-data/schemas/mcq.schema.json | packages/shared-data/schemas/mcq.schema.json
+  [4x 6e8145d8471b] data/schemas/pyq.schema.json | gemini-neon-export/files/data/schemas/pyq.schema.json | gemini-neon-export/files/packages/shared-data/schemas/pyq.schema.json | packages/shared-data/schemas/pyq.schema.json
+  [4x c11417d537d6] data/schemas/revision.schema.json | gemini-neon-export/files/data/schemas/revision.schema.json | gemini-neon-export/files/packages/shared-data/schemas/revision.schema.json | packages/shared-data/schemas/revision.schema.json
+  [4x 5a1235306419] data/schemas/units.schema.json | gemini-neon-export/files/data/schemas/units.schema.json | gemini-neon-export/files/packages/shared-data/schemas/units.schema.json | packages/shared-data/schemas/units.schema.json
+  [2x 600a03b952a2] data/search-index.json | gemini-neon-export/files/data/search-index.json
+  [4x 2b2dc390a98d] data/units/26CSC01.json | gemini-neon-export/files/data/units/26CSC01.json | gemini-neon-export/files/packages/shared-data/units/26CSC01.json | packages/shared-data/units/26CSC01.json
+  [4x 66f123d1066f] data/units/26CSC02.json | gemini-neon-export/files/data/units/26CSC02.json | gemini-neon-export/files/packages/shared-data/units/26CSC02.json | packages/shared-data/units/26CSC02.json
+  [4x eb75252d1e9f] data/units/26ECC40.json | gemini-neon-export/files/data/units/26ECC40.json | gemini-neon-export/files/packages/shared-data/units/26ECC40.json | packages/shared-data/units/26ECC40.json
+  [4x c4bc113ac552] data/units/26ECC41.json | gemini-neon-export/files/data/units/26ECC41.json | gemini-neon-export/files/packages/shared-data/units/26ECC41.json | packages/shared-data/units/26ECC41.json
+  [4x e1822b3bc5b7] data/units/26EGC01.json | gemini-neon-export/files/data/units/26EGC01.json | gemini-neon-export/files/packages/shared-data/units/26EGC01.json | packages/shared-data/units/26EGC01.json
+  [4x 847d1b2e0578] data/units/26EGC02.json | gemini-neon-export/files/data/units/26EGC02.json | gemini-neon-export/files/packages/shared-data/units/26EGC02.json | packages/shared-data/units/26EGC02.json
+  [4x 9fbcd85dbf4d] data/units/26MEC02.json | gemini-neon-export/files/data/units/26MEC02.json | gemini-neon-export/files/packages/shared-data/units/26MEC02.json | packages/shared-data/units/26MEC02.json
+  [4x 2a701a837f15] data/units/26MTC01.json | gemini-neon-export/files/data/units/26MTC01.json | gemini-neon-export/files/packages/shared-data/units/26MTC01.json | packages/shared-data/units/26MTC01.json
+  [4x e932080fe21a] data/units/26PYC01.json | gemini-neon-export/files/data/units/26PYC01.json | gemini-neon-export/files/packages/shared-data/units/26PYC01.json | packages/shared-data/units/26PYC01.json
+  [4x dc1b08f78ba9] data/units/26PYC02.json | gemini-neon-export/files/data/units/26PYC02.json | gemini-neon-export/files/packages/shared-data/units/26PYC02.json | packages/shared-data/units/26PYC02.json
+  [2x 146ac7e042f3] docs/analysis_report.md | gemini-neon-export/files/docs/analysis_report.md
+  [2x fa9dcd83efba] gemini-neon-export/files/js/auth.js | gemini-neon-export/files/packages/web-core/js/auth.js
+  [2x 502cd579e6f0] gemini-neon-export/files/js/cloud-sync.js | gemini-neon-export/files/packages/web-core/js/cloud-sync.js
+  [2x 7667f8c1513d] gemini-neon-export/files/js/common.js | gemini-neon-export/files/packages/web-core/js/common.js
+  [2x 0afe76cb271a] gemini-neon-export/files/js/cram.js | gemini-neon-export/files/packages/web-core/js/cram.js
+  [2x ff33cc96c6bc] gemini-neon-export/files/js/downloads.js | gemini-neon-export/files/packages/web-core/js/downloads.js
+  [2x 04362911158e] gemini-neon-export/files/js/egc-flashcards.js | gemini-neon-export/files/packages/web-core/js/egc-flashcards.js
+  [2x ae8525a502c2] gemini-neon-export/files/js/feature-registry.js | gemini-neon-export/files/packages/web-core/js/feature-registry.js
+  [2x 183dbedd7143] gemini-neon-export/files/js/home.js | gemini-neon-export/files/packages/web-core/js/home.js
+  [2x 419a1555d00c] gemini-neon-export/files/js/mobile-reader.js | gemini-neon-export/files/packages/web-core/js/mobile-reader.js
+  [2x 8ac2e4098b46] gemini-neon-export/files/js/pages.js | gemini-neon-export/files/packages/web-core/js/pages.js
+  [4x a5f4fc1b7803] gemini-neon-export/files/js/simulators.js | gemini-neon-export/files/packages/web-core/js/simulators.js | js/simulators.js | packages/web-core/js/simulators.js
+  [2x 5cfc8ec189ff] gemini-neon-export/files/js/study-tools.js | gemini-neon-export/files/packages/web-core/js/study-tools.js
+  [2x b90761a93e0a] gemini-neon-export/files/js/subject.js | gemini-neon-export/files/packages/web-core/js/subject.js
+  [2x d79db51c624f] gemini-neon-export/files/legal/privacy-policy.html | legal/privacy-policy.html
+  [2x 8a383931229d] gemini-neon-export/files/legal/terms-of-use.html | legal/terms-of-use.html
+  [2x b0d5adac2656] gemini-neon-export/files/manifest.webmanifest | manifest.webmanifest
+  [2x 9e28d6027331] gemini-neon-export/files/materials/26EGC01/unit3_introduction_to_writing_skills.pdf | materials/26EGC01/unit3_introduction_to_writing_skills.pdf
+  [2x 85ba4d5ef57c] gemini-neon-export/files/materials/26EGC01/unit4_professional_writing_skills.pdf | materials/26EGC01/unit4_professional_writing_skills.pdf
+  [2x 80f9226c9f6a] gemini-neon-export/files/materials/26EGC01/unit5_engineering_report_writing.pdf | materials/26EGC01/unit5_engineering_report_writing.pdf
+  [2x 9aeb98352e0a] gemini-neon-export/files/packages/platform-bridge/package.json | packages/platform-bridge/package.json
+  [2x 62dd0e351c91] gemini-neon-export/files/packages/platform-bridge/platform-bridge.js | packages/platform-bridge/platform-bridge.js
+  [2x cd6a244b4330] gemini-neon-export/files/packages/web-core/package.json | packages/web-core/package.json
+  [2x 6e66636fefa7] gemini-neon-export/files/pages/26CSC01.html | pages/26CSC01.html
+  [2x 08d6d2078e6b] gemini-neon-export/files/pages/26ECC40.html | pages/26ECC40.html
+  [2x e70080f06687] gemini-neon-export/files/pages/26EGC01.html | pages/26EGC01.html
+  [2x f1b646928190] gemini-neon-export/files/pages/26MTC01.html | pages/26MTC01.html
+  [2x 20df43f47acd] gemini-neon-export/files/pages/26PYC01.html | pages/26PYC01.html
+  [2x 0cea7d9b102a] gemini-neon-export/files/pages/account.html | pages/account.html
+  [2x 974abffa137e] gemini-neon-export/files/pages/cram.html | pages/cram.html
+  [2x 86ac4de31eed] gemini-neon-export/files/pages/downloads.html | pages/downloads.html
+  [2x 92c3cbb67439] gemini-neon-export/files/pages/materials.html | pages/materials.html
+  [2x 3278d9bee976] gemini-neon-export/files/pages/pyq.html | pages/pyq.html
+  [2x 6404f7b8fccd] gemini-neon-export/files/pages/quick-glance.html | pages/quick-glance.html
+  [2x a98b76205aa0] gemini-neon-export/files/pages/studio.html | pages/studio.html
+  [2x 537c141d5446] gemini-neon-export/files/pyq/26CSC01/2022-Apr_20CSC01_PPS-Set1.pdf | pyq/26CSC01/2022-Apr_20CSC01_PPS-Set1.pdf
+  [2x 17c30b5d8eb8] gemini-neon-export/files/pyq/26CSC01/2023-Mar_22CSC01_PSP.pdf | pyq/26CSC01/2023-Mar_22CSC01_PSP.pdf
+  [2x fb340d155456] gemini-neon-export/files/pyq/26CSC01/2025-Jan_22CSC01N_PSPC.pdf | pyq/26CSC01/2025-Jan_22CSC01N_PSPC.pdf
+  [2x 9f9f46c2df87] gemini-neon-export/files/pyq/26EGC01/2022-Apr_20EGC01_English.pdf | pyq/26EGC01/2022-Apr_20EGC01_English.pdf
+  [2x 05f9e465fe14] gemini-neon-export/files/pyq/26EGC01/2023-Mar_22EGC01_English.pdf | pyq/26EGC01/2023-Mar_22EGC01_English.pdf
+  [2x e05ed919d521] gemini-neon-export/files/pyq/26EGC01/2025-Jan_22EGC01N_English.pdf | pyq/26EGC01/2025-Jan_22EGC01N_English.pdf
+  [2x 8eb917542a7e] gemini-neon-export/files/pyq/26MTC01/2022-Apr_20MTC01_Linear-Algebra-and-Calculus.pdf | pyq/26MTC01/2022-Apr_20MTC01_Linear-Algebra-and-Calculus.pdf
+  [2x df5d807faf53] gemini-neon-export/files/pyq/26MTC01/2022-Apr_20MTC05_Calculus.pdf | pyq/26MTC01/2022-Apr_20MTC05_Calculus.pdf
+  [2x d488e5a836ce] gemini-neon-export/files/pyq/26MTC01/2023-Mar_22MTC01_Linear-Algebra-and-Calculus.pdf | pyq/26MTC01/2023-Mar_22MTC01_Linear-Algebra-and-Calculus.pdf
+  [2x 399e1e9be95d] gemini-neon-export/files/pyq/26MTC01/2023-Mar_22MTC02_Calculus.pdf | pyq/26MTC01/2023-Mar_22MTC02_Calculus.pdf
+  [2x 7a6938c7cb79] gemini-neon-export/files/pyq/26MTC01/2025-Jan_22MTC01_Linear-Algebra-and-Calculus.pdf | pyq/26MTC01/2025-Jan_22MTC01_Linear-Algebra-and-Calculus.pdf
+  [2x f5e50f671070] gemini-neon-export/files/pyq/26MTC01/2025-Jan_22MTC02_Calculus.pdf | pyq/26MTC01/2025-Jan_22MTC02_Calculus.pdf
+  [2x 0a4079a83b27] gemini-neon-export/files/pyq/26PYC01/2023-Mar_22PYC01_Optics-and-Semiconductor-Physics.pdf | pyq/26PYC01/2023-Mar_22PYC01_Optics-and-Semiconductor-Physics.pdf
+  [2x 30ca77b268a2] gemini-neon-export/files/pyq/26PYC01/2025-Jan_22PYC01_Optics-and-Semiconductor-Physics.pdf | pyq/26PYC01/2025-Jan_22PYC01_Optics-and-Semiconductor-Physics.pdf
+  [2x 35fd2b4a0f34] gemini-neon-export/files/robots.txt | robots.txt
+  [2x 69b9bb89a382] gemini-neon-export/files/scripts/build-dist.py | scripts/build-dist.py
+  [2x 18f67d843fb8] gemini-neon-export/files/scripts/build-platforms.py | scripts/build-platforms.py
+  [2x f8084fee5b4d] gemini-neon-export/files/scripts/classify_scans.py | scripts/classify_scans.py
+  [2x 52791a5636c9] gemini-neon-export/files/scripts/generate_store_assets.py | scripts/generate_store_assets.py
+  [2x 62615482bb60] gemini-neon-export/files/scripts/sync-bundle.py | scripts/sync-bundle.py
+  [2x 4e73e3dedf86] gemini-neon-export/files/sitemap.xml | sitemap.xml
+  [2x 78b1a33f43b3] gemini-neon-export/files/store-assets/android/feature-graphic-1024x500.png | store-assets/android/feature-graphic-1024x500.png
+  [2x a3c3e8344cdd] gemini-neon-export/files/store-assets/app-store-listing.md | store-assets/app-store-listing.md
+  [2x 5d410958d40d] gemini-neon-export/files/store-assets/ios/AppIcon-1024.png | store-assets/ios/AppIcon-1024.png
+  [2x c6bacf1a2832] gemini-neon-export/files/store-assets/play-store-listing.md | store-assets/play-store-listing.md
+  [2x a08f7508f1fa] gemini-neon-export/files/store-assets/splash-2732x2732.png | store-assets/splash-2732x2732.png
+  [2x 852301e34556] gemini-neon-export/files/supabase/migrations/001_student_accounts_and_progress.sql | supabase/migrations/001_student_accounts_and_progress.sql
+  [2x a639c1325dff] gemini-neon-export/files/tests/check_bundle.py | tests/check_bundle.py
+  [2x 4537593ff32f] gemini-neon-export/files/tests/check_contrast.py | tests/check_contrast.py
+  [2x 8efd2976de73] gemini-neon-export/files/tests/check_links.py | tests/check_links.py
+  [2x d855fe91782b] gemini-neon-export/files/tests/check_mcq.py | tests/check_mcq.py
+  [2x ae918150b30e] gemini-neon-export/files/tests/check_schemas_and_seo.py | tests/check_schemas_and_seo.py
+  [2x c3895230f237] gemini-neon-export/files/tests/check_security.py | tests/check_security.py
+  [2x a28749b66305] gemini-neon-export/files/tests/check_syllabus.py | tests/check_syllabus.py
+  [2x 0e6ab8e52987] gemini-neon-export/files/tests/check_taste.py | tests/check_taste.py
+  [2x 8e031a58a4fc] gemini-neon-export/files/tests/test_dom.mjs | tests/test_dom.mjs
+  [2x ab359f19151b] gemini-neon-export/files/tests/test_mobile.mjs | tests/test_mobile.mjs
+  [2x dd4ae5ec3996] gemini-neon-export/files/tests/test_sync_merge.mjs | tests/test_sync_merge.mjs
+  [2x 84e8f115491a] gemini-neon-export/files/vercel.json | vercel.json
+  [2x d6cb52183188] js/auth.js | packages/web-core/js/auth.js
+  [2x 2cdcffbe6077] js/cloud-sync.js | packages/web-core/js/cloud-sync.js
+  [2x bfd3e4eaf6d3] js/common.js | packages/web-core/js/common.js
+  [2x 951af6c5b998] js/cram.js | packages/web-core/js/cram.js
+  [2x f101ef766809] js/downloads.js | packages/web-core/js/downloads.js
+  [2x ce758538f761] js/egc-flashcards.js | packages/web-core/js/egc-flashcards.js
+  [2x 7c4c591ecb8a] js/feature-registry.js | packages/web-core/js/feature-registry.js
+  [2x 879867f550ef] js/home.js | packages/web-core/js/home.js
+  [2x 90d04217fa14] js/mobile-reader.js | packages/web-core/js/mobile-reader.js
+  [2x fe87bd795383] js/pages.js | packages/web-core/js/pages.js
+  [2x 1174a986fc30] js/study-tools.js | packages/web-core/js/study-tools.js
+  [2x f7eaec2c95a5] js/subject.js | packages/web-core/js/subject.js
+=== CI STEPS ===
+      - name: Checkout repository
+      - name: Set up Python
+      - name: Set up Node.js
+      - name: Install Python test dependencies
+      - name: Verify packages/web-core matches root css and js
+      - name: Run Python checks (links, MCQ, syllabus, taste, contrast, bundle, schemas, SEO & security)
+      - name: Run JS syntax, clean-code linter, sync merge, sync race, conflict UI & platform bridge unit tests
+      - name: Setup Chrome for headless DOM, crawler, feature visibility & mobile tests
+      - name: Install Playwright (uses system Chrome if present)
+      - name: Run headless Chromium DOM, feature visibility, crawler, conflict UI & mobile viewport tests
+=== TEST RESULTS ON MAIN (7234229) ===
+>>> python3 tests/check_links.py
+Link & asset integrity passed across 21 HTML files, 14 PYQ PDFs, and 186 study materials.
+STATUS: PASS
+>>> python3 tests/check_mcq.py
+MCQ & Revision integrity passed (400 MCQs, 225 revision Qs) in 3.8ms.
+STATUS: PASS
+>>> python3 tests/check_syllabus.py
+Syllabus credits (20.5), hours (27), counts (5+5=10), and CO-PO matrix invariants passed.
+STATUS: PASS
+>>> python3 tests/check_taste.py
+Taste Skill CSS linter passed: zero violet/lavender, >= 16px body, >= 44px tap targets.
+STATUS: PASS
+>>> python3 tests/check_contrast.py
+WCAG contrast verifier passed across Light, Dark, and High-Contrast themes.
+STATUS: PASS
+>>> python3 tests/check_bundle.py
+Bundle and search-index are in sync.
+STATUS: PASS
+>>> python3 tests/check_schemas_and_seo.py
+Schemas, duplicate MCQ scan (400 Qs), zero-CDN, SEO meta (21 pages), sitemap, and SVG size gate passed.
+STATUS: PASS
+>>> python3 tests/check_security.py
+Security gate passed (OWASP headers, .gitignore, zero client secrets across 37 files, RLS enforced on 4 tables).
+STATUS: PASS
+>>> node tests/check_js.mjs
+JS syntax & clean-code linter passed across 38 files (api/_lib/merge.js, api/_lib/supabase.js, api/account/delete.js, api/account/export.js, api/account/profile.js, api/config.js, api/progress/sync.js, js/auth.js, js/cloud-sync.js, js/common.js, js/cram.js, js/downloads.js, js/egc-flashcards.js, js/feature-registry.js, js/home.js, js/mobile-reader.js, js/pages.js, js/platform-bridge.js, js/simulators.js, js/study-tools.js, js/subject.js, packages/platform-bridge/adapters/capacitor.js, packages/platform-bridge/adapters/tauri.js, packages/platform-bridge/adapters/web.js, packages/platform-bridge/platform-bridge.js, packages/web-core/js/auth.js, packages/web-core/js/cloud-sync.js, packages/web-core/js/common.js, packages/web-core/js/cram.js, packages/web-core/js/downloads.js, packages/web-core/js/egc-flashcards.js, packages/web-core/js/feature-registry.js, packages/web-core/js/home.js, packages/web-core/js/mobile-reader.js, packages/web-core/js/pages.js, packages/web-core/js/simulators.js, packages/web-core/js/study-tools.js, packages/web-core/js/subject.js).
+STATUS: PASS
+>>> node tests/test_sync_merge.mjs
+Cloud sync deterministic merge tests passed (both server api/_lib/merge.js and browser js/cloud-sync.js).
+STATUS: PASS
+>>> node tests/test_sync_race.mjs
+Sync race-condition & bounded retry tests passed (insert 23505 race, conditional PATCH 409, and merged retry).
+STATUS: PASS
+>>> node tests/test_conflict_ui.mjs
+Sync Conflict Review modal UI tests passed (Keep this device, Keep cloud, Keep both, Escape).
+STATUS: PASS
+>>> node tests/test_platform_bridge.mjs
+Cross-platform CSPlatform bridge (Web, Capacitor iOS/Android, Tauri Desktop) & CSFeatures registry tests passed.
+STATUS: PASS
+>>> node tests/check_feature_visibility.mjs
+[mobile-390] checking index.html (7 features)...
+[mobile-390] checking pages/cram.html (1 features)...
+[mobile-390] checking pages/downloads.html (1 features)...
+[mobile-390] checking pages/materials.html (1 features)...
+[mobile-390] checking pages/quick-glance.html (1 features)...
+[mobile-390] checking pages/pyq.html (1 features)...
+[mobile-390] checking pages/progress.html (2 features)...
+[mobile-390] checking pages/account.html (2 features)...
+[mobile-390] checking pages/studio.html (1 features)...
+[mobile-390] checking pages/about.html (1 features)...
+[mobile-390] checking pages/26MTC01.html#units (1 features)...
+[mobile-390] checking pages/26CSC01.html#units (1 features)...
+[mobile-390] checking pages/26PYC01.html#units (1 features)...
+[mobile-390] checking pages/26ECC40.html#units (1 features)...
+[mobile-390] checking pages/26EGC01.html#flashcards (1 features)...
+[mobile-390] checking pages/26MTC01.html#mcq (1 features)...
+[mobile-390] checking pages/26PYC02.html#logbook (1 features)...
+[desktop-1440] checking index.html (7 features)...
+[desktop-1440] checking pages/cram.html (1 features)...
+[desktop-1440] checking pages/downloads.html (1 features)...
+[desktop-1440] checking pages/materials.html (1 features)...
+[desktop-1440] checking pages/quick-glance.html (1 features)...
+[desktop-1440] checking pages/pyq.html (1 features)...
+[desktop-1440] checking pages/progress.html (2 features)...
+[desktop-1440] checking pages/account.html (2 features)...
+[desktop-1440] checking pages/studio.html (1 features)...
+[desktop-1440] checking pages/about.html (1 features)...
+[desktop-1440] checking pages/26MTC01.html#units (1 features)...
+[desktop-1440] checking pages/26CSC01.html#units (1 features)...
+[desktop-1440] checking pages/26PYC01.html#units (1 features)...
+[desktop-1440] checking pages/26ECC40.html#units (1 features)...
+[desktop-1440] checking pages/26EGC01.html#flashcards (1 features)...
+[desktop-1440] checking pages/26MTC01.html#mcq (1 features)...
+[desktop-1440] checking pages/26PYC02.html#logbook (1 features)...
+Feature visibility & Command Palette check passed across 25 features at 390px and 1440px.
+STATUS: PASS
+>>> node tests/crawl_all_pages.mjs
+Full site crawl passed across 23 pages x 3 themes + offline SW verification (0 console/page/network errors).
+STATUS: PASS
+>>> node tests/test_dom.mjs
+Headless DOM & 4-breakpoint viewport tests passed across all 21 pages + file:// mode.
+STATUS: PASS
+>>> node tests/test_mobile.mjs
+Mobile emulation tests passed across all 21 pages on 320px, 360px, 390px, and 430px (PDF canvas, swipe flashcards, exam sticky bar).
+STATUS: PASS
