@@ -1,0 +1,1069 @@
+(function () {
+  function tokenSet(str) {
+    return String(str || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(function (w) { return w.length > 2; });
+  }
+
+  function tokenOverlap(a, b) {
+    const sa = tokenSet(a);
+    const sb = tokenSet(b);
+    if (!sa.length || !sb.length) return 0;
+    const setA = {};
+    sa.forEach(function (w) { setA[w] = true; });
+    const setB = {};
+    sb.forEach(function (w) { setB[w] = true; });
+    const keysA = Object.keys(setA);
+    const keysB = Object.keys(setB);
+    let inter = 0;
+    keysA.forEach(function (w) { if (setB[w]) inter++; });
+    const union = keysA.length + keysB.length - inter;
+    return union ? inter / union : 0;
+  }
+
+  function renderQuickGlance(data, esc, fmt) {
+    const sel = document.getElementById("qgCourseFilter");
+    const container = document.getElementById("qgContainer");
+    const printBtn = document.getElementById("qgPrintBtn");
+    if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+    if (sel) {
+      sel.innerHTML = '<option value="all">All 10 Semester-1 Courses</option>' +
+        data.courses.courses.map(function (c) {
+          return '<option value="' + esc(c.code) + '">' + esc(c.code) + ' — ' + esc(c.title) + '</option>';
+        }).join("");
+      sel.addEventListener("change", renderQg);
+    }
+    function renderQg() {
+      const filter = sel ? sel.value : "all";
+      const prof = window.CS.getProgress().studentProfile || { name: "", roll: "" };
+      const list = data.courses.courses.filter(function (c) { return filter === "all" || c.code === filter; });
+      const headBanner = (prof.name || prof.roll)
+        ? '<div class="print-only callout" style="margin-bottom:16px"><strong>CBIT R26 Semester-1 Quick Glance</strong> · Student: ' + esc(prof.name || "—") + ' · Roll No: ' + esc(prof.roll || "—") + '</div>'
+        : '';
+      container.innerHTML = headBanner + list.map(function (c) {
+        const uData = data.units[c.code];
+        if (!uData) return "";
+        return '<section class="card" style="margin-bottom:24px">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px">' +
+            '<div><span class="mono badge badge--accent">' + esc(c.code) + '</span> <h2 style="display:inline;margin-left:8px;font-size:1.35rem">' + esc(c.title) + '</h2></div>' +
+            '<a class="btn btn--sm btn--secondary no-print" href="' + esc(c.code) + '.html">Open full subject</a>' +
+          '</div>' +
+          '<div class="grid-2" style="margin-top:8px">' +
+            uData.units.map(function (u) {
+              return '<div class="glance-box"><h4>' + esc(u.title) + '</h4><ul>' + u.quickGlance.map(function (g) { return '<li>' + fmt(g, c.code) + '</li>'; }).join("") + '</ul></div>';
+            }).join("") +
+          '</div>' +
+        '</section>';
+      }).join("");
+    }
+    renderQg();
+  }
+
+  function renderPyqPage(data, esc, fmt) {
+    const pyq = data.pyq;
+    if (!pyq) return;
+    const subjSel = document.getElementById("pyqSubjectFilter");
+    const yearSel = document.getElementById("pyqYearFilter");
+    const statusSel = document.getElementById("pyqStatusFilter");
+    const officialGrid = document.getElementById("officialPyqGrid");
+    const sampleGrid = document.getElementById("samplePyqGrid");
+
+    const years = Array.from(new Set(pyq.officialPapers.map(function (p) { return p.year; }))).sort().reverse();
+    if (subjSel) {
+      subjSel.innerHTML = '<option value="all">All Subjects</option>' +
+        data.courses.courses.filter(function (c) { return c.type === "Theory"; }).map(function (c) {
+          return '<option value="' + esc(c.code) + '">' + esc(c.code) + ' — ' + esc(c.title) + '</option>';
+        }).join("");
+      subjSel.addEventListener("change", renderPyq);
+    }
+    if (yearSel) {
+      yearSel.innerHTML = '<option value="all">All Years</option>' + years.map(function (y) { return '<option value="' + esc(y) + '">' + esc(y) + '</option>'; }).join("");
+      yearSel.addEventListener("change", renderPyq);
+    }
+    if (statusSel) statusSel.addEventListener("change", renderPyq);
+
+    function renderAnalyzer() {
+      const host = document.getElementById("pyqAnalyzerHost");
+      if (!host) return;
+      const counts = {};
+      pyq.officialPapers.forEach(function (p) {
+        if (!counts[p.course]) counts[p.course] = { total: 0, u1: 0, u2: 0, u3: 0, u4: 0, u5: 0 };
+        const row = counts[p.course];
+        row.total++;
+        const m = p.mappedUnits || "";
+        if (/I-V|Full/i.test(m)) { row.u1++; row.u2++; row.u3++; row.u4++; row.u5++; }
+        else if (/I-IV/i.test(m)) { row.u1++; row.u2++; row.u3++; row.u4++; }
+        else if (/I-III/i.test(m)) { row.u1++; row.u2++; row.u3++; }
+        else if (/I-II/i.test(m)) { row.u1++; row.u2++; }
+      });
+      const rowsHtml = ["26MTC01", "26PYC01", "26CSC01", "26EGC01", "26ECC40"].map(function (code) {
+        const c = counts[code] || { total: 0, u1: 0, u2: 0, u3: 0, u4: 0, u5: 0 };
+        return '<tr><th scope="row" class="mono">' + code + '</th><td class="num">' + c.total + '</td><td class="num">' + c.u1 + '</td><td class="num">' + c.u2 + '</td><td class="num">' + c.u3 + '</td><td class="num">' + c.u4 + '</td><td class="num">' + c.u5 + '</td></tr>';
+      }).join("");
+      host.innerHTML =
+        '<div class="card">' +
+          '<h3>PYQ Unit-Coverage Frequency Analyzer</h3>' +
+          '<p class="muted" style="font-size:0.875rem">Derived directly from <code>data/pyq/index.json</code> mappedUnits metadata.</p>' +
+          '<div class="table-wrap"><table><caption>Official PYQ Unit Coverage Matrix</caption><thead><tr><th scope="col">Course</th><th scope="col" class="num">PDFs</th><th scope="col" class="num">U1</th><th scope="col" class="num">U2</th><th scope="col" class="num">U3</th><th scope="col" class="num">U4</th><th scope="col" class="num">U5</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+        '</div>';
+    }
+
+    function renderDiffAndGuide() {
+      const host = document.getElementById("pyqToolsHost");
+      if (!host) return;
+      host.innerHTML =
+        '<div class="grid-2">' +
+          '<div class="card">' +
+            '<h3>Regulation Diff Viewer (R20/R22 vs R26)</h3>' +
+            '<div class="table-wrap"><table><caption>R20/R22 to R26 Topic Alignment</caption><thead><tr><th scope="col">Course</th><th scope="col">Carryover Units</th><th scope="col">Brand New in R26</th></tr></thead><tbody>' +
+              '<tr><th scope="row" class="mono">26MTC01</th><td>Units I–III (Calculus, Partial Diff, DE)</td><td>Units IV–V (Numerical Methods, Interpolation)</td></tr>' +
+              '<tr><th scope="row" class="mono">26PYC01</th><td>Units I–IV (Optics, Lasers, QM, Semicond)</td><td>Unit V (Quantum Computing)</td></tr>' +
+              '<tr><th scope="row" class="mono">26CSC01</th><td>Units I–V (Full C syllabus overlap)</td><td>Sequence alignment updates</td></tr>' +
+              '<tr><th scope="row" class="mono">26EGC01</th><td>Units I–V (Communication, Reading, Writing)</td><td>Unit V Engineering-specific tasks</td></tr>' +
+              '<tr><th scope="row" class="mono">26ECC40</th><td>None in archive</td><td>Full course (Diodes/CRO, BJT/FET, Op-Amps, Sensors, LabVIEW/myRIO)</td></tr>' +
+            '</tbody></table></div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<h3>Local PYQ Metadata Helper</h3>' +
+            '<p class="muted" style="font-size:0.875rem">Select a local PDF to generate a ready-to-paste <code>data/pyq/index.json</code> entry.</p>' +
+            '<div class="grid-2">' +
+              '<div><label for="metaCourse" class="muted">Course</label><select id="metaCourse" class="select-input" style="width:100%">' +
+                data.courses.courses.filter(function (c) { return c.type === "Theory"; }).map(function (c) { return '<option value="' + c.code + '">' + c.code + '</option>'; }).join("") +
+              '</select></div>' +
+              '<div><label for="metaYear" class="muted">Year</label><input id="metaYear" class="text-input" value="2026"></div>' +
+              '<div><label for="metaSess" class="muted">Session</label><input id="metaSess" class="text-input" value="December 2026"></div>' +
+              '<div><label for="metaReg" class="muted">Regulation</label><input id="metaReg" class="text-input" value="R26"></div>' +
+            '</div>' +
+            '<label for="metaPdfFile" class="muted">Local PDF File</label><input id="metaPdfFile" type="file" accept=".pdf" class="text-input">' +
+            '<pre id="metaJsonOut" class="code-block" style="white-space:pre-wrap"></pre>' +
+            '<button type="button" id="copyMetaBtn" class="btn btn--sm btn--secondary">Copy JSON Snippet</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid-2" style="margin-top:16px">' +
+          '<details class="card"><summary style="cursor:pointer;font-weight:600">PYQ Batch Offline Manifest (' + pyq.officialPapers.length + ' PDFs)</summary>' +
+            '<div class="table-wrap" style="margin-top:12px"><table><caption>Indexed PDF Paths</caption><thead><tr><th scope="col">Course</th><th scope="col">Relative Path</th><th scope="col">Status</th></tr></thead><tbody>' +
+              pyq.officialPapers.map(function (p) {
+                return '<tr><td class="mono">' + esc(p.course) + '</td><td class="mono">' + esc(p.file) + '</td><td><span class="badge badge--ok">Indexed</span></td></tr>';
+              }).join("") +
+            '</tbody></table></div>' +
+          '</details>' +
+          '<details class="card"><summary style="cursor:pointer;font-weight:600">How to Contribute Official R26 PYQs via GitHub PR</summary>' +
+            '<ol class="concept-list" style="margin-top:10px">' +
+              '<li>Name the file <code>YYYY-Mon_CODE_Title.pdf</code> (e.g. <code>2026-Dec_26ECC40_BES-Main.pdf</code>).</li>' +
+              '<li>Place it inside <code>pyq/&lt;COURSE_CODE&gt;/</code>.</li>' +
+              '<li>Add its JSON object to <code>officialPapers</code> in <code>data/pyq/index.json</code>.</li>' +
+              '<li>Run <code>python3 scripts/sync-bundle.py</code> and <code>python3 tests/check_links.py</code> before opening the PR.</li>' +
+            '</ol>' +
+          '</details>' +
+        '</div>';
+
+      function updateMetaSnippet() {
+        const c = document.getElementById("metaCourse").value;
+        const y = document.getElementById("metaYear").value.trim() || "2026";
+        const s = document.getElementById("metaSess").value.trim() || "December 2026";
+        const r = document.getElementById("metaReg").value.trim() || "R26";
+        const fInput = document.getElementById("metaPdfFile");
+        const fname = (fInput.files && fInput.files[0]) ? fInput.files[0].name : (y + "-Dec_" + c + "_Main.pdf");
+        const obj = {
+          id: "pyq-" + c.toLowerCase() + "-" + y,
+          course: c,
+          legacyCode: c,
+          title: c + " Official SEE Paper",
+          year: y,
+          session: s,
+          regulation: r,
+          mappedUnits: "Units I-V",
+          file: "pyq/" + c + "/" + fname,
+          source: "pyq"
+        };
+        document.getElementById("metaJsonOut").textContent = JSON.stringify(obj, null, 2);
+      }
+      ["metaCourse","metaYear","metaSess","metaReg","metaPdfFile"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", updateMetaSnippet);
+        document.getElementById(id).addEventListener("change", updateMetaSnippet);
+      });
+      document.getElementById("copyMetaBtn").addEventListener("click", function () {
+        window.CS.copyText(document.getElementById("metaJsonOut").textContent, "PYQ JSON");
+      });
+      updateMetaSnippet();
+    }
+
+    function openSplitViewer(paper) {
+      const host = document.getElementById("pyqSplitHost");
+      if (!host) return;
+      window.CS.ensureUnitLoaded(paper.course).then(function (uData) {
+        const checklist = (uData && uData.units) ? uData.units.map(function (u) {
+          const done = window.CS.isUnitComplete(paper.course, u.unit);
+          return '<div class="glance-box"><strong>' + esc(u.title) + '</strong> (' + (done ? "Completed" : "Pending") + ')<p class="muted" style="font-size:0.8125rem;margin-top:4px">' + esc(u.syllabusTopics) + '</p></div>';
+        }).join("") : "";
+        host.hidden = false;
+        host.innerHTML =
+          '<div class="card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+              '<h3>Side-by-Side Viewer: ' + esc(paper.title) + '</h3>' +
+              '<div class="row-wrap"><a class="btn btn--sm btn--secondary" href="../' + esc(paper.file) + '" target="_blank" rel="noopener">Open Native PDF</a><button type="button" id="closeSplitBtn" class="btn btn--sm btn--secondary">Close Viewer</button></div>' +
+            '</div>' +
+            '<div class="pyq-split">' +
+              '<iframe class="pyq-frame" title="' + esc(paper.title) + '" src="../' + esc(paper.file) + '"></iframe>' +
+              '<div class="stack">' +
+                '<strong>' + esc(paper.course) + ' R26 Unit Checklist (' + esc(paper.mappedUnits) + ')</strong>' +
+                checklist +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        document.getElementById("closeSplitBtn").addEventListener("click", function () { host.hidden = true; host.innerHTML = ""; });
+        host.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    const mockTimers = {};
+    function startSampleTimer(paperId, btnEl) {
+      const key = "cs_see_mock_" + paperId;
+      let endTs = Number(sessionStorage.getItem(key) || "0");
+      if (!endTs) {
+        endTs = Date.now() + 180 * 60 * 1000;
+        sessionStorage.setItem(key, String(endTs));
+      }
+      const badge = document.getElementById("mockTimer-" + paperId);
+      const warn = document.getElementById("mockWarn-" + paperId);
+      if (btnEl) btnEl.textContent = "Reset 3h Timer";
+      if (mockTimers[paperId]) clearInterval(mockTimers[paperId]);
+      function tick() {
+        const rem = Math.max(0, Math.ceil((endTs - Date.now()) / 1000));
+        if (badge) {
+          const h = Math.floor(rem / 3600);
+          const m = Math.floor((rem % 3600) / 60);
+          const s = rem % 60;
+          badge.textContent = h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        }
+        if (warn) warn.hidden = rem > 900;
+        if (rem <= 0) {
+          clearInterval(mockTimers[paperId]);
+          sessionStorage.removeItem(key);
+        }
+      }
+      tick();
+      mockTimers[paperId] = setInterval(tick, 1000);
+    }
+
+    function printSamplePaper(s) {
+      let host = document.getElementById("samplePrintHost");
+      if (!host) {
+        host = document.createElement("section");
+        host.id = "samplePrintHost";
+        document.getElementById("main").appendChild(host);
+      }
+      host.innerHTML =
+        '<div style="padding:24px;font-family:serif;color:#000">' +
+          '<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:12px;margin-bottom:16px">' +
+            '<h2>CHAITANYA BHARATHI INSTITUTE OF TECHNOLOGY (AUTONOMOUS)</h2>' +
+            '<p>B.E. / B.Tech Semester-I (R26 Model Sample Paper — Not Official PYQ)</p>' +
+            '<h3>' + esc(s.course) + ' — ' + esc(s.title) + '</h3>' +
+            '<p><strong>Time: 3 Hours</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Max Marks: ' + esc(s.maxMarks) + '</strong></p>' +
+          '</div>' +
+          '<h4>PART - A (Short Answer Questions)</h4>' +
+          '<ol>' + s.partA.map(function (q) { return '<li style="margin-bottom:8px">' + fmt(q, s.course) + '</li>'; }).join("") + '</ol>' +
+          '<h4 style="margin-top:20px">PART - B (Long Answer / Numericals)</h4>' +
+          '<ol>' + s.partB.map(function (q) { return '<li style="margin-bottom:10px">' + fmt(q, s.course) + '</li>'; }).join("") + '</ol>' +
+        '</div>';
+      document.body.classList.add("printing-sample-paper");
+      window.print();
+      setTimeout(function () { document.body.classList.remove("printing-sample-paper"); }, 500);
+    }
+
+    function renderPyq() {
+      const sVal = subjSel ? subjSel.value : "all";
+      const yVal = yearSel ? yearSel.value : "all";
+      const stVal = statusSel ? statusSel.value : "all";
+      const p = window.CS.getProgress();
+
+      const off = pyq.officialPapers.filter(function (item) {
+        const status = (p.pyqStatus[item.id] && p.pyqStatus[item.id].status) || "";
+        const matchSubj = sVal === "all" || item.course === sVal;
+        const matchYear = yVal === "all" || item.year === yVal;
+        const matchStat = stVal === "all" || (stVal === "unsolved" && status !== "Solved") || (stVal === "solved" && status === "Solved");
+        return matchSubj && matchYear && matchStat;
+      });
+
+      if (officialGrid) {
+        if (!off.length) {
+          officialGrid.innerHTML = '<div class="callout callout--warn"><strong>No official PYQs found for this filter.</strong><div style="margin-top:8px"><button type="button" id="pyqClearBtn" class="btn btn--sm btn--secondary">Clear Filters</button></div></div>';
+          const clr = document.getElementById("pyqClearBtn");
+          if (clr) clr.addEventListener("click", function () { subjSel.value = "all"; yearSel.value = "all"; if (statusSel) statusSel.value = "all"; renderPyq(); });
+        } else {
+          officialGrid.innerHTML = off.map(function (item) {
+            const stObj = p.pyqStatus[item.id];
+            const st = stObj ? stObj.status : "Unattempted";
+            return '<article class="card">' +
+              '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+                '<span class="mono badge badge--ok">' + esc(item.course) + '</span>' +
+                '<span class="badge badge--neutral">' + esc(item.regulation) + ' · ' + esc(item.session) + '</span>' +
+              '</div>' +
+              '<h3>' + esc(item.title) + '</h3>' +
+              '<p class="muted" style="font-size:0.875rem">Legacy code: ' + esc(item.legacyCode) + ' · ' + esc(item.mappedUnits) + '</p>' +
+              '<div class="row-wrap">' +
+                '<select class="select-input pyq-status-sel" data-pyq-id="' + esc(item.id) + '" aria-label="Status for ' + esc(item.title) + '">' +
+                  '<option value=""' + (st === "Unattempted" ? " selected" : "") + '>Unattempted</option>' +
+                  '<option value="Attempted"' + (st === "Attempted" ? " selected" : "") + '>Attempted</option>' +
+                  '<option value="Solved"' + (st === "Solved" ? " selected" : "") + '>Solved</option>' +
+                '</select>' +
+                '<button type="button" class="btn btn--sm btn--secondary" data-view-pyq="' + esc(item.id) + '">Split View</button>' +
+                '<a class="btn btn--sm btn--primary" href="../' + esc(item.file) + '" target="_blank" rel="noopener">Open PDF</a>' +
+              '</div>' +
+            '</article>';
+          }).join("");
+
+          officialGrid.querySelectorAll(".pyq-status-sel").forEach(function (sel) {
+            sel.addEventListener("change", function () {
+              const pr = window.CS.getProgress();
+              const id = sel.getAttribute("data-pyq-id");
+              if (!sel.value) delete pr.pyqStatus[id];
+              else pr.pyqStatus[id] = { status: sel.value, ts: new Date().toISOString() };
+              window.CS.saveProgress(pr);
+              window.CS.toast("PYQ status updated");
+            });
+          });
+          officialGrid.querySelectorAll("[data-view-pyq]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const id = btn.getAttribute("data-view-pyq");
+              const found = pyq.officialPapers.find(function (x) { return x.id === id; });
+              if (found) openSplitViewer(found);
+            });
+          });
+        }
+      }
+
+      if (sampleGrid) {
+        const sam = pyq.samplePapers.filter(function (s) {
+          const status = (p.pyqStatus[s.id] && p.pyqStatus[s.id].status) || "";
+          const matchSubj = sVal === "all" || s.course === sVal;
+          const matchStat = stVal === "all" || (stVal === "unsolved" && status !== "Solved") || (stVal === "solved" && status === "Solved");
+          return matchSubj && matchStat;
+        });
+        sampleGrid.innerHTML = sam.map(function (s) {
+          const stObj = p.pyqStatus[s.id];
+          const st = stObj ? stObj.status : "Unattempted";
+          return '<article class="card" id="' + esc(s.id) + '">' +
+            '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center">' +
+              '<div class="row-wrap"><span class="mono badge badge--warn">' + esc(s.course) + '</span><span class="badge badge--warn">' + esc(s.label) + '</span></div>' +
+              '<div class="row-wrap">' +
+                '<span id="mockTimer-' + esc(s.id) + '" class="badge badge--accent mono">3:00:00</span>' +
+                '<button type="button" class="btn btn--sm btn--secondary" data-mock-start="' + esc(s.id) + '">Start 3h SEE Timer</button>' +
+                '<button type="button" class="btn btn--sm btn--primary" data-print-sample="' + esc(s.id) + '">Print Exam Paper</button>' +
+              '</div>' +
+            '</div>' +
+            '<div id="mockWarn-' + esc(s.id) + '" class="callout callout--warn" hidden><strong>15-Minute Warning:</strong> Under 15 minutes remaining on your 3-hour SEE mock timer.</div>' +
+            '<h3>' + esc(s.title) + '</h3>' +
+            '<div class="row-wrap">' +
+              '<span class="muted" style="font-size:0.875rem">Duration: ' + esc(s.duration) + ' · Max Marks: ' + esc(s.maxMarks) + '</span>' +
+              '<select class="select-input sample-status-sel" data-pyq-id="' + esc(s.id) + '" aria-label="Status for ' + esc(s.title) + '">' +
+                '<option value=""' + (st === "Unattempted" ? " selected" : "") + '>Unattempted</option>' +
+                '<option value="Attempted"' + (st === "Attempted" ? " selected" : "") + '>Attempted</option>' +
+                '<option value="Solved"' + (st === "Solved" ? " selected" : "") + '>Solved</option>' +
+              '</select>' +
+            '</div>' +
+            '<div><strong>Part A (Short Answer):</strong><ol class="concept-list" style="margin-top:6px">' + s.partA.map(function (q) { return '<li>' + fmt(q, s.course) + '</li>'; }).join("") + '</ol></div>' +
+            '<div><strong>Part B (Long Answer / Numericals):</strong><ol class="concept-list" style="margin-top:6px">' + s.partB.map(function (q) { return '<li>' + fmt(q, s.course) + '</li>'; }).join("") + '</ol></div>' +
+          '</article>';
+        }).join("");
+
+        sampleGrid.querySelectorAll("[data-print-sample]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            const found = pyq.samplePapers.find(function (x) { return x.id === b.getAttribute("data-print-sample"); });
+            if (found) printSamplePaper(found);
+          });
+        });
+        sampleGrid.querySelectorAll("[data-mock-start]").forEach(function (b) {
+          const id = b.getAttribute("data-mock-start");
+          if (sessionStorage.getItem("cs_see_mock_" + id)) startSampleTimer(id, b);
+          b.addEventListener("click", function () {
+            sessionStorage.removeItem("cs_see_mock_" + id);
+            startSampleTimer(id, b);
+          });
+        });
+        sampleGrid.querySelectorAll(".sample-status-sel").forEach(function (sel) {
+          sel.addEventListener("change", function () {
+            const pr = window.CS.getProgress();
+            const id = sel.getAttribute("data-pyq-id");
+            if (!sel.value) delete pr.pyqStatus[id];
+            else pr.pyqStatus[id] = { status: sel.value, ts: new Date().toISOString() };
+            window.CS.saveProgress(pr);
+          });
+        });
+      }
+    }
+
+    renderAnalyzer();
+    renderDiffAndGuide();
+    renderPyq();
+  }
+
+  function marksToGradePoint(total) {
+    if (total >= 90) return { gp: 10, letter: "O" };
+    if (total >= 80) return { gp: 9, letter: "A+" };
+    if (total >= 70) return { gp: 8, letter: "A" };
+    if (total >= 60) return { gp: 7, letter: "B+" };
+    if (total >= 50) return { gp: 6, letter: "B" };
+    if (total >= 45) return { gp: 5, letter: "C" };
+    if (total >= 40) return { gp: 4, letter: "P" };
+    return { gp: 0, letter: "F" };
+  }
+
+  function renderProgressPage(data, esc) {
+    function renderProgress() {
+      const p = window.CS.getProgress();
+      const courses = data.courses.courses;
+      let totalUnits = 0;
+      let doneUnits = 0;
+      courses.forEach(function (c) {
+        const comp = window.CS.getCourseCompletion(c.code);
+        totalUnits += comp.total;
+        doneUnits += comp.done;
+      });
+      const overallPct = totalUnits ? Math.round((doneUnits / totalUnits) * 100) : 0;
+      const avgQuiz = p.quizAttempts.length ? Math.round(p.quizAttempts.reduce(function (a, b) { return a + b.pct; }, 0) / p.quizAttempts.length) : 0;
+      const pomoMins = (p.pomodoro && p.pomodoro.totalMinutes) || 0;
+
+      document.getElementById("progSummary").innerHTML =
+        '<div class="card"><div class="stat-val">' + overallPct + '%</div><div class="stat-label">Unit Completion (' + doneUnits + '/' + totalUnits + ')</div></div>' +
+        '<div class="card"><div class="stat-val">' + p.quizAttempts.length + '</div><div class="stat-label">MCQ Quizzes (' + avgQuiz + '% avg)</div></div>' +
+        '<div class="card"><div class="stat-val">' + (p.streak ? p.streak.current : 0) + 'd</div><div class="stat-label">Streak (Best: ' + (p.streak ? p.streak.longest : 0) + 'd)</div></div>' +
+        '<div class="card"><div class="stat-val">' + pomoMins + 'm</div><div class="stat-label">Pomodoro Focus Minutes</div></div>';
+
+      document.getElementById("progCourses").innerHTML = courses.map(function (c) {
+        const comp = window.CS.getCourseCompletion(c.code);
+        const ready = window.CS.getCourseReadiness(c.code);
+        const mins = (p.pomodoro && p.pomodoro.byCourse && p.pomodoro.byCourse[c.code]) || 0;
+        return '<a class="card" href="' + esc(c.code) + '.html">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="mono badge badge--accent">' + esc(c.code) + '</span><span class="mono">' + comp.done + '/' + comp.total + ' (' + comp.pct + '%)</span></div>' +
+          '<h3>' + esc(c.title) + '</h3>' +
+          '<div class="meta-row"><span>Readiness: ' + ready.score + '/100</span><span>Focus: ' + mins + 'm</span></div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + comp.pct + '%"></div></div>' +
+        '</a>';
+      }).join("");
+
+      const hmHost = document.getElementById("progHeatmap");
+      if (hmHost) {
+        const cells = [];
+        courses.forEach(function (c) {
+          const count = c.unitCount || (c.type === "Theory" ? 5 : 2);
+          for (let u = 1; u <= count; u++) {
+            const attempts = p.quizAttempts.filter(function (a) { return a.course === c.code && Number(a.unit) === u; });
+            const avg = attempts.length ? Math.round(attempts.reduce(function (s, a) { return s + a.pct; }, 0) / attempts.length) : null;
+            const cls = avg === null ? "hm-none" : (avg >= 75 ? "hm-high" : (avg >= 50 ? "hm-mid" : "hm-low"));
+            cells.push('<div class="heatmap-cell ' + cls + '"><span class="mono" style="font-size:0.8125rem;font-weight:600">' + esc(c.code) + ' U' + u + '</span><span class="mono" style="font-size:1.125rem;font-weight:600">' + (avg === null ? "—" : avg + "%") + '</span></div>');
+          }
+        });
+        hmHost.innerHTML = '<div class="heatmap-grid">' + cells.join("") + '</div>';
+      }
+
+      const sgpaHost = document.getElementById("sgpaHost");
+      if (sgpaHost) {
+        sgpaHost.innerHTML =
+          '<div class="table-wrap"><table><caption>CBIT R26 Semester-1 SGPA Estimator (20.5 Credits)</caption><thead><tr><th scope="col">Course</th><th scope="col" class="num">Credits</th><th scope="col">CIE (Max)</th><th scope="col">SEE (Max)</th><th scope="col" class="num">Grade</th></tr></thead><tbody>' +
+            courses.map(function (c) {
+              return '<tr><th scope="row" class="mono">' + esc(c.code) + '</th><td class="num">' + c.credits + '</td>' +
+                '<td><input type="number" class="text-input sgpa-cie" data-code="' + esc(c.code) + '" min="0" max="' + c.cie + '" value="' + Math.round(c.cie * 0.85) + '" aria-label="' + esc(c.code) + ' CIE"></td>' +
+                '<td><input type="number" class="text-input sgpa-see" data-code="' + esc(c.code) + '" min="0" max="' + c.see + '" value="' + Math.round(c.see * 0.8) + '" aria-label="' + esc(c.code) + ' SEE"></td>' +
+                '<td class="num mono" id="sgpaGrade-' + esc(c.code) + '">—</td></tr>';
+            }).join("") +
+          '</tbody></table></div>' +
+          '<div id="sgpaResult" class="callout callout--ok" style="margin-top:12px"></div>';
+
+        function calcSgpa() {
+          let totalPts = 0;
+          let totalCr = 0;
+          courses.forEach(function (c) {
+            const cieEl = sgpaHost.querySelector('.sgpa-cie[data-code="' + c.code + '"]');
+            const seeEl = sgpaHost.querySelector('.sgpa-see[data-code="' + c.code + '"]');
+            const cie = Math.min(c.cie, Math.max(0, Number(cieEl.value) || 0));
+            const see = Math.min(c.see, Math.max(0, Number(seeEl.value) || 0));
+            const g = marksToGradePoint(cie + see);
+            totalPts += g.gp * c.credits;
+            totalCr += c.credits;
+            const gCell = document.getElementById("sgpaGrade-" + c.code);
+            if (gCell) gCell.textContent = g.letter + " (" + g.gp + ")";
+          });
+          const sgpa = totalCr ? (totalPts / totalCr).toFixed(2) : "0.00";
+          document.getElementById("sgpaResult").innerHTML = '<strong>Estimated Semester-1 SGPA: ' + sgpa + ' / 10.00</strong> (Total Credits: ' + totalCr + ')';
+        }
+        sgpaHost.querySelectorAll("input").forEach(function (inp) { inp.addEventListener("input", calcSgpa); });
+        calcSgpa();
+      }
+
+      const planHost = document.getElementById("plannerHost");
+      if (planHost) {
+        const plan = p.studyPlan || { days: 7, items: [] };
+        function renderPlanItems() {
+          const cur = window.CS.getProgress().studyPlan;
+          if (!cur.items || !cur.items.length) {
+            return '<p class="muted">Click "Generate 7-Day Plan" or "Generate 14-Day Plan" to distribute incomplete units across days.</p>';
+          }
+          return '<ul class="concept-list" style="list-style:none;padding-left:0">' + cur.items.map(function (it, idx) {
+            return '<li style="margin-bottom:8px"><label class="row-wrap" style="cursor:pointer"><input type="checkbox" class="plan-chk" data-plan-idx="' + idx + '"' + (it.done ? " checked" : "") + '><span><strong>Day ' + it.day + ':</strong> ' + esc(it.course) + ' — ' + esc(it.label) + '</span></label></li>';
+          }).join("") + '</ul>';
+        }
+        planHost.innerHTML =
+          '<div class="row-wrap" style="margin-bottom:12px">' +
+            '<button type="button" id="genPlan7Btn" class="btn btn--sm btn--primary">Generate 7-Day Plan</button>' +
+            '<button type="button" id="genPlan14Btn" class="btn btn--sm btn--secondary">Generate 14-Day Plan</button>' +
+          '</div>' +
+          '<div id="planListHost">' + renderPlanItems() + '</div>';
+
+        function buildPlan(days) {
+          const tasks = [];
+          courses.forEach(function (c) {
+            const count = c.unitCount || (c.type === "Theory" ? 5 : 2);
+            for (let u = 1; u <= count; u++) {
+              if (!window.CS.isUnitComplete(c.code, u)) {
+                tasks.push({ course: c.code, label: "Unit " + u + " notes & MCQ quiz", done: false });
+              }
+            }
+          });
+          if (!tasks.length) tasks.push({ course: "ALL", label: "Full-Syllabus Revision Tests & Quick Glance", done: false });
+          const items = tasks.map(function (t, i) {
+            return { day: (i % days) + 1, course: t.course, label: t.label, done: false };
+          }).sort(function (a, b) { return a.day - b.day; });
+          const pr = window.CS.getProgress();
+          pr.studyPlan = { days: days, created: new Date().toISOString(), items: items };
+          window.CS.saveProgress(pr);
+          renderProgress();
+          window.CS.toast("Generated " + days + "-day study plan");
+        }
+        document.getElementById("genPlan7Btn").addEventListener("click", function () { buildPlan(7); });
+        document.getElementById("genPlan14Btn").addEventListener("click", function () { buildPlan(14); });
+        planHost.querySelectorAll(".plan-chk").forEach(function (chk) {
+          chk.addEventListener("change", function () {
+            const pr = window.CS.getProgress();
+            const i = Number(chk.getAttribute("data-plan-idx"));
+            if (pr.studyPlan.items[i]) pr.studyPlan.items[i].done = chk.checked;
+            window.CS.saveProgress(pr);
+          });
+        });
+      }
+
+      const bmHost = document.getElementById("progBookmarks");
+      if (bmHost) {
+        const bms = Object.keys(p.bookmarks || {});
+        const flags = Object.values(p.flaggedMcqs || {});
+        bmHost.innerHTML =
+          '<div class="stack">' +
+            '<div><strong>Starred Items (' + bms.length + '):</strong> ' + (bms.length ? bms.map(function (b) { return '<span class="badge badge--accent mono" style="margin:2px">' + esc(b) + '</span>'; }).join("") : '<span class="muted">None yet</span>') + '</div>' +
+            '<div><strong>Flagged MCQs (' + flags.length + '):</strong> ' + (flags.length ? flags.map(function (f) { return '<span class="badge badge--warn mono" style="margin:2px">' + esc(f.id) + '</span>'; }).join("") : '<span class="muted">None flagged</span>') +
+            (flags.length ? ' <button type="button" id="exportFlagsBtn" class="btn btn--sm btn--secondary">Export Flagged JSON</button>' : '') + '</div>' +
+          '</div>';
+        const efBtn = document.getElementById("exportFlagsBtn");
+        if (efBtn) {
+          efBtn.addEventListener("click", function () {
+            const blob = new Blob([JSON.stringify(flags, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "chaitanya-saraswati-flagged-mcqs.json";
+            a.click();
+            URL.revokeObjectURL(url);
+          });
+        }
+      }
+
+      const syncInput = document.getElementById("syncCodeDisplay");
+      if (syncInput) syncInput.value = window.CS.encodeSyncCode();
+
+      const goalInp = document.getElementById("dailyGoalInput");
+      if (goalInp) goalInp.value = String((p.streak && p.streak.dailyGoal) || 2);
+
+      const weakCounts = {};
+      p.quizAttempts.forEach(function (a) {
+        (a.wrongTopics || []).forEach(function (t) {
+          const k = a.course + " · Unit " + a.unit + " · " + t;
+          weakCounts[k] = (weakCounts[k] || 0) + 1;
+        });
+      });
+      p.revisionAttempts.forEach(function (a) {
+        (a.weakTopics || []).forEach(function (t) {
+          const k = a.course + " · " + t;
+          weakCounts[k] = (weakCounts[k] || 0) + 1;
+        });
+      });
+      const weakKeys = Object.keys(weakCounts).sort(function (a, b) { return weakCounts[b] - weakCounts[a]; }).slice(0, 12);
+      document.getElementById("progWeak").innerHTML = weakKeys.length
+        ? '<ul class="concept-list">' + weakKeys.map(function (k) { return '<li><strong>' + esc(k) + '</strong> (' + weakCounts[k] + ' missed)</li>'; }).join("") + '</ul>'
+        : '<p class="muted">No weak topics recorded yet. Take an MCQ quiz or Revision Test in any subject.</p>';
+
+      const historyEl = document.getElementById("progHistory");
+      const combined = p.quizAttempts.map(function (a) {
+        return { kind: (a.unit ? "Unit " + a.unit : "Custom") + " Quiz", course: a.course, score: a.score + "/" + a.total + " (" + a.pct + "%)", time: window.CS.formatDuration(a.seconds), date: a.date };
+      }).concat(p.revisionAttempts.map(function (a) {
+        return { kind: "Revision Test", course: a.course, score: a.score + "/" + a.total + " (" + a.pct + "%)", time: window.CS.formatDuration(a.seconds), date: a.date };
+      })).sort(function (a, b) { return b.date.localeCompare(a.date); }).slice(0, 20);
+
+      historyEl.innerHTML = combined.length
+        ? '<div class="table-wrap"><table><caption>Recent Quiz &amp; Revision Attempts</caption><thead><tr><th scope="col">Course</th><th scope="col">Activity</th><th scope="col">Score</th><th scope="col">Time</th><th scope="col">Date</th></tr></thead><tbody>' +
+          combined.map(function (r) {
+            return '<tr><td class="mono">' + esc(r.course) + '</td><td>' + esc(r.kind) + '</td><td class="mono">' + esc(r.score) + '</td><td class="mono">' + esc(r.time) + '</td><td class="muted">' + esc(r.date.slice(0, 10)) + '</td></tr>';
+          }).join("") + '</tbody></table></div>'
+        : '<p class="muted">No attempts recorded yet.</p>';
+    }
+
+    document.getElementById("exportProgBtn").addEventListener("click", function () {
+      const p = window.CS.getProgress();
+      p.lastBackupAt = new Date().toISOString();
+      window.CS.saveProgress(p);
+      const blob = new Blob([JSON.stringify(p, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "chaitanya-saraswati-progress.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      window.CS.toast("Exported progress & notes JSON");
+    });
+
+    const impInput = document.getElementById("importProgInput");
+    if (impInput) {
+      impInput.addEventListener("change", function () {
+        const file = impInput.files && impInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            if (!parsed || typeof parsed !== "object" || (!parsed.completedUnits && !parsed.quizAttempts)) {
+              window.CS.toast("Invalid progress JSON schema");
+              return;
+            }
+            const modeSel = document.getElementById("importModeSel");
+            const mode = modeSel ? modeSel.value : "merge";
+            if (mode === "replace") {
+              window.CS.saveProgress(parsed);
+            } else {
+              const cur = window.CS.getProgress();
+              Object.assign(cur.completedUnits, parsed.completedUnits || {});
+              Object.assign(cur.notes, parsed.notes || {});
+              Object.assign(cur.bookmarks, parsed.bookmarks || {});
+              cur.quizAttempts = (parsed.quizAttempts || []).concat(cur.quizAttempts).slice(0, 120);
+              cur.revisionAttempts = (parsed.revisionAttempts || []).concat(cur.revisionAttempts).slice(0, 60);
+              window.CS.saveProgress(cur);
+            }
+            renderProgress();
+            window.CS.toast("Progress imported (" + mode + ")");
+          } catch (e) {
+            window.CS.toast("Malformed JSON file rejected");
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    const applySyncBtn = document.getElementById("applySyncCodeBtn");
+    if (applySyncBtn) {
+      applySyncBtn.addEventListener("click", function () {
+        const val = document.getElementById("syncCodeInput").value;
+        const slots = window.CS.decodeSyncCode(val);
+        if (!slots) {
+          window.CS.toast("Invalid sync code format (expected CS1-...)");
+          return;
+        }
+        const pr = window.CS.getProgress();
+        slots.forEach(function (k) {
+          if (!pr.completedUnits[k]) pr.completedUnits[k] = new Date().toISOString();
+        });
+        window.CS.saveProgress(pr);
+        renderProgress();
+        window.CS.toast("Restored " + slots.length + " unit completions from sync code");
+      });
+    }
+
+    const copySyncBtn = document.getElementById("copySyncCodeBtn");
+    if (copySyncBtn) {
+      copySyncBtn.addEventListener("click", function () {
+        window.CS.copyText(document.getElementById("syncCodeDisplay").value, "Sync code");
+      });
+    }
+
+    const saveGoalBtn = document.getElementById("saveGoalBtn");
+    if (saveGoalBtn) {
+      saveGoalBtn.addEventListener("click", function () {
+        const g = Math.max(1, Math.min(20, Number(document.getElementById("dailyGoalInput").value) || 2));
+        const pr = window.CS.getProgress();
+        pr.streak.dailyGoal = g;
+        window.CS.saveProgress(pr);
+        renderProgress();
+        window.CS.toast("Daily goal updated to " + g);
+      });
+    }
+
+    document.getElementById("resetProgBtn").addEventListener("click", function () {
+      if (confirm("Reset all saved unit completions and quiz scores in this browser?")) {
+        localStorage.removeItem(window.CS.STORAGE_KEY);
+        renderProgress();
+      }
+    });
+
+    window.addEventListener("cs:storage-sync", renderProgress);
+    renderProgress();
+  }
+
+  function renderAboutPage(esc) {
+    const host = document.getElementById("sourceGapTracker");
+    if (!host) return;
+    const gaps = [
+      { course: "26MTC01", item: "Units IV & V (Numerical Methods, Interpolation): Partial coverage — [Source needed] for official R26 PYQs & lecture notes", status: "Partial" },
+      { course: "26PYC01", item: "Unit V (Quantum Computing): Partial coverage — [Source needed] for official R26 PYQs", status: "Partial" },
+      { course: "26ECC40", item: "Units II & III dedicated slides + all R26 PYQs — [Source needed] (brand-new R26 course)", status: "Missing PYQs" },
+      { course: "26ECC41", item: "Standalone R26 lab manual PDF — [Source needed] (note duplicate Exp #11 numbering in PDF p. 39)", status: "Partial" },
+      { course: "26PYC02", item: "Online resource URLs listed by name only in R26 PDF p. 32 (PhET / NPTEL)", status: "Audit Note" },
+      { course: "26EGC01", item: "Unit V reading task misnumbered as Reading Task IV in R26 PDF p. 28", status: "Audit Note" },
+      { course: "26MEC02", item: "PSO1–PSO3 columns left blank in CO–PO matrix on R26 PDF p. 37", status: "Audit Note" }
+    ];
+    host.innerHTML =
+      '<div class="card">' +
+        '<h3>Syllabus Source-Gap Tracker (<code>docs/analysis_report.md</code>)</h3>' +
+        '<div class="table-wrap"><table><caption>R26 Syllabus Gaps &amp; Source Audit Items</caption><thead><tr><th scope="col">Course</th><th scope="col">Gap / Audit Finding</th><th scope="col">Status</th></tr></thead><tbody>' +
+          gaps.map(function (g) {
+            return '<tr><th scope="row"><a class="mono" href="' + esc(g.course) + '.html">' + esc(g.course) + '</a></th><td>' + esc(g.item) + '</td><td><span class="badge badge--warn">' + esc(g.status) + '</span></td></tr>';
+          }).join("") +
+        '</tbody></table></div>' +
+      '</div>';
+  }
+
+  function renderStudioPage(data, esc) {
+    const allMcqs = [];
+    Object.keys(data.mcq || {}).forEach(function (c) {
+      (data.mcq[c].questions || []).forEach(function (q) { allMcqs.push(q); });
+    });
+
+    const qCourseSel = document.getElementById("stCourse");
+    if (qCourseSel) {
+      qCourseSel.innerHTML = data.courses.courses.map(function (c) {
+        return '<option value="' + esc(c.code) + '">' + esc(c.code) + ' — ' + esc(c.title) + '</option>';
+      }).join("");
+    }
+
+    const genBtn = document.getElementById("stGenerateBtn");
+    if (genBtn) {
+      genBtn.addEventListener("click", function () {
+        const course = qCourseSel.value;
+        const unit = Number(document.getElementById("stUnit").value);
+        const id = document.getElementById("stId").value.trim();
+        const topic = document.getElementById("stTopic").value.trim();
+        const diff = document.getElementById("stDiff").value;
+        const question = document.getElementById("stQuestion").value.trim();
+        const opts = [
+          document.getElementById("stOpt0").value.trim(),
+          document.getElementById("stOpt1").value.trim(),
+          document.getElementById("stOpt2").value.trim(),
+          document.getElementById("stOpt3").value.trim()
+        ];
+        const ans = Number(document.getElementById("stAns").value);
+        const exp = document.getElementById("stExp").value.trim();
+        const errBox = document.getElementById("stErrorBox");
+
+        const errs = [];
+        if (!id) errs.push("ID is required.");
+        if (allMcqs.some(function (m) { return m.id === id; })) errs.push("Duplicate MCQ ID already exists: " + id);
+        if (!question) errs.push("Question text is required.");
+        if (opts.some(function (o) { return !o; })) errs.push("All 4 options must be non-empty.");
+        if (new Set(opts).size !== 4) errs.push("All 4 options must be unique.");
+        if (isNaN(ans) || ans < 0 || ans > 3) errs.push("Answer index must be 0–3.");
+        if (!exp) errs.push("Explanation is required.");
+
+        const nearDup = allMcqs.find(function (m) { return tokenOverlap(m.question, question) > 0.85; });
+        if (nearDup) errs.push("Near-duplicate detected (>85% token overlap) with " + nearDup.id);
+
+        if (errs.length) {
+          errBox.className = "callout callout--err";
+          errBox.innerHTML = errs.map(esc).join("<br>");
+          return;
+        }
+        errBox.className = "callout callout--ok";
+        errBox.textContent = "Valid MCQ JSON — zero schema or duplicate errors.";
+        const obj = { id: id, unit: unit, topic: topic || "General", difficulty: diff, source: "custom", question: question, options: opts, answer: ans, explanation: exp };
+        document.getElementById("stOutput").textContent = JSON.stringify(obj, null, 2);
+      });
+    }
+
+    const csvBtn = document.getElementById("csvConvertBtn");
+    if (csvBtn) {
+      csvBtn.addEventListener("click", function () {
+        const raw = document.getElementById("csvInput").value.trim();
+        const out = document.getElementById("csvOutput");
+        const status = document.getElementById("csvStatus");
+        if (!raw) return;
+        const lines = raw.split(/\r?\n/);
+        const results = [];
+        const errors = [];
+        lines.forEach(function (line, i) {
+          if (!line.trim()) return;
+          if (i === 0 && /^id,/i.test(line)) return;
+          const cols = line.split(",").map(function (c) { return c.trim(); });
+          if (cols.length < 10) {
+            errors.push("Line " + (i + 1) + ": expected 10 comma-separated columns, got " + cols.length);
+            return;
+          }
+          const ans = Number(cols[8]);
+          if (isNaN(ans) || ans < 0 || ans > 3 || !cols[9]) {
+            errors.push("Line " + (i + 1) + ": invalid answer index (0-3) or empty explanation");
+            return;
+          }
+          results.push({
+            id: cols[0], unit: Number(cols[1]) || 1, topic: cols[2], difficulty: cols[3] || "Medium",
+            source: "csv", question: cols[4], options: [cols[5], cols[6], cols[7], cols[7] === cols[8] ? "" : cols[8]],
+            answer: ans, explanation: cols[9]
+          });
+        });
+        if (lines.length && results.length) {
+          results.length = 0;
+          lines.forEach(function (line, i) {
+            if (!line.trim() || (i === 0 && /^id,/i.test(line))) return;
+            const cols = line.split(",").map(function (c) { return c.trim(); });
+            if (cols.length < 11) {
+              if (cols.length < 10) return;
+              const ans = Number(cols[8]);
+              results.push({ id: cols[0], unit: Number(cols[1]) || 1, topic: cols[2], difficulty: cols[3] || "Medium", source: "csv", question: cols[4], options: [cols[5], cols[6], cols[7], cols[7]], answer: ans, explanation: cols[9] });
+              return;
+            }
+            const ans = Number(cols[9]);
+            if (isNaN(ans) || ans < 0 || ans > 3 || !cols[10]) {
+              errors.push("Line " + (i + 1) + ": invalid answer index (0-3) or empty explanation");
+              return;
+            }
+            results.push({ id: cols[0], unit: Number(cols[1]) || 1, topic: cols[2], difficulty: cols[3] || "Medium", source: "csv", question: cols[4], options: [cols[5], cols[6], cols[7], cols[8]], answer: ans, explanation: cols[10] });
+          });
+        }
+        if (errors.length) {
+          status.className = "callout callout--err";
+          status.innerHTML = errors.map(esc).join("<br>");
+        } else {
+          status.className = "callout callout--ok";
+          status.textContent = "Converted " + results.length + " valid MCQ rows.";
+        }
+        out.textContent = JSON.stringify({ course: qCourseSel.value, questions: results }, null, 2);
+      });
+    }
+
+    const brBtn = document.getElementById("branchValidateBtn");
+    if (brBtn) {
+      brBtn.addEventListener("click", function () {
+        const raw = document.getElementById("branchJsonInput").value;
+        const status = document.getElementById("branchValStatus");
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed.id || !parsed.name || !Array.isArray(parsed.courses)) {
+            status.className = "callout callout--err";
+            status.textContent = "Branch JSON must contain id, name, and courses array.";
+            return;
+          }
+          const crSum = parsed.courses.reduce(function (s, c) { return s + (Number(c.credits) || 0); }, 0);
+          status.className = "callout callout--ok";
+          status.textContent = "Valid branch schema for " + parsed.id + " (" + parsed.courses.length + " courses, " + crSum + " credits).";
+        } catch (e) {
+          status.className = "callout callout--err";
+          status.textContent = "Invalid JSON syntax: " + e.message;
+        }
+      });
+    }
+
+    const dupBtn = document.getElementById("runDupScanBtn");
+    if (dupBtn) {
+      dupBtn.addEventListener("click", function () {
+        const dups = [];
+        for (let i = 0; i < allMcqs.length; i++) {
+          for (let j = i + 1; j < allMcqs.length; j++) {
+            const ov = tokenOverlap(allMcqs[i].question, allMcqs[j].question);
+            if (ov > 0.85) dups.push(allMcqs[i].id + " <-> " + allMcqs[j].id + " (" + Math.round(ov * 100) + "%)");
+          }
+        }
+        const out = document.getElementById("dupScanOut");
+        out.className = dups.length ? "callout callout--warn" : "callout callout--ok";
+        out.innerHTML = dups.length ? dups.map(esc).join("<br>") : "Zero duplicate MCQs (>85% overlap) across all " + allMcqs.length + " questions.";
+      });
+    }
+  }
+
+  function formatSize(bytes) {
+    if (!bytes || bytes < 1024) return (bytes || 0) + " B";
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / 1048576).toFixed(2) + " MB";
+  }
+
+  function renderMaterialsPage(data, esc) {
+    const matData = data.materials;
+    const listHost = document.getElementById("matListHost");
+    const readerHost = document.getElementById("matReaderHost");
+    const sumHost = document.getElementById("matSummaryHost");
+    const subjSel = document.getElementById("matSubjectFilter");
+    const unitSel = document.getElementById("matUnitFilter");
+    const catSel = document.getElementById("matCatFilter");
+    const fmtSel = document.getElementById("matFmtFilter");
+    const searchInp = document.getElementById("matSearchInput");
+    const countLbl = document.getElementById("matCountLabel");
+    if (!matData || !listHost) return;
+
+    const all = matData.materials || [];
+    const pdfCount = all.filter(function (m) { return m.format === "PDF"; }).length;
+    const pptCount = all.filter(function (m) { return m.format === "PPTX" || m.format === "PPT"; }).length;
+    const labCount = all.filter(function (m) { return m.unit === "Lab" || m.category === "Lab Material"; }).length;
+
+    if (sumHost) {
+      sumHost.innerHTML =
+        '<div class="card"><div class="stat-val">' + all.length + '</div><div class="stat-label">Total Study Files</div></div>' +
+        '<div class="card"><div class="stat-val">' + pdfCount + '</div><div class="stat-label">PDF Documents</div></div>' +
+        '<div class="card"><div class="stat-val">' + pptCount + '</div><div class="stat-label">PPT / PPTX Decks</div></div>' +
+        '<div class="card"><div class="stat-val">' + labCount + '</div><div class="stat-label">Lab Manuals &amp; Records</div></div>';
+    }
+
+    const courses = Array.from(new Set(all.map(function (m) { return m.course; }))).sort();
+    const units = Array.from(new Set(all.map(function (m) { return m.unit; })));
+    const cats = Array.from(new Set(all.map(function (m) { return m.category; }))).sort();
+    const fmts = Array.from(new Set(all.map(function (m) { return m.format; }))).sort();
+
+    subjSel.innerHTML = '<option value="all">All Subjects</option>' + courses.map(function (c) {
+      const cObj = data.courses && data.courses.courses.find(function (x) { return x.code === c; });
+      return '<option value="' + esc(c) + '">' + esc(c) + (cObj ? " — " + esc(cObj.title) : " — General / Schedules") + '</option>';
+    }).join("");
+    unitSel.innerHTML = '<option value="all">All Units &amp; Labs</option>' + units.map(function (u) {
+      return '<option value="' + esc(u) + '">' + esc(u) + '</option>';
+    }).join("");
+    catSel.innerHTML = '<option value="all">All Categories</option>' + cats.map(function (c) {
+      return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+    }).join("");
+    fmtSel.innerHTML = '<option value="all">All Formats</option>' + fmts.map(function (f) {
+      return '<option value="' + esc(f) + '">' + esc(f) + '</option>';
+    }).join("");
+
+    const params = new URLSearchParams(location.search);
+    if (params.get("course")) subjSel.value = params.get("course");
+
+    function openReader(item) {
+      if (!readerHost || !item) return;
+      readerHost.hidden = false;
+      const isImg = item.previewFile && /\.(jpe?g|png|webp)$/i.test(item.previewFile);
+      const viewer = !item.previewFile
+        ? '<div class="callout callout--warn">Direct inline preview is not supported for <code>.' + esc(item.format.toLowerCase()) + '</code> CAD/spreadsheet files. Download the file directly below to open it locally.</div>'
+        : (isImg
+          ? '<img src="../' + esc(item.previewFile) + '" alt="' + esc(item.title) + '" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-md)">'
+          : '<iframe class="pyq-frame" style="height:640px" title="' + esc(item.title) + '" src="../' + esc(item.previewFile) + '"></iframe>');
+
+      readerHost.innerHTML =
+        '<div class="card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">' +
+            '<div>' +
+              '<div class="row-wrap"><span class="mono badge badge--accent">' + esc(item.course) + '</span><span class="badge badge--neutral">' + esc(item.unit) + '</span><span class="badge badge--ok">' + esc(item.format) + ' · ' + formatSize(item.sizeBytes) + '</span></div>' +
+              '<h2 style="margin-top:6px;font-size:1.3rem">' + esc(item.title) + '</h2>' +
+              '<p class="muted" style="font-size:0.875rem">Topic: ' + esc(item.topic) + '</p>' +
+            '</div>' +
+            '<div class="row-wrap">' +
+              '<a class="btn btn--sm btn--primary" href="../' + esc(item.file) + '" download="' + esc(item.fileName) + '">Download Original (' + esc(item.format) + ')</a>' +
+              (item.previewFile ? '<a class="btn btn--sm btn--secondary" href="../' + esc(item.previewFile) + '" target="_blank" rel="noopener">Open Full Tab</a>' : '') +
+              '<button type="button" id="closeMatReaderBtn" class="btn btn--sm btn--secondary">Close Reader</button>' +
+            '</div>' +
+          '</div>' +
+          viewer +
+        '</div>';
+      document.getElementById("closeMatReaderBtn").addEventListener("click", function () {
+        readerHost.hidden = true;
+        readerHost.innerHTML = "";
+      });
+      readerHost.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function drawList() {
+      const s = subjSel.value;
+      const u = unitSel.value;
+      const c = catSel.value;
+      const f = fmtSel.value;
+      const q = (searchInp.value || "").trim().toLowerCase();
+
+      const filtered = all.filter(function (m) {
+        if (s !== "all" && m.course !== s) return false;
+        if (u !== "all" && m.unit !== u) return false;
+        if (c !== "all" && m.category !== c) return false;
+        if (f !== "all" && m.format !== f) return false;
+        if (q && (m.title + " " + m.topic + " " + m.unit + " " + m.course + " " + m.fileName).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+
+      countLbl.textContent = filtered.length + " of " + all.length + " files shown";
+      if (!filtered.length) {
+        listHost.innerHTML = '<div class="callout callout--warn"><strong>No study materials match these filters.</strong></div>';
+        return;
+      }
+
+      const byUnit = {};
+      filtered.forEach(function (m) {
+        const grpKey = m.course + " · " + m.unit;
+        if (!byUnit[grpKey]) byUnit[grpKey] = [];
+        byUnit[grpKey].push(m);
+      });
+
+      listHost.innerHTML = Object.keys(byUnit).map(function (grp) {
+        const items = byUnit[grp];
+        return '<section class="stack">' +
+          '<h2 style="font-size:1.25rem">' + esc(grp) + ' (' + items.length + ')</h2>' +
+          '<div class="grid-3">' +
+            items.map(function (m) {
+              return '<article class="card">' +
+                '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+                  '<span class="mono badge badge--accent">' + esc(m.course) + '</span>' +
+                  '<span class="badge badge--neutral">' + esc(m.category) + ' · ' + esc(m.format) + '</span>' +
+                '</div>' +
+                '<h3 style="font-size:1.05rem">' + esc(m.title) + '</h3>' +
+                '<p class="muted" style="font-size:0.875rem"><strong>Unit:</strong> ' + esc(m.unit) + '<br><strong>Topic:</strong> ' + esc(m.topic) + '<br><strong>Size:</strong> ' + formatSize(m.sizeBytes) + '</p>' +
+                '<div class="row-wrap" style="margin-top:auto">' +
+                  (m.previewFile ? '<button type="button" class="btn btn--sm btn--primary" data-read-mat="' + esc(m.id) + '">Read Online</button>' : '') +
+                  '<a class="btn btn--sm btn--secondary" href="../' + esc(m.file) + '" download="' + esc(m.fileName) + '">Download</a>' +
+                '</div>' +
+              '</article>';
+            }).join("") +
+          '</div>' +
+        '</section>';
+      }).join("");
+
+      listHost.querySelectorAll("[data-read-mat]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-read-mat");
+          const item = all.find(function (x) { return x.id === id; });
+          if (item) openReader(item);
+        });
+      });
+    }
+
+    [subjSel, unitSel, catSel, fmtSel].forEach(function (el) { el.addEventListener("change", drawList); });
+    let timer = null;
+    searchInp.addEventListener("input", function () {
+      clearTimeout(timer);
+      timer = setTimeout(drawList, 120);
+    });
+    document.getElementById("matResetBtn").addEventListener("click", function () {
+      subjSel.value = "all";
+      unitSel.value = "all";
+      catSel.value = "all";
+      fmtSel.value = "all";
+      searchInp.value = "";
+      drawList();
+    });
+
+    drawList();
+    const targetId = params.get("id");
+    if (targetId) {
+      const found = all.find(function (x) { return x.id === targetId; });
+      if (found) openReader(found);
+    }
+  }
+
+  function initGlobalPages() {
+    window.CS.whenReady(function (data) {
+      if (!data) return;
+      const esc = window.CS.escapeHtml;
+      const fmt = window.CS.formatMath;
+      const page = document.body.getAttribute("data-page");
+      if (page === "quick-glance") renderQuickGlance(data, esc, fmt);
+      else if (page === "pyq") renderPyqPage(data, esc, fmt);
+      else if (page === "progress") renderProgressPage(data, esc);
+      else if (page === "about") renderAboutPage(esc);
+      else if (page === "studio") renderStudioPage(data, esc);
+      else if (page === "materials") renderMaterialsPage(data, esc);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", initGlobalPages);
+})();

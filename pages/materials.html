@@ -45,6 +45,7 @@
   <a href="../pages/quick-glance.html">Quick Glance</a>
   <a href="../pages/pyq.html">Previous Year Papers</a>
   <a href="../pages/progress.html">Progress Dashboard</a>
+  <a href="../pages/account.html">Student Account</a>
   <a href="../pages/about.html">About / How to Use</a>
 </nav>
 <main id="main">
@@ -80,9 +81,17 @@
           <label for="matFmtFilter" class="muted" style="font-size:0.875rem">File Format</label>
           <select id="matFmtFilter" class="select-input" style="width:100%"></select>
         </div>
-        <div style="grid-column:span 2">
+        <div>
+          <label for="matReadFilter" class="muted" style="font-size:0.875rem">Read Status</label>
+          <select id="matReadFilter" class="select-input" style="width:100%">
+            <option value="all">All Status</option>
+            <option value="unread">Unread Only</option>
+            <option value="read">Read Only</option>
+          </select>
+        </div>
+        <div>
           <label for="matSearchInput" class="muted" style="font-size:0.875rem">Search by Topic, Title, or Filename</label>
-          <input id="matSearchInput" type="search" class="search-input" placeholder="e.g., evolute, quantum computing, pointers, sensors, Johari, CAED...">
+          <input id="matSearchInput" type="search" class="search-input" placeholder="e.g., evolute, quantum, pointers...">
         </div>
       </div>
       <div class="row-wrap" style="justify-content:space-between">
@@ -91,6 +100,7 @@
       </div>
     </div>
 
+    <div id="matCoverageHost"></div>
     <div id="matReaderHost" hidden></div>
 
     <div id="matListHost" class="stack-lg"></div>
@@ -126,7 +136,8 @@
           <li><a href="../pages/materials.html">Study Materials Library</a></li>
           <li><a href="../pages/quick-glance.html">Quick Glance Sheets</a></li>
           <li><a href="../pages/pyq.html">Previous Year Papers</a></li>
-          <li><a href="../pages/progress.html">Progress Dashboard</a></li>
+          <li><a href="../pages/progress.html">Progress Dashboard</a>
+  <a href="../pages/account.html">Student Account</a></li>
           <li><a href="../pages/about.html">About &amp; Syllabus Audit</a></li>
         </ul>
       </div>
@@ -138,6 +149,7 @@
   </div>
 </footer>
 <script src="../js/common.js"></script>
+<script src="../js/cloud-sync.js"></script>
 <script src="../js/pages.js"></script>
 </body>
 </html>

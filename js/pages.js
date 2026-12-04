@@ -894,6 +894,8 @@
     const unitSel = document.getElementById("matUnitFilter");
     const catSel = document.getElementById("matCatFilter");
     const fmtSel = document.getElementById("matFmtFilter");
+    const readSel = document.getElementById("matReadFilter");
+    const covHost = document.getElementById("matCoverageHost");
     const searchInp = document.getElementById("matSearchInput");
     const countLbl = document.getElementById("matCountLabel");
     if (!matData || !listHost) return;
@@ -903,13 +905,35 @@
     const pptCount = all.filter(function (m) { return m.format === "PPTX" || m.format === "PPT"; }).length;
     const labCount = all.filter(function (m) { return m.unit === "Lab" || m.category === "Lab Material"; }).length;
 
-    if (sumHost) {
-      sumHost.innerHTML =
-        '<div class="card"><div class="stat-val">' + all.length + '</div><div class="stat-label">Total Study Files</div></div>' +
-        '<div class="card"><div class="stat-val">' + pdfCount + '</div><div class="stat-label">PDF Documents</div></div>' +
-        '<div class="card"><div class="stat-val">' + pptCount + '</div><div class="stat-label">PPT / PPTX Decks</div></div>' +
-        '<div class="card"><div class="stat-val">' + labCount + '</div><div class="stat-label">Lab Manuals &amp; Records</div></div>';
+    function drawSummaryAndCoverage() {
+      const readCount = all.filter(function (m) { return window.CS.isMaterialRead(m.id); }).length;
+      if (sumHost) {
+        sumHost.innerHTML =
+          '<div class="card"><div class="stat-val">' + all.length + '</div><div class="stat-label">Total Study Files (' + readCount + ' read)</div></div>' +
+          '<div class="card"><div class="stat-val">' + pdfCount + '</div><div class="stat-label">PDF Documents</div></div>' +
+          '<div class="card"><div class="stat-val">' + pptCount + '</div><div class="stat-label">PPT / PPTX Decks</div></div>' +
+          '<div class="card"><div class="stat-val">' + labCount + '</div><div class="stat-label">Lab Manuals &amp; Records</div></div>';
+      }
+      if (covHost) {
+        const byCourse = {};
+        all.forEach(function (m) {
+          if (!byCourse[m.course]) byCourse[m.course] = { total: 0, read: 0 };
+          byCourse[m.course].total++;
+          if (window.CS.isMaterialRead(m.id)) byCourse[m.course].read++;
+        });
+        covHost.innerHTML =
+          '<details class="card"><summary style="cursor:pointer;font-weight:600">Unit &amp; Subject Study Material Coverage (' + readCount + '/' + all.length + ' Read)</summary>' +
+            '<div class="grid-4" style="margin-top:12px">' +
+              Object.keys(byCourse).sort().map(function (c) {
+                const st = byCourse[c];
+                const pct = st.total ? Math.round((st.read / st.total) * 100) : 0;
+                return '<div class="glance-box"><div style="display:flex;justify-content:space-between;font-size:0.875rem;margin-bottom:4px"><strong class="mono">' + esc(c) + '</strong><span class="mono">' + st.read + '/' + st.total + '</span></div><div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div></div>';
+              }).join("") +
+            '</div>' +
+          '</details>';
+      }
     }
+    drawSummaryAndCoverage();
 
     const courses = Array.from(new Set(all.map(function (m) { return m.course; }))).sort();
     const units = Array.from(new Set(all.map(function (m) { return m.unit; })));
@@ -971,6 +995,7 @@
       const u = unitSel.value;
       const c = catSel.value;
       const f = fmtSel.value;
+      const r = readSel ? readSel.value : "all";
       const q = (searchInp.value || "").trim().toLowerCase();
 
       const filtered = all.filter(function (m) {
@@ -978,6 +1003,9 @@
         if (u !== "all" && m.unit !== u) return false;
         if (c !== "all" && m.category !== c) return false;
         if (f !== "all" && m.format !== f) return false;
+        const isRead = window.CS.isMaterialRead(m.id);
+        if (r === "read" && !isRead) return false;
+        if (r === "unread" && isRead) return false;
         if (q && (m.title + " " + m.topic + " " + m.unit + " " + m.course + " " + m.fileName).toLowerCase().indexOf(q) === -1) return false;
         return true;
       });
@@ -1001,6 +1029,7 @@
           '<h2 style="font-size:1.25rem">' + esc(grp) + ' (' + items.length + ')</h2>' +
           '<div class="grid-3">' +
             items.map(function (m) {
+              const isRead = window.CS.isMaterialRead(m.id);
               return '<article class="card">' +
                 '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
                   '<span class="mono badge badge--accent">' + esc(m.course) + '</span>' +
@@ -1011,6 +1040,7 @@
                 '<div class="row-wrap" style="margin-top:auto">' +
                   (m.previewFile ? '<button type="button" class="btn btn--sm btn--primary" data-read-mat="' + esc(m.id) + '">Read Online</button>' : '') +
                   '<a class="btn btn--sm btn--secondary" href="../' + esc(m.file) + '" download="' + esc(m.fileName) + '">Download</a>' +
+                  '<button type="button" class="btn btn--sm ' + (isRead ? "btn--primary" : "btn--secondary") + '" data-mat-read-toggle="' + esc(m.id) + '" aria-pressed="' + (isRead ? "true" : "false") + '">' + (isRead ? "Read" : "Mark Read") + '</button>' +
                 '</div>' +
               '</article>';
             }).join("") +
@@ -1025,9 +1055,16 @@
           if (item) openReader(item);
         });
       });
+      listHost.querySelectorAll("[data-mat-read-toggle]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          window.CS.toggleMaterialRead(btn.getAttribute("data-mat-read-toggle"));
+          drawSummaryAndCoverage();
+          drawList();
+        });
+      });
     }
 
-    [subjSel, unitSel, catSel, fmtSel].forEach(function (el) { el.addEventListener("change", drawList); });
+    [subjSel, unitSel, catSel, fmtSel, readSel].forEach(function (el) { if (el) el.addEventListener("change", drawList); });
     let timer = null;
     searchInp.addEventListener("input", function () {
       clearTimeout(timer);
@@ -1038,6 +1075,7 @@
       unitSel.value = "all";
       catSel.value = "all";
       fmtSel.value = "all";
+      if (readSel) readSel.value = "all";
       searchInp.value = "";
       drawList();
     });

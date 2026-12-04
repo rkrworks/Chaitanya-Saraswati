@@ -1,0 +1,43 @@
+name: Chaitanya Saraswati CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python test dependencies
+        run: pip install jsonschema
+
+      - name: Run Python checks (links, MCQ, syllabus, taste, contrast, bundle, schemas & SEO)
+        run: |
+          python3 tests/check_links.py
+          python3 tests/check_mcq.py
+          python3 tests/check_syllabus.py
+          python3 tests/check_taste.py
+          python3 tests/check_contrast.py
+          python3 tests/check_bundle.py
+          python3 tests/check_schemas_and_seo.py
+
+      - name: Run JS syntax and clean-code linter
+        run: node tests/check_js.mjs
+
+      - name: Run headless Chromium DOM and viewport tests
+        run: node tests/test_dom.mjs

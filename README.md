@@ -2,7 +2,22 @@
 
 [![Chaitanya Saraswati CI](https://github.com/rkrworks/chaitanya-saraswati/actions/workflows/ci.yml/badge.svg)](https://github.com/rkrworks/chaitanya-saraswati/actions/workflows/ci.yml)
 
-Offline-capable static study portal for **Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad** — BE/B.Tech Semester-1 students (CSE / IT / CIC / CSM / CSE-IoT / AI&DS), grounded directly in the official **R26 Scheme of Instruction & Syllabi (AY 2026–27)**.
+Offline-capable static & optional cloud-synced study portal for **Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad** — BE/B.Tech Semester-1 students (CSE / IT / CIC / CSM / CSE-IoT / AI&DS), grounded directly in the official **R26 Scheme of Instruction & Syllabi (AY 2026–27)**.
+
+## What Is Included (v3.0.0 — Unit-Wise Materials Audit, Student Accounts & Cloud Sync)
+- **Audited 183-File Study Materials Archive**: Every Drive PDF, PPTX, lab manual, solution set, and scanned sheet verified against R26 unit syllabi, relocated into exact course folders (`materials/<CODE>/`), embedded directly inside `#unit-1`..`#unit-5` drawers on course pages, sorted in canonical R26 order, and tracked with persistent Read/Unread progress (`schemaVersion: 3`).
+- **Optional Full-Stack Student Accounts & Cloud Autosave (Supabase + Vercel)**:
+  - Opt-in Email/Password signup, verification email, password reset, and signed-in profile controls at `pages/account.html`.
+  - Conflict-free timestamped + revision-safe progress sync (`api/progress/sync.js`, `js/cloud-sync.js`) with offline mutation queue, `keepalive` beacon on close, and zero-error offline guest mode (`file://` or unconfigured env).
+  - Strict Supabase Row-Level Security (`supabase/migrations/001_student_accounts_and_progress.sql`), CSP/HSTS/OWASP security headers (`vercel.json`), GDPR-style JSON data export (`api/account/export.js`), and server-verified permanent account deletion (`api/account/delete.js`).
+
+## Vercel + Supabase Deployment (3-Step Setup)
+1. Create a Supabase project and execute `supabase/migrations/001_student_accounts_and_progress.sql` in the Supabase SQL Editor.
+2. In your Vercel project **Settings -> Environment Variables**, add:
+   - `SUPABASE_URL` (your Supabase Project URL, e.g. `https://<ref>.supabase.co`)
+   - `SUPABASE_ANON_KEY` (your Supabase public anon key)
+   - `SUPABASE_SERVICE_ROLE_KEY` (server-only secret, used exclusively by `/api/account/delete` — never exposed client-side)
+3. Deploy (or push to `main`). All static pages, 183 materials, 14 PYQs, and `/api/*` serverless routes go live immediately. Without these environment variables, the portal automatically runs in **100% Offline Local Mode**.
 
 ## What Is Included (v2.0.0 — 100-Feature Upgrade)
 - **10 Complete Semester-1 Courses** (5 Theory + 5 Practicals · **20.5 Credits** · **27 Clock Hours/Week**)
@@ -50,6 +65,8 @@ python3 tests/check_taste.py
 python3 tests/check_contrast.py
 python3 tests/check_bundle.py
 python3 tests/check_schemas_and_seo.py
+python3 tests/check_security.py
 node tests/check_js.mjs
+node tests/test_sync_merge.mjs
 node tests/test_dom.mjs
 ```

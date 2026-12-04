@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Course Units & Lab Experiments Schema",
+  "type": "object",
+  "required": ["course", "units"],
+  "properties": {
+    "course": { "type": "string", "minLength": 4 },
+    "isLab": { "type": "boolean" },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["unit", "title", "syllabusTopics", "summary", "keyConcepts", "workedExample", "quickGlance", "questionBank"],
+        "properties": {
+          "unit": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "syllabusTopics": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "keyConcepts": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "workedExample": { "type": "string", "minLength": 1 },
+          "quickGlance": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "questionBank": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "unit", "type", "difficulty", "source", "question", "hint"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "unit": { "type": "integer", "minimum": 1 },
+                "type": { "type": "string", "minLength": 1 },
+                "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+                "source": { "type": "string", "minLength": 1 },
+                "question": { "type": "string", "minLength": 1 },
+                "hint": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["no", "title", "procedure", "viva", "observationTemplate"],
+        "properties": {
+          "no": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "procedure": { "type": "string", "minLength": 1 },
+          "viva": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "observationTemplate": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

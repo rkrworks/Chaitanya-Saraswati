@@ -5,6 +5,18 @@ import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const JS_DIR = path.join(ROOT, "js");
+const API_DIR = path.join(ROOT, "api");
+
+function collectJsFiles(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...collectJsFiles(full));
+    else if (entry.name.endsWith(".js")) out.push(full);
+  }
+  return out;
+}
 
 function hasLineCommentOutsideStrings(src) {
   let inSingle = false;
@@ -40,11 +52,11 @@ function hasLineCommentOutsideStrings(src) {
   return false;
 }
 
-const files = fs.readdirSync(JS_DIR).filter((f) => f.endsWith(".js")).sort();
+const files = [...collectJsFiles(JS_DIR), ...collectJsFiles(API_DIR)].sort();
 const errors = [];
 
-for (const fn of files) {
-  const full = path.join(JS_DIR, fn);
+for (const full of files) {
+  const fn = path.relative(ROOT, full);
   try {
     execFileSync(process.execPath, ["--check", full], { stdio: "pipe" });
   } catch (err) {
@@ -63,4 +75,4 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`JS syntax & clean-code linter passed across ${files.length} files (${files.join(", ")}).`);
+console.log(`JS syntax & clean-code linter passed across ${files.length} files (${files.map((f) => path.relative(ROOT, f)).join(", ")}).`);

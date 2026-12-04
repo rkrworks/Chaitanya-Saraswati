@@ -1,0 +1,23 @@
+# Changelog
+
+## [2.0.0] - 2026-12-03
+### Added
+- **Study Tools & Active Learning (1–10)**: Leitner Spaced-Repetition Flashcard Deck, Formula Sheet Filter & Copy (`26MTC01`/`26PYC01`/`26ECC40`), Header Pomodoro Study Timer, Unit Personal Notes Pad, Bookmark & Star System, Lab Viva Flash-Drill Mode, C Code Syntax Highlighter (`26CSC01`/`26CSC02`), AutoCAD Command Cheat-Sheet (`26MEC02`), 4-Band Resistor & Zener Regulator Calculator (`26ECC40`/`26ECC41`), and Reading Passage WPM Timer (`26EGC01`).
+- **Quizzes & Analytics (11–20)**: Question & Option Shuffling, Custom Multi-Unit Quiz Builder, Wrong-Answer-Only Retake, Confidence-Based Marking (Sure/Guess), 35-Unit Accuracy Heatmap, Study Streak & Daily Goal Tracker, CBIT R26 SGPA Predictor (20.5 credits), Strict Exam Simulation Mode with Question Palette, MCQ Flagging, and Course Readiness Score.
+- **PYQ Tools (21–30)**: PYQ Unit-Coverage Frequency Analyzer, Side-by-Side Split PDF Viewer, Solved/Attempted Status & Filter, Printable Official CBIT Sample Paper Generator, Local PYQ Metadata Helper, Regulation Diff Viewer (R20/R22 vs R26), PYQ Global Search Indexing, 3-Hour SEE Mock Timer, Batch Offline Manifest, and PR Contribution Guide.
+- **Navigation & Search (31–40)**: Global Command Palette (`Ctrl+K`), Fuzzy Search with 1-char typo tolerance, XSS-safe Search Highlighting, Breadcrumb Navigation, Next/Prev Course Footer Pager, Sticky Unit Table of Contents, Deep-Linkable `#unit-N` / `#qb-*` URLs, Recently Viewed History, Branch Syllabus Comparison Matrix, and Keyboard Shortcuts Modal (`?`).
+- **Accessibility & Design (41–50)**: Reader Text Scaling (`A-`..`A++`), Dyslexia-Friendly Spacing Mode, WCAG AAA High-Contrast Theme, Full Keyboard Quiz Controls (`1`–`4`, `J`/`K`, `Ctrl+Enter`), ARIA Live Region Announcer, Explicit Reduce Motion Toggle, Accessible Table Captions & Scopes, Secondary Skip Links, Color-Blind Safe SVG Feedback Icons, and Print-Optimized A4 CSS.
+- **Offline-First & PWA (51–60)**: `manifest.webmanifest`, Stale-While-Revalidate Service Worker (`sw.js`), Offline Status Pill, Progress JSON Import (Merge/Replace), Cross-Tab `storage` Sync, `QuotaExceededError` & 14-Day Backup Guard, 35-Bit Sync Code (`CS1-XXXXXXX`), Zero-CDN Gate, Schema v2 Forward Migration, and `--check` / `--minify` flags in `scripts/sync-bundle.py`.
+- **Authoring Studio & Planning (61–70)**: Local Content Authoring Studio (`pages/studio.html`), Branch Scheme Validator, Interactive Source-Gap Tracker in `pages/about.html`, Bulk CSV-to-MCQ JSON Converter, Duplicate Question Detector (>85% Jaccard overlap), Lab Observation Sheet CSV Exporter, CO–PO Attainment Self-Tracker, Custom Exam Countdown Widget, 7/14-Day Revision Planner, and JSON Schemas in `data/schemas/*.schema.json`.
+- **UX & SEO/Performance (71–90)**: Deep-Link Tab Focus Management, Bottom-Right Toast Notifications, 44x44 Back-to-Top Button, Step-by-Step Worked Examples, Lab Experiment Checkboxes with Min Threshold Bar, Empty-State Recovery Cards, System Theme Auto-Detection, Compact Card Density Toggle, Course Quick-Switcher, Local Student Print Header, HTTP Per-Course Lazy JSON Loading, Precomputed `data/search-index.json`, CLS = 0 Reservations, Canonical/OG/Twitter Meta Tags, `sitemap.xml` & `robots.txt`, JSON-LD Structured Data, `scripts/build-dist.py`, SVG Optimization Gate, Passive Scroll Listeners, and Styled `404.html`.
+- **Automated Testing & CI (91–100)**: `tests/check_links.py`, `tests/check_mcq.py`, `tests/check_syllabus.py`, `tests/check_taste.py`, `tests/check_contrast.py`, `tests/check_js.mjs`, `tests/test_dom.mjs` (headless Chromium across 320px/390px/768px/1440px + `file://`), `tests/check_bundle.py`, `tests/check_schemas_and_seo.py`, and `.github/workflows/ci.yml`.
+
+## [1.0.0] - 2026-12-03
+### Added
+- Initial release of **Chaitanya Saraswati** — CBIT BE/B.Tech Semester-1 R26 Study Portal.
+- Complete Taste Skill 2.5 design system (`cool-white-slate` light mode + obsidian slate dark mode, WCAG AA contrast, responsive mobile-first layout).
+- All 10 R26 Semester-1 courses (`26MTC01`, `26PYC01`, `26CSC01`, `26EGC01`, `26ECC40`, `26PYC02`, `26EGC02`, `26CSC02`, `26MEC02`, `26ECC41`) totaling 20.5 credits and 27 clock hours/week.
+- 400 verified MCQs, 225 timed revision test questions, 95 question bank items, and printable Quick Glance sheets.
+- 14 indexed official CBIT R20/R22 PYQ PDFs + 5 clearly labeled R26 sample papers.
+- Local progress tracking (`localStorage`) with export/reset support.
+- Full syllabus source audit (`docs/analysis_report.md`) and 100-feature Antigravity roadmap prompt (`features-antigravity-prompt.md`).

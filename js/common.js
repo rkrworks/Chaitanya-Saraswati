@@ -131,9 +131,10 @@
 
   function defaultProgress() {
     return {
-      schemaVersion: 2,
+      schemaVersion: 3,
       completedUnits: {},
       completedExperiments: {},
+      readMaterials: {},
       quizAttempts: [],
       revisionAttempts: [],
       selectedBranch: "IT",
@@ -156,9 +157,10 @@
     const base = defaultProgress();
     if (!parsed || typeof parsed !== "object") return base;
     const merged = Object.assign({}, base, parsed);
-    merged.schemaVersion = 2;
+    merged.schemaVersion = 3;
     merged.completedUnits = parsed.completedUnits && typeof parsed.completedUnits === "object" ? parsed.completedUnits : {};
     merged.completedExperiments = parsed.completedExperiments && typeof parsed.completedExperiments === "object" ? parsed.completedExperiments : {};
+    merged.readMaterials = parsed.readMaterials && typeof parsed.readMaterials === "object" ? parsed.readMaterials : {};
     merged.quizAttempts = Array.isArray(parsed.quizAttempts) ? parsed.quizAttempts : [];
     merged.revisionAttempts = Array.isArray(parsed.revisionAttempts) ? parsed.revisionAttempts : [];
     merged.selectedBranch = parsed.selectedBranch || "IT";
@@ -199,12 +201,16 @@
     main.insertBefore(div, main.firstChild);
   }
 
-  function saveProgress(data) {
+  function saveProgress(data, skipSync) {
     try {
-      const payload = JSON.stringify(migrateProgress(data));
+      const migrated = migrateProgress(data);
+      const payload = JSON.stringify(migrated);
       localStorage.setItem(STORAGE_KEY, payload);
       if (payload.length > 4000000) {
         showStorageWarning("Local storage is above 80% capacity. Export a JSON backup from Progress Dashboard.");
+      }
+      if (!skipSync) {
+        window.dispatchEvent(new CustomEvent("cs:progress-saved", { detail: migrated }));
       }
       return true;
     } catch (e) {
@@ -268,6 +274,23 @@
 
   function isExperimentComplete(courseCode, expNo) {
     return !!getProgress().completedExperiments[courseCode + "-E" + expNo];
+  }
+
+  function toggleMaterialRead(matId) {
+    const p = getProgress();
+    if (p.readMaterials[matId]) {
+      delete p.readMaterials[matId];
+    } else {
+      p.readMaterials[matId] = new Date().toISOString();
+      recordActivity(p);
+    }
+    saveProgress(p);
+    announce(p.readMaterials[matId] ? "Material marked read." : "Material marked unread.");
+    return !!p.readMaterials[matId];
+  }
+
+  function isMaterialRead(matId) {
+    return !!getProgress().readMaterials[matId];
   }
 
   function recordQuizAttempt(entry) {
@@ -1216,6 +1239,8 @@
         });
       });
     }
+    const btn404 = document.getElementById("open404SearchBtn");
+    if (btn404) btn404.addEventListener("click", openCmdPalette);
     initHeaderTools();
     initGlobalKeys();
     initFooterTools();
@@ -1233,6 +1258,8 @@
     isUnitComplete: isUnitComplete,
     toggleExperimentComplete: toggleExperimentComplete,
     isExperimentComplete: isExperimentComplete,
+    toggleMaterialRead: toggleMaterialRead,
+    isMaterialRead: isMaterialRead,
     recordQuizAttempt: recordQuizAttempt,
     recordRevisionAttempt: recordRevisionAttempt,
     toggleBookmark: toggleBookmark,

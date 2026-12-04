@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About &amp; How to Use — Chaitanya Saraswati</title>
+  <meta name="description" content="Offline usage instructions, R26 syllabus source-gap tracker, and content authoring studio guide for Chaitanya Saraswati.">
+  <meta name="theme-color" content="#f7f9fa">
+  <link rel="canonical" href="https://rkrworks.github.io/chaitanya-saraswati/pages/about.html">
+  <meta property="og:title" content="About &amp; How to Use — Chaitanya Saraswati">
+  <meta property="og:description" content="Offline usage instructions, R26 syllabus source audit highlights, and content authoring guide.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-page="about">
+<header class="site-header">
+  <div class="wrap">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+  <rect width="32" height="32" rx="7" fill="currentColor" opacity="0.1"/>
+  <path d="M8 22V11.5C8 10.67 8.67 10 9.5 10H15.5V22H9.5C8.67 22 8 21.33 8 20.5V22Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M24 22V11.5C24 10.67 23.33 10 22.5 10H16.5V22H22.5C23.33 22 24 21.33 24 20.5V22Z" stroke="var(--action)" stroke-width="1.75" stroke-linejoin="round"/>
+  <circle cx="16" cy="7" r="1.75" fill="var(--action)"/>
+</svg><span>Chaitanya Saraswati</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="../index.html#courses">Courses</a>
+      <a href="../pages/materials.html">Materials</a>
+      <a href="../pages/quick-glance.html">Quick Glance</a>
+      <a href="../pages/pyq.html">PYQs</a>
+      <a href="../pages/progress.html">Progress</a>
+      <a href="../pages/about.html" aria-current="page">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch to dark mode">Dark</button>
+      <button type="button" id="navToggle" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    </div>
+  </div>
+</header>
+<nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+  <a href="../index.html#courses">Courses</a>
+  <a href="../pages/materials.html">Study Materials</a>
+  <a href="../pages/quick-glance.html">Quick Glance</a>
+  <a href="../pages/pyq.html">Previous Year Papers</a>
+  <a href="../pages/progress.html">Progress Dashboard</a>
+  <a href="../pages/about.html">About / How to Use</a>
+</nav>
+<main id="main">
+
+<section class="section">
+  <div class="wrap stack-lg">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span>/</span><span aria-current="page">About</span>
+    </nav>
+    <div>
+      <div class="eyebrow">Portal Guide &amp; Source Audit</div>
+      <h1>About Chaitanya Saraswati</h1>
+      <p class="muted measure" style="margin-top:8px">Built for Chaitanya Bharathi Institute of Technology (Autonomous), Hyderabad — BE/B.Tech Semester-1 students under the R26 Scheme (effective AY 2026–27).</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>How to Use Offline</h3>
+        <ol class="concept-list">
+          <li>Unzip <code>chaitanya-saraswati.zip</code> anywhere on your laptop or phone.</li>
+          <li>Double-click <code>index.html</code> to open directly in any modern browser — no internet, server, or login needed.</li>
+          <li>Select your branch and open any of the 10 Semester-1 courses to study unit notes, flashcards, Quick Glance recall points, Question Banks, MCQ Quizzes, and timed Revision Tests.</li>
+          <li>Your progress saves automatically in <code>localStorage</code> and can be exported or synced via <code>CS1-...</code> codes anytime from the Progress Dashboard.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Key Source Audit Findings</h3>
+        <ul class="concept-list">
+          <li><strong>Duplicate Scheme Pages:</strong> B.E. IT Sem-1 scheme appears twice in the R26 PDF (pages 5 and 20).</li>
+          <li><strong>26ECC41 Lab Numbering:</strong> Two different myRIO experiments are both numbered <code>11</code> on PDF page 39 (minimum 10 required).</li>
+          <li><strong>26PYC02 Lab Threshold:</strong> Minimum 12 out of 15 experiments required (PDF page 32).</li>
+          <li><strong>Practical SEE Duration:</strong> Scheme table lists <code>-</code> while individual syllabus pages specify <code>3 Hours</code>.</li>
+          <li><strong>Full Audit:</strong> Read <code>docs/analysis_report.md</code> inside the project repository for the complete line-by-line audit.</li>
+        </ul>
+      </div>
+    </div>
+    <div id="sourceGapTracker"></div>
+    <div class="callout" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <span><strong>Adding New Content or PYQs:</strong> Edit JSON files inside <code>data/</code>, drop PDFs in <code>pyq/&lt;CODE&gt;/</code>, and run <code>python3 scripts/sync-bundle.py</code>.</span>
+      <a class="btn btn--sm btn--primary" href="studio.html">Open Content Authoring Studio</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack">
+        <a class="brand" style="color:var(--footer-ink)" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+  <rect width="32" height="32" rx="7" fill="currentColor" opacity="0.1"/>
+  <path d="M8 22V11.5C8 10.67 8.67 10 9.5 10H15.5V22H9.5C8.67 22 8 21.33 8 20.5V22Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M24 22V11.5C24 10.67 23.33 10 22.5 10H16.5V22H22.5C23.33 22 24 21.33 24 20.5V22Z" stroke="var(--action)" stroke-width="1.75" stroke-linejoin="round"/>
+  <circle cx="16" cy="7" r="1.75" fill="var(--action)"/>
+</svg><span>Chaitanya Saraswati</span></a>
+        <p class="muted measure" style="font-size:0.9375rem">Offline-capable R26 Semester-1 study portal for Chaitanya Bharathi Institute of Technology (Autonomous), Gandipet, Hyderabad.</p>
+      </div>
+      <div>
+        <h3>Theory Courses</h3>
+        <ul class="footer-list">
+          <li><a href="../pages/26MTC01.html">26MTC01 Calculus &amp; Numerical Methods</a></li>
+          <li><a href="../pages/26PYC01.html">26PYC01 Optics &amp; Quantum Tech</a></li>
+          <li><a href="../pages/26CSC01.html">26CSC01 Programming using C</a></li>
+          <li><a href="../pages/26EGC01.html">26EGC01 Communicative English</a></li>
+          <li><a href="../pages/26ECC40.html">26ECC40 Basic Electronics &amp; Sensors</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Study Tools</h3>
+        <ul class="footer-list">
+          <li><a href="../pages/quick-glance.html">Quick Glance Sheets</a></li>
+          <li><a href="../pages/pyq.html">Previous Year Papers</a></li>
+          <li><a href="../pages/progress.html">Progress Dashboard</a></li>
+          <li><a href="../pages/about.html">About &amp; Syllabus Audit</a></li>
+          <li><a href="../pages/studio.html">Content Authoring Studio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Chaitanya Saraswati · CBIT R26 Semester-1 (AY 2026–27)</span>
+      <span>100% Offline Static Portal · MIT License</span>
+    </div>
+  </div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/pages.js"></script>
+</body>
+</html>
