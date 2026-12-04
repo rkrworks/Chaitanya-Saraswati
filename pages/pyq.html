@@ -4,8 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Previous Year Question Papers — Chaitanya Saraswati</title>
-  <meta name="description" content="Indexed CBIT Semester-1 official R20/R22 PYQ PDFs and clearly labeled R26 syllabus sample papers.">
+  <meta name="description" content="Indexed CBIT Semester-1 official R20/R22 PYQ PDFs, unit frequency analyzer, side-by-side viewer, 3-hour SEE timer, and printable R26 sample papers.">
   <meta name="theme-color" content="#f7f9fa">
+  <link rel="canonical" href="https://rkrworks.github.io/chaitanya-saraswati/pages/pyq.html">
+  <meta property="og:title" content="Previous Year Question Papers — Chaitanya Saraswati">
+  <meta property="og:description" content="Indexed CBIT Semester-1 official R20/R22 PYQ PDFs and clearly labeled R26 sample papers.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
@@ -21,6 +27,7 @@
 </svg><span>Chaitanya Saraswati</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="../index.html#courses">Courses</a>
+      <a href="../pages/materials.html">Materials</a>
       <a href="../pages/quick-glance.html">Quick Glance</a>
       <a href="../pages/pyq.html" aria-current="page">PYQs</a>
       <a href="../pages/progress.html">Progress</a>
@@ -34,6 +41,7 @@
 </header>
 <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
   <a href="../index.html#courses">Courses</a>
+  <a href="../pages/materials.html">Study Materials</a>
   <a href="../pages/quick-glance.html">Quick Glance</a>
   <a href="../pages/pyq.html">Previous Year Papers</a>
   <a href="../pages/progress.html">Progress Dashboard</a>
@@ -43,20 +51,31 @@
 
 <section class="section">
   <div class="wrap stack-lg">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span>/</span><span aria-current="page">Previous Year Papers</span>
+    </nav>
     <div>
       <div class="eyebrow">Previous Year Question Papers</div>
-      <h1>CBIT Exam Papers & R26 Sample Papers</h1>
+      <h1>CBIT Exam Papers &amp; R26 Sample Papers</h1>
       <p class="muted measure" style="margin-top:8px">Official CBIT R20 and R22 Semester-1 papers from the attached archive are indexed below alongside clearly labeled sample papers modelled on the R26 syllabus.</p>
     </div>
     <div class="callout callout--warn">
       <strong>Upload official PYQs here:</strong> Official R26 Semester-1 SEE papers are pending the AY 2026–27 exam cycle (and no historical PYQs exist for <code>26ECC40</code>). To add new PDFs, drop them into <code>pyq/&lt;COURSE_CODE&gt;/</code> and register them in <code>data/pyq/index.json</code>.
     </div>
+    <div id="pyqAnalyzerHost"></div>
     <div class="filter-bar">
       <label for="pyqSubjectFilter" class="muted">Subject:</label>
       <select id="pyqSubjectFilter" class="select-input"></select>
       <label for="pyqYearFilter" class="muted">Year:</label>
       <select id="pyqYearFilter" class="select-input"></select>
+      <label for="pyqStatusFilter" class="muted">Status:</label>
+      <select id="pyqStatusFilter" class="select-input">
+        <option value="all">All Papers</option>
+        <option value="unsolved">Unsolved Only</option>
+        <option value="solved">Solved Only</option>
+      </select>
     </div>
+    <div id="pyqSplitHost" hidden></div>
     <div class="stack">
       <h2>Official CBIT PYQs (R20 / R22 Archive Mapped to R26)</h2>
       <div id="officialPyqGrid" class="grid-3"></div>
@@ -65,6 +84,7 @@
       <h2>Sample Papers Modelled on the R26 Syllabus (Not Official PYQs)</h2>
       <div id="samplePyqGrid" class="stack"></div>
     </div>
+    <div id="pyqToolsHost"></div>
   </div>
 </section>
 
@@ -84,11 +104,11 @@
       <div>
         <h3>Theory Courses</h3>
         <ul class="footer-list">
-          <li><a href="../pages/26MTC01.html">26MTC01 Calculus & Numerical Methods</a></li>
-          <li><a href="../pages/26PYC01.html">26PYC01 Optics & Quantum Tech</a></li>
+          <li><a href="../pages/26MTC01.html">26MTC01 Calculus &amp; Numerical Methods</a></li>
+          <li><a href="../pages/26PYC01.html">26PYC01 Optics &amp; Quantum Tech</a></li>
           <li><a href="../pages/26CSC01.html">26CSC01 Programming using C</a></li>
           <li><a href="../pages/26EGC01.html">26EGC01 Communicative English</a></li>
-          <li><a href="../pages/26ECC40.html">26ECC40 Basic Electronics & Sensors</a></li>
+          <li><a href="../pages/26ECC40.html">26ECC40 Basic Electronics &amp; Sensors</a></li>
         </ul>
       </div>
       <div>
@@ -97,7 +117,8 @@
           <li><a href="../pages/quick-glance.html">Quick Glance Sheets</a></li>
           <li><a href="../pages/pyq.html">Previous Year Papers</a></li>
           <li><a href="../pages/progress.html">Progress Dashboard</a></li>
-          <li><a href="../pages/about.html">About & Syllabus Audit</a></li>
+          <li><a href="../pages/about.html">About &amp; Syllabus Audit</a></li>
+          <li><a href="../pages/studio.html">Content Authoring Studio</a></li>
         </ul>
       </div>
     </div>
@@ -107,7 +128,6 @@
     </div>
   </div>
 </footer>
-<script src="../data/bundle.js"></script>
 <script src="../js/common.js"></script>
 <script src="../js/pages.js"></script>
 </body>
