@@ -60,7 +60,6 @@ def main():
 
     icon_512 = draw_mark(512, maskable=False, rounded=True)
     icon_1024 = draw_mark(1024, maskable=False, rounded=False)
-    icon_512.save(os.path.join(store_android, "play-icon-512.png"))
     icon_1024.save(os.path.join(store_ios, "AppIcon-1024.png"))
 
     splash = Image.new("RGBA", (2732, 2732), (255, 255, 255, 255))

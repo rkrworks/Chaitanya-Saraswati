@@ -51,7 +51,7 @@ function makeSandbox(extraGlobals = {}) {
     "packages/platform-bridge/adapters/capacitor.js",
     "packages/platform-bridge/adapters/tauri.js",
     "packages/platform-bridge/platform-bridge.js",
-    "packages/web-core/js/feature-registry.js"
+    "js/feature-registry.js"
   ]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     vm.runInNewContext(src, ctx);

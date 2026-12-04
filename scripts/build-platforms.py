@@ -22,15 +22,27 @@ def sync_bridge_and_registry():
     with open(out_bridge, "w", encoding="utf-8") as f:
         f.write(bundle_src)
 
-    reg_src = os.path.join(CORE_DIR, "js", "feature-registry.js")
-    shutil.copy2(reg_src, os.path.join(ROOT, "js", "feature-registry.js"))
+    core_css_dir = os.path.join(CORE_DIR, "css")
+    core_js_dir = os.path.join(CORE_DIR, "js")
+    if os.path.exists(core_css_dir):
+        shutil.rmtree(core_css_dir)
+    if os.path.exists(core_js_dir):
+        shutil.rmtree(core_js_dir)
+    shutil.copytree(os.path.join(ROOT, "css"), core_css_dir)
+    shutil.copytree(os.path.join(ROOT, "js"), core_js_dir)
 
-    os.makedirs(os.path.join(CORE_DIR, "css"), exist_ok=True)
-    os.makedirs(os.path.join(CORE_DIR, "js"), exist_ok=True)
-    shutil.copy2(os.path.join(ROOT, "css", "styles.css"), os.path.join(CORE_DIR, "css", "styles.css"))
-    for fn in sorted(os.listdir(os.path.join(ROOT, "js"))):
-        if fn.endswith(".js") and fn not in ("platform-bridge.js", "feature-registry.js"):
-            shutil.copy2(os.path.join(ROOT, "js", fn), os.path.join(CORE_DIR, "js", fn))
+    if os.path.exists(SHARED_DATA_DIR):
+        shutil.rmtree(SHARED_DATA_DIR)
+    os.makedirs(SHARED_DATA_DIR, exist_ok=True)
+    for root_dir, _, files in os.walk(os.path.join(ROOT, "data")):
+        for fn in sorted(files):
+            if not fn.endswith(".json") or fn == "search-index.json":
+                continue
+            src = os.path.join(root_dir, fn)
+            rel = os.path.relpath(src, os.path.join(ROOT, "data"))
+            dst = os.path.join(SHARED_DATA_DIR, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
 
 
 def copy_dist(dest_dir, include_heavy=True):

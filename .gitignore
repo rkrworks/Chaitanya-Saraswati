@@ -4,6 +4,10 @@
 .vercel
 node_modules/
 dist/
+build/
+packages/web-core/js/
+packages/web-core/css/
+packages/shared-data/
 apps/web/dist/
 apps/mobile/www/
 apps/mobile/node_modules/
