@@ -6,17 +6,17 @@
       "name": "Global Command Palette (Ctrl+K)",
       "since": "2.0.0",
       "page": "index.html",
-      "selectorDesktop": "#cmdOpenBtn",
-      "selectorMobile": "#cmdOpenBtn",
-      "commandQuery": "command"
+      "selectorDesktop": "#cmdkTrigger",
+      "selectorMobile": "#cmdkTrigger",
+      "commandQuery": "command palette"
     },
     {
       "id": "pomodoro-timer",
       "name": "Header Pomodoro Study Timer",
       "since": "2.0.0",
       "page": "index.html",
-      "selectorDesktop": "#pomoToggleBtn",
-      "selectorMobile": "#mobileMenuBtn",
+      "selectorDesktop": "#pomoTrigger",
+      "selectorMobile": "#navToggle",
       "commandQuery": "Weekly Study Report"
     },
     {
@@ -25,8 +25,8 @@
       "since": "2.0.0",
       "page": "index.html",
       "selectorDesktop": "#themeToggle",
-      "selectorMobile": "#themeToggle",
-      "commandQuery": "Dark"
+      "selectorMobile": "#displayTrigger",
+      "commandQuery": "theme dark"
     },
     {
       "id": "global-search",
@@ -78,26 +78,26 @@
       "name": "PC & Mobile App Downloads Hub",
       "since": "3.4.0",
       "page": "pages/downloads.html",
-      "selectorDesktop": "#downloadsGrid a, #downloadsGrid button",
-      "selectorMobile": "#downloadsGrid a, #downloadsGrid button",
-      "commandQuery": "Download PC"
+      "selectorDesktop": "#downloadPlatformGrid a, #downloadPlatformGrid button",
+      "selectorMobile": "#downloadPlatformGrid a, #downloadPlatformGrid button",
+      "commandQuery": "Download"
     },
     {
       "id": "materials-library",
       "name": "Study Materials Library & Offline Packs",
       "since": "3.0.0",
       "page": "pages/materials.html",
-      "selectorDesktop": "#materialsMount",
-      "selectorMobile": "#materialsMount",
-      "commandQuery": "Study Materials Library"
+      "selectorDesktop": "#matSubjectFilter",
+      "selectorMobile": "#matSubjectFilter",
+      "commandQuery": "Study Materials"
     },
     {
       "id": "quick-glance",
       "name": "Quick Glance Recall Sheet",
       "since": "1.0.0",
       "page": "pages/quick-glance.html",
-      "selectorDesktop": "#qgMount",
-      "selectorMobile": "#qgMount",
+      "selectorDesktop": "#qgPrintBtn",
+      "selectorMobile": "#qgPrintBtn",
       "commandQuery": "Quick Glance"
     },
     {
@@ -105,9 +105,9 @@
       "name": "PYQ Archive & Sample Papers",
       "since": "2.0.0",
       "page": "pages/pyq.html",
-      "selectorDesktop": "#pyqMount",
-      "selectorMobile": "#pyqMount",
-      "commandQuery": "PYQ Archive"
+      "selectorDesktop": "#pyqSubjectFilter",
+      "selectorMobile": "#pyqSubjectFilter",
+      "commandQuery": "PYQ"
     },
     {
       "id": "weekly-study-report",
@@ -132,17 +132,17 @@
       "name": "Student Account & Cloud Sync",
       "since": "3.0.0",
       "page": "pages/account.html",
-      "selectorDesktop": "#accountAuthHost",
-      "selectorMobile": "#accountAuthHost",
-      "commandQuery": "Cloud Sync"
+      "selectorDesktop": "#accountHost",
+      "selectorMobile": "#accountHost",
+      "commandQuery": "Student Account"
     },
     {
       "id": "sync-conflict-review",
       "name": "NEW-5: Sync Conflict Review Modal",
       "since": "3.6.0",
       "page": "pages/account.html",
-      "selectorDesktop": "#openConflictPreviewBtn, #csConflictModal, #accountAuthHost",
-      "selectorMobile": "#openConflictPreviewBtn, #csConflictModal, #accountAuthHost",
+      "selectorDesktop": "#openConflictPreviewBtn, #csConflictModal, #accountHost",
+      "selectorMobile": "#openConflictPreviewBtn, #csConflictModal, #accountHost",
       "commandQuery": "Resolve Sync Conflicts"
     },
     {
@@ -152,7 +152,7 @@
       "page": "pages/studio.html",
       "selectorDesktop": "#stGenerateBtn",
       "selectorMobile": "#stGenerateBtn",
-      "commandQuery": "Content Studio"
+      "commandQuery": "Content Authoring Studio"
     },
     {
       "id": "feature-status",
@@ -203,9 +203,9 @@
       "id": "egc-flashcards",
       "name": "Communicative English 3D Flashcards (Units III-V)",
       "since": "3.5.0",
-      "page": "pages/26EGC01.html#units",
-      "selectorDesktop": "#egcFlashcardsMount button",
-      "selectorMobile": "#egcFlashcardsMount button",
+      "page": "pages/26EGC01.html#flashcards",
+      "selectorDesktop": "#egcFcCardTap",
+      "selectorMobile": "#egcFcCardTap",
       "commandQuery": "English 3D Flashcards"
     },
     {

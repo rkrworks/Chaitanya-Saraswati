@@ -291,7 +291,7 @@
         title: "Desktop & Mobile App Downloads",
         pages: ["downloads"],
         priority: 20,
-        mount: function () { return !!document.getElementById("platformBannerMount") || !!document.getElementById("downloadsGrid"); }
+        mount: function () { return !!document.getElementById("detectedOsBanner") || !!document.getElementById("downloadPlatformGrid"); }
       });
       if (typeof window.CSFeatures.mountAll === "function") {
         window.CSFeatures.mountAll({ page: "downloads" });

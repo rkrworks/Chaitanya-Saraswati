@@ -1627,14 +1627,14 @@
           title: "Quick Glance Exam Sheet & Print Filter",
           pages: ["quick-glance"],
           priority: 20,
-          mount: function () { return !!document.getElementById("qgMount"); }
+          mount: function () { return !!document.getElementById("qgContainer"); }
         });
         window.CSFeatures.register({
           id: "pyq-viewer",
           title: "Previous Year Papers & Printable Samples",
           pages: ["pyq"],
           priority: 20,
-          mount: function () { return !!document.getElementById("pyqMount"); }
+          mount: function () { return !!document.getElementById("officialPyqGrid"); }
         });
         window.CSFeatures.register({
           id: "weekly-study-report",
@@ -1655,7 +1655,7 @@
           title: "Study Materials Library & Offline Packs",
           pages: ["materials"],
           priority: 20,
-          mount: function () { return !!document.getElementById("materialsMount"); }
+          mount: function () { return !!document.getElementById("matSubjectFilter"); }
         });
         window.CSFeatures.register({
           id: "content-studio",

@@ -1251,16 +1251,19 @@
   }
 
   const FEATURE_COMMANDS = [
-    { k: "Tool", c: "Review", t: "Start today's review (20m Unified Queue)", x: "start todays review daily queue flashcards mistake vault bookmarks", h: "index.html#dailyReviewHost" },
+    { k: "Tool", c: "Home", t: "Browse R26 Semester-1 Courses", x: "courses directory syllabus 10 courses", h: "index.html#courses" },
+    { k: "Tool", c: "UI", t: "Global Command Palette & Display Settings", x: "command palette shortcuts dark light contrast theme", h: "pages/about.html" },
+    { k: "Tool", c: "Streak", t: "Study Streaks & Exam Countdown", x: "study streaks exam countdown daily goal", h: "index.html#homeWidgetsHost" },
+    { k: "Tool", c: "Review", t: "Start today's review (20m Unified Queue)", x: "start todays review start today's review daily queue flashcards mistake vault bookmarks", h: "index.html#dailyReviewHost" },
     { k: "Tool", c: "Drill", t: "Drill weakest 3 units (<60% Auto-Drill)", x: "drill weakest 3 units auto drill quiz builder", h: "pages/26MTC01.html#mcq" },
     { k: "Tool", c: "Logbook", t: "Practical Lab Logbook & A4 Export", x: "open lab logbook practical observations export pdf csv", h: "pages/26CSC02.html#logbook" },
     { k: "Tool", c: "Analytics", t: "View weekly study report & charts", x: "view weekly study report this week analytics pomodoro minutes", h: "pages/progress.html#weeklyReportHost" },
-    { k: "Tool", c: "Sync", t: "Review sync changes / Student Account", x: "review sync changes cloud conflict account autosave", h: "pages/account.html" },
+    { k: "Tool", c: "Sync", t: "Resolve Sync Conflicts / Student Account", x: "resolve sync conflicts review sync changes cloud conflict account autosave", h: "pages/account.html" },
     { k: "Tool", c: "Cram", t: "Panic Mode Exam-Eve Sprint", x: "panic mode cram exam eve sprint weakest units", h: "pages/cram.html" },
     { k: "Tool", c: "Cards", t: "Leitner Spaced-Repetition Flashcards", x: "flashcards leitner spaced repetition recall", h: "pages/26MTC01.html#units" },
-    { k: "Tool", c: "Cards", t: "26EGC01 3D Interactive Flashcards (45 Cards)", x: "26egc01 communicative english flashcards units iii iv v", h: "pages/26EGC01.html#flashcards" },
+    { k: "Tool", c: "Cards", t: "26EGC01 3D Interactive Flashcards (45 Cards)", x: "26egc01 communicative english 3d flashcards units iii iv v", h: "pages/26EGC01.html#flashcards" },
     { k: "Tool", c: "Formula", t: "Formula Sheet Drawer", x: "formula sheet drawer equations copy 26mtc01 26pyc01 26ecc40", h: "pages/26MTC01.html#units" },
-    { k: "Tool", c: "Sims", t: "Interactive STEM Simulators & Explorers", x: "simulators numerical methods c memory quantum rectifier sensor", h: "pages/26MTC01.html#units" },
+    { k: "Tool", c: "Sims", t: "Interactive STEM Simulators & Explorers", x: "simulators numerical methods stepper c memory visualizer quantum simulator electronics circuit explorer", h: "pages/26MTC01.html#units" },
     { k: "Tool", c: "Quiz", t: "Custom Multi-Unit Quiz Builder & Strict Exam Mode", x: "custom quiz builder strict exam mode timer palette", h: "pages/26CSC01.html#mcq" },
     { k: "Tool", c: "Vault", t: "Smart Mistake Vault & R26 Calculators", x: "mistake vault retest sgpa attendance grade calculator", h: "pages/progress.html" },
     { k: "Tool", c: "Daily 5", t: "Daily 5 Cross-Subject Micro-Challenge", x: "daily 5 cross subject challenge streak", h: "index.html#daily5Host" },
@@ -1653,7 +1656,7 @@
         pages: ["all"],
         platforms: ["all"],
         priority: 10,
-        mount: function () { return !!document.getElementById("cmdOpenBtn"); }
+        mount: function () { return !!document.getElementById("cmdkTrigger"); }
       });
       window.CSFeatures.register({
         id: "pomodoro",
@@ -1661,7 +1664,7 @@
         pages: ["all"],
         platforms: ["all"],
         priority: 15,
-        mount: function () { return !!document.getElementById("pomoToggleBtn"); }
+        mount: function () { return !!document.getElementById("pomoTrigger"); }
       });
       if (typeof window.CSFeatures.mountAll === "function") {
         window.CSFeatures.mountAll({ page: document.body.getAttribute("data-page") || "" });
