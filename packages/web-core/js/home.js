@@ -406,7 +406,7 @@
           '<div class="download-strip">' +
             '<div class="stack" style="gap:4px">' +
               '<div class="row-wrap"><span class="badge badge--accent">' + esc(rec.title) + '</span><span class="muted" style="font-size:0.875rem">Windows · macOS · Linux · Android · iOS</span></div>' +
-              '<strong>Study 100% offline anywhere with all 10 courses, 400 MCQs, and 183 files.</strong>' +
+              '<strong>Study 100% offline anywhere with all 10 courses, 400 MCQs, and 186 files.</strong>' +
             '</div>' +
             '<div class="os-pill-row">' +
               '<a class="btn btn--primary" href="pages/downloads.html">' + esc(rec.btn) + '</a>' +

@@ -29,7 +29,7 @@
       specs: [
         "Format: .exe (NSIS Setup) & .msi (Enterprise Installer)",
         "Requirements: Windows 10 or 11 (64-bit) · WebView2",
-        "All 183 PDFs, PPTs, DOCXs, CAD DWGs & PYQs bundled offline"
+        "All 186 PDFs, PPTs, DOCXs, CAD DWGs & PYQs bundled offline"
       ],
       buttons: [
         { label: "Download .exe Installer", pattern: /\.exe$/i, primary: true },
@@ -114,7 +114,7 @@
       specs: [
         "Format: Portable ZIP Archive · Instant PWA Install",
         "Requirements: Any modern Chromium, Firefox, or Safari browser",
-        "Includes all 10 courses, 400 MCQs, 225 revision Qs & 183 materials"
+        "Includes all 10 courses, 400 MCQs, 225 revision Qs & 186 materials"
       ],
       buttons: [
         { label: "Download Offline Portal ZIP", href: SOURCE_ARCHIVE_URL, primary: true },

@@ -984,6 +984,92 @@ tr:last-child td { border-bottom: none; }
 .flashcard.is-swiping-right { border-color: var(--ok); background: var(--ok-soft); }
 .flashcard.is-swiping-left { border-color: var(--warn); background: var(--warn-soft); }
 
+.fc3d-scene {
+  perspective: 1200px;
+}
+
+.fc3d-card {
+  position: relative;
+  width: 100%;
+  min-height: 290px;
+  display: grid;
+  grid-template-areas: "face";
+  transform-style: preserve-3d;
+  transition: transform 420ms var(--ease);
+  cursor: pointer;
+}
+
+.fc3d-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.fc3d-face {
+  grid-area: face;
+  width: 100%;
+  min-height: 290px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--surface-elevated);
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--brand-accent);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--s-4);
+  box-shadow: 0 8px 24px -10px rgba(24, 17, 21, 0.08);
+}
+
+.fc3d-face--back {
+  transform: rotateY(180deg);
+  background: var(--surface);
+  border-top-color: var(--ok);
+}
+
+.fc3d-card.is-flipped .fc3d-face--front {
+  pointer-events: none;
+}
+
+.fc3d-card:not(.is-flipped) .fc3d-face--back {
+  pointer-events: none;
+}
+
+.fc3d-prompt {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.fc3d-answer {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.fc3d-example {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  background: var(--surface-elevated);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand-accent);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+}
+
+.fc3d-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+[data-reduce-motion="true"] .fc3d-card { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fc3d-card { transition: none; }
+}
+
 .read-progress-bar {
   position: fixed;
   top: calc(var(--nav-h) + env(safe-area-inset-top));

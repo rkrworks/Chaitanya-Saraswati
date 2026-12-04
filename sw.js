@@ -1,4 +1,4 @@
-const CACHE_NAME = "cs-r26-v3.5.0";
+const CACHE_NAME = "cs-r26-v3.5.1";
 const OFFLINE_PACK_CACHE = "cs-offline-materials-v1";
 const CORE_ASSETS = [
   "./",
@@ -25,7 +25,9 @@ const CORE_ASSETS = [
   "./js/simulators.js",
   "./js/cram.js",
   "./js/downloads.js",
+  "./js/egc-flashcards.js",
   "./js/pages.js",
+  "./data/flashcards-26egc01.js",
   "./data/courses.json",
   "./data/pyq/index.json",
   "./data/materials/index.json",
