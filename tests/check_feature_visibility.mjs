@@ -176,10 +176,12 @@ async function run() {
 
     for (const [pagePath, items] of byPage.entries()) {
       console.log("[" + vp.name + "] checking " + pagePath + " (" + items.length + " features)...");
+      if (process.env.DEBUG) console.log(" -> navigated, waiting ready...");
       await cdp.send("Page.navigate", { url: baseUrl + pagePath });
       await waitFor(async () => {
         return await cdp.eval("document.readyState === 'complete' && !!(window.CS && window.CSFeatures)");
       });
+      if (process.env.DEBUG) console.log(" -> ready!");
 
       const hash = pagePath.includes("#") ? pagePath.split("#")[1] : "";
       if (hash) {
@@ -187,6 +189,7 @@ async function run() {
       }
 
       for (const feat of items) {
+        if (process.env.DEBUG) console.log("   -> feat " + feat.id);
         const sel = feat[vp.key];
         try {
           await waitFor(async () => {
@@ -202,7 +205,7 @@ async function run() {
               }
               return false;
             })()`);
-          }, 7000);
+          }, 2500);
         } catch (err) {
           errors.push(vp.name + " · " + feat.id + " (" + pagePath + " -> " + sel + "): not visible/enabled");
         }
@@ -212,20 +215,21 @@ async function run() {
 
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await cdp.send("Page.navigate", { url: baseUrl + "index.html" });
-  await waitFor(async () => await cdp.eval("document.readyState === 'complete' && !!document.getElementById('cmdOpenBtn')"));
+  await waitFor(async () => await cdp.eval("document.readyState === 'complete' && !!document.getElementById('cmdkTrigger')"));
+
+  await cdp.eval("document.getElementById('cmdkTrigger').click(); true");
+  await waitFor(async () => await cdp.eval("!!document.getElementById('cmdkInput')"));
 
   for (const feat of INVENTORY.features) {
-    const found = await cdp.eval(`(function(){
-      var openBtn = document.getElementById('cmdOpenBtn');
-      if (openBtn) openBtn.click();
-      var inp = document.getElementById('cmdInput');
-      if (!inp) return false;
+    await cdp.eval(`(function(){
+      var inp = document.getElementById('cmdkInput');
       inp.value = ${JSON.stringify(feat.commandQuery)};
       inp.dispatchEvent(new Event('input', { bubbles: true }));
-      var results = document.getElementById('cmdResults');
-      var hits = results ? results.querySelectorAll('.search-hit').length : 0;
-      return hits > 0;
+      return true;
     })()`);
+    const found = await waitFor(async () => {
+      return await cdp.eval("document.querySelectorAll('#cmdkResults .cmdk-item').length > 0");
+    }, 1500).catch(() => false);
     if (!found) {
       errors.push("command-palette · " + feat.id + " query='" + feat.commandQuery + "' returned 0 hits");
     }
@@ -235,7 +239,7 @@ async function run() {
   proc.kill("SIGKILL");
   if (server.closeAllConnections) server.closeAllConnections();
   server.close();
-  fs.rmSync(userDataDir, { recursive: true, force: true });
+  try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch { }
 
   if (errors.length) {
     console.error("Feature visibility failures (" + errors.length + "):\n" + errors.join("\n"));

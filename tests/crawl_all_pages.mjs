@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import configHandler from "../api/config.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -50,6 +51,9 @@ function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
+      if (urlPath === "/api/config") {
+        return configHandler(req, res);
+      }
       const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
       const full = path.resolve(ROOT, rel);
       if (!full.startsWith(ROOT) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
@@ -256,7 +260,7 @@ async function run() {
   proc.kill("SIGKILL");
   if (server.closeAllConnections) server.closeAllConnections();
   server.close();
-  fs.rmSync(userDataDir, { recursive: true, force: true });
+  try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 50 }); } catch { }
 
   if (failures.length) {
     console.error("Crawl failures (" + failures.length + "):\n" + failures.join("\n"));

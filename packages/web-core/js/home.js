@@ -450,122 +450,125 @@
         const prog = window.CS.getProgress();
         const now = Date.now();
         const theoryCourses = data.courses.courses.filter(function (c) { return c.type === "Theory"; });
-
-        const rankedUnits = [];
-        theoryCourses.forEach(function (c) {
-          const uData = data.units[c.code];
-          if (!uData || !uData.units) return;
-          uData.units.forEach(function (u) {
-            const done = !!(prog.completedUnits && prog.completedUnits[c.code + "-U" + u.unit]);
-            const attempts = (prog.quizAttempts || []).filter(function (a) {
-              return a.course === c.code && Number(a.unit) === Number(u.unit);
+        return Promise.all(theoryCourses.map(function (c) {
+          return window.CS.ensureUnitLoaded ? window.CS.ensureUnitLoaded(c.code) : Promise.resolve(data.units[c.code]);
+        })).then(function () {
+          const rankedUnits = [];
+          theoryCourses.forEach(function (c) {
+            const uData = data.units[c.code];
+            if (!uData || !uData.units) return;
+            uData.units.forEach(function (u) {
+              const done = !!(prog.completedUnits && prog.completedUnits[c.code + "-U" + u.unit]);
+              const attempts = (prog.quizAttempts || []).filter(function (a) {
+                return a.course === c.code && Number(a.unit) === Number(u.unit);
+              });
+              const avg = attempts.length ? Math.round(attempts.reduce(function (s, a) { return s + a.pct; }, 0) / attempts.length) : null;
+              let risk = 0;
+              if (avg !== null && avg < 70) risk += (100 - avg);
+              else if (avg === null) risk += 35;
+              if (!done) risk += 25;
+              rankedUnits.push({ course: c.code, unitObj: u, avg: avg, done: done, risk: risk });
             });
-            const avg = attempts.length ? Math.round(attempts.reduce(function (s, a) { return s + a.pct; }, 0) / attempts.length) : null;
-            let risk = 0;
-            if (avg !== null && avg < 70) risk += (100 - avg);
-            else if (avg === null) risk += 35;
-            if (!done) risk += 25;
-            rankedUnits.push({ course: c.code, unitObj: u, avg: avg, done: done, risk: risk });
           });
-        });
-        rankedUnits.sort(function (a, b) { return b.risk - a.risk; });
+          rankedUnits.sort(function (a, b) { return b.risk - a.risk; });
 
-        const queue = [];
-        const vaultAll = Object.values(prog.mistakeVault || {});
-        vaultAll.sort(function (a, b) { return (a.nextDueTs || 0) - (b.nextDueTs || 0); });
-        vaultAll.slice(0, 5).forEach(function (m) {
-          queue.push({
-            uid: "mv-" + m.id,
-            source: "Mistake Vault",
-            sourceId: m.id,
-            kind: Array.isArray(m.options) && m.options.length ? "mcq" : "card",
-            course: m.course,
-            unit: m.unit,
-            prompt: m.question,
-            options: m.options || [],
-            answer: typeof m.answer === "number" ? m.answer : 0,
-            explanation: m.explanation || "",
-            back: m.explanation || "Review core concept for Unit " + m.unit
+          const queue = [];
+          const vaultAll = Object.values(prog.mistakeVault || {});
+          vaultAll.sort(function (a, b) { return (a.nextDueTs || 0) - (b.nextDueTs || 0); });
+          vaultAll.slice(0, 5).forEach(function (m) {
+            queue.push({
+              uid: "mv-" + m.id,
+              source: "Mistake Vault",
+              sourceId: m.id,
+              kind: Array.isArray(m.options) && m.options.length ? "mcq" : "card",
+              course: m.course,
+              unit: m.unit,
+              prompt: m.question,
+              options: m.options || [],
+              answer: typeof m.answer === "number" ? m.answer : 0,
+              explanation: m.explanation || "",
+              back: m.explanation || "Review core concept for Unit " + m.unit
+            });
           });
-        });
 
-        const flashDue = [];
-        const flashState = prog.flashcards || {};
-        rankedUnits.forEach(function (ru) {
-          const u = ru.unitObj;
-          (u.quickGlance || []).slice(0, 2).forEach(function (g, i) {
-            const fid = ru.course + "-U" + u.unit + "-QG-" + i;
-            const st = flashState[fid];
-            if (!st || !st.due || st.due <= now) {
-              flashDue.push({
-                uid: "fc-" + fid,
-                source: "Leitner Flashcard",
-                sourceId: fid,
+          const flashDue = [];
+          const flashState = prog.flashcards || {};
+          rankedUnits.forEach(function (ru) {
+            const u = ru.unitObj;
+            (u.quickGlance || []).slice(0, 2).forEach(function (g, i) {
+              const fid = ru.course + "-U" + u.unit + "-QG-" + i;
+              const st = flashState[fid];
+              if (!st || !st.due || st.due <= now) {
+                flashDue.push({
+                  uid: "fc-" + fid,
+                  source: "Leitner Flashcard",
+                  sourceId: fid,
+                  kind: "card",
+                  course: ru.course,
+                  unit: u.unit,
+                  prompt: ru.course + " · Unit " + u.unit + " Recall Point #" + (i + 1),
+                  back: g
+                });
+              }
+            });
+          });
+          flashDue.slice(0, 5).forEach(function (c) { queue.push(c); });
+
+          rankedUnits.slice(0, 3).forEach(function (ru) {
+            const kc = (ru.unitObj.keyConcepts || [])[0];
+            if (kc) {
+              const splitIdx = kc.indexOf(":");
+              const front = splitIdx > 0 && splitIdx < 48 ? kc.slice(0, splitIdx) : (ru.course + " Unit " + ru.unit + " Key Concept");
+              const back = splitIdx > 0 && splitIdx < 48 ? kc.slice(splitIdx + 1).trim() : kc;
+              queue.push({
+                uid: "wu-" + ru.course + "-U" + ru.unit,
+                source: ru.avg !== null ? ("Weak Unit (" + ru.avg + "%)") : "Priority Unit",
+                sourceId: ru.course + "-U" + ru.unit + "-KC-0",
                 kind: "card",
                 course: ru.course,
-                unit: u.unit,
-                prompt: ru.course + " · Unit " + u.unit + " Recall Point #" + (i + 1),
-                back: g
+                unit: ru.unit,
+                prompt: front,
+                back: back
               });
             }
           });
-        });
-        flashDue.slice(0, 5).forEach(function (c) { queue.push(c); });
 
-        rankedUnits.slice(0, 3).forEach(function (ru) {
-          const kc = (ru.unitObj.keyConcepts || [])[0];
-          if (kc) {
-            const splitIdx = kc.indexOf(":");
-            const front = splitIdx > 0 && splitIdx < 48 ? kc.slice(0, splitIdx) : (ru.course + " Unit " + ru.unit + " Key Concept");
-            const back = splitIdx > 0 && splitIdx < 48 ? kc.slice(splitIdx + 1).trim() : kc;
-            queue.push({
-              uid: "wu-" + ru.course + "-U" + ru.unit,
-              source: ru.avg !== null ? ("Weak Unit (" + ru.avg + "%)") : "Priority Unit",
-              sourceId: ru.course + "-U" + ru.unit + "-KC-0",
-              kind: "card",
-              course: ru.course,
-              unit: ru.unit,
-              prompt: front,
-              back: back
-            });
-          }
-        });
-
-        const topWeakCodes = [];
-        rankedUnits.slice(0, 6).forEach(function (ru) {
-          if (topWeakCodes.indexOf(ru.course) === -1) topWeakCodes.push(ru.course);
-        });
-        const coursesToLoad = topWeakCodes.slice(0, 3);
-        return Promise.all(coursesToLoad.map(function (c) { return window.CS.ensureMcqLoaded(c); })).then(function (pools) {
-          pools.forEach(function (pool, idx) {
-            const code = coursesToLoad[idx];
-            const qs = (pool && pool.questions) || [];
-            if (!qs.length) return;
-            const targetUnit = rankedUnits.find(function (r) { return r.course === code; });
-            const matched = qs.filter(function (q) { return !targetUnit || Number(q.unit) === Number(targetUnit.unitObj.unit); });
-            const pickList = matched.length ? matched : qs;
-            pickList.slice(0, 2).forEach(function (q) {
-              if (queue.some(function (x) { return x.sourceId === q.id; })) return;
-              queue.push({
-                uid: "mcq-" + q.id,
-                source: "Weak-Unit Practice",
-                sourceId: q.id,
-                kind: "mcq",
-                course: code,
-                unit: q.unit,
-                prompt: q.question,
-                options: q.options || [],
-                answer: q.answer,
-                explanation: q.explanation || ""
+          const topWeakCodes = [];
+          rankedUnits.slice(0, 6).forEach(function (ru) {
+            if (topWeakCodes.indexOf(ru.course) === -1) topWeakCodes.push(ru.course);
+          });
+          const coursesToLoad = topWeakCodes.slice(0, 3);
+          return Promise.all(coursesToLoad.map(function (c) { return window.CS.ensureMcqLoaded(c); })).then(function (pools) {
+            pools.forEach(function (pool, idx) {
+              const code = coursesToLoad[idx];
+              const qs = (pool && pool.questions) || [];
+              if (!qs.length) return;
+              const targetUnit = rankedUnits.find(function (r) { return r.course === code; });
+              const matched = qs.filter(function (q) { return !targetUnit || Number(q.unit) === Number(targetUnit.unitObj.unit); });
+              const pickList = matched.length ? matched : qs;
+              pickList.slice(0, 2).forEach(function (q) {
+                if (queue.some(function (x) { return x.sourceId === q.id; })) return;
+                queue.push({
+                  uid: "mcq-" + q.id,
+                  source: "Weak-Unit Practice",
+                  sourceId: q.id,
+                  kind: "mcq",
+                  course: code,
+                  unit: q.unit,
+                  prompt: q.question,
+                  options: q.options || [],
+                  answer: q.answer,
+                  explanation: q.explanation || ""
+                });
               });
             });
+            const counts = {
+              mistakes: vaultAll.length,
+              flashcards: flashDue.length,
+              weakUnits: rankedUnits.filter(function (r) { return r.avg !== null && r.avg < 70; }).length
+            };
+            return { queue: queue.slice(0, 14), counts: counts };
           });
-          const counts = {
-            mistakes: vaultAll.length,
-            flashcards: flashDue.length,
-            weakUnits: rankedUnits.filter(function (r) { return r.avg !== null && r.avg < 70; }).length
-          };
-          return { queue: queue.slice(0, 14), counts: counts };
         });
       }
 

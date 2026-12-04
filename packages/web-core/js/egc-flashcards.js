@@ -304,7 +304,7 @@
       title: "Communicative English 3D Flashcards (Units III-V)",
       pages: ["subject"],
       priority: 31,
-      mount: function () { return !!document.getElementById("egcFlashcardsMount"); }
+      mount: function () { return !!document.getElementById("panel-flashcards"); }
     });
   }
 })();
