@@ -1,11 +1,12 @@
 apps/
-packages/
+packages/web-core/
+packages/shared-data/
 materials/
 store-assets/
 supabase/
 .github/
 tests/
-scripts/
+scripts/*.py
 docs/
 README.md
 CHANGELOG.md

@@ -2,6 +2,7 @@
   "cleanUrls": false,
   "buildCommand": "npm run build:web",
   "outputDirectory": ".",
+  "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF\" in dependabot/*) exit 0 ;; *) exit 1 ;; esac",
   "headers": [
     {
       "source": "/(.*)",
