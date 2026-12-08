@@ -13,7 +13,7 @@
     "build:ios:ipa": "npm run sync:ios && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -archivePath ios/build/App.xcarchive archive && xcodebuild -exportArchive -archivePath ios/build/App.xcarchive -exportOptionsPlist ios/ExportOptions.plist -exportPath ios/build/export"
   },
   "dependencies": {
-    "@capacitor-community/sqlite": "^6.0.0",
+    "@capacitor-community/sqlite": "^8.1.1",
     "@capacitor/app": "^6.0.0",
     "@capacitor/browser": "^6.0.0",
     "@capacitor/core": "^6.1.0",
