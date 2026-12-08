@@ -2,6 +2,9 @@
 .env.local
 .env.*.local
 .vercel
+materials/
+gemini-neon-export/
+gemini-neon-export.zip
 node_modules/
 dist/
 build/

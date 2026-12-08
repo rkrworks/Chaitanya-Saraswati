@@ -40,11 +40,15 @@ def main():
             errors.append(f"data/pyq/index.json: missing PDF '{p['file']}'")
 
     mat_path = os.path.join(ROOT, "data", "materials", "index.json")
+    mat_dir = os.path.join(ROOT, "materials")
+    has_materials_dir = os.path.isdir(mat_dir)
     mat_count = 0
     if os.path.exists(mat_path):
         mat = json.load(open(mat_path, encoding="utf-8"))
         for m in mat.get("materials", []):
             mat_count += 1
+            if not has_materials_dir and m["file"].startswith("materials/"):
+                continue
             f_path = os.path.normpath(os.path.join(ROOT, m["file"]))
             if not os.path.exists(f_path):
                 errors.append(f"data/materials/index.json: missing file '{m['file']}'")
@@ -56,7 +60,8 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)
-    print(f"Link & asset integrity passed across {len(collect_html_files())} HTML files, {len(pyq.get('officialPapers', []))} PYQ PDFs, and {mat_count} study materials.")
+    mat_note = "" if has_materials_dir else " (materials/ omitted from workspace)"
+    print(f"Link & asset integrity passed across {len(collect_html_files())} HTML files, {len(pyq.get('officialPapers', []))} PYQ PDFs, and {mat_count} study materials{mat_note}.")
 
 
 if __name__ == "__main__":
