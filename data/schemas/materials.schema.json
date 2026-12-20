@@ -22,6 +22,8 @@
           "sizeBytes": { "type": "integer", "minimum": 0 },
           "file": { "type": "string", "minLength": 1 },
           "previewFile": { "type": ["string", "null"] },
+          "remoteUrl": { "type": ["string", "null"] },
+          "remotePreviewUrl": { "type": ["string", "null"] },
           "drivePath": { "type": "string" }
         }
       }

@@ -1,4 +1,4 @@
-import { getCourseShort, getScrollBehavior, parseUnitNumber } from "../core/search.js";
+import { getCourseShort, getScrollBehavior, parseUnitNumber, resolveMaterialHref } from "../core/search.js";
 import { getMaterialsForUnit } from "../logic/quiz-engine.js";
 import { renderMaterialCardHtml, renderWorkedSteps, wireWorkedSteppers } from "./subject-overview.js";
 
@@ -558,8 +558,8 @@ export function renderUnitsPanel(unitsPanel, code, course, unitData, allMats) {
       if (window.CS_READER) {
         const parsedUnit = parseUnitNumber(item.unit) || Number(uNum) || null;
         window.CS_READER.open({
-          url: "../" + item.previewFile,
-          downloadUrl: "../" + item.file,
+          url: resolveMaterialHref(item.previewFile, item.remotePreviewUrl),
+          downloadUrl: resolveMaterialHref(item.file, item.remoteUrl),
           fileName: item.fileName,
           title: item.title,
           subtitle: courseShort + " · " + code + (item.unit ? " · " + item.unit : ""),
@@ -584,13 +584,13 @@ export function renderUnitsPanel(unitsPanel, code, course, unitData, allMats) {
         esc(item.format) +
         ")</strong>" +
         '<div class="row-wrap">' +
-        '<a class="btn btn--sm btn--primary" href="../' +
-        esc(item.file) +
+        '<a class="btn btn--sm btn--primary" href="' +
+        esc(resolveMaterialHref(item.file, item.remoteUrl)) +
         '" download="' +
         esc(item.fileName) +
         '">Download Original</a>' +
-        '<a class="btn btn--sm btn--secondary" href="../' +
-        esc(item.previewFile) +
+        '<a class="btn btn--sm btn--secondary" href="' +
+        esc(resolveMaterialHref(item.previewFile, item.remotePreviewUrl)) +
         '" target="_blank" rel="noopener">Open Full Tab</a>' +
         '<button type="button" class="btn btn--sm btn--secondary close-unit-reader">Close</button>' +
         "</div>" +

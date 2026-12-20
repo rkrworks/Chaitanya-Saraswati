@@ -1621,10 +1621,15 @@
       "26ECC41": "26ECC40"
     };
     const mats = d && d.materials && d.materials.materials ? d.materials.materials : [];
+    const isLocalHost =
+      location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
     mats.forEach(function (m) {
       if (m.course === code || (pairMap[code] && m.course === pairMap[code])) {
-        if (m.previewFile) urls.push(root + m.previewFile);
-        if (m.file && m.file !== m.previewFile) urls.push(root + m.file);
+        const pUrl =
+          !isLocalHost && m.remotePreviewUrl ? m.remotePreviewUrl : m.previewFile ? root + m.previewFile : "";
+        const fUrl = !isLocalHost && m.remoteUrl ? m.remoteUrl : m.file ? root + m.file : "";
+        if (pUrl) urls.push(pUrl);
+        if (fUrl && fUrl !== pUrl) urls.push(fUrl);
       }
     });
     return Array.from(new Set(urls));

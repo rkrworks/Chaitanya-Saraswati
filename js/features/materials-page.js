@@ -3,7 +3,8 @@ import {
   getCourseOrderIndex,
   getCourseShort,
   getScrollBehavior,
-  parseUnitNumber
+  parseUnitNumber,
+  resolveMaterialHref
 } from "../core/search.js";
 import { formatBytes } from "../logic/analytics.js";
 
@@ -200,8 +201,10 @@ export function renderMaterialsPage(data) {
     if (item.unit) subtitleParts.push(item.unit);
     if (item.format) subtitleParts.push(item.format);
     const readerOpts = {
-      url: item.previewFile ? "../" + item.previewFile : "../" + item.file,
-      downloadUrl: "../" + item.file,
+      url: item.previewFile
+        ? resolveMaterialHref(item.previewFile, item.remotePreviewUrl)
+        : resolveMaterialHref(item.file, item.remoteUrl),
+      downloadUrl: resolveMaterialHref(item.file, item.remoteUrl),
       fileName: item.fileName,
       title: item.title,
       subtitle: subtitleParts.join(" · "),
@@ -254,16 +257,16 @@ export function renderMaterialsPage(data) {
       "</p>" +
       "</div>" +
       '<div class="row-wrap">' +
-      '<a class="btn btn--sm btn--primary" href="../' +
-      esc(item.file) +
+      '<a class="btn btn--sm btn--primary" href="' +
+      esc(resolveMaterialHref(item.file, item.remoteUrl)) +
       '" download="' +
       esc(item.fileName) +
       '">Download Original (' +
       esc(item.format) +
       ")</a>" +
       (item.previewFile
-        ? '<a class="btn btn--sm btn--secondary" href="../' +
-          esc(item.previewFile) +
+        ? '<a class="btn btn--sm btn--secondary" href="' +
+          esc(resolveMaterialHref(item.previewFile, item.remotePreviewUrl)) +
           '" target="_blank" rel="noopener">Open Full Tab</a>'
         : "") +
       '<button type="button" id="closeMatReaderBtn" class="btn btn--sm btn--secondary">Close Reader</button>' +
@@ -391,8 +394,8 @@ export function renderMaterialsPage(data) {
                     viewLabel +
                     "</button>"
                   : "") +
-                '<a class="btn btn--sm btn--secondary" href="../' +
-                esc(m.file) +
+                '<a class="btn btn--sm btn--secondary" href="' +
+                esc(resolveMaterialHref(m.file, m.remoteUrl)) +
                 '" download="' +
                 esc(m.fileName) +
                 '">Download</a>' +

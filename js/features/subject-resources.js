@@ -1,4 +1,10 @@
-import { compareUnits, getCourseShort, getScrollBehavior, parseUnitNumber } from "../core/search.js";
+import {
+  compareUnits,
+  getCourseShort,
+  getScrollBehavior,
+  parseUnitNumber,
+  resolveMaterialHref
+} from "../core/search.js";
 import { renderMaterialCardHtml } from "./subject-overview.js";
 
 /** @type {Record<string, string>} */
@@ -195,8 +201,8 @@ export function renderResourcesPanel(resPanel, code, course, allMats, onUnitsSyn
       if (window.CS_READER) {
         const uNum = parseUnitNumber(item.unit);
         window.CS_READER.open({
-          url: "../" + item.previewFile,
-          downloadUrl: "../" + item.file,
+          url: resolveMaterialHref(item.previewFile, item.remotePreviewUrl),
+          downloadUrl: resolveMaterialHref(item.file, item.remoteUrl),
           fileName: item.fileName,
           title: item.title,
           subtitle: courseShort + " · " + code + (item.unit ? " · " + item.unit : ""),
@@ -221,13 +227,13 @@ export function renderResourcesPanel(resPanel, code, course, allMats, onUnitsSyn
         esc(item.format) +
         ")</strong>" +
         '<div class="row-wrap">' +
-        '<a class="btn btn--sm btn--primary" href="../' +
-        esc(item.file) +
+        '<a class="btn btn--sm btn--primary" href="' +
+        esc(resolveMaterialHref(item.file, item.remoteUrl)) +
         '" download="' +
         esc(item.fileName) +
         '">Download Original</a>' +
-        '<a class="btn btn--sm btn--secondary" href="../' +
-        esc(item.previewFile) +
+        '<a class="btn btn--sm btn--secondary" href="' +
+        esc(resolveMaterialHref(item.previewFile, item.remotePreviewUrl)) +
         '" target="_blank" rel="noopener">Open Full Tab</a>' +
         '<button type="button" id="closeSubjReader" class="btn btn--sm btn--secondary">Close</button>' +
         "</div>" +

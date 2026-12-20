@@ -1,3 +1,5 @@
+import { resolveMaterialHref } from "../core/search.js";
+
 /**
  * Shared SVG status icons and worked-example / material card UI helpers for subject panels.
  */
@@ -117,8 +119,8 @@ export function renderMaterialCardHtml(m, readAttr) {
         viewLabel +
         "</button>"
       : "") +
-    '<a class="btn btn--sm btn--secondary" href="../' +
-    esc(m.file) +
+    '<a class="btn btn--sm btn--secondary" href="' +
+    esc(resolveMaterialHref(m.file, m.remoteUrl)) +
     '" download="' +
     esc(m.fileName) +
     '">Download</a>' +
