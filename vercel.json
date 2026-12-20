@@ -3,6 +3,12 @@
   "buildCommand": "npm run build:web",
   "outputDirectory": ".",
   "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF\" in dependabot/*) exit 0 ;; *) exit 1 ;; esac",
+  "rewrites": [
+    {
+      "source": "/materials/:path*",
+      "destination": "https://npsf5t6odjv6qboj.public.blob.vercel-storage.com/materials/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

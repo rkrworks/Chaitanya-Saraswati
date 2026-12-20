@@ -868,20 +868,27 @@
       });
     }
 
+    function tryRangeGet() {
+      return fetch(encodedUrl, {
+        method: "GET",
+        headers: { Range: "bytes=0-1023" },
+        cache: "default"
+      }).then(evaluateResponse);
+    }
+
     return fetch(encodedUrl, { method: "HEAD", cache: "default" })
       .then(function (resp) {
         if (resp.status === 405 || resp.status === 501) {
-          return fetch(encodedUrl, {
-            method: "GET",
-            headers: { Range: "bytes=0-1023" },
-            cache: "default"
-          }).then(evaluateResponse);
+          return tryRangeGet();
         }
         return evaluateResponse(resp);
       })
-      .catch(function (err) {
-        reportIssue("reader:precheck", err);
-        return checkCacheFallback(err);
+      .catch(function (headErr) {
+        reportIssue("reader:precheck-head", headErr);
+        return tryRangeGet().catch(function (getErr) {
+          reportIssue("reader:precheck", getErr);
+          return checkCacheFallback(getErr);
+        });
       });
   }
 
@@ -1621,15 +1628,10 @@
       "26ECC41": "26ECC40"
     };
     const mats = d && d.materials && d.materials.materials ? d.materials.materials : [];
-    const isLocalHost =
-      location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
     mats.forEach(function (m) {
       if (m.course === code || (pairMap[code] && m.course === pairMap[code])) {
-        const pUrl =
-          !isLocalHost && m.remotePreviewUrl ? m.remotePreviewUrl : m.previewFile ? root + m.previewFile : "";
-        const fUrl = !isLocalHost && m.remoteUrl ? m.remoteUrl : m.file ? root + m.file : "";
-        if (pUrl) urls.push(pUrl);
-        if (fUrl && fUrl !== pUrl) urls.push(fUrl);
+        if (m.previewFile) urls.push(root + m.previewFile);
+        if (m.file && m.file !== m.previewFile) urls.push(root + m.file);
       }
     });
     return Array.from(new Set(urls));

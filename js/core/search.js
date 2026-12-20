@@ -35,20 +35,15 @@ export const CANON_UNITS = [
 ];
 
 /**
- * Resolves a material path to local relative URL (dev or offline) or Vercel Blob URL (production).
+ * Resolves a material path to its same-origin relative URL (proxied to Blob CDN on Vercel).
  * @param {string | null | undefined} relPath
- * @param {string | null | undefined} [remoteUrl]
+ * @param {string | null | undefined} [_remoteUrl]
  * @returns {string}
  */
-export function resolveMaterialHref(relPath, remoteUrl) {
+export function resolveMaterialHref(relPath, _remoteUrl) {
+  void _remoteUrl;
   const path = String(relPath || "");
   if (!path) return "";
-  if (remoteUrl && path.indexOf("materials/") === 0) {
-    const isLocal =
-      typeof location !== "undefined" &&
-      (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1");
-    if (!isLocal) return remoteUrl;
-  }
   return "../" + path;
 }
 
