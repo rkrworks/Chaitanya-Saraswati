@@ -68,6 +68,7 @@
     {
       "code": "26MTC01",
       "title": "Calculus and Numerical Methods",
+      "short": "CNM",
       "pageTitle": "CALCULUS & NUMERICAL METHODS",
       "type": "Theory",
       "L": 3,
@@ -242,6 +243,7 @@
     {
       "code": "26PYC01",
       "title": "Optics and Quantum Technologies",
+      "short": "OQT",
       "pageTitle": "OPTICS AND QUANTUM TECHNOLOGIES",
       "type": "Theory",
       "L": 3,
@@ -422,6 +424,7 @@
     {
       "code": "26CSC01",
       "title": "Problem Solving and Programming using C",
+      "short": "PSPC",
       "pageTitle": "PROBLEM SOLVING AND PROGRAMMING USING C",
       "type": "Theory",
       "L": 3,
@@ -594,6 +597,7 @@
     {
       "code": "26EGC01",
       "title": "Communicative English",
+      "short": "CE",
       "pageTitle": "COMMUNICATIVE ENGLISH",
       "type": "Theory",
       "L": 2,
@@ -760,6 +764,7 @@
     {
       "code": "26ECC40",
       "title": "Basic Electronics and Sensors",
+      "short": "BES",
       "pageTitle": "BASIC ELECTRONICS AND SENSORS",
       "type": "Theory",
       "L": 3,
@@ -937,6 +942,7 @@
     {
       "code": "26PYC02",
       "title": "Optics and Quantum Technologies Lab",
+      "short": "OQT Lab",
       "pageTitle": "OPTICS AND QUANTUM TECHNOLOGIES LAB",
       "type": "Practical",
       "L": 0,
@@ -1113,6 +1119,7 @@
     {
       "code": "26EGC02",
       "title": "Communication Skills Lab",
+      "short": "CS Lab",
       "pageTitle": "COMMUNICATION SKILLS LAB",
       "type": "Practical",
       "L": 0,
@@ -1287,6 +1294,7 @@
     {
       "code": "26CSC02",
       "title": "Problem Solving and Programming using C Lab",
+      "short": "PSPC Lab",
       "pageTitle": "PROBLEM SOLVING AND PROGRAMMING USING C LAB",
       "type": "Practical",
       "L": 0,
@@ -1460,6 +1468,7 @@
     {
       "code": "26MEC02",
       "title": "Computer Aided Engineering Drawing",
+      "short": "CAED",
       "pageTitle": "COMPUTER AIDED ENGINEERING DRAWING",
       "type": "Practical",
       "L": 0,
@@ -1626,6 +1635,7 @@
     {
       "code": "26ECC41",
       "title": "Basic Electronics and Sensors Lab",
+      "short": "BES Lab",
       "pageTitle": "BASIC ELECTRONICS AND SENSORS LAB",
       "type": "Practical",
       "L": 0,

@@ -1,3 +1,4 @@
+import { getCourseShort } from "../core/search.js";
 import { computeAttendanceTarget } from "../logic/analytics.js";
 
 /**
@@ -62,6 +63,8 @@ export function renderMarksAndAttendance(data) {
       '<div class="grid-2">' +
       '<div class="stack">' +
       "<h3>R26 Grade Target Calculator (" +
+      esc(getCourseShort(c)) +
+      " · " +
       esc(c.code) +
       ": " +
       maxCie +
@@ -79,6 +82,8 @@ export function renderMarksAndAttendance(data) {
             '"' +
             (x.code === selCode ? " selected" : "") +
             ">" +
+            esc(getCourseShort(x)) +
+            " · " +
             esc(x.code) +
             " (" +
             x.cie +
@@ -320,7 +325,9 @@ export function renderMistakeVault() {
           return (
             '<div class="glance-box">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px">' +
-            '<div class="row-wrap"><span class="mono badge badge--accent">' +
+            '<div class="row-wrap"><span class="subject-short">' +
+            esc(getCourseShort(it.course)) +
+            '</span><span class="mono badge badge--accent">' +
             esc(it.course) +
             " U" +
             esc(it.unit) +

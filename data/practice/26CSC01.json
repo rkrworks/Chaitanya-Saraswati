@@ -1,0 +1,676 @@
+{
+  "courseCode": "26CSC01",
+  "short": "PSPC",
+  "units": [
+    {
+      "unit": 1,
+      "title": "UNIT-I: Introduction & Basics of C",
+      "questions": [
+        {
+          "id": "26CSC01-p1-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Program Development Tools",
+          "question": "Which system tool combines one or more object files (.o) with required library routines to produce an executable program?",
+          "options": ["Preprocessor", "Editor", "Linker", "Debugger"],
+          "answer": 2,
+          "answerText": "Linker",
+          "hint": "It resolves external function references like printf() before loading.",
+          "explanation": "After compilation converts C source into object code, the linker resolves external symbols and merges object modules with standard libraries to build the executable file. The loader then places that executable into main memory."
+        },
+        {
+          "id": "26CSC01-p1-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Bitwise & Shift Operators",
+          "question": "What is the value of the C expression (6 & 3) | (1 << 2)?",
+          "options": ["6", "2", "4", "7"],
+          "answer": 0,
+          "answerText": "6",
+          "hint": "Write 6 = 0110 and 3 = 0011 in binary, then apply AND, left-shift, and OR.",
+          "explanation": "6 in binary is 0110 and 3 is 0011, so 6 & 3 = 0010 (2). Also 1 << 2 = 0100 (4). Finally, 0010 | 0100 = 0110 = 6."
+        },
+        {
+          "id": "26CSC01-p1-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Type Conversions",
+          "question": "In C, when adding an int, a float, and a double in the expression (i + f + d), what type does the final expression evaluate to due to usual arithmetic conversions?",
+          "options": ["int", "double", "float", "long int"],
+          "answer": 1,
+          "answerText": "double",
+          "hint": "Implicit promotion always widens toward the highest-ranked operand type.",
+          "explanation": "Under C's usual arithmetic conversions, operands are promoted upward to the highest precision type present. Here double outranks float and int, so all operands convert to double and the result is double."
+        },
+        {
+          "id": "26CSC01-p1-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Input/Output Functions",
+          "question": "In scanf(\"%d\", &num);, why is the ampersand (&) operator placed before num?",
+          "options": ["To cast num to an unsigned integer", "To multiply num by its size", "To prevent integer overflow", "To pass the memory address of num so scanf can modify it"],
+          "answer": 3,
+          "answerText": "To pass the memory address of num so scanf can modify it",
+          "hint": "C passes arguments by value, so a function needs a location to write input data.",
+          "explanation": "Passing num by value would only send a copy. Using &num passes the address of num so scanf() can store the parsed input directly into that variable's memory cell."
+        },
+        {
+          "id": "26CSC01-p1-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Computer Languages",
+          "question": "Compare machine language, assembly language, and high-level language (like C) in terms of readability, portability, and translation requirement.",
+          "answerText": "Machine language: binary 0/1, hardest to read, non-portable, needs no translator. Assembly: symbolic mnemonics, CPU-specific (non-portable), needs an assembler. High-level (C): English-like, portable via recompilation, needs a compiler.",
+          "hint": "Think about abstraction level and which tool translates each into CPU instructions.",
+          "explanation": "Each higher language level trades direct hardware control for programmer productivity and portability across processor architectures, relying on assemblers or compilers to emit native machine instructions."
+        },
+        {
+          "id": "26CSC01-p1-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Algorithms & Flowcharts",
+          "question": "List the five essential properties of a valid algorithm.",
+          "answerText": "Input (zero or more), Output (at least one), Definiteness (clear/unambiguous steps), Finiteness (terminates after finite steps), and Effectiveness (basic, executable operations).",
+          "hint": "Recall Knuth's five classic characteristics of an algorithm.",
+          "explanation": "An algorithm must accept well-defined inputs, produce at least one output, use unambiguous instructions, finish in a finite number of steps, and consist solely of feasible steps executable in finite time."
+        },
+        {
+          "id": "26CSC01-p1-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Operators",
+          "question": "Explain the difference between pre-increment (++a) and post-increment (a++) when used inside a larger expression such as b = ++a; versus b = a++;.",
+          "answerText": "Pre-increment (++a) increments a first and then yields the new value; post-increment (a++) yields the current value first and increments a afterward.",
+          "hint": "Trace both statements starting from a = 5.",
+          "explanation": "If a = 5, b = ++a increments a to 6 and assigns b = 6. In contrast, b = a++ assigns b = 5 first and then increments a to 6. Both leave a equal to 6."
+        },
+        {
+          "id": "26CSC01-p1-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Logical Operators",
+          "question": "What is short-circuit evaluation in C's logical operators && and ||, and why is it practically useful?",
+          "answerText": "In (A && B), if A is false, B is not evaluated; in (A || B), if A is true, B is not evaluated. It safely guards operations like (n != 0 && x / n > 2) against division by zero.",
+          "hint": "Consider when the truth value of the whole expression is already decided by its left operand.",
+          "explanation": "Short-circuiting avoids unnecessary work and prevents runtime errors such as dividing by zero or dereferencing a NULL pointer by checking the safety guard on the left side of && or ||."
+        },
+        {
+          "id": "26CSC01-p1-09",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Operator Precedence",
+          "question": "Evaluate the C integer expression: int x = 10 + 20 / 4 * 3 - 5 % 3;",
+          "answerText": "23",
+          "hint": "*, /, and % share higher precedence than + and - and associate left-to-right.",
+          "explanation": "Left-to-right for multiplicative ops: 20 / 4 = 5; 5 * 3 = 15; 5 % 3 = 2. Substituting back: 10 + 15 - 2 = 23."
+        },
+        {
+          "id": "26CSC01-p1-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Pre/Post Increment & Short-Circuit",
+          "question": "Determine the final values of a, b, and r after executing: int a = 3, b = 4; int r = (a > b) && (++a > 2); a += r + b++;",
+          "answerText": "a = 7, b = 5, r = 0",
+          "hint": "Watch whether ++a executes when (a > b) is false.",
+          "explanation": "(a > b) is (3 > 4) = 0 (false). By short-circuit evaluation, ++a is SKIPPED, so a stays 3 and r = 0. Next, a += 0 + b++ uses b = 4 (making a = 3 + 4 = 7) and then increments b to 5. Final values: a = 7, b = 5, r = 0."
+        },
+        {
+          "id": "26CSC01-p1-11",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "ASCII & Type Conversion",
+          "question": "Given 'A' has ASCII value 65 and 'a' has ASCII value 97, what integer value does printf(\"%d\", 'c' - 'A' + 2); print?",
+          "answerText": "36",
+          "hint": "Compute the ASCII code of 'c' starting from 'a' = 97.",
+          "explanation": "'c' is 97 + 2 = 99 and 'A' is 65. Thus 'c' - 'A' + 2 = 99 - 65 + 2 = 36."
+        },
+        {
+          "id": "26CSC01-p1-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Precedence & Integer Division",
+          "question": "What value is stored in y after: int a = 7, b = 2; double y = (double)(a / b) + a / (double)b;",
+          "answerText": "6.5",
+          "hint": "Notice the difference between casting the quotient versus casting one operand before division.",
+          "explanation": "In (double)(a / b), integer division 7 / 2 evaluates to 3 first and is then cast to 3.0. In a / (double)b, 7 promotes to 7.0, so 7.0 / 2.0 = 3.5. Adding gives y = 3.0 + 3.5 = 6.5."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "UNIT-II: Control Statements & Arrays",
+      "questions": [
+        {
+          "id": "26CSC01-p2-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Selection Statements",
+          "question": "In C, which statement does an 'else' clause bind to in a nested if-if-else construct without braces?",
+          "options": ["The outermost unmatched if", "The nearest preceding unmatched if", "The first if in the function", "It causes a compile-time error"],
+          "answer": 1,
+          "answerText": "The nearest preceding unmatched if",
+          "hint": "This classic rule resolves the 'dangling else' ambiguity.",
+          "explanation": "C always pairs an else clause with the closest preceding if that does not already have an else, regardless of indentation. Use curly braces {} whenever you want the else attached to an outer if."
+        },
+        {
+          "id": "26CSC01-p2-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Loops",
+          "question": "When a continue statement executes inside a for loop for(init; cond; update) { ... }, which part runs next?",
+          "options": ["The update expression, followed by the condition test", "The loop immediately exits", "The initialization expression runs again", "The program restarts main()"],
+          "answer": 0,
+          "answerText": "The update expression, followed by the condition test",
+          "hint": "Think carefully: for loops do not skip their update step on continue.",
+          "explanation": "Inside a for loop, continue jumps to the end of the loop body so the update expression executes normally, then the condition is re-evaluated for the next iteration. (In while/do-while, it jumps directly to the condition check.)"
+        },
+        {
+          "id": "26CSC01-p2-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Arrays",
+          "question": "When declaring and initializing a 2D integer array in C, which declaration is INVALID?",
+          "options": ["int a[2][3] = {1, 2, 3, 4, 5, 6};", "int a[][3] = {{1, 2, 3}, {4, 5, 6}};", "int a[2][] = {{1, 2, 3}, {4, 5, 6}};", "int a[2][3] = {{1}, {4}};"],
+          "answer": 2,
+          "answerText": "int a[2][] = {{1, 2, 3}, {4, 5, 6}};",
+          "hint": "The compiler must know row stride (number of columns) to compute element offsets.",
+          "explanation": "Only the leftmost (first) dimension of an initialized multidimensional array may be omitted. The column size is mandatory so C knows how many bytes separate consecutive rows in row-major layout."
+        },
+        {
+          "id": "26CSC01-p2-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Special Control Statements",
+          "question": "Inside a deeply nested loop, what does a single break statement terminate?",
+          "options": ["All enclosing loops", "Both the inner loop and the enclosing function", "The entire program", "Only the innermost enclosing loop or switch statement"],
+          "answer": 3,
+          "answerText": "Only the innermost enclosing loop or switch statement",
+          "hint": "break exits exactly one level of nesting.",
+          "explanation": "A break statement transfers control just past the single innermost loop or switch containing it. Outer loops continue executing their next iteration."
+        },
+        {
+          "id": "26CSC01-p2-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Loop Constructs",
+          "question": "Differentiate between entry-controlled loops and exit-controlled loops in C, giving examples of each.",
+          "answerText": "Entry-controlled loops (for, while) test the condition before the body, so they may execute 0 times. Exit-controlled loops (do-while) test the condition after the body, guaranteeing at least 1 execution.",
+          "hint": "Check when the boolean test occurs relative to the loop body.",
+          "explanation": "Use while/for when zero iterations are possible (e.g., scanning an empty list). Use do-while for menu-driven programs or input validation where the body must run at least once."
+        },
+        {
+          "id": "26CSC01-p2-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Switch vs Else-If",
+          "question": "Give two situations where an if-else-if ladder must be used instead of a switch statement in C.",
+          "answerText": "(1) Testing ranges or relational expressions (e.g., marks >= 90 && marks <= 100). (2) Testing floating-point values, strings, or non-constant runtime case expressions.",
+          "hint": "Remember switch only matches exact compile-time integer/char constants.",
+          "explanation": "A C switch evaluates a single integral expression and compares it strictly against constant integral case labels; it cannot express inequalities, floats, or dynamic expressions."
+        },
+        {
+          "id": "26CSC01-p2-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "goto Statement",
+          "question": "Why is unrestricted use of the goto statement discouraged in structured C programming, and name one legitimate scenario where it is sometimes accepted.",
+          "answerText": "goto creates 'spaghetti code' that makes control flow hard to trace, debug, and verify. One accepted case is breaking out of deeply nested loops or jumping to a single cleanup block on error.",
+          "hint": "Think about maintainability and centralized error cleanup.",
+          "explanation": "Arbitrary jumps violate single-entry/single-exit structure. However, in low-level C (like OS kernels), forward jumps to a cleanup label avoid duplicating resource-deallocation code across many error paths."
+        },
+        {
+          "id": "26CSC01-p2-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Arrays",
+          "question": "Does C automatically perform array bounds checking at runtime? Explain what happens if code accesses arr[10] on an array declared int arr[5];.",
+          "answerText": "No. C performs no automatic bounds checking; accessing arr[10] invokes undefined behavior — it may read/corrupt adjacent variables, crash with a segmentation fault, or appear to work unpredictably.",
+          "hint": "C prioritizes raw performance and direct pointer arithmetic over runtime safety checks.",
+          "explanation": "In C, arr[i] simply computes *(arr + i) without comparing i against the declared size. Reading or writing out of bounds corrupts neighboring stack or heap memory silently."
+        },
+        {
+          "id": "26CSC01-p2-09",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Loop Tracing",
+          "question": "What value is printed by the following C snippet?\nint s = 0;\nfor (int i = 1; i <= 10; i++) {\n  if (i % 3 == 0) continue;\n  if (i == 8) break;\n  s += i;\n}\nprintf(\"%d\", s);",
+          "answerText": "19",
+          "hint": "List every i from 1 to 10, skip multiples of 3, and stop immediately when i == 8.",
+          "explanation": "Values added to s: i=1 (s=1), i=2 (s=3), i=3 (skipped), i=4 (s=7), i=5 (s=12), i=6 (skipped), i=7 (s=19), i=8 (break!). Output is 19."
+        },
+        {
+          "id": "26CSC01-p2-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "2D Array Address Calculation",
+          "question": "Given int matrix[5][6]; stored in row-major order starting at base address 4000 with sizeof(int) = 4 bytes, compute the memory address of matrix[3][4].",
+          "answerText": "4088",
+          "hint": "Use Address = Base + (i * total_cols + j) * sizeof(int).",
+          "explanation": "Row-major offset = (3 * 6 + 4) = 22 elements. In bytes: 22 * 4 = 88 bytes. Address = 4000 + 88 = 4088."
+        },
+        {
+          "id": "26CSC01-p2-11",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Nested Loops",
+          "question": "How many times does the inner statement count++; execute in:\nint count = 0;\nfor (int i = 1; i <= 5; i++)\n  for (int j = 1; j <= i; j++)\n    count++;",
+          "answerText": "15",
+          "hint": "Sum 1 + 2 + 3 + 4 + 5.",
+          "explanation": "For i = 1..5, the inner loop runs 1, 2, 3, 4, and 5 times respectively. Total = 5 * 6 / 2 = 15."
+        },
+        {
+          "id": "26CSC01-p2-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Switch Fall-Through",
+          "question": "What does this C code print?\nint x = 2, y = 0;\nswitch (x) {\n  case 1: y += 10;\n  case 2: y += 5;\n  case 3: y += 3; break;\n  default: y += 1;\n}\nprintf(\"%d\", y);",
+          "answerText": "8",
+          "hint": "Execution enters at case 2 and continues until it hits a break.",
+          "explanation": "x equals 2, so control enters case 2 (y becomes 0 + 5 = 5). With no break after case 2, execution falls through into case 3 (y becomes 5 + 3 = 8), where break exits the switch. Output is 8."
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "UNIT-III: Strings, Search & Sorting, Functions",
+      "questions": [
+        {
+          "id": "26CSC01-p3-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Strings",
+          "question": "Which standard library function from <string.h> copies the source string into the destination string array?",
+          "options": ["strcat()", "strcpy()", "strcmp()", "strlen()"],
+          "answer": 1,
+          "answerText": "strcpy()",
+          "hint": "Remember C does not allow direct assignment str1 = str2; for character arrays.",
+          "explanation": "strcpy(dest, src) copies characters from src into dest including the terminating null byte '\\0'. strcat appends, strcmp compares, and strlen returns length excluding '\\0'."
+        },
+        {
+          "id": "26CSC01-p3-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Binary Search",
+          "question": "For a sorted array of 1024 elements, what is the maximum number of comparisons (iterations of dividing the interval in half) binary search takes to confirm an element is NOT present?",
+          "options": ["11", "512", "1024", "5"],
+          "answer": 0,
+          "answerText": "11",
+          "hint": "Compute floor(log2(1024)) + 1.",
+          "explanation": "Binary search halves the remaining search space on each probe. Since 2^10 = 1024, floor(log2(1024)) + 1 = 10 + 1 = 11 probes suffice in the worst case."
+        },
+        {
+          "id": "26CSC01-p3-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Bubble Sort",
+          "question": "With an early-termination 'swapped' flag added to Bubble Sort, what is its best-case time complexity on an already sorted array of n elements?",
+          "options": ["O(n^2)", "O(n log n)", "O(n)", "O(1)"],
+          "answer": 2,
+          "answerText": "O(n)",
+          "hint": "Count how many passes execute if zero swaps occur on pass 1.",
+          "explanation": "The first pass makes n - 1 adjacent comparisons, finds zero out-of-order pairs (swapped == 0), and exits immediately — giving O(n) best-case time."
+        },
+        {
+          "id": "26CSC01-p3-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Storage Classes",
+          "question": "Which C storage class suggests storing a frequently used local variable in a CPU register and forbids taking its address with &?",
+          "options": ["auto", "extern", "static", "register"],
+          "answer": 3,
+          "answerText": "register",
+          "hint": "CPU registers do not have RAM memory addresses.",
+          "explanation": "The register specifier hints to the compiler to keep the variable in a fast hardware register. Because registers lack main-memory addresses, applying & to a register variable is illegal in C."
+        },
+        {
+          "id": "26CSC01-p3-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Functions",
+          "question": "Why is writing a function prototype (declaration) before main() important in modern C?",
+          "answerText": "It tells the compiler the function's name, return type, and parameter types so it can verify every call site for correct argument counts and types, preventing subtle bugs.",
+          "hint": "Think about what the compiler knows when main() calls a function defined later in the file.",
+          "explanation": "A prototype enables strict compile-time type checking and automatic argument conversions at call sites even when the full function definition appears after main() or in another file."
+        },
+        {
+          "id": "26CSC01-p3-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Strings",
+          "question": "Explain the difference between strlen(s) and sizeof(s) when s is declared as char s[20] = \"Hello\";.",
+          "answerText": "strlen(s) returns 5 (count of characters before '\\0'). sizeof(s) returns 20 (total bytes reserved for the entire array buffer at compile time).",
+          "hint": "One is a runtime string length; the other is a compile-time memory allocation size.",
+          "explanation": "strlen() scans characters until hitting the null terminator '\\0' (yielding 5). sizeof(s) evaluates the declared array capacity (20 * 1 byte = 20)."
+        },
+        {
+          "id": "26CSC01-p3-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Parameter Passing",
+          "question": "Contrast call by value and call by reference (simulated using pointers in C) when swapping two integers inside a function.",
+          "answerText": "Call by value copies the arguments into local parameters, so swapping them leaves the caller's variables unchanged. Call by reference passes pointers (&x, &y), letting the function dereference and swap the caller's actual variables.",
+          "hint": "Consider whether the callee modifies a copy or the original memory address.",
+          "explanation": "To mutate caller variables in C, a function swap(int *a, int *b) must receive addresses via swap(&x, &y) and exchange *a and *b through indirection."
+        },
+        {
+          "id": "26CSC01-p3-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Recursion",
+          "question": "Compare recursion and iteration in terms of memory overhead and risk of runtime failure.",
+          "answerText": "Each recursive call pushes a new stack frame (parameters, locals, return address), consuming O(depth) stack memory and risking stack overflow on deep calls. Iteration reuses a single frame with O(1) extra space and avoids call overhead.",
+          "hint": "Think about what grows on the call stack during fact(100000).",
+          "explanation": "Recursion yields concise code for naturally self-similar problems (trees, divide-and-conquer), but excessive recursion depth exhausts the fixed-size call stack, whereas loops run in constant stack space."
+        },
+        {
+          "id": "26CSC01-p3-09",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Bubble Sort",
+          "question": "How many adjacent swaps occur when Bubble Sort sorts the array {5, 3, 1, 4, 2} into ascending order?",
+          "answerText": "7",
+          "hint": "The total number of swaps in Bubble Sort equals the exact number of inversions (pairs i < j with a[i] > a[j]).",
+          "explanation": "Inversions in {5,3,1,4,2}: (5,3),(5,1),(5,4),(5,2) [4] + (3,1),(3,2) [2] + (4,2) [1] = 7 swaps total. Pass 1 -> {3,1,4,2,5} (4 swaps); Pass 2 -> {1,3,2,4,5} (2 swaps); Pass 3 -> {1,2,3,4,5} (1 swap)."
+        },
+        {
+          "id": "26CSC01-p3-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Binary Search",
+          "question": "Trace binary search for target = 37 on arr[] = {5, 12, 19, 24, 31, 37, 45, 52} (indices 0 to 7). Report the sequence of mid indices checked (using mid = (low + high) / 2).",
+          "answerText": "mid = 3 (24), then mid = 5 (37 — found)",
+          "hint": "Start with low = 0, high = 7 and use integer division.",
+          "explanation": "Step 1: low=0, high=7 -> mid=3, arr[3]=24 < 37, so low=4. Step 2: low=4, high=7 -> mid=5, arr[5]=37 == 37, target found at index 5 in 2 probes."
+        },
+        {
+          "id": "26CSC01-p3-11",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Static Storage Class",
+          "question": "What does this program print?\nint f() { static int c = 1; c *= 2; return c; }\nint main() { printf(\"%d %d %d\", f(), f(), f()); }",
+          "answerText": "2 4 8 (strictly speaking unspecified argument order in C, 2, 4, 8 left-to-right)",
+          "hint": "A static local variable initializes only once and keeps its updated value across calls.",
+          "explanation": "static int c = 1 runs once before the first call. Call 1 doubles c to 2; Call 2 doubles c to 4; Call 3 doubles c to 8. (Note: in portable C, separate printf statements should be used since function-argument evaluation order is unspecified; values produced by the three sequential calls are 2, 4, and 8.)"
+        },
+        {
+          "id": "26CSC01-p3-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Recursion",
+          "question": "What does fib(5) return for: int fib(int n) { if (n <= 1) return n; return fib(n - 1) + fib(n - 2); } and how many total calls to fib() (including the initial call) are executed?",
+          "answerText": "Returns 5; 15 total calls",
+          "hint": "Use C(n) = 1 + C(n-1) + C(n-2) with C(0) = C(1) = 1.",
+          "explanation": "Values: fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, fib(5)=5. Call counts: C(0)=1, C(1)=1, C(2)=3, C(3)=5, C(4)=9, C(5)=1+9+5=15 calls."
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "UNIT-IV: Pointers",
+      "questions": [
+        {
+          "id": "26CSC01-p4-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Array of Pointers vs Pointer to Array",
+          "question": "What does the C declaration char *names[5]; define?",
+          "options": ["A single pointer to an array of 5 chars", "An array of 5 pointers to char (often used for 5 strings)", "A function returning 5 chars", "A 2D array of 5 strings of length 5"],
+          "answer": 1,
+          "answerText": "An array of 5 pointers to char (often used for 5 strings)",
+          "hint": "Operator [] has higher precedence than *.",
+          "explanation": "Because [] binds tighter than *, names is an array of 5 elements, each of type char *. This is ideal for storing ragged lists of string literals of varying lengths."
+        },
+        {
+          "id": "26CSC01-p4-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Pointer Arithmetic",
+          "question": "Which arithmetic operation is NOT allowed on two valid pointers p and q pointing to elements of the same array?",
+          "options": ["p + q", "p - q", "p < q", "p++"],
+          "answer": 0,
+          "answerText": "p + q",
+          "hint": "Adding two memory addresses has no meaningful offset interpretation.",
+          "explanation": "You can subtract two pointers into the same array (yielding element distance ptrdiff_t), compare them, or add/subtract an integer. Adding two pointers (p + q) is a compile error in C."
+        },
+        {
+          "id": "26CSC01-p4-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Dynamic Memory Allocation",
+          "question": "Which memory region supplies the blocks allocated by malloc() and calloc()?",
+          "options": ["Call stack", "Read-only text segment", "Heap", "CPU register file"],
+          "answer": 2,
+          "answerText": "Heap",
+          "hint": "This region persists across function returns until free() is called.",
+          "explanation": "Dynamic allocations reside on the heap, allowing sizes to be decided at runtime and lifetimes to extend beyond the allocating function until explicitly released via free()."
+        },
+        {
+          "id": "26CSC01-p4-04",
+          "type": "mcq",
+          "difficulty": "Hard",
+          "topic": "void Pointer",
+          "question": "What must you do before dereferencing a generic void *ptr pointer in C?",
+          "options": ["Pass it to sizeof()", "Initialize it with free()", "Assign it to an array", "Type-cast it to a concrete object pointer type such as (int *)ptr"],
+          "answer": 3,
+          "answerText": "Type-cast it to a concrete object pointer type such as (int *)ptr",
+          "hint": "A void pointer holds an address without telling the compiler how many bytes to read.",
+          "explanation": "Because void has no size, the compiler cannot read *ptr directly. Casting like *(int *)ptr tells C both the byte width and interpretation of the target memory."
+        },
+        {
+          "id": "26CSC01-p4-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Pointer Safety",
+          "question": "Distinguish between a NULL pointer, a wild (uninitialized) pointer, and a dangling pointer.",
+          "answerText": "NULL pointer: safely points to nothing (address 0). Wild pointer: uninitialized pointer holding a random garbage address. Dangling pointer: still holds the address of memory that has already been freed or gone out of scope.",
+          "hint": "Classify each by what it points to before allocation, during use, and after free().",
+          "explanation": "Always initialize pointers to NULL, check malloc() return values against NULL, and set p = NULL immediately after free(p) to eliminate wild and dangling pointer bugs."
+        },
+        {
+          "id": "26CSC01-p4-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Strings & Pointers",
+          "question": "Explain the difference between char s1[] = \"Hello\"; and char *s2 = \"Hello\"; when attempting s1[0] = 'J'; versus s2[0] = 'J';.",
+          "answerText": "s1 is a mutable local array on the stack holding a copy of \"Hello\", so s1[0] = 'J' is valid. s2 points to a string literal in read-only memory, so s2[0] = 'J' causes undefined behavior (typically a crash).",
+          "hint": "Think about where string literals live versus initialized character arrays.",
+          "explanation": "String literals should be referenced via const char * because modifying them is forbidden by the C standard. Declaring an array copies the bytes into writable memory."
+        },
+        {
+          "id": "26CSC01-p4-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Memory Leak",
+          "question": "Define a memory leak in C and show a 2-line example where it happens.",
+          "answerText": "A memory leak occurs when heap memory allocated with malloc/calloc is never released with free() and all pointers to it are lost, e.g.: int *p = malloc(100); p = NULL;",
+          "hint": "Lose the only reference to a heap block without freeing it first.",
+          "explanation": "Once p is overwritten before calling free(p), the 100-byte heap block becomes unreachable for the rest of the process lifetime. Repeated leaks inside loops can exhaust RAM."
+        },
+        {
+          "id": "26CSC01-p4-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Pointers to Functions",
+          "question": "Give two practical applications of function pointers in C.",
+          "answerText": "(1) Passing custom comparison callbacks to generic routines like qsort(). (2) Implementing jump/dispatch tables (arrays of function pointers) to replace long switch statements.",
+          "hint": "Think about how qsort() sorts any data type without knowing its fields.",
+          "explanation": "Function pointers enable runtime polymorphism and callbacks in C: qsort() invokes a user-supplied comparator function, and embedded/menu systems dispatch handlers dynamically via function pointer arrays."
+        },
+        {
+          "id": "26CSC01-p4-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Pointer Arithmetic",
+          "question": "Given double arr[6]; at base address 2000 with sizeof(double) = 8 bytes, let double *p = &arr[1]; and double *q = &arr[5];. Find (a) the numeric address in q and (b) the value of (q - p).",
+          "answerText": "q = 2040; q - p = 4",
+          "hint": "Pointer subtraction divides the byte difference by sizeof(double).",
+          "explanation": "&arr[5] = 2000 + 5 * 8 = 2040. &arr[1] = 2008. Pointer subtraction yields element count: (2040 - 2008) / 8 = 32 / 8 = 4."
+        },
+        {
+          "id": "26CSC01-p4-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Dereferencing & Increments",
+          "question": "Trace this snippet and state the output:\nint a[] = {10, 20, 30, 40};\nint *p = a;\nint x = *p++;\nint y = *++p;\nprintf(\"%d %d %d\", x, y, *p);",
+          "answerText": "10 30 30",
+          "hint": "Postfix ++ has higher precedence than *; *p++ reads *p then advances p.",
+          "explanation": "Initially p points to a[0]=10. x = *p++ reads 10 into x and advances p to a[1]=20. Next, y = *++p advances p to a[2]=30 first and reads 30 into y. Finally *p is still 30. Output: 10 30 30."
+        },
+        {
+          "id": "26CSC01-p4-11",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Pointer to Pointer",
+          "question": "What does the following C snippet print?\nint v = 12, *p = &v, **q = &p;\n**q += 8;\n*p = *p / 2;\nprintf(\"%d\", v);",
+          "answerText": "10",
+          "hint": "Both *p and **q refer directly to the exact same integer variable v.",
+          "explanation": "**q += 8 adds 8 to v (v becomes 20). Then *p = *p / 2 halves v (v becomes 10). Output is 10."
+        },
+        {
+          "id": "26CSC01-p4-12",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Dynamic Memory Sizing",
+          "question": "Calculate the total heap bytes requested by:\nint *buf = (int *)calloc(25, sizeof(int));\nbuf = (int *)realloc(buf, 40 * sizeof(int));\nassuming sizeof(int) = 4 bytes, and state how many extra bytes were added.",
+          "answerText": "Final size = 160 bytes; extra bytes added = 60 bytes",
+          "hint": "Multiply element count by 4 bytes for each allocation.",
+          "explanation": "Initial calloc(25, 4) requests 100 zero-initialized bytes. realloc requests 40 * 4 = 160 bytes total, expanding the logical block by 160 - 100 = 60 bytes."
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "UNIT-V: User-defined Datatypes, Files & Preprocessor",
+      "questions": [
+        {
+          "id": "26CSC01-p5-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "File Modes",
+          "question": "Which fopen() mode opens a text file for both reading and writing, creating the file if it does not exist, without erasing existing contents?",
+          "options": ["\"r\"", "\"a+\"", "\"w+\"", "\"w\""],
+          "answer": 1,
+          "answerText": "\"a+\"",
+          "hint": "Both \"w\" and \"w+\" truncate an existing file to zero length.",
+          "explanation": "Mode \"a+\" opens for reading and appending: it preserves existing contents, creates the file if missing, and writes always append at end-of-file. \"w+\" truncates existing files; \"r\" is read-only."
+        },
+        {
+          "id": "26CSC01-p5-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Random File Access",
+          "question": "In fseek(fp, offset, origin), which constant measures the byte offset relative to the current file position?",
+          "options": ["SEEK_CUR", "SEEK_SET", "SEEK_END", "EOF"],
+          "answer": 0,
+          "answerText": "SEEK_CUR",
+          "hint": "Match SET (beginning), CUR (current), END (end).",
+          "explanation": "SEEK_SET offsets from the start of the file, SEEK_CUR offsets from the current indicator position (positive forward, negative backward), and SEEK_END offsets from the end."
+        },
+        {
+          "id": "26CSC01-p5-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Preprocessor Directives",
+          "question": "What is the primary purpose of include guards (#ifndef MY_H / #define MY_H / ... / #endif) in a C header file?",
+          "options": ["To encrypt header code", "To speed up floating-point math", "To prevent multiple-definition errors when a header is included more than once", "To automatically link math libraries"],
+          "answer": 2,
+          "answerText": "To prevent multiple-definition errors when a header is included more than once",
+          "hint": "Think about what happens when header A and header B both #include header C.",
+          "explanation": "On the first inclusion, MY_H is undefined, so it gets defined and the declarations are emitted. On subsequent inclusions within the same translation unit, MY_H is already defined and the body is skipped."
+        },
+        {
+          "id": "26CSC01-p5-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Structures",
+          "question": "Given a structure variable s and a pointer ps = &s to a struct Student with member roll, which pair of expressions both validly access roll?",
+          "options": ["s->roll and ps.roll", "s.roll and *ps.roll", "s[roll] and ps[roll]", "s.roll and (*ps).roll"],
+          "answer": 3,
+          "answerText": "s.roll and (*ps).roll",
+          "hint": "Dot (.) has higher precedence than dereference (*), so parentheses matter.",
+          "explanation": "Use dot (s.roll) on structure values, and either ps->roll or (*ps).roll on structure pointers. Without parentheses, *ps.roll is parsed as *(ps.roll), which is invalid."
+        },
+        {
+          "id": "26CSC01-p5-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Structure vs Union",
+          "question": "State two key differences between a struct and a union in C.",
+          "answerText": "(1) A struct gives every member its own separate memory; a union shares one overlapping memory block among all members. (2) All struct members remain valid simultaneously, whereas only the most recently written union member holds a meaningful value.",
+          "hint": "Compare memory allocation size and simultaneous member usability.",
+          "explanation": "In a struct, total size is >= sum of member sizes (including padding). In a union, total size is >= size of the single largest member (with alignment padding), saving RAM when only one field is active at a time."
+        },
+        {
+          "id": "26CSC01-p5-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Text vs Binary Files",
+          "question": "Compare text files and binary files in C in terms of data representation, human readability, and random-access record storage.",
+          "answerText": "Text files store ASCII/character representations (human-readable, variable width like \"12345\" = 5 bytes). Binary files store raw memory bit patterns (compact, fixed record size like int = 4 bytes, ideal for fast fread/fwrite random access).",
+          "hint": "Consider storing 1000 student records of fixed struct size.",
+          "explanation": "Fixed-size structs written via fwrite() occupy exact multiples of sizeof(struct Student), making fseek(fp, k * sizeof(struct Student), SEEK_SET) instantaneous without parsing delimiters."
+        },
+        {
+          "id": "26CSC01-p5-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "File Closing",
+          "question": "Why is it important to call fclose(fp) after writing to a file before the program terminates or reads the file back?",
+          "answerText": "fclose() flushes any remaining buffered output data to disk, releases the OS file descriptor/handle and buffer memory, and prevents data loss or corruption.",
+          "hint": "Remember C standard file I/O is buffered in RAM for efficiency.",
+          "explanation": "fputc()/fprintf()/fwrite() first write into an in-memory buffer rather than hitting disk on every call. Closing explicitly guarantees all bytes are flushed and prevents exhausting the OS open-file limit."
+        },
+        {
+          "id": "26CSC01-p5-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Macro vs Function",
+          "question": "List two differences (one advantage, one pitfall) between a function-like #define macro and an actual C function.",
+          "answerText": "Advantage: Zero call-stack overhead and works generically across types via textual substitution. Pitfall: No type checking and double-evaluation side effects (e.g., MAX(i++, j++) increments the larger variable twice).",
+          "hint": "Remember the preprocessor performs blind text replacement before compilation.",
+          "explanation": "Macros expand inline before the compiler sees types, so missing parentheses cause precedence bugs and arguments with ++ execute multiple times."
+        },
+        {
+          "id": "26CSC01-p5-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Union Memory Size",
+          "question": "Assuming char = 1 byte, int = 4 bytes, and double = 8 bytes (standard 8-byte alignment), what is sizeof(union Packet) for:\nunion Packet { char tag; int code; double value; };",
+          "answerText": "8 bytes",
+          "hint": "A union must be at least as large as its single largest member.",
+          "explanation": "The member sizes are 1, 4, and 8 bytes. Since all share the same starting address, the union size equals the largest member size (8 bytes)."
+        },
+        {
+          "id": "26CSC01-p5-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Binary Record Random Access",
+          "question": "A binary file records.dat stores 50 structs of size sizeof(struct Emp) = 64 bytes each (0-indexed: record 0 to record 49). What byte offset should fseek(fp, offset, SEEK_SET) use to jump directly to the 12th record (1-indexed), and what is the total file size in bytes?",
+          "answerText": "Offset = 704 bytes; total file size = 3200 bytes",
+          "hint": "The 12th record (1-indexed) has 0-based index 11.",
+          "explanation": "Offset to 12th record = (12 - 1) * 64 = 11 * 64 = 704 bytes. Total file size = 50 * 64 = 3200 bytes."
+        },
+        {
+          "id": "26CSC01-p5-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Macro Expansion",
+          "question": "Given #define MUL(a, b) a * b, what value does 100 / MUL(2 + 3, 4) evaluate to in C?",
+          "answerText": "62",
+          "hint": "Expand text literally WITHOUT adding extra parentheses before applying operator precedence.",
+          "explanation": "Literal text substitution yields: 100 / 2 + 3 * 4. By precedence: (100 / 2) + (3 * 4) = 50 + 12 = 62 (very different from 100 / 20 = 5!). Always parenthesize macros as ((a) * (b))."
+        },
+        {
+          "id": "26CSC01-p5-12",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Enumerations",
+          "question": "Given enum Status { OK = 10, WARN, ERR = 20, CRIT, UNKNOWN = -1, RESET };, what are the integer values of WARN, CRIT, and RESET?",
+          "answerText": "WARN = 11, CRIT = 21, RESET = 0",
+          "hint": "Any unassigned enumerator equals the previous enumerator's value plus 1.",
+          "explanation": "OK = 10 => WARN = 11. ERR = 20 => CRIT = 21. UNKNOWN = -1 => RESET = -1 + 1 = 0."
+        }
+      ]
+    }
+  ]
+}

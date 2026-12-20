@@ -1,0 +1,676 @@
+{
+  "courseCode": "26ECC40",
+  "short": "BES",
+  "units": [
+    {
+      "unit": 1,
+      "title": "UNIT-I: Diodes and its Applications & Display Systems",
+      "questions": [
+        {
+          "id": "26ECC40-p1-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "P-N Junction Diode",
+          "question": "What happens to the width of the depletion region of a Silicon P-N junction diode when reverse bias voltage is increased?",
+          "options": ["It widens", "It narrows to zero", "It stays constant", "It turns into a conducting wire"],
+          "answer": 0,
+          "answerText": "It widens",
+          "hint": "Reverse bias pulls majority carriers away from the junction.",
+          "explanation": "Reverse bias pulls electrons in the n-region and holes in the p-region farther from the junction, uncovering more immobile dopant ions and widening the depletion zone."
+        },
+        {
+          "id": "26ECC40-p1-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Bridge vs Center-Tap Rectifier",
+          "question": "Compared to a Center-Tap Full-Wave Rectifier delivering the same DC load voltage, what is the Peak Inverse Voltage (PIV) across each diode of a Bridge Rectifier?",
+          "options": ["2 * V_m", "V_m", "V_m / 2", "4 * V_m"],
+          "answer": 1,
+          "answerText": "V_m",
+          "hint": "A bridge rectifier does not need a center-tapped transformer secondary.",
+          "explanation": "In a bridge rectifier, each reverse-biased diode withstands only V_m (half the 2*V_m required in a center-tap rectifier), allowing cheaper diodes and full transformer utilization."
+        },
+        {
+          "id": "26ECC40-p1-03",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Zener Diode",
+          "question": "Which breakdown mechanism dominates in heavily doped Zener diodes with breakdown voltages below approximately 5 V?",
+          "options": ["Thermal runaway", "Impact ionization (avalanche)", "Zener (quantum tunneling) breakdown", "Thermionic emission"],
+          "answer": 2,
+          "answerText": "Zener (quantum tunneling) breakdown",
+          "hint": "Heavy doping produces a very narrow depletion layer with an intense electric field.",
+          "explanation": "Below ~5 V, the extremely narrow depletion region creates an intense electric field (>10^7 V/m) that rips valence electrons straight across the gap via tunneling (Zener breakdown). Above ~6 V, avalanche breakdown dominates."
+        },
+        {
+          "id": "26ECC40-p1-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "CRO Display System",
+          "question": "On a CRO screen, a stationary figure-eight Lissajous pattern with 2 horizontal tangencies and 1 vertical tangency (assuming f_H is known) indicates the frequency ratio f_V / f_H equals:",
+          "options": ["1 : 1", "1 : 2", "3 : 1", "2 : 1"],
+          "answer": 3,
+          "answerText": "2 : 1",
+          "hint": "Use f_V / f_H = (number of horizontal tangencies) / (number of vertical tangencies).",
+          "explanation": "The number of peaks touching a horizontal tangent line equals the vertical cycles per horizontal cycle: f_V / f_H = N_H / N_V = 2 / 1 = 2."
+        },
+        {
+          "id": "26ECC40-p1-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Semiconductor Diodes",
+          "question": "Distinguish between static (DC) resistance and dynamic (AC) resistance of a P-N junction diode.",
+          "answerText": "Static resistance R_DC = V_D / I_D is the ratio at a fixed DC operating point. Dynamic resistance r_d = dV_D / dI_D approx. (eta * V_T) / I_D is the local inverse slope of the I-V curve for small AC signals.",
+          "hint": "One uses total voltage/current; the other uses small changes (derivative) at the Q-point.",
+          "explanation": "Because a diode's I-V curve is exponential (nonlinear), a small AC signal sees the much smaller incremental resistance r_d = eta V_T / I_D rather than the DC ratio V_D / I_D."
+        },
+        {
+          "id": "26ECC40-p1-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Rectifiers",
+          "question": "State one advantage and one disadvantage of a Bridge Rectifier compared to a Center-Tap Full-Wave Rectifier.",
+          "answerText": "Advantage: No center-tapped transformer needed and PIV per diode is halved (V_m vs 2V_m). Disadvantage: Requires 4 diodes and current flows through 2 diodes in series, causing ~1.4 V forward drop (vs ~0.7 V).",
+          "hint": "Compare transformer cost, diode count, and series voltage drop.",
+          "explanation": "Bridge rectifiers excel at higher voltages and simpler transformers, whereas center-tap rectifiers reduce conduction losses slightly in very low-voltage supplies."
+        },
+        {
+          "id": "26ECC40-p1-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "CRO Construction",
+          "question": "Name the three main sections of a Cathode Ray Tube (CRT) inside a CRO and briefly state the role of each.",
+          "answerText": "(1) Electron gun (emits, accelerates, and focuses a narrow electron beam), (2) Deflection system (vertical & horizontal plates steer the beam), and (3) Fluorescent phosphor screen (converts electron impact into visible light).",
+          "hint": "Follow an electron's journey from heated cathode to glowing trace.",
+          "explanation": "The electron gun includes cathode, control grid (brightness), focusing anode, and accelerating anodes. Electrostatic deflection plates position the spot in X (time base) and Y (input signal)."
+        },
+        {
+          "id": "26ECC40-p1-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Zener Voltage Regulator",
+          "question": "Explain how a shunt Zener voltage regulator maintains a nearly constant load voltage V_L when the input voltage V_in rises.",
+          "answerText": "When V_in rises, total current I_s = (V_in - V_Z)/R_s increases. The Zener diode absorbs almost all the extra current (I_Z rises) while holding V_Z nearly constant, keeping I_L = V_Z/R_L unchanged.",
+          "hint": "Apply KCL: I_s = I_Z + I_L and KVL: V_in = I_s R_s + V_Z.",
+          "explanation": "Operating in its steep breakdown region, the Zener acts as a variable shunt path whose small dynamic resistance r_z absorbs current swings so the extra voltage drops safely across series resistor R_s."
+        },
+        {
+          "id": "26ECC40-p1-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Half-Wave Rectifier",
+          "question": "An ideal Half-Wave Rectifier is fed by a sinusoidal voltage of peak value V_m = 20 V across a load resistor R_L = 1 k-ohm. Calculate (a) V_DC, (b) I_DC, and (c) I_rms.",
+          "answerText": "V_DC = 6.37 V; I_DC = 6.37 mA; I_rms = 10.0 mA",
+          "hint": "For a half-wave rectifier, V_DC = V_m / pi and I_rms = I_m / 2.",
+          "explanation": "I_m = V_m / R_L = 20 V / 1000 ohm = 20 mA. V_DC = 20 / pi = 6.366 V; I_DC = 20 / pi = 6.366 mA; I_rms = 20 / 2 = 10.0 mA."
+        },
+        {
+          "id": "26ECC40-p1-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Zener Voltage Regulator",
+          "question": "In a Zener regulator, V_in = 15 V, V_Z = 6 V, series resistor R_s = 300 ohm, and load resistor R_L = 600 ohm. Find (a) Zener current I_Z and (b) power dissipated in the Zener diode P_Z.",
+          "answerText": "I_Z = 20 mA; P_Z = 120 mW",
+          "hint": "Compute I_s = (V_in - V_Z)/R_s and I_L = V_Z/R_L, then I_Z = I_s - I_L.",
+          "explanation": "I_s = (15 - 6) / 300 = 9 / 300 = 30 mA. I_L = 6 / 600 = 10 mA. Therefore I_Z = 30 - 10 = 20 mA. Power dissipated P_Z = V_Z * I_Z = 6 V * 20 mA = 120 mW."
+        },
+        {
+          "id": "26ECC40-p1-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Bridge Rectifier",
+          "question": "An ideal Bridge Rectifier is supplied from a 12 V RMS transformer secondary. Calculate (a) the peak secondary voltage V_m and (b) the average DC output voltage V_DC.",
+          "answerText": "V_m = 16.97 V; V_DC = 10.80 V",
+          "hint": "Use V_m = sqrt(2) * V_rms and V_DC = 2 V_m / pi.",
+          "explanation": "V_m = 12 * sqrt(2) = 16.971 V. For an ideal full-wave rectifier, V_DC = (2 * 16.971) / pi = 10.804 V. (With real Si diodes, subtract ~1.4 V.)"
+        },
+        {
+          "id": "26ECC40-p1-12",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Dynamic Diode Resistance",
+          "question": "Find the dynamic (AC) forward resistance r_d of a Silicon diode carrying I_D = 5 mA at room temperature (assume ideality factor eta = 1 and thermal voltage V_T = 26 mV).",
+          "answerText": "5.2 ohm",
+          "hint": "Apply r_d = (eta * V_T) / I_D.",
+          "explanation": "r_d = (1 * 26 mV) / 5 mA = 5.2 ohm."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "UNIT-II: Bipolar Junction Transistors & Field Effect Transistors",
+      "questions": [
+        {
+          "id": "26ECC40-p2-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "BJT Structure",
+          "question": "In a properly fabricated BJT, which region is made physically the thinnest and lightly doped to minimize recombination?",
+          "options": ["Emitter", "Base", "Collector", "Metal lead"],
+          "answer": 1,
+          "answerText": "Base",
+          "hint": "Almost all carriers injected from the emitter should reach the collector.",
+          "explanation": "Making the base very thin and lightly doped ensures most injected minority carriers diffuse across it without recombining, yielding high alpha (~0.98-0.995) and high beta."
+        },
+        {
+          "id": "26ECC40-p2-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "BJT Configurations",
+          "question": "Which BJT configuration behaves as an emitter follower with near-unity voltage gain (~1), high input impedance, and low output impedance — ideal for impedance matching?",
+          "options": ["Common Base (CB)", "Common Emitter (CE)", "Common Collector (CC)", "Cut-off mode"],
+          "answer": 2,
+          "answerText": "Common Collector (CC)",
+          "hint": "The output is taken from the emitter terminal and stays in phase with the input.",
+          "explanation": "The Common Collector (emitter follower) offers high current gain, high input impedance, low output impedance, and ~1 voltage gain with 0-degree phase shift, making it ideal as a buffer stage."
+        },
+        {
+          "id": "26ECC40-p2-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "JFET Characteristics",
+          "question": "When V_GS = 0 V in an n-channel JFET, the drain-to-source voltage at which the depletion regions nearly meet and drain current saturates at I_DSS is called the:",
+          "options": ["Pinch-off voltage (V_P)", "Cut-in voltage (0.7 V)", "Zener breakdown voltage", "Thermal voltage"],
+          "answer": 0,
+          "answerText": "Pinch-off voltage (V_P)",
+          "hint": "Beyond this point, I_D levels off horizontally in the saturation region.",
+          "explanation": "At V_DS = |V_P| (with V_GS = 0), the channel pinches off near the drain end, limiting further rise in current so I_D stays constant near I_DSS."
+        },
+        {
+          "id": "26ECC40-p2-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "BJT vs FET",
+          "question": "Why is a Field Effect Transistor (JFET/MOSFET) called a 'unipolar, voltage-controlled' device?",
+          "options": ["It uses both electrons and holes equally", "It requires zero drain voltage", "It only conducts during negative half-cycles", "Conduction relies on only one majority-carrier type and is controlled by gate electric field (voltage)"],
+          "answer": 3,
+          "answerText": "Conduction relies on only one majority-carrier type and is controlled by gate electric field (voltage)",
+          "hint": "Contrast with BJTs, which use both carriers and base current I_B.",
+          "explanation": "In an n-channel FET, only electrons carry channel current (unipolar), and gate-to-source voltage V_GS modulates the channel width via an electric field with virtually zero gate current."
+        },
+        {
+          "id": "26ECC40-p2-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "BJT Operating Regions",
+          "question": "State the biasing conditions of the Emitter-Base (EB) and Collector-Base (CB) junctions for a BJT in Active, Saturation, and Cut-off regions.",
+          "answerText": "Active (amplifier): EB forward, CB reverse. Saturation (closed switch): EB forward, CB forward. Cut-off (open switch): EB reverse, CB reverse.",
+          "hint": "Think of digital switching (saturation/cutoff) versus linear amplification (active).",
+          "explanation": "Only the active region uses one forward and one reverse junction to achieve linear current amplification (I_C = beta I_B)."
+        },
+        {
+          "id": "26ECC40-p2-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "CE vs CB Characteristics",
+          "question": "Give two reasons why the Common Emitter (CE) configuration is the most widely used BJT amplifier topology compared to Common Base (CB).",
+          "answerText": "(1) CE provides BOTH high current gain (beta) and high voltage gain, yielding the highest power gain. (2) CE has moderate-to-high input impedance (vs very low input impedance in CB), simplifying cascading.",
+          "hint": "Compare current gain alpha vs beta and input impedance.",
+          "explanation": "Because CB has current gain alpha < 1 and very low input impedance (~tens of ohms), cascading CB stages is inefficient. CE gives high power gain and practical impedance levels."
+        },
+        {
+          "id": "26ECC40-p2-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "BJT vs MOSFET",
+          "question": "State three advantages of MOSFETs over BJTs in modern integrated circuits and switching applications.",
+          "answerText": "(1) Extremely high input impedance (~10^12-10^15 ohm) with negligible DC gate current. (2) Lower thermal runaway risk (positive temperature coefficient of R_DS(on)). (3) Smaller silicon footprint and easier high-density CMOS fabrication.",
+          "hint": "Think about power consumption, thermal stability, and VLSI scaling.",
+          "explanation": "MOSFETs draw virtually zero static gate power and avoid secondary thermal runaway, making them dominant in microprocessors, memory, and high-efficiency power electronics."
+        },
+        {
+          "id": "26ECC40-p2-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "MOSFET Operation",
+          "question": "Briefly explain how an n-channel Enhancement MOSFET forms a conducting channel when V_GS exceeds the threshold voltage V_th.",
+          "answerText": "A positive V_GS creates a vertical electric field across the thin SiO2 gate oxide, repelling holes from the p-substrate surface and attracting electrons to form an n-type inversion layer (channel) connecting source and drain once V_GS > V_th.",
+          "hint": "Notice there is NO physical n-channel at V_GS = 0 V in an enhancement device.",
+          "explanation": "Below V_th, the MOSFET is off. Above V_th, the induced inversion layer enables drift current from drain to source controlled by V_GS and V_DS."
+        },
+        {
+          "id": "26ECC40-p2-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "BJT Current Gains",
+          "question": "A BJT operating in the active region has base current I_B = 25 microamperes and beta = 120. Calculate I_C, I_E, and alpha.",
+          "answerText": "I_C = 3.0 mA; I_E = 3.025 mA; alpha approx. 0.9917",
+          "hint": "Use I_C = beta * I_B, I_E = I_C + I_B, and alpha = beta / (beta + 1).",
+          "explanation": "I_C = 120 * 25 uA = 3000 uA = 3.0 mA. I_E = 3.0 + 0.025 = 3.025 mA. alpha = 120 / 121 = 0.99174."
+        },
+        {
+          "id": "26ECC40-p2-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "JFET Shockley Equation",
+          "question": "An n-channel JFET has I_DSS = 12 mA and pinch-off voltage V_P = -4 V. When biased at V_GS = -1 V in saturation, calculate (a) drain current I_D and (b) transconductance g_m.",
+          "answerText": "I_D = 6.75 mA; g_m = 4.5 mS",
+          "hint": "Use I_D = I_DSS * (1 - V_GS/V_P)^2 and g_m = (2 I_DSS / |V_P|) * (1 - V_GS/V_P).",
+          "explanation": "(1 - V_GS/V_P) = 1 - (-1/-4) = 0.75. Thus I_D = 12 * (0.75)^2 = 12 * 0.5625 = 6.75 mA. Maximum transconductance g_m0 = 2 * 12 / 4 = 6 mS, so g_m = 6 * 0.75 = 4.5 mS."
+        },
+        {
+          "id": "26ECC40-p2-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "BJT Current Relations",
+          "question": "If a BJT has emitter current I_E = 5.0 mA and alpha = 0.98, find its collector current I_C, base current I_B, and beta.",
+          "answerText": "I_C = 4.90 mA; I_B = 0.10 mA (100 uA); beta = 49",
+          "hint": "Compute I_C = alpha * I_E first, then I_B = I_E - I_C.",
+          "explanation": "I_C = 0.98 * 5.0 = 4.90 mA. I_B = 5.0 - 4.90 = 0.10 mA (100 uA). beta = I_C / I_B = 4.90 / 0.10 = 49 (check: alpha/(1-alpha) = 0.98/0.02 = 49)."
+        },
+        {
+          "id": "26ECC40-p2-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "MOSFET Saturation Current",
+          "question": "For an n-channel Enhancement MOSFET with threshold voltage V_th = 1.5 V and conduction parameter k_n = 0.5 mA/V^2, compute the drain current I_D in saturation when V_GS = 3.5 V.",
+          "answerText": "2.0 mA",
+          "hint": "Use the square-law relation I_D = k_n * (V_GS - V_th)^2.",
+          "explanation": "Overdrive voltage V_GS - V_th = 3.5 - 1.5 = 2.0 V. Substituting into I_D = k_n (V_GS - V_th)^2 gives I_D = 0.5 * (2.0)^2 = 0.5 * 4 = 2.0 mA."
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "UNIT-III: Op-Amps Circuits & Data Converters",
+      "questions": [
+        {
+          "id": "26ECC40-p3-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Op-Amp Applications",
+          "question": "In an ideal Op-Amp Differentiator circuit, what components serve as the input element and the feedback element respectively?",
+          "options": ["Input: capacitor, Feedback: resistor", "Input: resistor, Feedback: capacitor", "Input: inductor, Feedback: capacitor", "Input: resistor, Feedback: resistor"],
+          "answer": 0,
+          "answerText": "Input: capacitor, Feedback: resistor",
+          "hint": "Swap the R and C positions from an Integrator.",
+          "explanation": "Current through the input capacitor is i = C (dV_in/dt), which flows through feedback resistor R_f to give V_out = -R_f C (dV_in/dt)."
+        },
+        {
+          "id": "26ECC40-p3-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Logic Gate ICs",
+          "question": "Which standard 74-series TTL IC contains four 2-input NOR gates?",
+          "options": ["7408", "7402", "7432", "7486"],
+          "answer": 1,
+          "answerText": "7402",
+          "hint": "7408 = AND, 7432 = OR, 7486 = XOR.",
+          "explanation": "IC 7402 is the Quad 2-input NOR gate IC (note its pinout puts outputs on pins 1, 4, 10, 13 unlike 7400/7408/7432)."
+        },
+        {
+          "id": "26ECC40-p3-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Data Converters",
+          "question": "In an n-bit Binary-Weighted Resistor DAC with smallest resistor R (for the MSB), what resistor value corresponds to the LSB?",
+          "options": ["R / 2^n", "n * R", "2^(n-1) * R", "R / n"],
+          "answer": 2,
+          "answerText": "2^(n-1) * R",
+          "hint": "Each less-significant bit contributes half the current of the bit to its left.",
+          "explanation": "Resistors double for each step toward the LSB: R, 2R, 4R, ..., 2^(n-1)R. For large n (e.g., 12-bit), this huge resistance ratio makes accurate fabrication difficult — which the R-2R ladder solves."
+        },
+        {
+          "id": "26ECC40-p3-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Virtual Ground",
+          "question": "The concept of 'virtual ground' at the inverting input terminal of an ideal Op-Amp holds strictly because:",
+          "options": ["Pin 2 is physically soldered to GND", "The output voltage is always 0 V", "No feedback resistor is connected", "Negative feedback plus infinite open-loop gain forces V+ approx. V- (so V- approx. 0 V when V+ = 0 V)"],
+          "answer": 3,
+          "answerText": "Negative feedback plus infinite open-loop gain forces V+ approx. V- (so V- approx. 0 V when V+ = 0 V)",
+          "hint": "Recall V_diff = V_out / A_OL as A_OL -> infinity.",
+          "explanation": "With negative feedback keeping V_out finite and A_OL ~ infinity, V+ - V- = V_out / A_OL -> 0. When the non-inverting terminal is grounded, the inverting node sits at ~0 V (virtual ground) while drawing zero current."
+        },
+        {
+          "id": "26ECC40-p3-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Ideal vs Practical Op-Amp",
+          "question": "Compare four key parameters (open-loop gain A_OL, input impedance Z_in, output impedance Z_out, and CMRR) for an ideal Op-Amp versus a practical IC like the 741.",
+          "answerText": "Ideal: A_OL = inf, Z_in = inf, Z_out = 0, CMRR = inf. Practical (741): A_OL ~ 10^5 (200,000), Z_in ~ 2 M-ohm, Z_out ~ 75 ohm, CMRR ~ 90 dB.",
+          "hint": "Provide approximate order-of-magnitude specs for the classic 741 Op-Amp.",
+          "explanation": "Practical Op-Amps come close enough to ideal values that simple resistor-ratio closed-loop gain formulas hold accurately at low frequencies."
+        },
+        {
+          "id": "26ECC40-p3-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Op-Amp Parameters",
+          "question": "Define Input Offset Voltage (V_io) and explain its effect on an Op-Amp circuit's DC output.",
+          "answerText": "V_io is the small DC voltage that must be applied between the input terminals to force the output exactly to 0 V. Without nulling, it gets multiplied by the closed-loop noise gain, causing DC output error.",
+          "hint": "Real differential input transistors inside an Op-Amp are never 100% identical.",
+          "explanation": "Slight mismatches in the internal differential pair create a few millivolts of V_io (e.g., 1-5 mV in 741), which can even saturate high-gain DC amplifiers or integrators."
+        },
+        {
+          "id": "26ECC40-p3-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Successive Approximation ADC",
+          "question": "Outline the step-by-step operating principle of a Successive Approximation Register (SAR) ADC.",
+          "answerText": "It performs a binary search: starting from the MSB, it sets each bit to 1, converts the trial code to V_DAC via an internal DAC, compares V_DAC to V_in, keeps the bit as 1 if V_DAC <= V_in (else resets to 0), and repeats down to the LSB in n clock cycles.",
+          "hint": "Compare its working to weighing an unknown mass using binary balance weights.",
+          "explanation": "Because every bit takes exactly 1 clock cycle, an n-bit SAR ADC achieves fixed conversion time independent of input amplitude, balancing speed and accuracy."
+        },
+        {
+          "id": "26ECC40-p3-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "DAC & ADC Specifications",
+          "question": "Define Resolution and Monotonicity as applied to Digital-to-Analog Converters (DACs).",
+          "answerText": "Resolution is the smallest analog voltage step change (1 LSB = V_FS / (2^n - 1) or V_ref / 2^n), often stated in bits. Monotonicity guarantees the analog output never decreases when the digital input code increments by 1.",
+          "hint": "Think about stair-step size and whether the staircase ever dips downward.",
+          "explanation": "High resolution ensures fine output granularity, while monotonicity is vital in closed-loop control so stepping the input code never reverses the actuator direction."
+        },
+        {
+          "id": "26ECC40-p3-09",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Inverting Summing Amplifier",
+          "question": "In a 3-input inverting Op-Amp summing amplifier with R_f = 20 k-ohm, inputs are V1 = 1 V (R1 = 10 k-ohm), V2 = 2 V (R2 = 20 k-ohm), and V3 = 1 V (R3 = 5 k-ohm). Find V_out.",
+          "answerText": "-8.0 V",
+          "hint": "Apply V_out = -R_f * (V1/R1 + V2/R2 + V3/R3).",
+          "explanation": "V_out = -20k * (1/10k + 2/20k + 1/5k) = -20 * (0.1 + 0.1 + 0.2) = -20 * 0.4 = -8.0 V."
+        },
+        {
+          "id": "26ECC40-p3-10",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Non-Inverting Amplifier",
+          "question": "A non-inverting Op-Amp amplifier has R_in = 4.7 k-ohm (to ground) and R_f = 47 k-ohm. If V_in = 0.2 V, compute its closed-loop voltage gain A_v and output voltage V_out.",
+          "answerText": "A_v = 11; V_out = 2.2 V",
+          "hint": "Use A_v = 1 + R_f / R_in.",
+          "explanation": "A_v = 1 + 47k / 4.7k = 1 + 10 = 11. Thus V_out = 11 * 0.2 V = 2.2 V (in phase with input)."
+        },
+        {
+          "id": "26ECC40-p3-11",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Slew Rate",
+          "question": "An Op-Amp has a slew rate SR = 0.5 V/microsecond. What is the maximum peak amplitude V_m of an undistorted 50 kHz sine wave it can output?",
+          "answerText": "1.59 V",
+          "hint": "Use SR >= 2 * pi * f * V_m.",
+          "explanation": "SR = 0.5 V/us = 5 x 10^5 V/s. Thus V_m(max) = SR / (2 * pi * f) = 5e5 / (2 * pi * 50e3) = 5 / pi approx. 1.592 V."
+        },
+        {
+          "id": "26ECC40-p3-12",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "DAC Resolution",
+          "question": "A 10-bit DAC uses a reference voltage V_ref = 5.12 V (step size = V_ref / 2^n). Calculate (a) its step size (1 LSB) in mV and (b) the output voltage for digital input code 300.",
+          "answerText": "Step size = 5 mV; output at code 300 = 1.50 V",
+          "hint": "Note 2^10 = 1024.",
+          "explanation": "Step size = 5.12 V / 1024 = 0.005 V = 5 mV/LSB. For code 300: V_out = 300 * 0.005 V = 1.50 V."
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "UNIT-IV: Sensors",
+      "questions": [
+        {
+          "id": "26ECC40-p4-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Sensor Classification",
+          "question": "Which of the following is an example of a passive (self-generating) sensor that produces an electrical output directly without needing an external excitation supply?",
+          "options": ["Strain gauge", "Thermistor", "Thermocouple", "Pt100 RTD"],
+          "answer": 2,
+          "answerText": "Thermocouple",
+          "hint": "Look for the sensor that generates voltage directly via the Seebeck effect.",
+          "explanation": "A thermocouple generates a millivolt signal directly from a temperature difference (Seebeck effect). Note: in some Indian textbooks, 'active vs passive' definitions swap — in standard instrumentation terminology, self-generating sensors require no external excitation power."
+        },
+        {
+          "id": "26ECC40-p4-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Proximity Sensors",
+          "question": "An Inductive Proximity Sensor detects approaching metallic objects primarily by sensing:",
+          "options": ["Eddy-current losses and inductance change in an LC oscillator coil", "Reflected infrared light", "Ultrasonic echo time-of-flight", "Capacitance change between two flat plates"],
+          "answer": 0,
+          "answerText": "Eddy-current losses and inductance change in an LC oscillator coil",
+          "hint": "A conductive target entering the coil's alternating magnetic field draws energy away.",
+          "explanation": "When a metal target enters the coil's high-frequency magnetic field, induced eddy currents absorb energy and damp the LC oscillator amplitude, triggering the output switch."
+        },
+        {
+          "id": "26ECC40-p4-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Optical Encoders",
+          "question": "What is the key advantage of an Absolute Optical Encoder over an Incremental Optical Encoder?",
+          "options": ["It uses fewer light sources", "It retains exact shaft angular position even immediately after a power failure without homing", "It only measures direction, not angle", "It cannot detect shaft speed"],
+          "answer": 1,
+          "answerText": "It retains exact shaft angular position even immediately after a power failure without homing",
+          "hint": "Each angular sector carries its own unique multi-bit binary/Gray code pattern.",
+          "explanation": "An incremental encoder counts pulses from a reference mark and loses position when power drops. An absolute encoder reads a unique coded track (typically Gray code) directly at power-on."
+        },
+        {
+          "id": "26ECC40-p4-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Capacitive Proximity Sensor",
+          "question": "Why can a Capacitive Proximity Sensor detect non-metallic targets like water, wood, or glass inside containers?",
+          "options": ["They induce strong eddy currents", "They are ferromagnetic", "They emit visible light", "Their dielectric constant differs from air, changing the sensor's capacitance"],
+          "answer": 3,
+          "answerText": "Their dielectric constant differs from air, changing the sensor's capacitance",
+          "hint": "Recall C = epsilon_0 * epsilon_r * A / d.",
+          "explanation": "Any target with relative permittivity epsilon_r > 1 entering the fringing electric field increases capacitance C, shifting the oscillator frequency/amplitude to trigger detection."
+        },
+        {
+          "id": "26ECC40-p4-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Sensor vs Transducer",
+          "question": "Briefly distinguish between a sensor and a transducer with a concrete engineering example.",
+          "answerText": "A sensor is the primary element that responds directly to a physical stimulus (e.g., a thermocouple junction or strain gauge foil). A transducer converts one energy form to another and often includes the sensor plus conditioning (e.g., a load cell combining strain gauges with a Wheatstone bridge).",
+          "hint": "Think of the sensing element alone versus the complete energy-converting assembly.",
+          "explanation": "All sensors perform sensing, while transducers encompass both input devices (sensing) and output actuators (e.g., loudspeaker converting electrical to acoustic energy)."
+        },
+        {
+          "id": "26ECC40-p4-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Tachogenerator",
+          "question": "Explain the working principle of a DC tachogenerator and mention one limitation compared to an optical encoder.",
+          "answerText": "A DC tachogenerator acts as a small permanent-magnet generator producing DC voltage directly proportional to rotational speed (V propto omega). Limitation: brush wear, electrical noise/ripple, and limited low-speed accuracy compared to brushless digital encoders.",
+          "hint": "Apply Faraday's law of electromagnetic induction: e = -N dPhi/dt.",
+          "explanation": "Because output polarity flips with rotation direction, DC tachogenerators measure both speed and direction simply, though digital optical encoders offer superior noise immunity and zero contact wear."
+        },
+        {
+          "id": "26ECC40-p4-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "RTD vs Thermistor",
+          "question": "Compare a Platinum RTD (Pt100) and an NTC Thermistor in terms of linearity, sensitivity, and temperature range.",
+          "answerText": "Pt100 RTD: highly linear, wide temperature range (-200 to +850 C), positive temp coefficient, lower sensitivity (~0.385 ohm/C). NTC Thermistor: strongly nonlinear (exponential), narrow range (-50 to +150 C), negative temp coefficient, very high sensitivity.",
+          "hint": "Choose between precision industrial range vs small-range high sensitivity.",
+          "explanation": "RTDs dominate precision industrial measurement across wide ranges, while inexpensive thermistors excel in tight consumer/medical temperature bands."
+        },
+        {
+          "id": "26ECC40-p4-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Photodiode",
+          "question": "Compare the Photovoltaic mode (zero bias) and Photoconductive mode (reverse bias) of operating a photodiode.",
+          "answerText": "Photovoltaic mode (0 V): lower dark current/noise and self-powered (like solar cells), slower response. Photoconductive mode (reverse bias): widens depletion zone, lowering junction capacitance for very fast response and linear photocurrent output.",
+          "hint": "Think about how reverse bias changes depletion width and junction capacitance C_j.",
+          "explanation": "High-speed optical communication receivers use reverse-biased photoconductive mode (with a transimpedance amplifier) because reduced C_j enables nanosecond response times."
+        },
+        {
+          "id": "26ECC40-p4-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Strain Gauge",
+          "question": "A metallic strain gauge has unstrained resistance R = 120 ohm and Gauge Factor GF = 2.0. Find the change in resistance delta_R when subjected to a tensile strain of 500 microstrain (500 x 10^(-6)).",
+          "answerText": "0.12 ohm (new resistance = 120.12 ohm)",
+          "hint": "Use GF = (delta_R / R) / strain.",
+          "explanation": "delta_R = R * GF * strain = 120 * 2.0 * (500 x 10^(-6)) = 0.12 ohm. This tiny change illustrates why a Wheatstone bridge is required."
+        },
+        {
+          "id": "26ECC40-p4-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Pt100 RTD",
+          "question": "A Pt100 RTD has R_0 = 100 ohm at 0 deg C and temperature coefficient alpha = 0.00385 /deg C. Calculate its resistance at T = 150 deg C using the linear approximation.",
+          "answerText": "157.75 ohm",
+          "hint": "Use R(T) = R_0 * (1 + alpha * T).",
+          "explanation": "R(150) = 100 * (1 + 0.00385 * 150) = 100 * (1 + 0.5775) = 157.75 ohm."
+        },
+        {
+          "id": "26ECC40-p4-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Optical Encoder",
+          "question": "An incremental optical encoder disk has 360 pulses per revolution (PPR) and is coupled to a motor spinning at 1500 RPM. What is the output pulse frequency in Hz?",
+          "answerText": "9000 Hz (9 kHz)",
+          "hint": "Convert RPM to revolutions per second (RPM / 60), then multiply by PPR.",
+          "explanation": "Speed in rev/s = 1500 / 60 = 25 rev/s. Frequency f = 25 * 360 = 9000 Hz (9 kHz)."
+        },
+        {
+          "id": "26ECC40-p4-12",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Tachogenerator",
+          "question": "A DC tachogenerator has a sensitivity constant of 5.0 V per 1000 RPM. What output voltage does it generate at 2400 RPM?",
+          "answerText": "12.0 V",
+          "hint": "Voltage scales linearly with shaft RPM.",
+          "explanation": "V_out = (5.0 V / 1000 RPM) * 2400 RPM = 12.0 V."
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "UNIT-V: Hardware/Software Platforms & Sensor Interfacing",
+      "questions": [
+        {
+          "id": "26ECC40-p5-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "LabVIEW",
+          "question": "In NI LabVIEW, what is the role of the Front Panel compared to the Block Diagram?",
+          "options": ["Front Panel holds the graphical user interface (controls & indicators); Block Diagram holds the executable dataflow code", "Front Panel compiles C code; Block Diagram displays hardware pins", "Front Panel is only for printing; Block Diagram runs on Bluetooth", "They are identical windows"],
+          "answer": 0,
+          "answerText": "Front Panel holds the graphical user interface (controls & indicators); Block Diagram holds the executable dataflow code",
+          "hint": "Think of a physical benchtop instrument's knobs/display vs its internal PCB wiring.",
+          "explanation": "Controls (inputs) and indicators (outputs) live on the Front Panel, while wires, structures, and subVIs connecting them live on the Block Diagram."
+        },
+        {
+          "id": "26ECC40-p5-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "NI myRIO Hardware",
+          "question": "Which connector on the NI myRIO-1900 provides +/-15 V power rails and differential analog inputs for higher-voltage sensor interfacing?",
+          "options": ["USB Host Port", "Connector C (MSP — Mini System Port)", "Audio Line In", "Power Jack"],
+          "answer": 1,
+          "answerText": "Connector C (MSP — Mini System Port)",
+          "hint": "MXP connectors A and B provide +5V/+3.3V and single-ended AI; MSP C adds +/-15V.",
+          "explanation": "The myRIO-1900 features two identical 34-pin MXP connectors (A & B) and one 20-pin MSP connector (C) offering +/-15 V rails and two differential +/-10 V analog inputs."
+        },
+        {
+          "id": "26ECC40-p5-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "DAQ Fundamentals",
+          "question": "According to the Nyquist-Shannon sampling theorem, to capture a sensor signal containing frequencies up to 500 Hz without aliasing, the DAQ sampling rate f_s must be:",
+          "options": ["At least 250 Hz", "Exactly 500 Hz", "Strictly greater than 1000 Hz", "At most 100 Hz"],
+          "answer": 2,
+          "answerText": "Strictly greater than 1000 Hz",
+          "hint": "Sampling frequency must exceed twice the highest signal frequency.",
+          "explanation": "Nyquist requires f_s > 2 * f_max = 2 * 500 = 1000 Hz. Sampling too slowly folds high-frequency content back into lower frequencies (aliasing)."
+        },
+        {
+          "id": "26ECC40-p5-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Bluetooth Interfacing",
+          "question": "When wiring a UART Bluetooth module (like HC-05) to the myRIO's UART pins, how must TX and RX lines be connected?",
+          "options": ["TX to TX, RX to RX", "Both TX and RX to GND", "TX to +5 V, RX to GND", "Cross-connected: module TX to myRIO RX, and module RX to myRIO TX"],
+          "answer": 3,
+          "answerText": "Cross-connected: module TX to myRIO RX, and module RX to myRIO TX",
+          "hint": "One device's transmitter talks into the other device's receiver.",
+          "explanation": "UART is full-duplex asynchronous serial: data transmitted (TX) by the Bluetooth module must enter the receive (RX) pin of myRIO, and vice versa, sharing a common ground."
+        },
+        {
+          "id": "26ECC40-p5-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Dataflow Programming",
+          "question": "Explain the core rule of LabVIEW's dataflow execution model.",
+          "answerText": "A node/function on the Block Diagram executes only when data is available on ALL of its required input terminals, and it sends output data to downstream nodes only after finishing execution.",
+          "hint": "No line numbers determine order — only data dependencies along wires do.",
+          "explanation": "Unlike sequential text languages, unconnected parallel loops or nodes in LabVIEW run concurrently without extra thread boilerplate."
+        },
+        {
+          "id": "26ECC40-p5-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "DAQ Signal Conditioning",
+          "question": "List three typical signal-conditioning blocks placed between a raw sensor and a DAQ's ADC input.",
+          "answerText": "(1) Amplification (boosting mV sensor signals to match ADC range), (2) Filtering (anti-aliasing low-pass filter to strip high-frequency noise), and (3) Bridge excitation / linearization or isolation (for strain gauges, RTDs, high voltages).",
+          "hint": "Think about what prepares a tiny noisy sensor signal before digitization.",
+          "explanation": "Proper signal conditioning maximizes ADC dynamic range, rejects 50/60 Hz pickup, prevents aliasing, and protects the myRIO/DAQ hardware."
+        },
+        {
+          "id": "26ECC40-p5-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "NI myRIO Architecture",
+          "question": "Name the key dual-processing hardware inside the NI myRIO-1900 (Zynq-7010) and explain why pairing a processor with an FPGA is advantageous.",
+          "answerText": "It pairs a dual-core ARM Cortex-A9 real-time processor with a Xilinx FPGA. The ARM handles high-level logic, networking, and logging, while the FPGA handles ultra-fast deterministic hardware timing (PWM, encoders, custom protocols).",
+          "hint": "Divide tasks between flexible software control and nanosecond parallel hardware timing.",
+          "explanation": "This heterogeneous architecture lets students run standard LabVIEW RT code seamlessly while offloading high-speed I/O to parallel FPGA hardware logic."
+        },
+        {
+          "id": "26ECC40-p5-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Thermistor Interfacing",
+          "question": "Why is an NTC thermistor placed in a voltage divider with a fixed resistor rather than wired directly to an Analog Input pin on myRIO, and how is voltage converted back to temperature?",
+          "answerText": "Analog inputs measure voltage, not resistance; the divider converts resistance change R_th(T) into voltage V_out = V_cc * R_th / (R_fixed + R_th). Solve for R_th from V_out, then apply the Steinhart-Hart or Beta equation to compute T in Kelvin.",
+          "hint": "Recall Ohm's law for two series resistors across a regulated supply.",
+          "explanation": "Choose R_fixed approximately equal to the thermistor's nominal resistance near mid-range temperature (e.g., 10 k-ohm at 25 C) to maximize voltage sensitivity."
+        },
+        {
+          "id": "26ECC40-p5-09",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Raw-to-Voltage Conversion",
+          "question": "A 12-bit ADC channel (e.g., myRIO MSP differential input) spans -10 V to +10 V (20 V total range) with unsigned raw code 0 to 4095. Calculate (a) the LSB resolution in mV and (b) the voltage corresponding to raw code 2560 (using V = V_min + raw/4096 * span).",
+          "answerText": "LSB = 4.88 mV; Voltage = +2.50 V",
+          "hint": "Divide 20 V span by 4096.",
+          "explanation": "LSB = 20 V / 4096 = 0.004883 V = 4.88 mV. At raw = 2560: V = -10 + (2560 / 4096) * 20 = -10 + 0.625 * 20 = -10 + 12.5 = +2.50 V."
+        },
+        {
+          "id": "26ECC40-p5-10",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "LDR Voltage Divider",
+          "question": "An LDR (photo cell) is placed as the bottom resistor in a voltage divider powered by V_cc = 5 V with a fixed top resistor R_fixed = 10 k-ohm. Find V_out (a) in darkness when R_LDR = 90 k-ohm and (b) in bright light when R_LDR = 2.5 k-ohm.",
+          "answerText": "Dark: 4.5 V; Bright light: 1.0 V",
+          "hint": "Apply V_out = V_cc * R_LDR / (R_fixed + R_LDR).",
+          "explanation": "Dark: V_out = 5 * 90 / (10 + 90) = 450 / 100 = 4.5 V. Bright light: V_out = 5 * 2.5 / (10 + 2.5) = 12.5 / 12.5 = 1.0 V."
+        },
+        {
+          "id": "26ECC40-p5-11",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "NTC Thermistor Beta Equation",
+          "question": "An NTC thermistor has R_0 = 10 k-ohm at T_0 = 25 deg C (298.15 K) and beta constant B = 3950 K. Calculate its resistance at T = 50 deg C (323.15 K).",
+          "answerText": "approx. 3.59 k-ohm (3588 ohm)",
+          "hint": "Use R(T) = R_0 * exp[B * (1/T - 1/T_0)] with temperatures strictly in Kelvin.",
+          "explanation": "1/323.15 - 1/298.15 = 0.0030945 - 0.0033540 = -0.0002595 K^(-1). Multiply by B = 3950: -1.0250. Then R = 10000 * e^(-1.0250) = 10000 * 0.3588 = 3588 ohm (3.59 k-ohm)."
+        },
+        {
+          "id": "26ECC40-p5-12",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Analog Temperature Sensor (LM35)",
+          "question": "An LM35 linear temperature sensor outputs 10 mV/deg C (0 V at 0 deg C) into a myRIO 5 V analog input. What temperature corresponds to a measured voltage of 0.375 V?",
+          "answerText": "37.5 deg C",
+          "hint": "Divide the measured voltage in mV by 10 mV/deg C.",
+          "explanation": "0.375 V = 375 mV. Temperature T = 375 mV / (10 mV/deg C) = 37.5 deg C."
+        }
+      ]
+    }
+  ]
+}

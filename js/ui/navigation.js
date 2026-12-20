@@ -163,6 +163,18 @@ function initHeaderTools() {
   pomoPopover.className = "popover-panel no-print";
   pomoPopover.setAttribute("role", "region");
   pomoPopover.setAttribute("aria-label", "Pomodoro timer");
+  const courseShortMap = {
+    "26MTC01": "CNM",
+    "26PYC01": "OQT",
+    "26CSC01": "PSPC",
+    "26EGC01": "CE",
+    "26ECC40": "BES",
+    "26PYC02": "OQT Lab",
+    "26EGC02": "CS Lab",
+    "26CSC02": "PSPC Lab",
+    "26MEC02": "CAED",
+    "26ECC41": "BES Lab"
+  };
   pomoPopover.innerHTML =
     '<div style="display:flex;justify-content:space-between;align-items:center"><strong>Pomodoro Focus Timer</strong><button type="button" id="closePomoBtn" class="btn btn--sm btn--secondary">Close</button></div>' +
     '<div id="pomoClock" class="stat-val" style="text-align:center">25:00</div>' +
@@ -171,7 +183,7 @@ function initHeaderTools() {
     '<select id="pomoCourseSel" class="select-input">' +
     ["26MTC01", "26PYC01", "26CSC01", "26EGC01", "26ECC40", "26PYC02", "26EGC02", "26CSC02", "26MEC02", "26ECC41"]
       .map(function (c) {
-        return '<option value="' + c + '">' + c + "</option>";
+        return '<option value="' + c + '">' + courseShortMap[c] + " · " + c + "</option>";
       })
       .join("") +
     "</select>" +
@@ -326,16 +338,40 @@ export function initNav() {
     bar.className = "read-progress-bar no-print";
     bar.setAttribute("aria-hidden", "true");
     document.body.appendChild(bar);
-    window.addEventListener(
-      "scroll",
-      function () {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pct = Math.max(0, Math.min(100, (window.scrollY / max) * 100));
-        bar.style.width = pct.toFixed(1) + "%";
-      },
-      { passive: true }
-    );
+    let rafId = 0;
+    const updateProgress = function () {
+      rafId = 0;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.max(0, Math.min(1, window.scrollY / max));
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    };
+    const scheduleProgress = function () {
+      if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
+    };
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", scheduleProgress, { passive: true });
+    scheduleProgress();
   }
+  document.addEventListener("click", function (e) {
+    const target = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    if (!(target instanceof HTMLAnchorElement)) return;
+    const hash = target.getAttribute("href");
+    if (!hash || hash === "#" || hash.length < 2) return;
+    const dest = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!dest) return;
+    e.preventDefault();
+    const reduce =
+      document.documentElement.getAttribute("data-reduce-motion") === "true" ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    dest.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if (history && history.pushState) {
+      try {
+        history.pushState(null, "", hash);
+      } catch (err) {
+        reportError("nav:anchor-history", err);
+      }
+    }
+  });
   if (!document.getElementById("exitFocusPill")) {
     const pill = document.createElement("button");
     pill.type = "button";

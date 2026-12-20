@@ -37,15 +37,27 @@ export function initFooterTools() {
   btt.setAttribute("aria-label", "Back to top");
   btt.textContent = "Top";
   document.body.appendChild(btt);
+  let bttRaf = 0;
+  let bttVisible = false;
+  const syncBtt = function () {
+    bttRaf = 0;
+    const shouldShow = window.scrollY > window.innerHeight * 1.3;
+    if (shouldShow !== bttVisible) {
+      bttVisible = shouldShow;
+      btt.classList.toggle("visible", shouldShow);
+    }
+  };
   window.addEventListener(
     "scroll",
     function () {
-      btt.classList.toggle("visible", window.scrollY > window.innerHeight * 1.3);
+      if (!bttRaf) bttRaf = window.requestAnimationFrame(syncBtt);
     },
     { passive: true }
   );
   btt.addEventListener("click", function () {
-    const reduce = document.documentElement.getAttribute("data-reduce-motion") === "true";
+    const reduce =
+      document.documentElement.getAttribute("data-reduce-motion") === "true" ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   });
 }

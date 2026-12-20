@@ -1,3 +1,5 @@
+import { getCourseShort, getScrollBehavior } from "../core/search.js";
+
 /**
  * Render branch selector cards and syllabus comparison table on the Home page.
  * @param {{ data: Record<string, any>, activeBranch: string, branchGrid: HTMLElement|null, onSelectBranch: (id: string) => void }} opts
@@ -47,7 +49,7 @@ export function renderBranchesSection(opts) {
       window.CS.saveProgress(p);
       onSelectBranch(chosen);
       const target = document.getElementById("courses");
-      if (target) target.scrollIntoView({ behavior: "smooth" });
+      if (target) target.scrollIntoView({ behavior: getScrollBehavior() });
     });
   });
 
@@ -56,10 +58,13 @@ export function renderBranchesSection(opts) {
     const branches = data.courses.branches;
     const rows = data.courses.courses
       .map(function (/** @type {Record<string, any>} */ c) {
+        const cShort = getCourseShort(c);
         return (
           '<tr><th scope="row" class="mono">' +
           esc(c.code) +
-          "</th><td>" +
+          ' <span class="subject-short">' +
+          esc(cShort) +
+          "</span></th><td>" +
           esc(c.title) +
           "</td>" +
           branches
@@ -94,14 +99,17 @@ function courseCardHtml(c) {
   const comp = window.CS.getCourseCompletion(c.code);
   const ready = window.CS.getCourseReadiness(c.code);
   const hrs = c.type === "Theory" ? c.L + "L hrs/wk" : (c.P || c.D) + (c.D ? "D" : "P") + " hrs/wk";
+  const cShort = getCourseShort(c);
   return (
     '<a class="card" href="pages/' +
     esc(c.code) +
     '.html">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
-    '<span class="mono badge badge--accent">' +
+    '<span class="row-wrap" style="gap:6px"><span class="subject-short">' +
+    esc(cShort) +
+    '</span><span class="mono badge badge--accent">' +
     esc(c.code) +
-    "</span>" +
+    "</span></span>" +
     '<span class="badge ' +
     (ready.score >= 70 ? "badge--ok" : "badge--neutral") +
     ' mono">Ready ' +
@@ -202,16 +210,20 @@ export function renderPyqPreviewSection(data, pyqPreview) {
   const esc = window.CS.escapeHtml;
   const official = data.pyq.officialPapers.slice(0, 4);
   const samples = data.pyq.samplePapers.slice(0, 2);
+  const allCourses = data.courses && data.courses.courses;
   const cards = official
     .map(function (/** @type {Record<string, any>} */ p) {
+      const pShort = getCourseShort(p.course, allCourses);
       return (
         '<a class="card" href="' +
         esc(p.file) +
         '" target="_blank" rel="noopener">' +
-        '<div style="display:flex;justify-content:space-between;gap:8px">' +
+        '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+        '<span class="row-wrap" style="gap:6px">' +
+        (pShort ? '<span class="subject-short">' + esc(pShort) + "</span>" : "") +
         '<span class="mono badge badge--ok">' +
         esc(p.course) +
-        "</span>" +
+        "</span></span>" +
         '<span class="badge badge--neutral">' +
         esc(p.regulation) +
         " · " +
@@ -231,14 +243,17 @@ export function renderPyqPreviewSection(data, pyqPreview) {
     })
     .concat(
       samples.map(function (/** @type {Record<string, any>} */ s) {
+        const sShort = getCourseShort(s.course, allCourses);
         return (
           '<a class="card" href="pages/pyq.html#' +
           esc(s.id) +
           '">' +
-          '<div style="display:flex;justify-content:space-between;gap:8px">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+          '<span class="row-wrap" style="gap:6px">' +
+          (sShort ? '<span class="subject-short">' + esc(sShort) + "</span>" : "") +
           '<span class="mono badge badge--warn">' +
           esc(s.course) +
-          "</span>" +
+          "</span></span>" +
           '<span class="badge badge--warn">Sample (not official PYQ)</span>' +
           "</div>" +
           "<h3>" +

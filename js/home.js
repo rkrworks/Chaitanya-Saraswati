@@ -1,3 +1,4 @@
+import { enrichSearchText, getCourseShort } from "./core/search.js";
 import { renderDailyReviewQueue } from "./features/daily-review-runner.js";
 import { renderDaily5 } from "./features/daily5-widget.js";
 import {
@@ -48,11 +49,12 @@ function initHome() {
           const rObj = JSON.parse(rRaw);
           if (rObj && rObj.course && Date.now() - rObj.ts < 7 * 86400000) {
             const rLbl = rObj.unitId ? rObj.unitId.replace("unit-", "Unit ") : "#" + (rObj.tab || "units");
+            const rShort = getCourseShort(rObj.course, data.courses.courses);
             resumeBtnHtml =
               '<a class="btn btn--sm btn--primary" href="pages/' +
               esc(rObj.course) +
               '.html?resume=1">Resume ' +
-              esc(rObj.course) +
+              esc(rShort ? rShort + " · " + rObj.course : rObj.course) +
               " · " +
               esc(rLbl) +
               "</a>";
@@ -75,10 +77,12 @@ function initHome() {
             resumeBtnHtml +
             recent
               .map(function (/** @type {Record<string, any>} */ r) {
+                const rShort = getCourseShort(r.code, data.courses.courses);
                 return (
                   '<a class="btn btn--sm btn--secondary" href="' +
                   esc(r.href) +
                   '">' +
+                  (rShort ? '<span class="subject-short">' + esc(rShort) + "</span> " : "") +
                   esc(r.code) +
                   " · #" +
                   esc(r.tab) +
@@ -110,7 +114,16 @@ function initHome() {
               .map(function (ex) {
                 const cls = ex.days <= 7 ? "badge--err" : ex.days <= 21 ? "badge--warn" : "badge--ok";
                 const lbl = ex.days < 0 ? "Past" : ex.days === 0 ? "Today" : ex.days + "d left";
-                return '<span class="badge ' + cls + ' mono">' + esc(ex.code) + ": " + lbl + "</span>";
+                const exShort = getCourseShort(ex.code, data.courses.courses);
+                return (
+                  '<span class="badge ' +
+                  cls +
+                  ' mono">' +
+                  esc(exShort ? exShort + " · " + ex.code : ex.code) +
+                  ": " +
+                  lbl +
+                  "</span>"
+                );
               })
               .join("") +
             "</div>"
@@ -120,7 +133,18 @@ function initHome() {
         '<select id="examCourseSel" class="select-input">' +
         data.courses.courses
           .map(function (/** @type {Record<string, any>} */ c) {
-            return '<option value="' + esc(c.code) + '">' + esc(c.code) + "</option>";
+            const cShort = getCourseShort(c);
+            return (
+              '<option value="' +
+              esc(c.code) +
+              '">' +
+              esc(cShort) +
+              " · " +
+              esc(c.code) +
+              " — " +
+              esc(c.title) +
+              "</option>"
+            );
           })
           .join("") +
         "</select>" +
@@ -201,7 +225,7 @@ function initHome() {
             /** @type {Array<{ item: Record<string, any>, score: number }>} */
             const scored = [];
             for (let i = 0; i < index.length; i++) {
-              const sc = window.CS.fuzzyScore(index[i].x, rawQ);
+              const sc = window.CS.fuzzyScore(enrichSearchText(index[i]), rawQ);
               if (sc > 0) scored.push({ item: index[i], score: sc });
             }
             scored.sort(function (a, b) {
@@ -218,12 +242,16 @@ function initHome() {
               searchResults.innerHTML = hits
                 .map(function (row) {
                   const h = row.item;
+                  const hShort = getCourseShort(h.c, data.courses.courses);
+                  const showShort = hShort && hShort !== h.c;
                   const title = h.t.length > 95 ? h.t.slice(0, 95) + "..." : h.t;
                   return (
                     '<a class="search-hit" href="' +
                     esc(h.h) +
                     '">' +
-                    "<span><strong>" +
+                    "<span>" +
+                    (showShort ? '<span class="subject-short">' + esc(hShort) + "</span> " : "") +
+                    "<strong>" +
                     esc(h.c) +
                     "</strong> · " +
                     window.CS.highlightMatch(title, rawQ) +

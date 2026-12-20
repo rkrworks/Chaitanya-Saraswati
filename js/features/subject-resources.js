@@ -1,20 +1,5 @@
+import { compareUnits, getCourseShort, getScrollBehavior, parseUnitNumber } from "../core/search.js";
 import { renderMaterialCardHtml } from "./subject-overview.js";
-
-const CANON_UNITS = [
-  "Unit I",
-  "Unit I & II",
-  "Units I–II",
-  "Unit II",
-  "Unit III",
-  "Unit IV",
-  "Unit V",
-  "Module 1 (Curves & Points)",
-  "Module 1 (Projections)",
-  "Module 2 (Solids & Sections)",
-  "Module 2 (Isometric)",
-  "All Units",
-  "Lab"
-];
 
 /** @type {Record<string, string>} */
 const PAIR_MAP = {
@@ -84,20 +69,16 @@ export function renderResourcesPanel(resPanel, code, course, allMats, onUnitsSyn
     if (!matByUnit[uKey]) matByUnit[uKey] = [];
     matByUnit[uKey].push(m);
   });
-  const orderedUnits = Object.keys(matByUnit).sort(function (a, b) {
-    const ia = CANON_UNITS.indexOf(a);
-    const ib = CANON_UNITS.indexOf(b);
-    if (ia !== -1 && ib !== -1) return ia - ib;
-    if (ia !== -1) return -1;
-    if (ib !== -1) return 1;
-    return a.localeCompare(b);
-  });
+  const orderedUnits = Object.keys(matByUnit).sort(compareUnits);
+  const courseShort = getCourseShort(course);
   const savedOffline = window.CS_OFFLINE ? window.CS_OFFLINE.isCourseSaved(code) : null;
   const offlinePackCard =
     '<div class="card">' +
     '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">' +
     "<div>" +
-    "<h3>Offline Course Pack (" +
+    '<h3>Offline Course Pack (<span class="subject-short">' +
+    esc(courseShort) +
+    "</span> " +
     esc(code) +
     ")</h3>" +
     '<p class="muted" style="font-size:0.875rem">Cache JSON syllabus, MCQs, and all ' +
@@ -210,36 +191,45 @@ export function renderResourcesPanel(resPanel, code, course, allMats, onUnitsSyn
       const item = courseMats.find(function (x) {
         return x.id === btn.getAttribute("data-subj-read");
       });
-      const rHost = document.getElementById("subjMatReader");
-      if (!item || !rHost) return;
-      if (window.CS_READER && window.innerWidth <= 900) {
+      if (!item) return;
+      if (window.CS_READER) {
+        const uNum = parseUnitNumber(item.unit);
         window.CS_READER.open({
           url: "../" + item.previewFile,
           downloadUrl: "../" + item.file,
           fileName: item.fileName,
           title: item.title,
-          matId: item.id
+          subtitle: courseShort + " · " + code + (item.unit ? " · " + item.unit : ""),
+          matId: item.id,
+          courseCode: code,
+          courseShort: courseShort,
+          unit: uNum,
+          showQuestions: true
         });
         return;
       }
+      const rHost = document.getElementById("subjMatReader");
+      if (!rHost) return;
       const isImg = /\.(jpe?g|png|webp)$/i.test(item.previewFile);
       rHost.hidden = false;
       rHost.innerHTML =
         '<div class="callout">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
-        "<strong>Reading: " +
+        "<strong>" +
         esc(item.title) +
         " (" +
         esc(item.format) +
         ")</strong>" +
         '<div class="row-wrap">' +
-        '<button type="button" id="openMobSubjReader" class="btn btn--sm btn--secondary">Full-Screen Reader</button>' +
         '<a class="btn btn--sm btn--primary" href="../' +
         esc(item.file) +
         '" download="' +
         esc(item.fileName) +
         '">Download Original</a>' +
-        '<button type="button" id="closeSubjReader" class="btn btn--sm btn--secondary">Close Reader</button>' +
+        '<a class="btn btn--sm btn--secondary" href="../' +
+        esc(item.previewFile) +
+        '" target="_blank" rel="noopener">Open Full Tab</a>' +
+        '<button type="button" id="closeSubjReader" class="btn btn--sm btn--secondary">Close</button>' +
         "</div>" +
         "</div>" +
         (isImg
@@ -248,31 +238,15 @@ export function renderResourcesPanel(resPanel, code, course, allMats, onUnitsSyn
             '" alt="' +
             esc(item.title) +
             '" style="max-width:100%;height:auto">'
-          : '<iframe class="pyq-frame" style="height:600px" title="' +
-            esc(item.title) +
-            '" src="../' +
-            esc(item.previewFile) +
-            '"></iframe>') +
+          : '<p class="muted">In-app PDF reader is not loaded yet. Use Open Full Tab or Download Original above.</p>') +
         "</div>";
-      const mobBtn = document.getElementById("openMobSubjReader");
-      if (mobBtn && window.CS_READER) {
-        mobBtn.addEventListener("click", function () {
-          window.CS_READER.open({
-            url: "../" + item.previewFile,
-            downloadUrl: "../" + item.file,
-            fileName: item.fileName,
-            title: item.title,
-            matId: item.id
-          });
-        });
-      }
       const closeBtn = document.getElementById("closeSubjReader");
       if (closeBtn)
         closeBtn.addEventListener("click", function () {
           rHost.hidden = true;
           rHost.innerHTML = "";
         });
-      rHost.scrollIntoView({ behavior: "smooth" });
+      rHost.scrollIntoView({ behavior: getScrollBehavior() });
     });
   });
 }

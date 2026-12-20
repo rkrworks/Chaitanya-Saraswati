@@ -8,6 +8,27 @@
         return window.CS.formatMath(s, c);
       };
       const courses = data.courses.courses;
+      const FALLBACK_SHORT = {
+        "26MTC01": "CNM",
+        "26PYC01": "OQT",
+        "26CSC01": "PSPC",
+        "26EGC01": "CE",
+        "26ECC40": "BES",
+        "26PYC02": "OQT Lab",
+        "26EGC02": "CS Lab",
+        "26CSC02": "PSPC Lab",
+        "26MEC02": "CAED",
+        "26ECC41": "BES Lab"
+      };
+      function shortOf(codeOrObj) {
+        if (codeOrObj && typeof codeOrObj === "object") {
+          return codeOrObj.short || FALLBACK_SHORT[codeOrObj.code] || codeOrObj.code || "";
+        }
+        const found = courses.find(function (c) {
+          return c.code === codeOrObj;
+        });
+        return (found && found.short) || FALLBACK_SHORT[codeOrObj] || codeOrObj || "";
+      }
 
       let selectedCourse = courses[0].code;
       let budgetMinutes = 60;
@@ -143,6 +164,8 @@
                 '"' +
                 (c.code === selectedCourse ? " selected" : "") +
                 ">" +
+                esc(shortOf(c)) +
+                " · " +
                 esc(c.code) +
                 " — " +
                 esc(c.title) +
@@ -211,6 +234,9 @@
               '%"></div></div>' +
               '<div id="cramCardBox" class="glance-box" style="min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:10px;touch-action:pan-y">' +
               '<div class="muted mono" style="font-size:0.8125rem">' +
+              '<span class="subject-short">' +
+              esc(shortOf(card.course)) +
+              "</span> · " +
               esc(card.course) +
               " · Unit " +
               esc(card.unit) +

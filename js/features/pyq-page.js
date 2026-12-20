@@ -1,3 +1,4 @@
+import { getCourseShort, getScrollBehavior, parseUnitNumber } from "../core/search.js";
 import { renderSamplePapersSection } from "./pyq-samples.js";
 
 /**
@@ -9,6 +10,7 @@ export function renderPyqPage(data) {
   const esc = window.CS.escapeHtml;
   const pyq = data.pyq;
   if (!pyq) return;
+  const allCourses = (data.courses && data.courses.courses) || [];
   const subjSel = /** @type {HTMLSelectElement|null} */ (document.getElementById("pyqSubjectFilter"));
   const yearSel = /** @type {HTMLSelectElement|null} */ (document.getElementById("pyqYearFilter"));
   const statusSel = /** @type {HTMLSelectElement|null} */ (document.getElementById("pyqStatusFilter"));
@@ -27,12 +29,22 @@ export function renderPyqPage(data) {
   if (subjSel) {
     subjSel.innerHTML =
       '<option value="all">All Subjects</option>' +
-      data.courses.courses
+      allCourses
         .filter(function (/** @type {Record<string, any>} */ c) {
           return c.type === "Theory";
         })
         .map(function (/** @type {Record<string, any>} */ c) {
-          return '<option value="' + esc(c.code) + '">' + esc(c.code) + " — " + esc(c.title) + "</option>";
+          return (
+            '<option value="' +
+            esc(c.code) +
+            '">' +
+            esc(getCourseShort(c)) +
+            " · " +
+            esc(c.code) +
+            " — " +
+            esc(c.title) +
+            "</option>"
+          );
         })
         .join("");
     subjSel.addEventListener("change", renderPyq);
@@ -82,8 +94,11 @@ export function renderPyqPage(data) {
     const rowsHtml = ["26MTC01", "26PYC01", "26CSC01", "26EGC01", "26ECC40"]
       .map(function (code) {
         const c = counts[code] || { total: 0, u1: 0, u2: 0, u3: 0, u4: 0, u5: 0 };
+        const cShort = getCourseShort(code, allCourses);
         return (
-          '<tr><th scope="row" class="mono">' +
+          '<tr><th scope="row" class="mono"><span class="subject-short">' +
+          esc(cShort) +
+          "</span> " +
           code +
           '</th><td class="num">' +
           c.total +
@@ -119,11 +134,11 @@ export function renderPyqPage(data) {
       '<div class="card">' +
       "<h3>Regulation Diff Viewer (R20/R22 vs R26)</h3>" +
       '<div class="table-wrap"><table><caption>R20/R22 to R26 Topic Alignment</caption><thead><tr><th scope="col">Course</th><th scope="col">Carryover Units</th><th scope="col">Brand New in R26</th></tr></thead><tbody>' +
-      '<tr><th scope="row" class="mono">26MTC01</th><td>Units I–III (Calculus, Partial Diff, DE)</td><td>Units IV–V (Numerical Methods, Interpolation)</td></tr>' +
-      '<tr><th scope="row" class="mono">26PYC01</th><td>Units I–IV (Optics, Lasers, QM, Semicond)</td><td>Unit V (Quantum Computing)</td></tr>' +
-      '<tr><th scope="row" class="mono">26CSC01</th><td>Units I–V (Full C syllabus overlap)</td><td>Sequence alignment updates</td></tr>' +
-      '<tr><th scope="row" class="mono">26EGC01</th><td>Units I–V (Communication, Reading, Writing)</td><td>Unit V Engineering-specific tasks</td></tr>' +
-      '<tr><th scope="row" class="mono">26ECC40</th><td>None in archive</td><td>Full course (Diodes/CRO, BJT/FET, Op-Amps, Sensors, LabVIEW/myRIO)</td></tr>' +
+      '<tr><th scope="row" class="mono"><span class="subject-short">CNM</span> 26MTC01</th><td>Units I–III (Calculus, Partial Diff, DE)</td><td>Units IV–V (Numerical Methods, Interpolation)</td></tr>' +
+      '<tr><th scope="row" class="mono"><span class="subject-short">OQT</span> 26PYC01</th><td>Units I–IV (Optics, Lasers, QM, Semicond)</td><td>Unit V (Quantum Computing)</td></tr>' +
+      '<tr><th scope="row" class="mono"><span class="subject-short">PSPC</span> 26CSC01</th><td>Units I–V (Full C syllabus overlap)</td><td>Sequence alignment updates</td></tr>' +
+      '<tr><th scope="row" class="mono"><span class="subject-short">CE</span> 26EGC01</th><td>Units I–V (Communication, Reading, Writing)</td><td>Unit V Engineering-specific tasks</td></tr>' +
+      '<tr><th scope="row" class="mono"><span class="subject-short">BES</span> 26ECC40</th><td>None in archive</td><td>Full course (Diodes/CRO, BJT/FET, Op-Amps, Sensors, LabVIEW/myRIO)</td></tr>' +
       "</tbody></table></div>" +
       "</div>" +
       '<div class="card">' +
@@ -131,12 +146,12 @@ export function renderPyqPage(data) {
       '<p class="muted" style="font-size:0.875rem">Select a local PDF to generate a ready-to-paste <code>data/pyq/index.json</code> entry.</p>' +
       '<div class="grid-2">' +
       '<div><label for="metaCourse" class="muted">Course</label><select id="metaCourse" class="select-input" style="width:100%">' +
-      data.courses.courses
+      allCourses
         .filter(function (/** @type {Record<string, any>} */ c) {
           return c.type === "Theory";
         })
         .map(function (/** @type {Record<string, any>} */ c) {
-          return '<option value="' + c.code + '">' + c.code + "</option>";
+          return '<option value="' + esc(c.code) + '">' + esc(getCourseShort(c)) + " · " + esc(c.code) + "</option>";
         })
         .join("") +
       "</select></div>" +
@@ -222,7 +237,29 @@ export function renderPyqPage(data) {
   }
 
   /** @param {Record<string, any>} paper */
+  function openPyqInReader(paper) {
+    const cShort = getCourseShort(paper.course, allCourses);
+    const uNum = parseUnitNumber(paper.mappedUnits);
+    if (window.CS_READER) {
+      window.CS_READER.open({
+        url: "../" + paper.file,
+        downloadUrl: "../" + paper.file,
+        fileName: paper.file.split("/").pop() || "pyq.pdf",
+        title: paper.title,
+        subtitle: (cShort ? cShort + " · " : "") + paper.course + " · " + paper.regulation + " · " + paper.session,
+        courseCode: paper.course,
+        courseShort: cShort,
+        unit: uNum,
+        showQuestions: true
+      });
+      return true;
+    }
+    return false;
+  }
+
+  /** @param {Record<string, any>} paper */
   function openSplitViewer(paper) {
+    if (openPyqInReader(paper)) return;
     const host = document.getElementById("pyqSplitHost");
     if (!host) return;
     window.CS.ensureUnitLoaded(paper.course).then(function (/** @type {Record<string, any>} */ uData) {
@@ -247,47 +284,32 @@ export function renderPyqPage(data) {
       host.innerHTML =
         '<div class="card">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
-        "<h3>Side-by-Side Viewer: " +
+        "<h3>" +
         esc(paper.title) +
         "</h3>" +
-        '<div class="row-wrap"><button type="button" id="pyqMobReaderBtn" class="btn btn--sm btn--primary">Full-Screen Reader</button><a class="btn btn--sm btn--secondary" href="../' +
+        '<div class="row-wrap"><a class="btn btn--sm btn--primary" href="../' +
         esc(paper.file) +
-        '" target="_blank" rel="noopener">Open Native PDF</a><button type="button" id="closeSplitBtn" class="btn btn--sm btn--secondary">Close Viewer</button></div>' +
+        '" target="_blank" rel="noopener">Open Native PDF</a><button type="button" id="closeSplitBtn" class="btn btn--sm btn--secondary">Close</button></div>' +
         "</div>" +
-        '<div class="pyq-split">' +
-        '<iframe class="pyq-frame" title="' +
-        esc(paper.title) +
-        '" src="../' +
-        esc(paper.file) +
-        '"></iframe>' +
-        '<div class="stack">' +
+        '<div class="callout callout--warn" style="margin-top:8px">In-app PDF reader is not loaded yet. Use Open Native PDF above to inspect the paper.</div>' +
+        '<div class="stack" style="margin-top:12px">' +
         "<strong>" +
+        esc(getCourseShort(paper.course, allCourses)) +
+        " · " +
         esc(paper.course) +
         " R26 Unit Checklist (" +
         esc(paper.mappedUnits) +
         ")</strong>" +
         checklist +
         "</div>" +
-        "</div>" +
         "</div>";
-      const pmBtn = document.getElementById("pyqMobReaderBtn");
-      if (pmBtn && window.CS_READER) {
-        pmBtn.addEventListener("click", function () {
-          window.CS_READER.open({
-            url: "../" + paper.file,
-            downloadUrl: "../" + paper.file,
-            fileName: paper.file.split("/").pop() || "pyq.pdf",
-            title: paper.title
-          });
-        });
-      }
       const closeBtn = document.getElementById("closeSplitBtn");
       if (closeBtn)
         closeBtn.addEventListener("click", function () {
           host.hidden = true;
           host.innerHTML = "";
         });
-      host.scrollIntoView({ behavior: "smooth" });
+      host.scrollIntoView({ behavior: getScrollBehavior() });
     });
   }
 
@@ -323,12 +345,15 @@ export function renderPyqPage(data) {
           .map(function (/** @type {Record<string, any>} */ item) {
             const stObj = p.pyqStatus[item.id];
             const st = stObj ? stObj.status : "Unattempted";
+            const pShort = getCourseShort(item.course, allCourses);
             return (
               '<article class="card">' +
               '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+              '<span class="row-wrap" style="gap:6px">' +
+              (pShort ? '<span class="subject-short">' + esc(pShort) + "</span>" : "") +
               '<span class="mono badge badge--ok">' +
               esc(item.course) +
-              "</span>" +
+              "</span></span>" +
               '<span class="badge badge--neutral">' +
               esc(item.regulation) +
               " · " +
@@ -364,6 +389,8 @@ export function renderPyqPage(data) {
               '">Split View</button>' +
               '<a class="btn btn--sm btn--primary" href="../' +
               esc(item.file) +
+              '" data-open-pyq="' +
+              esc(item.id) +
               '" target="_blank" rel="noopener">Open PDF</a>' +
               "</div>" +
               "</article>"
@@ -389,16 +416,19 @@ export function renderPyqPage(data) {
               return x.id === id;
             });
             if (!found) return;
-            if (window.CS_READER && window.innerWidth <= 900) {
-              window.CS_READER.open({
-                url: "../" + found.file,
-                downloadUrl: "../" + found.file,
-                fileName: found.file.split("/").pop() || "pyq.pdf",
-                title: found.title
-              });
-            } else {
-              openSplitViewer(found);
-            }
+            openSplitViewer(found);
+          });
+        });
+        officialGrid.querySelectorAll("[data-open-pyq]").forEach(function (lnk) {
+          lnk.addEventListener("click", function (ev) {
+            if (!window.CS_READER) return;
+            const id = lnk.getAttribute("data-open-pyq");
+            const found = pyq.officialPapers.find(function (/** @type {Record<string, any>} */ x) {
+              return x.id === id;
+            });
+            if (!found) return;
+            ev.preventDefault();
+            openPyqInReader(found);
           });
         });
       }

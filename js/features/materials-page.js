@@ -1,3 +1,10 @@
+import {
+  compareUnits,
+  getCourseOrderIndex,
+  getCourseShort,
+  getScrollBehavior,
+  parseUnitNumber
+} from "../core/search.js";
 import { formatBytes } from "../logic/analytics.js";
 
 /**
@@ -30,6 +37,7 @@ export function renderMaterialsPage(data) {
   const cntEl = countLbl;
 
   const all = matData.materials || [];
+  const allCourses = (data.courses && data.courses.courses) || [];
   const pdfCount = all.filter(function (/** @type {Record<string, any>} */ m) {
     return m.format === "PDF";
   }).length;
@@ -77,14 +85,22 @@ export function renderMaterialsPage(data) {
         " Read)</summary>" +
         '<div class="grid-4" style="margin-top:12px">' +
         Object.keys(byCourse)
-          .sort()
+          .sort(function (a, b) {
+            const ia = getCourseOrderIndex(a, allCourses);
+            const ib = getCourseOrderIndex(b, allCourses);
+            if (ia !== ib) return ia - ib;
+            return a.localeCompare(b);
+          })
           .map(function (c) {
             const st = byCourse[c];
             const pct = st.total ? Math.round((st.read / st.total) * 100) : 0;
+            const cShort = getCourseShort(c, allCourses);
             return (
-              '<div class="glance-box"><div style="display:flex;justify-content:space-between;font-size:0.875rem;margin-bottom:4px"><strong class="mono">' +
+              '<div class="glance-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:0.875rem;margin-bottom:4px"><span>' +
+              (cShort ? '<span class="subject-short">' + esc(cShort) + "</span> " : "") +
+              '<strong class="mono">' +
               esc(c) +
-              '</strong><span class="mono">' +
+              '</strong></span><span class="mono">' +
               st.read +
               "/" +
               st.total +
@@ -106,14 +122,19 @@ export function renderMaterialsPage(data) {
         return m.course;
       })
     )
-  ).sort();
+  ).sort(function (a, b) {
+    const ia = getCourseOrderIndex(a, allCourses);
+    const ib = getCourseOrderIndex(b, allCourses);
+    if (ia !== ib) return ia - ib;
+    return a.localeCompare(b);
+  });
   const units = Array.from(
     new Set(
       all.map(function (/** @type {Record<string, any>} */ m) {
         return m.unit;
       })
     )
-  );
+  ).sort(compareUnits);
   const cats = Array.from(
     new Set(
       all.map(function (/** @type {Record<string, any>} */ m) {
@@ -133,19 +154,12 @@ export function renderMaterialsPage(data) {
     '<option value="all">All Subjects</option>' +
     courses
       .map(function (c) {
-        const cObj =
-          data.courses &&
-          data.courses.courses.find(function (/** @type {Record<string, any>} */ x) {
-            return x.code === c;
-          });
-        return (
-          '<option value="' +
-          esc(c) +
-          '">' +
-          esc(c) +
-          (cObj ? " — " + esc(cObj.title) : " — General / Schedules") +
-          "</option>"
-        );
+        const cObj = allCourses.find(function (/** @type {Record<string, any>} */ x) {
+          return x.code === c;
+        });
+        const cShort = cObj ? getCourseShort(cObj) : getCourseShort(c, allCourses);
+        const label = cObj ? cShort + " · " + c + " — " + cObj.title : c + " — General / Schedules";
+        return '<option value="' + esc(c) + '">' + esc(label) + "</option>";
       })
       .join("");
   uSelEl.innerHTML =
@@ -176,18 +190,33 @@ export function renderMaterialsPage(data) {
 
   /** @param {Record<string, any>} item */
   function openReader(item) {
-    if (!readerHost || !item) return;
-    const rEl = readerHost;
-    if (window.CS_READER && window.innerWidth <= 900 && item.previewFile) {
-      window.CS_READER.open({
-        url: "../" + item.previewFile,
-        downloadUrl: "../" + item.file,
-        fileName: item.fileName,
-        title: item.title,
-        matId: item.id
-      });
+    if (!item) return;
+    const cCode = item.course === "GENERAL" ? "" : item.course;
+    const cShort = getCourseShort(cCode, allCourses);
+    const uNum = parseUnitNumber(item.unit);
+    const subtitleParts = [];
+    if (cShort) subtitleParts.push(cShort + " · " + cCode);
+    else if (item.course) subtitleParts.push(item.course);
+    if (item.unit) subtitleParts.push(item.unit);
+    if (item.format) subtitleParts.push(item.format);
+    const readerOpts = {
+      url: item.previewFile ? "../" + item.previewFile : "../" + item.file,
+      downloadUrl: "../" + item.file,
+      fileName: item.fileName,
+      title: item.title,
+      subtitle: subtitleParts.join(" · "),
+      matId: item.id,
+      courseCode: cCode,
+      courseShort: cShort,
+      unit: uNum,
+      showQuestions: !!cCode
+    };
+    if (window.CS_READER && item.previewFile) {
+      window.CS_READER.open(readerOpts);
       return;
     }
+    if (!readerHost) return;
+    const rEl = readerHost;
     rEl.hidden = false;
     const isImg = item.previewFile && /\.(jpe?g|png|webp)$/i.test(item.previewFile);
     const viewer = !item.previewFile
@@ -200,17 +229,15 @@ export function renderMaterialsPage(data) {
           '" alt="' +
           esc(item.title) +
           '" style="max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-md)">'
-        : '<iframe class="pyq-frame" style="height:640px" title="' +
-          esc(item.title) +
-          '" src="../' +
-          esc(item.previewFile) +
-          '"></iframe>';
+        : '<div class="callout callout--warn">In-app PDF reader is not loaded yet. You can open the document in a new tab or download it below.</div>';
 
     rEl.innerHTML =
       '<div class="card">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">' +
       "<div>" +
-      '<div class="row-wrap"><span class="mono badge badge--accent">' +
+      '<div class="row-wrap">' +
+      (cShort ? '<span class="subject-short">' + esc(cShort) + "</span>" : "") +
+      '<span class="mono badge badge--accent">' +
       esc(item.course) +
       '</span><span class="badge badge--neutral">' +
       esc(item.unit) +
@@ -227,9 +254,6 @@ export function renderMaterialsPage(data) {
       "</p>" +
       "</div>" +
       '<div class="row-wrap">' +
-      (item.previewFile
-        ? '<button type="button" id="openMobileCanvasReaderBtn" class="btn btn--sm btn--secondary">Night / Mobile Reader</button>'
-        : "") +
       '<a class="btn btn--sm btn--primary" href="../' +
       esc(item.file) +
       '" download="' +
@@ -247,26 +271,8 @@ export function renderMaterialsPage(data) {
       "</div>" +
       viewer +
       "</div>";
-    const canvasBtn = document.getElementById("openMobileCanvasReaderBtn");
-    if (canvasBtn && window.CS_READER && item.previewFile) {
-      canvasBtn.addEventListener("click", function () {
-        window.CS_READER.open({
-          url: "../" + item.previewFile,
-          downloadUrl: "../" + item.file,
-          fileName: item.fileName,
-          title: item.title,
-          matId: item.id
-        });
-      });
-    }
     if (!item.previewFile && window.CSPlatform && window.CSPlatform.isNative()) {
-      window.CSPlatform.openDocument({
-        url: "../" + item.file,
-        downloadUrl: "../" + item.file,
-        fileName: item.fileName,
-        title: item.title,
-        matId: item.id
-      });
+      window.CSPlatform.openDocument(readerOpts);
     }
     const closeBtn = document.getElementById("closeMatReaderBtn");
     if (closeBtn) {
@@ -275,7 +281,7 @@ export function renderMaterialsPage(data) {
         rEl.innerHTML = "";
       });
     }
-    rEl.scrollIntoView({ behavior: "smooth" });
+    rEl.scrollIntoView({ behavior: getScrollBehavior() });
   }
 
   function drawList() {
@@ -294,9 +300,12 @@ export function renderMaterialsPage(data) {
       const isRead = window.CS.isMaterialRead(m.id);
       if (r === "read" && !isRead) return false;
       if (r === "unread" && isRead) return false;
+      const mShort = getCourseShort(m.course, allCourses);
       if (
         q &&
-        (m.title + " " + m.topic + " " + m.unit + " " + m.course + " " + m.fileName).toLowerCase().indexOf(q) === -1
+        (m.title + " " + m.topic + " " + m.unit + " " + m.course + " " + mShort + " " + m.fileName)
+          .toLowerCase()
+          .indexOf(q) === -1
       )
         return false;
       return true;
@@ -309,17 +318,29 @@ export function renderMaterialsPage(data) {
       return;
     }
 
-    /** @type {Record<string, Array<Record<string, any>>>} */
+    /** @type {Record<string, { course: string, unit: string, items: Array<Record<string, any>> }>} */
     const byUnit = {};
     filtered.forEach(function (/** @type {Record<string, any>} */ m) {
       const grpKey = m.course + " · " + m.unit;
-      if (!byUnit[grpKey]) byUnit[grpKey] = [];
-      byUnit[grpKey].push(m);
+      if (!byUnit[grpKey]) byUnit[grpKey] = { course: m.course, unit: m.unit, items: [] };
+      byUnit[grpKey].items.push(m);
     });
 
-    listEl.innerHTML = Object.keys(byUnit)
+    const sortedGroups = Object.keys(byUnit).sort(function (a, b) {
+      const ga = byUnit[a];
+      const gb = byUnit[b];
+      const ca = getCourseOrderIndex(ga.course, allCourses);
+      const cb = getCourseOrderIndex(gb.course, allCourses);
+      if (ca !== cb) return ca - cb;
+      if (ga.course !== gb.course) return ga.course.localeCompare(gb.course);
+      return compareUnits(ga.unit, gb.unit);
+    });
+
+    listEl.innerHTML = sortedGroups
       .map(function (grp) {
-        const items = byUnit[grp].slice().sort(function (a, b) {
+        const gObj = byUnit[grp];
+        const gShort = getCourseShort(gObj.course, allCourses);
+        const items = gObj.items.slice().sort(function (a, b) {
           const ga = a.category === "Study Guide" ? 0 : 1;
           const gb = b.category === "Study Guide" ? 0 : 1;
           return ga - gb;
@@ -327,6 +348,7 @@ export function renderMaterialsPage(data) {
         return (
           '<section class="stack">' +
           '<h2 style="font-size:1.25rem">' +
+          (gShort ? '<span class="subject-short">' + esc(gShort) + "</span> " : "") +
           esc(grp) +
           " (" +
           items.length +
@@ -335,11 +357,14 @@ export function renderMaterialsPage(data) {
           items
             .map(function (m) {
               const isRead = window.CS.isMaterialRead(m.id);
-              const viewLabel = m.format === "PDF" ? "View PDF" : "Read Online";
+              const viewLabel = m.format === "PDF" ? "View PDF + Qs" : "Read Online";
+              const mShort = getCourseShort(m.course, allCourses);
               return (
                 '<article class="card">' +
                 '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
-                '<div class="row-wrap"><span class="mono badge badge--accent">' +
+                '<div class="row-wrap">' +
+                (mShort ? '<span class="subject-short">' + esc(mShort) + "</span>" : "") +
+                '<span class="mono badge badge--accent">' +
                 esc(m.course) +
                 '</span><span class="badge badge--neutral">' +
                 esc(m.unit) +

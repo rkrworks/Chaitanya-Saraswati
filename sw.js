@@ -1,4 +1,4 @@
-const CACHE_NAME = "cs-r26-v3.7.0";
+const CACHE_NAME = "cs-r26-v3.8.0";
 const OFFLINE_PACK_CACHE = "cs-offline-materials-v1";
 const CORE_ASSETS = [
   "./",
@@ -102,11 +102,14 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
+  const isPdf = /\.pdf$/i.test(url.pathname);
   event.respondWith(
     caches.match(event.request).then(function (anyCached) {
       return caches.open(CACHE_NAME).then(function (cache) {
         const fetched = fetch(event.request).then(function (resp) {
-          if (resp && resp.status === 200) {
+          const ct = (resp && resp.headers && resp.headers.get("content-type")) || "";
+          const validPdf = !isPdf || ct.indexOf("text/html") === -1;
+          if (resp && resp.status === 200 && validPdf) {
             cache.put(event.request, resp.clone());
           }
           return resp;

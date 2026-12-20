@@ -282,14 +282,17 @@ async function run() {
       var m = document.getElementById("csMobileReaderModal");
       var mr = m.getBoundingClientRect();
       var stageHasRender = !!(document.querySelector("#mrStage canvas") || document.querySelector("#mrStage iframe"));
-      document.getElementById("mrNightBtn").click();
+      var filterBtn = document.getElementById("mrFilterBtn");
+      filterBtn.click();
+      var sepiaOn = document.getElementById("mrStage").classList.contains("sepia-filter");
+      filterBtn.click();
       var nightOn = document.getElementById("mrStage").classList.contains("night-invert");
       document.getElementById("mrCloseBtn").click();
-      return { fitsViewport: mr.height <= window.innerHeight + 2 && mr.width <= window.innerWidth + 1, stageHasRender: stageHasRender, nightOn: nightOn, closed: !m.classList.contains("open") };
+      return { fitsViewport: mr.height <= window.innerHeight + 2 && mr.width <= window.innerWidth + 1, stageHasRender: stageHasRender, sepiaOn: sepiaOn, nightOn: nightOn, closed: !m.classList.contains("open") };
     })()`);
     assert(readerCheck.fitsViewport, "Mobile reader modal exceeded viewport dimensions");
     assert(readerCheck.stageHasRender, "Mobile PDF reader rendered neither canvas nor iframe");
-    assert(readerCheck.nightOn, "Night Reader toggle failed");
+    assert(readerCheck.sepiaOn && readerCheck.nightOn, "Reader Sepia / Night filter cycle failed");
     assert(readerCheck.closed, "Mobile PDF reader did not close cleanly");
 
     await goto(`${baseUrl}/pages/26MTC01.html#units`);

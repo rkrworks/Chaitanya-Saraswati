@@ -1,0 +1,676 @@
+{
+  "courseCode": "26EGC01",
+  "short": "CE",
+  "units": [
+    {
+      "unit": 1,
+      "title": "UNIT-I: Dynamics of Communication",
+      "questions": [
+        {
+          "id": "26EGC01-p1-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Johari Window",
+          "question": "In the Johari Window model, information about yourself that neither you nor others know yet belongs to the:",
+          "options": ["Open area (Arena)", "Blind spot", "Hidden area (Facade)", "Unknown area"],
+          "answer": 3,
+          "answerText": "Unknown area",
+          "hint": "Think of untapped talents, fears, or potential not yet discovered by anyone.",
+          "explanation": "The Unknown quadrant holds traits, aptitudes, and feelings hidden from both self and others. Shared experiences, experimentation, and learning help shrink it over time."
+        },
+        {
+          "id": "26EGC01-p1-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Non-Verbal Communication",
+          "question": "Which branch of non-verbal communication studies the use of voice pitch, tone, volume, pace, and pauses rather than the literal words spoken?",
+          "options": ["Paralanguage (Vocalics)", "Haptics", "Chronemics", "Oculesics"],
+          "answer": 0,
+          "answerText": "Paralanguage (Vocalics)",
+          "hint": "Think 'how' you say it rather than 'what' you say.",
+          "explanation": "Paralanguage (vocalics) covers tone, pitch, loudness, speed, and silence. Haptics deals with touch, chronemics with time, and oculesics with eye contact."
+        },
+        {
+          "id": "26EGC01-p1-03",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Word Formation",
+          "question": "Which prefix creates the exact opposite (negation) of the adjective 'consistent'?",
+          "options": ["dis-", "in-", "un-", "mis-"],
+          "answer": 1,
+          "answerText": "in-",
+          "hint": "Test which derivative appears in standard engineering English.",
+          "explanation": "Adding the Latin negative prefix 'in-' yields 'inconsistent'. Forms such as 'unconsistent' or 'disconsistent' are non-standard."
+        },
+        {
+          "id": "26EGC01-p1-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Standard Abbreviations",
+          "question": "The standard Latin abbreviation 'e.g.' stands for 'exempli gratia' and means:",
+          "options": ["And other things", "In the same place", "For example", "Namely / that is to say"],
+          "answer": 2,
+          "answerText": "For example",
+          "hint": "Contrast it with 'i.e.' (restatement) and 'etc.' (and so on).",
+          "explanation": "'e.g.' introduces illustrative examples without listing every item. 'i.e.' clarifies or rephrases precisely, and 'etc.' denotes omitted similar items."
+        },
+        {
+          "id": "26EGC01-p1-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Barriers to Communication",
+          "question": "Identify three distinct categories of communication barriers and give one realistic engineering-campus example of each.",
+          "answerText": "(1) Physical (loud generator noise inside a workshop), (2) Semantic/Linguistic (using unexplained acronyms in a client brief), and (3) Psychological (dismissing a junior teammate's suggestion due to bias/stress).",
+          "hint": "Think about environment, language meaning, and mental/emotional state.",
+          "explanation": "Effective engineers spot physical, semantic, psychological, and organizational barriers early and mitigate them with clear channels, plain vocabulary, and active listening."
+        },
+        {
+          "id": "26EGC01-p1-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Process of Communication",
+          "question": "Explain the roles of 'encoding' and 'decoding' in the communication cycle, and state what causes encoding-decoding mismatch.",
+          "answerText": "Encoding is the sender's conversion of an idea into words, symbols, or visuals. Decoding is the receiver's interpretation of those symbols back into meaning. Mismatch occurs due to jargon, cultural differences, ambiguity, or channel noise.",
+          "hint": "Track how a message travels from the sender's mind to the receiver's mind.",
+          "explanation": "Even when the transmission channel is clear, divergent backgrounds or imprecise word choices cause decoded meaning to diverge from intended meaning—making feedback essential."
+        },
+        {
+          "id": "26EGC01-p1-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Intrapersonal vs Interpersonal",
+          "question": "Distinguish between intrapersonal communication and interpersonal communication, noting one professional benefit of each.",
+          "answerText": "Intrapersonal occurs within oneself (self-talk, reflection, planning) — builds emotional regulation and clarity before presenting. Interpersonal occurs between two or more people (dialog, interviews, teamwork) — drives collaboration and conflict resolution.",
+          "hint": "Compare communication inside one mind versus across multiple participants.",
+          "explanation": "Strong intrapersonal awareness sharpens self-confidence and decision-making, while strong interpersonal skills enable productive engineering teams."
+        },
+        {
+          "id": "26EGC01-p1-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Reading Task I (Descartes)",
+          "question": "What central philosophical problem was Rene Descartes trying to solve when he arrived at 'I think, therefore I am' ('Cogito, ergo sum')?",
+          "answerText": "He applied radical methodological doubt to reject every belief that could possibly be doubted (senses, dreams, external world), seeking one absolute, indubitable foundation for certain knowledge—his own existence as a thinking mind.",
+          "hint": "Ask what remains undeniably true even while doubting everything else.",
+          "explanation": "Descartes realized that the very act of doubting is a form of thinking, and thinking cannot occur without a thinker. Thus his own existence as a thinking subject stood beyond all skepticism."
+        },
+        {
+          "id": "26EGC01-p1-09",
+          "type": "applied",
+          "difficulty": "Easy",
+          "topic": "Word Formation",
+          "question": "Form one noun and one adjective from each root word using appropriate prefixes or suffixes: (a) analyze, (b) innovate, (c) rely.",
+          "answerText": "(a) analysis (noun), analytical (adj.); (b) innovation (noun), innovative (adj.); (c) reliability / reliance (noun), reliable (adj.).",
+          "hint": "Use standard derivational suffixes like -sis/-tion/-ability and -ical/-ive/-able.",
+          "explanation": "Mastering root-to-derivative transformations expands technical vocabulary and helps maintain grammatical consistency when nominalizing or modifying ideas."
+        },
+        {
+          "id": "26EGC01-p1-10",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Sentence Construction",
+          "question": "Combine these three choppy simple sentences into one clear, grammatically accurate complex sentence: 'The circuit board overheated. The cooling fan failed. The lab assistant powered down the rack immediately.'",
+          "answerText": "When the cooling fan failed and the circuit board overheated, the lab assistant immediately powered down the rack. (Or: 'Because the cooling fan failed, the circuit board overheated, prompting the lab assistant to power down the rack immediately.')",
+          "hint": "Use a subordinating conjunction such as 'because', 'when', or 'since' to show cause and effect.",
+          "explanation": "Subordination clarifies the logical cause-effect relationship (fan failure -> overheating -> shutdown) and improves readability over repetitive simple sentences."
+        },
+        {
+          "id": "26EGC01-p1-11",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Editing Abbreviations",
+          "question": "Rewrite the sentence fixing all misused abbreviations and punctuation: 'We tested passive components i.e. resistors, capacitors, inductors, etc, at 10 khz.'",
+          "answerText": "We tested passive components, e.g., resistors, capacitors, and inductors, at 10 kHz.",
+          "hint": "Check i.e. vs e.g., redundancy with 'etc.', SI unit capitalization (kHz), and punctuation.",
+          "explanation": "Use 'e.g.' for examples (and never pair 'e.g.' with 'etc.' because both signal an incomplete list). SI units named after scientists capitalize the symbol ('kHz' for kilohertz)."
+        },
+        {
+          "id": "26EGC01-p1-12",
+          "type": "applied",
+          "difficulty": "Hard",
+          "topic": "Johari Window Application",
+          "question": "Scenario: A bright student delivers slides packed with unreadable text and speaks too fast, unaware of the issue, while classmates quietly notice. (a) Identify the Johari quadrant. (b) State two concrete steps to move it into the Open area.",
+          "answerText": "(a) Blind Spot (known to others, unknown to self). (b) Solicit specific constructive feedback after practice talks, and record/review a mock presentation alongside peer evaluations.",
+          "hint": "Which quadrant shrinks primarily through receiving feedback from others?",
+          "explanation": "Feedback from trusted peers shifts traits from the Blind Spot into the Open area (Arena), directly improving self-awareness and presentation effectiveness."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "UNIT-II: Introduction to Reading",
+      "questions": [
+        {
+          "id": "26EGC01-p2-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Reading Techniques",
+          "question": "Reading a dense research paper slowly line by line, checking every formula, assumption, and citation to judge its validity is called:",
+          "options": ["Intensive / critical reading", "Skimming", "Scanning", "Extensive leisure reading"],
+          "answer": 0,
+          "answerText": "Intensive / critical reading",
+          "hint": "Contrast rapid overview techniques with deep analytical reading.",
+          "explanation": "Intensive/critical reading demands close attention to detail, logic, and evidence. Skimming seeks gist, scanning seeks a specific fact, and extensive reading builds fluency over long texts."
+        },
+        {
+          "id": "26EGC01-p2-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Vocabulary (Synonyms)",
+          "question": "Choose the closest synonym for the word 'pragmatic' as used in 'a pragmatic engineering solution'.",
+          "options": ["Unrealistic", "Practical", "Theoretical", "Extravagant"],
+          "answer": 1,
+          "answerText": "Practical",
+          "hint": "Think of focusing on workable results rather than pure idealism.",
+          "explanation": "'Pragmatic' means guided by practical considerations and realistic constraints rather than abstract theory."
+        },
+        {
+          "id": "26EGC01-p2-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Vocabulary (Antonyms)",
+          "question": "Choose the best antonym for the word 'ambiguous' in a technical specification.",
+          "options": ["Vague", "Complex", "Unambiguous / explicit", "Incomplete"],
+          "answer": 2,
+          "answerText": "Unambiguous / explicit",
+          "hint": "Look for a word meaning having one clear, unmistakable meaning.",
+          "explanation": "'Ambiguous' means open to multiple interpretations; its opposite is 'explicit' or 'unambiguous' (clear and exact)."
+        },
+        {
+          "id": "26EGC01-p2-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Tenses",
+          "question": "Select the correct verb form: 'Our department ____ solar-powered sensors since 2022.'",
+          "options": ["tests", "tested", "will test", "has been testing"],
+          "answer": 3,
+          "answerText": "has been testing",
+          "hint": "An action that began in the past ('since 2022') and continues into the present needs present perfect continuous.",
+          "explanation": "Use 'has/have been + verb-ing' with 'since'/'for' to describe ongoing activities started in the past and continuing now."
+        },
+        {
+          "id": "26EGC01-p2-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Reading Techniques",
+          "question": "Differentiate clearly between skimming and scanning, giving one realistic student example of each.",
+          "answerText": "Skimming moves rapidly over titles, headings, and topic sentences to grasp the overall gist (e.g., deciding if a journal article is relevant). Scanning searches specifically for a target fact/number without reading surrounding prose (e.g., finding a formula or date in a textbook index).",
+          "hint": "Compare 'big-picture idea' versus 'specific target detail'.",
+          "explanation": "Choosing the right reading speed for your goal saves substantial time during literature reviews and timed exams."
+        },
+        {
+          "id": "26EGC01-p2-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Inferences vs Facts",
+          "question": "Explain the difference between a directly stated fact in a passage and an inference drawn from it.",
+          "answerText": "A fact is explicitly written in the text and verifiable word-for-word. An inference is a logical conclusion deduced by combining textual clues with background reasoning, without being stated verbatim.",
+          "hint": "Think 'on the lines' versus 'between the lines'.",
+          "explanation": "Good inferences remain strictly grounded in textual evidence rather than unsupported speculation or personal bias."
+        },
+        {
+          "id": "26EGC01-p2-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Reading Task II (Bertrand Russell)",
+          "question": "Name any three factors that Bertrand Russell identifies as contributing to 'wisdom' in his essay 'Knowledge and Wisdom'.",
+          "answerText": "(1) A sense of proportion (weighing relative importance across all relevant factors), (2) comprehensiveness of vision (looking beyond narrow specialization), and (3) awareness of the ends of human life / emancipation from personal prejudice.",
+          "hint": "Recall Russell's examples of specialized scientists and historical bias.",
+          "explanation": "Russell argues wisdom requires combining broad perspective, balanced judgment, emotional detachment from ego, and ethical awareness of human goals."
+        },
+        {
+          "id": "26EGC01-p2-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Tenses",
+          "question": "Contrast the meaning of 'The microcontroller restarted when power dropped' versus 'The microcontroller had restarted when power dropped.'",
+          "answerText": "Simple past ('restarted') implies the restart happened AT or right after the power drop. Past perfect ('had restarted') means the restart was ALREADY completed BEFORE the power drop occurred.",
+          "hint": "Pay attention to which past event happened first.",
+          "explanation": "Past perfect (had + V3) establishes clear chronological priority between two past actions, essential in accurate technical incident reports."
+        },
+        {
+          "id": "26EGC01-p2-09",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Critical Reading & Inference",
+          "question": "Read: 'Despite tripling battery capacity since 2015, regional EV sales plateaued last quarter after three major highway charging corridors shut down for maintenance.' State (a) one explicit fact and (b) one valid inference.",
+          "answerText": "(a) Fact: Battery capacity has tripled since 2015 (or regional EV sales plateaued last quarter). (b) Inference: Drivers' adoption depends significantly on reliable charging infrastructure, not battery capacity alone.",
+          "hint": "Connect the shutdown of charging corridors with the sales plateau.",
+          "explanation": "The passage never explicitly blames charging reliability for buyer hesitation, yet linking 'tripled capacity' + 'corridor shutdown' + 'plateaued sales' strongly supports that inference."
+        },
+        {
+          "id": "26EGC01-p2-10",
+          "type": "applied",
+          "difficulty": "Easy",
+          "topic": "Tense Correction",
+          "question": "Correct the tense errors in: 'Yesterday I go to the workshop, and while I solder the PCB, the power goes off and I already lost my unsaved file.'",
+          "answerText": "Yesterday I went to the workshop, and while I was soldering the PCB, the power went off and I lost my unsaved file. (Note: 'had already saved' if referring to a prior backup.)",
+          "hint": "Match past time anchor ('Yesterday'), ongoing background action ('while'), and interrupting event.",
+          "explanation": "Keep the time frame consistently in the past: simple past for completed events ('went', 'lost') and past continuous ('was soldering') for the interrupted background action."
+        },
+        {
+          "id": "26EGC01-p2-11",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Synonyms in Context",
+          "question": "Replace the underlined informal phrases with precise single-word academic synonyms: (a) 'cut down on' energy waste, (b) 'make better' signal clarity, (c) 'find out' the root cause.",
+          "answerText": "(a) reduce / minimize; (b) enhance / improve; (c) identify / determine / diagnose.",
+          "hint": "Pick formal verbs suited for an IEEE-style engineering paper.",
+          "explanation": "Swapping phrasal/conversational verbs for crisp Latinate verbs elevates tone and lowers word count in academic writing."
+        },
+        {
+          "id": "26EGC01-p2-12",
+          "type": "applied",
+          "difficulty": "Hard",
+          "topic": "Passage Analysis (Tone & Purpose)",
+          "question": "Read: 'Automated grading saves instructors hours each week, yet reducing essays to keyword counts risks rewarding glib formulas over genuine reasoning.' Identify the author's tone and primary purpose in one sentence each.",
+          "answerText": "Tone: Measured, balanced, yet cautiously critical. Purpose: To warn that while automation boosts efficiency, relying on superficial scoring metrics can undermine authentic critical thinking.",
+          "hint": "Notice the pivot word 'yet' balancing benefit against risk.",
+          "explanation": "Recognizing pivot markers ('yet', 'however', 'nevertheless') reveals an author's true thesis and nuanced stance immediately."
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "UNIT-III: Introduction to Writing Skills",
+      "questions": [
+        {
+          "id": "26EGC01-p3-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Paragraph Structure",
+          "question": "Which sentence at the end of a body paragraph summarizes its key point or transitions smoothly into the next paragraph?",
+          "options": ["Topic sentence", "Concluding / clincher sentence", "Thesis fragment", "Bibliography entry"],
+          "answer": 1,
+          "answerText": "Concluding / clincher sentence",
+          "hint": "Think of the three parts: Topic -> Supporting details -> ____.",
+          "explanation": "A strong paragraph opens with a topic sentence, develops it with unified evidence/analysis, and closes with a concluding/transition sentence that reinforces the main idea."
+        },
+        {
+          "id": "26EGC01-p3-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Discourse Markers",
+          "question": "Which discourse marker signals a concession or unexpected contrast before stating the main claim?",
+          "options": ["Although", "Therefore", "Furthermore", "For instance"],
+          "answer": 0,
+          "answerText": "Although",
+          "hint": "Test placing each word before 'the prototype was costly, it met every safety target.'",
+          "explanation": "'Although' introduces a subordinate concession clause contrasting with the main clause. 'Therefore' shows result, 'Furthermore' adds support, and 'For instance' exemplifies."
+        },
+        {
+          "id": "26EGC01-p3-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Precis Writing",
+          "question": "Which grammatical person and tense rule is standard when rewriting a first-person narrative passage into a formal precis?",
+          "options": ["Keep first-person 'I' and exact quotations", "Use second-person 'you' imperatives", "Convert to third-person indirect speech", "Write entirely in bullet points without verbs"],
+          "answer": 2,
+          "answerText": "Convert to third-person indirect speech",
+          "hint": "A precis reports the original author's ideas objectively from an outside observer's view.",
+          "explanation": "Precis writing uses third-person indirect speech ('The author argues that...') and replaces quoted dialog or rhetorical flourishes with concise original phrasing."
+        },
+        {
+          "id": "26EGC01-p3-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Cohesion vs Coherence",
+          "question": "Repeating a key noun, using clear pronouns ('this method'), and inserting transition words primarily create which quality of good writing?",
+          "options": ["Hyperbole", "Redundancy", "Alliteration", "Cohesion"],
+          "answer": 3,
+          "answerText": "Cohesion",
+          "hint": "It acts as the grammatical 'glue' connecting adjacent sentences.",
+          "explanation": "Cohesion refers to surface-level linguistic links (reference, substitution, conjunctions), whereas coherence refers to the deeper logical flow of ideas."
+        },
+        {
+          "id": "26EGC01-p3-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Precis Writing",
+          "question": "State four essential rules of writing a high-scoring precis (apart from the one-third word count).",
+          "answerText": "(1) Give a concise, relevant title; (2) write strictly in your own words (no copying sentences); (3) omit examples, anecdotes, repetitions, and personal opinions; and (4) preserve the original logical sequence and tone in clear prose.",
+          "hint": "Think about fidelity to the source, originality of phrasing, title, and omissions.",
+          "explanation": "A precis is an objective miniature replica of the original passage — preserving every core argument while stripping all ornament."
+        },
+        {
+          "id": "26EGC01-p3-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Paragraph Features",
+          "question": "Briefly explain the three core features of an effective academic paragraph: Unity, Coherence, and Adequate Development.",
+          "answerText": "Unity: every sentence supports a single controlling idea. Coherence: sentences follow a logical order joined smoothly by transitions. Adequate development: claims are backed with specific data, examples, or explanation.",
+          "hint": "Focus on one topic, smooth order, and sufficient evidence.",
+          "explanation": "Even a grammatically flawless paragraph fails if it drifts off-topic (broken unity), jumps randomly (weak coherence), or states vague claims without proof (thin development)."
+        },
+        {
+          "id": "26EGC01-p3-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Reading Task III (Kipling's 'If')",
+          "question": "In Rudyard Kipling's poem 'If', what ethical ideal is summarized by the closing line, and name two virtues he asks the reader to practice?",
+          "answerText": "The poem defines mature character, self-mastery, and stoic resilience ('you'll be a Man, my son!'). Virtues include keeping calm under blame, trusting yourself despite doubt, humility in triumph/disaster, and using every minute purposefully.",
+          "hint": "Recall Kipling's advice about patience, honesty, composure, and perseverance.",
+          "explanation": "Structured as a single extended 'if...then' condition, Kipling portrays ideal adulthood as emotional balance, integrity, and perseverance without arrogance."
+        },
+        {
+          "id": "26EGC01-p3-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Discourse Markers",
+          "question": "Give one example each of a discourse marker expressing: (a) Exemplification, (b) Reformulation, (c) Sequence, and (d) Summary.",
+          "answerText": "(a) For instance / namely; (b) In other words / that is; (c) Subsequently / first...finally; (d) In conclusion / overall.",
+          "hint": "Choose connectors appropriate for formal technical essays.",
+          "explanation": "Varied, accurately placed discourse markers guide readers through complex technical reasoning without making prose feel robotic."
+        },
+        {
+          "id": "26EGC01-p3-09",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Precis Writing Exercise",
+          "question": "Write a 1-sentence precis (<= 22 words) with a suitable title for this 63-word passage:\n'Urban rooftops sit empty under harsh sunlight while cities consume massive electricity for cooling. Installing reflective white coatings or rooftop solar arrays cuts indoor heat gain dramatically, lowers peak grid demand during summer afternoons, and converts wasted space into clean power generation. Although upfront installation costs deter some landlords, long-term utility savings recover those expenses within just a few years.'",
+          "answerText": "Title: Benefits of Cool and Solar Rooftops. Precis: Cool or solar rooftops cut urban cooling demand, generate clean power, and repay installation costs through utility savings. (18 words)",
+          "hint": "Keep the core problem/solution, benefits, and cost-recovery idea; drop vivid details like 'harsh sunlight'.",
+          "explanation": "At 18 words (~29% of 63), the precis captures every central idea — energy reduction, clean generation, and rapid payback — in original, compact prose with a crisp title."
+        },
+        {
+          "id": "26EGC01-p3-10",
+          "type": "applied",
+          "difficulty": "Easy",
+          "topic": "Discourse Markers",
+          "question": "Fill in the blanks with the best discourse markers from [Consequently, However, Moreover]:\n'The sensor passed all benchtop tests. (1) ______, field humidity degraded its readings after 48 hours. (2) ______, the enclosure lacked a gasket seal. (3) ______, we redesigned the housing to IP65 standards.'",
+          "answerText": "(1) However; (2) Moreover; (3) Consequently",
+          "hint": "Identify contrast, addition, and cause-effect result in order.",
+          "explanation": "Sentence 2 contrasts benchtop vs field results (However); Sentence 3 adds a compounding flaw (Moreover); Sentence 4 states the resulting engineering action (Consequently)."
+        },
+        {
+          "id": "26EGC01-p3-11",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Paragraph Unity Repair",
+          "question": "Identify the sentence that breaks paragraph unity and explain why:\n'(1) Optical fibers transmit data across oceans with remarkably low signal loss. (2) Their glass cores remain immune to electromagnetic interference. (3) Invented in the 19th century, Morse telegraph keys revolutionized early railroads. (4) As a result, modern undersea cables carry terabits per second reliably.'",
+          "answerText": "Sentence (3) breaks unity because it shifts abruptly to 19th-century Morse telegraph history, which does not support the controlling idea about optical fiber advantages.",
+          "hint": "Check which sentence mentions a completely unrelated technology and time period.",
+          "explanation": "Removing Sentence (3) instantly restores direct logical flow from low loss + EMI immunity -> high undersea capacity."
+        },
+        {
+          "id": "26EGC01-p3-12",
+          "type": "applied",
+          "difficulty": "Hard",
+          "topic": "Cohesion Enhancement",
+          "question": "Rewrite this repetitive pair of sentences to improve cohesion and flow using pronoun/lexical reference: 'Engineers tested a new lithium battery prototype. The new lithium battery prototype charged rapidly. The rapid charging caused excessive heating in the new lithium battery prototype.'",
+          "answerText": "Engineers tested a new lithium battery prototype whose rapid charging caused excessive heating.",
+          "hint": "Combine using a relative clause ('whose') or 'this rapid process' to eliminate clunky repetition.",
+          "explanation": "Eliminating redundant noun phrases cuts word count from 26 to 13 words while linking cause and effect smoothly via 'whose'."
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "UNIT-IV: Professional Writing Skills",
+      "questions": [
+        {
+          "id": "26EGC01-p4-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Formal Letter Format",
+          "question": "In a formal letter addressed to a named recipient ('Dear Dr. Rao,'), which complimentary close is standard in formal British/Indian correspondence?",
+          "options": ["Yours faithfully,", "Yours sincerely,", "Lots of love,", "Catch you soon,"],
+          "answer": 1,
+          "answerText": "Yours sincerely,",
+          "hint": "Use 'faithfully' when unnamed (Sir/Madam) and 'sincerely' when named.",
+          "explanation": "Named salutation ('Dear Dr. Rao') pairs with 'Yours sincerely,'. Unnamed salutation ('Dear Sir/Madam') pairs with 'Yours faithfully,'."
+        },
+        {
+          "id": "26EGC01-p4-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Phrasal Verbs",
+          "question": "In an IT maintenance notice, 'We had to call off the server migration' means:",
+          "options": ["Cancel it", "Accelerate it", "Repeat it", "Document it"],
+          "answer": 0,
+          "answerText": "Cancel it",
+          "hint": "Contrast 'call off' with 'put off' (postpone).",
+          "explanation": "'Call off' means to cancel something planned entirely. 'Put off' means to postpone/delay it to a later date."
+        },
+        {
+          "id": "26EGC01-p4-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Subject-Verb Agreement",
+          "question": "Choose the grammatically correct sentence:",
+          "options": ["A number of lab manuals is missing.", "The number of lab manuals are missing.", "A number of lab manuals are missing.", "The number of students have passed."],
+          "answer": 2,
+          "answerText": "A number of lab manuals are missing.",
+          "hint": "'A number of + plural noun' takes a plural verb; 'The number of + plural noun' takes a singular verb.",
+          "explanation": "'A number of' means 'several/many' (plural -> 'are'), whereas 'The number of' refers to a single numeric count (singular -> 'is')."
+        },
+        {
+          "id": "26EGC01-p4-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Professional Email Etiquette",
+          "question": "When writing a professional request email asking a professor for a lab extension, which tone and structure works best?",
+          "options": ["ALL CAPS subject line and single-word body", "Casual slang with emojis to sound friendly", "Sending 5 identical reminders every hour", "Specific subject line, polite salutation, brief reason, exact proposed date, and courteous sign-off"],
+          "answer": 3,
+          "answerText": "Specific subject line, polite salutation, brief reason, exact proposed date, and courteous sign-off",
+          "hint": "Respect the reader's time by making the request easy to scan and approve.",
+          "explanation": "Clear subject lines, concise context, concrete requested action/dates, and respectful closing make formal emails effortless to answer."
+        },
+        {
+          "id": "26EGC01-p4-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Formal Letter Elements",
+          "question": "List the standard sequence of core elements in a formal Full-Block business/request letter from top to bottom.",
+          "answerText": "Sender's address -> Date -> Inside (recipient's) address -> Salutation -> Subject line -> Body paragraphs (purpose, details, action/close) -> Complimentary close -> Signature -> Printed name & designation (+ Enclosures if any).",
+          "hint": "Visualize a letter aligned flush left from letterhead down to 'Encl.:'.",
+          "explanation": "Consistent ordering ensures recipients immediately see who sent the letter, when, what it concerns, and what action is requested."
+        },
+        {
+          "id": "26EGC01-p4-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Email Fields (To / CC / BCC)",
+          "question": "Explain the proper workplace etiquette distinguishing the 'To', 'CC', and 'BCC' email fields.",
+          "answerText": "'To': primary recipients expected to act or reply. 'CC' (Carbon Copy): stakeholders kept informed transparently (no action expected). 'BCC' (Blind Carbon Copy): protects recipients' privacy in mass emails or prevents reply-all storms.",
+          "hint": "Think about action responsibility and address visibility.",
+          "explanation": "Misusing CC/BCC creates confusion or privacy leaks; use 'To' sparingly so ownership is unambiguous."
+        },
+        {
+          "id": "26EGC01-p4-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Subject-Verb Agreement",
+          "question": "Explain the 'proximity rule' for subject-verb agreement with correlative conjunctions like 'either...or' and 'neither...nor', with one example.",
+          "answerText": "The verb agrees with the subject noun closest to it. Example: 'Neither the teacher nor the students WERE present' vs 'Neither the students nor the teacher WAS present.'",
+          "hint": "Look only at the noun immediately preceding the verb.",
+          "explanation": "Reordering so the plural noun sits closer to the verb often sounds smoother and more natural in formal writing."
+        },
+        {
+          "id": "26EGC01-p4-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Reading Task IV (The Cut-off)",
+          "question": "In Chetan Bhagat's 'The Cut-off', what social pressure surrounding Indian competitive exams and education is highlighted?",
+          "answerText": "It critiques the intense parental, peer, and systemic obsession with rigid exam cut-off marks, coaching culture, and narrow career prestige — showing how cut-offs drive anxiety and overlook students' individual aptitudes.",
+          "hint": "Think about the theme suggested by the title 'The Cut-off'.",
+          "explanation": "Through relatable campus/student experiences, the text urges a healthier perspective balancing academic rigor with empathy and diverse measures of success."
+        },
+        {
+          "id": "26EGC01-p4-09",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Drafting a Formal Email",
+          "question": "Draft a concise, professional email (Subject + 4-5 lines + Sign-off) to your Head of Department requesting permission to use the Robotics Lab on Saturday (10 AM - 2 PM) for a hackathon prototype.",
+          "answerText": "Subject: Request for Robotics Lab Access – Saturday, 20 Dec (10 AM–2 PM)\nDear Dr. [Name],\nOur four-member team (Rolls 2601–2604) is preparing a hardware prototype for the upcoming Smart Campus Hackathon. We kindly request permission to access the Robotics Lab this Saturday, 20 December, from 10:00 AM to 2:00 PM for sensor calibration and testing. We will follow all safety guidelines and ensure equipment is logged and returned properly.\nThank you for your consideration.\nSincerely, [Your Name], B.E. Sem I",
+          "hint": "Include exact date/time, team IDs, safety assurance, and polite closing.",
+          "explanation": "The draft puts essential scheduling metadata right in the subject line, states who/what/when/why concisely, and reassures the HOD regarding lab safety."
+        },
+        {
+          "id": "26EGC01-p4-10",
+          "type": "applied",
+          "difficulty": "Easy",
+          "topic": "Subject-Verb Agreement Editing",
+          "question": "Correct the verb in each sentence: (a) 'Ten kilometers are too far to walk.' (b) 'The committee are divided in their opinions.' (c) 'News about the power outage have spread fast.'",
+          "answerText": "(a) Ten kilometers IS too far to walk. (single unit of distance) (b) The committee ARE divided... (correct as written when members act individually — or 'is' in American usage when treated as one body). (c) News about the power outage HAS spread fast. ('news' is uncountable/singular).",
+          "hint": "Watch singular quantities of distance/money/time and uncountable nouns ending in -s.",
+          "explanation": "Singular forms like 'news', 'mathematics', and measured totals ('ten kilometers') take singular verbs; collective nouns shift based on whether members act together or separately."
+        },
+        {
+          "id": "26EGC01-p4-11",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Phrasal Verbs",
+          "question": "Replace each underlined phrasal verb with its exact formal single-word meaning: (a) 'turn down' the internship offer, (b) 'figure out' the syntax bug, (c) 'bring up' the budget issue during the meeting.",
+          "answerText": "(a) reject / decline; (b) resolve / determine / understand; (c) raise / introduce.",
+          "hint": "Keep tense consistent with the base form of each phrasal verb.",
+          "explanation": "Precise single-word verbs strengthen formal letters and technical emails where idiomatic phrasal verbs can feel informal or ambiguous to international readers."
+        },
+        {
+          "id": "26EGC01-p4-12",
+          "type": "applied",
+          "difficulty": "Hard",
+          "topic": "Formal Letter Rewrite",
+          "question": "Rewrite this overly blunt email snippet into a polite, professional letter of response declining a vendor quote: 'Your price is way too high and we don't want your oscilloscope. Maybe next time.'",
+          "answerText": "Thank you for submitting your quotation for the digital storage oscilloscope. After careful evaluation against our current departmental budget, we regret to inform you that we will not be proceeding with your proposal at this time. We appreciate your prompt response and look forward to considering your firm for future procurements.",
+          "hint": "Follow the classic 'buffer (thanks) -> clear polite refusal -> goodwill closing' formula.",
+          "explanation": "Tactful refusals preserve long-term professional relationships while leaving zero ambiguity about the decision."
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "UNIT-V: Professional Writing Skills: Engineering Specific Input",
+      "questions": [
+        {
+          "id": "26EGC01-p5-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Formal Reports",
+          "question": "Which front-matter component of a long formal engineering report lists headings and exact starting page numbers for quick navigation?",
+          "options": ["Table of Contents", "Glossary", "Bibliography", "Cover letter"],
+          "answer": 0,
+          "answerText": "Table of Contents",
+          "hint": "Think of the navigational map immediately after the title/abstract pages.",
+          "explanation": "The Table of Contents maps every major section and subsection to its page number. A Glossary defines technical terms, and a Bibliography lists cited sources."
+        },
+        {
+          "id": "26EGC01-p5-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Words Often Confused",
+          "question": "Choose the correct homophone pair: 'Please ____ that all lab safety switches are off and check whether the cover is ____.'",
+          "options": ["insure / lose", "ensure / loose", "assure / loose", "ensure / lose"],
+          "answer": 1,
+          "answerText": "ensure / loose",
+          "hint": "'ensure' = make certain; 'insure' = financial policy; 'loose' = not tight; 'lose' = misplace.",
+          "explanation": "'Ensure' means verify/make certain. 'Loose' (double 'o') is the adjective meaning unfastened/not tight, whereas 'lose' is the verb meaning misplace or fail to win."
+        },
+        {
+          "id": "26EGC01-p5-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Report Style",
+          "question": "In a formal technical report describing completed lab experiments, which style convention is preferred?",
+          "options": ["Heavy exclamation marks and personal anecdotes", "Unlabeled screenshots without captions", "Third-person objective voice, precise SI units, numbered figures/tables, and passive/impersonal past tense for procedures", "Informal contractions like 'didn't' and 'gonna'"],
+          "answer": 2,
+          "answerText": "Third-person objective voice, precise SI units, numbered figures/tables, and passive/impersonal past tense for procedures",
+          "hint": "Engineering reports emphasize reproducibility and objectivity over personal emotion.",
+          "explanation": "Objective language, clear SI units, and numbered captions make technical findings reproducible and verifiable by peers or managers."
+        },
+        {
+          "id": "26EGC01-p5-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Reading Task V (Sarojini Naidu)",
+          "question": "Which atmospheric imagery predominates in Sarojini Naidu's poem 'Nightfall in the City of Hyderabad'?",
+          "options": ["Snowy mountain peaks and pine forests", "Industrial smokestacks and subway trains", "Oceanic storms and lighthouses", "Minarets, twilight colors, the Musi river, bazaars, and muezzin calls"],
+          "answer": 3,
+          "answerText": "Minarets, twilight colors, the Musi river, bazaars, and muezzin calls",
+          "hint": "Picture dusk falling gracefully over the historic Old City of Hyderabad.",
+          "explanation": "Naidu paints a vivid sensory portrait of evening over Hyderabad — blending Islamic and Deccani architecture, glowing bazaar lights, river reflections, and fading twilight."
+        },
+        {
+          "id": "26EGC01-p5-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Formal Report Elements",
+          "question": "Distinguish between 'Findings / Results', 'Conclusions', and 'Recommendations' in a formal engineering report.",
+          "answerText": "Findings: objective raw facts/data observed during testing. Conclusions: logical interpretations derived strictly from those findings. Recommendations: concrete, actionable next steps proposed based on the conclusions.",
+          "hint": "Follow the chain: What happened? -> What does it mean? -> What should we do?",
+          "explanation": "Never mix speculation into Findings or introduce brand-new data in Conclusions; separating all three lets executives decide quickly."
+        },
+        {
+          "id": "26EGC01-p5-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Types of Reports",
+          "question": "Briefly distinguish between a Progress Report, a Feasibility Report, and an Incident Report.",
+          "answerText": "Progress Report: updates status, completed milestones, and schedule risks on an ongoing project. Feasibility Report: evaluates technical/economic/operational viability before launching a project. Incident Report: documents an accident, equipment failure, or safety breach objectively with root cause and corrective actions.",
+          "hint": "Classify each by when it is written: before, during, or after an event/project.",
+          "explanation": "Matching report type to purpose ensures readers receive the exact evidence needed for approval, tracking, or remediation."
+        },
+        {
+          "id": "26EGC01-p5-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Common Errors",
+          "question": "Explain what a 'dangling modifier' is and give a brief corrected example.",
+          "answerText": "A dangling modifier is an introductory phrase whose implied subject does not match the actual grammatical subject of the main clause. Wrong: 'Entering the lab, the oscilloscope sparked.' Fixed: 'Entering the lab, the technician saw the oscilloscope spark.'",
+          "hint": "Ask: 'Who is literally doing the action of the introductory participle?'",
+          "explanation": "An oscilloscope cannot enter a lab! Naming the true actor right after the comma eliminates absurdity and confusion."
+        },
+        {
+          "id": "26EGC01-p5-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Executive Summary vs Abstract",
+          "question": "Contrast an Abstract (academic paper) with an Executive Summary (industry engineering report).",
+          "answerText": "An Abstract is a compact single paragraph (~150-250 words) summarizing scope, method, and key result for technical specialists. An Executive Summary can span 1-2 pages, highlighting cost, risks, business impact, and recommendations for non-technical decision-makers.",
+          "hint": "Think about the target reader and length of each.",
+          "explanation": "Executives may read ONLY the Executive Summary to approve funding, so it must stand completely on its own with crisp takeaways."
+        },
+        {
+          "id": "26EGC01-p5-09",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Words Often Confused",
+          "question": "Select the correct word in each pair: (a) 'The heat sink helps (dissipate / despicate) excess heat.' (b) 'We will (adapt / adopt) the open-source PCB layout and (adapt / adopt) it for smaller mounting holes.' (c) 'The (principal / principle) reason for failure was poor soldering.'",
+          "answerText": "(a) dissipate; (b) adopt (take up as-is), then adapt (modify); (c) principal (main/chief).",
+          "hint": "Remember: 'principal' = main/head (ends in -pal), 'principle' = law/rule.",
+          "explanation": "Use 'adopt' when choosing/accepting something, 'adapt' when modifying it to fit new conditions, and 'principal' for 'primary/chief'."
+        },
+        {
+          "id": "26EGC01-p5-10",
+          "type": "applied",
+          "difficulty": "Easy",
+          "topic": "Eliminating Redundancy",
+          "question": "Rewrite this wordy report sentence concisely by removing all redundancies: 'In our own personal opinion, we repeated the experiment again in order to finally reach a final consensus together as a team.'",
+          "answerText": "We repeated the experiment to reach a team consensus.",
+          "hint": "Spot doubled meanings like 'own personal', 'repeated...again', 'finally...final', and 'consensus together'.",
+          "explanation": "Cutting pleonasms dropped 23 bloated words down to 9 sharp, professional words without losing a single fact."
+        },
+        {
+          "id": "26EGC01-p5-11",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Drafting a Report Finding & Recommendation",
+          "question": "Convert this raw lab note into one formal Finding sentence and one actionable Recommendation sentence: 'voltage regulator IC hit 94 C after 20 min at 1 A load, datasheet max 85 C, add bigger aluminum heatsink and fan maybe.'",
+          "answerText": "Finding: Under a continuous 1 A load for 20 minutes, the voltage regulator IC reached 94 deg C — exceeding its rated maximum operating temperature of 85 deg C by 9 deg C.\nRecommendation: Fit a larger aluminum heatsink (and evaluate forced-air cooling) before proceeding to full-duration enclosure testing.",
+          "hint": "Quantify the exact exceedance in the Finding, and use imperative/modal formal phrasing in the Recommendation.",
+          "explanation": "Precise numeric comparisons and actionable recommendations turn informal bench notes into decision-ready engineering documentation."
+        },
+        {
+          "id": "26EGC01-p5-12",
+          "type": "applied",
+          "difficulty": "Hard",
+          "topic": "Proofreading Common Errors",
+          "question": "Identify and fix the 3 distinct grammar/mechanics errors in: 'Neither the sensor nor the cables was damaged, however, measuring the current again, the voltage dropped below 3.3v.'",
+          "answerText": "1. Subject-verb agreement: 'was' -> 'were' (agrees with closer plural 'cables'). 2. Comma splice: '; however,' (replace first comma with semicolon or period). 3. Dangling modifier & unit symbol: 'while the technician measured the current again, the voltage dropped below 3.3 V.' (capital 'V' with space).",
+          "hint": "Check agreement near 'nor', punctuation around 'however', who is measuring, and SI voltage notation.",
+          "explanation": "Corrected sentence: 'Neither the sensor nor the cables were damaged; however, while the technician measured the current again, the voltage dropped below 3.3 V.'"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { getCourseShort } from "../core/search.js";
+
 /**
  * Render the printable Quick Glance exam sheet across selected or all courses.
  * @param {Record<string, any>} data
@@ -18,7 +20,17 @@ export function renderQuickGlance(data) {
       '<option value="all">All 10 Semester-1 Courses</option>' +
       data.courses.courses
         .map(function (/** @type {Record<string, any>} */ c) {
-          return '<option value="' + esc(c.code) + '">' + esc(c.code) + " — " + esc(c.title) + "</option>";
+          return (
+            '<option value="' +
+            esc(c.code) +
+            '">' +
+            esc(getCourseShort(c)) +
+            " · " +
+            esc(c.code) +
+            " — " +
+            esc(c.title) +
+            "</option>"
+          );
         })
         .join("");
     sel.addEventListener("change", renderQg);
@@ -45,10 +57,18 @@ export function renderQuickGlance(data) {
         .map(function (/** @type {Record<string, any>} */ c) {
           const uData = data.units[c.code];
           if (!uData) return "";
+          const cShort = getCourseShort(c);
+          const orderedUnits = (uData.units || [])
+            .slice()
+            .sort(function (/** @type {Record<string, any>} */ a, /** @type {Record<string, any>} */ b) {
+              return Number(a.unit) - Number(b.unit);
+            });
           return (
             '<section class="card" style="margin-bottom:24px">' +
             '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px">' +
-            '<div><span class="mono badge badge--accent">' +
+            '<div><span class="subject-short">' +
+            esc(cShort) +
+            '</span> <span class="mono badge badge--accent">' +
             esc(c.code) +
             '</span> <h2 style="display:inline;margin-left:8px;font-size:1.35rem">' +
             esc(c.title) +
@@ -66,7 +86,7 @@ export function renderQuickGlance(data) {
             esc(c.code) +
             '" class="no-print" style="margin-top:8px"></div>' +
             '<div class="grid-2" style="margin-top:8px">' +
-            uData.units
+            orderedUnits
               .map(function (/** @type {Record<string, any>} */ u) {
                 return (
                   '<div class="glance-box"><h4>' +
@@ -96,7 +116,7 @@ export function renderQuickGlance(data) {
         uData.units.forEach(function (/** @type {Record<string, any>} */ u) {
           segs.push(u.title + ". " + (u.quickGlance || []).join(". "));
         });
-        window.CS_TOOLS.renderAudioBar(aHost, segs, { label: "Listen " + c.code });
+        window.CS_TOOLS.renderAudioBar(aHost, segs, { label: "Listen " + getCourseShort(c) });
       }
     });
 
@@ -112,7 +132,7 @@ export function renderQuickGlance(data) {
           return "U" + u.unit + ": " + ((u.quickGlance && u.quickGlance[0]) || u.title);
         });
         window.CS_TOOLS.shareStudyCard({
-          badge: cc + " QUICK GLANCE",
+          badge: getCourseShort(cObj) + " · " + cc + " QUICK GLANCE",
           title: cObj.title,
           lines: pts.slice(0, 6),
           url: location.href.split("?")[0].replace("quick-glance.html", cc + ".html"),

@@ -1,5 +1,5 @@
 import { escapeHtml, highlightMatch } from "../core/escape.js";
-import { FEATURE_COMMANDS, fuzzyScore } from "../core/search.js";
+import { FEATURE_COMMANDS, enrichSearchText, fuzzyScore, getCourseShort } from "../core/search.js";
 import { ensureSearchIndex } from "../core/data-loader.js";
 import { getRootPrefix } from "../storage/progress-store.js";
 
@@ -62,7 +62,7 @@ function renderCmdkResults(query) {
     const scored = [];
     const fullList = FEATURE_COMMANDS.concat(index || []);
     for (let i = 0; i < fullList.length; i++) {
-      const sc = fuzzyScore(fullList[i].x, q);
+      const sc = fuzzyScore(enrichSearchText(fullList[i]), q);
       if (sc > 0) scored.push({ item: fullList[i], score: sc });
     }
     scored.sort(function (a, b) {
@@ -79,6 +79,8 @@ function renderCmdkResults(query) {
     listEl.innerHTML = top
       .map(function (row, idx) {
         const it = row.item;
+        const short = getCourseShort(it.c);
+        const showShort = short && short !== it.c;
         const title = it.t.length > 85 ? it.t.slice(0, 85) + "..." : it.t;
         return (
           '<a class="cmdk-item' +
@@ -87,7 +89,9 @@ function renderCmdkResults(query) {
           root +
           escapeHtml(it.h) +
           '">' +
-          "<span><strong>" +
+          "<span>" +
+          (showShort ? '<span class="subject-short">' + escapeHtml(short) + "</span> " : "") +
+          "<strong>" +
           escapeHtml(it.c) +
           "</strong> · " +
           highlightMatch(title, q) +

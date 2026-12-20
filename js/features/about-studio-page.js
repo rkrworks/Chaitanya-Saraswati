@@ -1,3 +1,4 @@
+import { getCourseShort } from "../core/search.js";
 import { tokenOverlap } from "../logic/analytics.js";
 
 /**
@@ -103,7 +104,9 @@ export function renderAboutPage() {
         return (
           '<tr><th scope="row"><a class="mono" href="' +
           esc(g.course) +
-          '.html">' +
+          '.html"><span class="subject-short">' +
+          esc(getCourseShort(g.course)) +
+          "</span> " +
           esc(g.course) +
           "</a></th><td>" +
           esc(g.item) +
@@ -136,7 +139,17 @@ export function renderStudioPage(data) {
   if (qCourseSel) {
     qCourseSel.innerHTML = data.courses.courses
       .map(function (/** @type {Record<string, any>} */ c) {
-        return '<option value="' + esc(c.code) + '">' + esc(c.code) + " — " + esc(c.title) + "</option>";
+        return (
+          '<option value="' +
+          esc(c.code) +
+          '">' +
+          esc(getCourseShort(c)) +
+          " · " +
+          esc(c.code) +
+          " — " +
+          esc(c.title) +
+          "</option>"
+        );
       })
       .join("");
   }

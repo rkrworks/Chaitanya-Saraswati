@@ -1,3 +1,4 @@
+import { getCourseShort } from "../core/search.js";
 import { marksToGradePoint } from "../logic/analytics.js";
 import { renderWeeklyReport } from "../render/weekly-report.js";
 import { renderOfflineCacheBox, renderStudyPlanner } from "./progress-planner.js";
@@ -71,9 +72,11 @@ export function renderProgressPage(data) {
             '<a class="card" href="' +
             esc(c.code) +
             '.html">' +
-            '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="mono badge badge--accent">' +
+            '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="row-wrap" style="gap:6px"><span class="subject-short">' +
+            esc(getCourseShort(c)) +
+            '</span><span class="mono badge badge--accent">' +
             esc(c.code) +
-            '</span><span class="mono">' +
+            '</span></span><span class="mono">' +
             comp.done +
             "/" +
             comp.total +
@@ -115,10 +118,14 @@ export function renderProgressPage(data) {
               )
             : null;
           const cls = avg === null ? "hm-none" : avg >= 75 ? "hm-high" : avg >= 50 ? "hm-mid" : "hm-low";
+          const cShort = getCourseShort(c);
           cells.push(
             '<div class="heatmap-cell ' +
               cls +
               '"><span class="mono" style="font-size:0.8125rem;font-weight:600">' +
+              '<span class="subject-short">' +
+              esc(cShort) +
+              "</span> " +
               esc(c.code) +
               " U" +
               u +
@@ -139,7 +146,9 @@ export function renderProgressPage(data) {
         courses
           .map(function (/** @type {Record<string, any>} */ c) {
             return (
-              '<tr><th scope="row" class="mono">' +
+              '<tr><th scope="row" class="mono"><span class="subject-short">' +
+              esc(getCourseShort(c)) +
+              "</span> " +
               esc(c.code) +
               '</th><td class="num">' +
               c.credits +
@@ -321,7 +330,9 @@ export function renderProgressPage(data) {
             .map(
               function (/** @type {{ course: string, kind: string, score: string, time: string, date: string }} */ r) {
                 return (
-                  '<tr><td class="mono">' +
+                  '<tr><td class="mono"><span class="subject-short">' +
+                  esc(getCourseShort(r.course, courses)) +
+                  "</span> " +
                   esc(r.course) +
                   "</td><td>" +
                   esc(r.kind) +

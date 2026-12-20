@@ -331,8 +331,11 @@ async function run() {
     await waitFor(() => client.evalExpr("document.querySelectorAll('#matListHost .card').length > 100"));
     await client.evalExpr("document.querySelector('[data-read-mat]').click()");
     await waitFor(() =>
-      client.evalExpr("document.getElementById('matReaderHost') && !document.getElementById('matReaderHost').hidden")
+      client.evalExpr(
+        "Boolean(document.getElementById('csMobileReaderModal') && document.getElementById('csMobileReaderModal').classList.contains('open'))"
+      )
     );
+    await client.evalExpr("document.getElementById('mrCloseBtn') && document.getElementById('mrCloseBtn').click()");
 
     await goto(`${baseUrl}/pages/26MTC01.html#unit-1`);
     await waitFor(() =>
@@ -340,6 +343,13 @@ async function run() {
         "document.getElementById('unitMatReader-1') !== null && document.querySelectorAll('#unit-1 [data-toggle-mat-read]').length > 0"
       )
     );
+    await client.evalExpr("document.querySelector('#unit-1 [data-open-guide-unit]').click()");
+    await waitFor(() =>
+      client.evalExpr(
+        "Boolean(document.getElementById('csMobileReaderModal') && document.getElementById('csMobileReaderModal').classList.contains('open'))"
+      )
+    );
+    await client.evalExpr("document.getElementById('mrCloseBtn') && document.getElementById('mrCloseBtn').click()");
     await client.evalExpr("document.querySelector('#unit-1 [data-toggle-mat-read]').click()");
     const matMarked = await client.evalExpr(
       "Object.keys(JSON.parse(localStorage.getItem('cs_progress_v1')).readMaterials || {}).length > 0"

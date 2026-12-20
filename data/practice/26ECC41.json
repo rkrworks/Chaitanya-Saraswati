@@ -1,0 +1,314 @@
+{
+  "courseCode": "26ECC41",
+  "short": "BES Lab",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Module 1: Components, Diodes, CRO, Rectifiers & Regulators (Exps 1-6)",
+      "questions": [
+        {
+          "id": "26ECC41-p1-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Component Identification",
+          "question": "On a standard axial-lead Silicon diode (such as 1N4007), which physical marking identifies the cathode terminal?",
+          "options": [
+            "The longer metal lead only",
+            "The solid silver/white band printed near one end of the body",
+            "A green dot in the exact center",
+            "The flat base notch on the bottom"
+          ],
+          "answer": 1,
+          "answerText": "The solid silver/white band printed near one end of the body",
+          "hint": "Look for the painted ring around the black epoxy package.",
+          "explanation": "The painted band marks the cathode (n-side / bar of the diode symbol), while the unmarked side is the anode (p-side)."
+        },
+        {
+          "id": "26ECC41-p1-02",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Zener Diode Safety",
+          "question": "Why must a series current-limiting resistor ALWAYS be connected with a reverse-biased Zener diode regulator?",
+          "options": [
+            "To convert DC back into AC ripple",
+            "To prevent excessive breakdown current from overheating and destroying the Zener",
+            "To raise the Zener breakdown voltage above 100 V",
+            "To bypass the load resistor completely"
+          ],
+          "answer": 1,
+          "answerText": "To prevent excessive breakdown current from overheating and destroying the Zener",
+          "hint": "Check the vertical slope of the Zener I-V curve in breakdown.",
+          "explanation": "In breakdown, Zener voltage stays nearly constant while current shoots up steeply; a series resistor drops (V_in - V_Z) and safely caps I_Z below the maximum power rating P_Zmax."
+        },
+        {
+          "id": "26ECC41-p1-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "CRO Probes",
+          "question": "If you use a 10x attenuation CRO probe while the oscilloscope vertical scale is mistakenly left set to '1x', how will the displayed voltage compare to the true signal?",
+          "options": [
+            "Displayed voltage will be 10 times too large",
+            "Displayed voltage will be 1/10th of the true voltage",
+            "Displayed frequency will be multiplied by 10",
+            "Readings remain completely unaffected"
+          ],
+          "answer": 1,
+          "answerText": "Displayed voltage will be 1/10th of the true voltage",
+          "hint": "A 10x probe divides the incoming voltage by 10 before it enters the scope.",
+          "explanation": "A 10x probe attenuates the real signal by a factor of 10. If the scope expects a 1x probe, it fails to multiply back by 10, so the readout shows 1/10th of the true amplitude."
+        },
+        {
+          "id": "26ECC41-p1-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Full-Wave vs Half-Wave Rectifier",
+          "question": "What is the theoretical ripple factor (gamma) of an ideal Half-Wave Rectifier without a filter capacitor?",
+          "options": [
+            "0.482",
+            "0.707",
+            "1.21",
+            "0.05"
+          ],
+          "answer": 2,
+          "answerText": "1.21",
+          "hint": "Recall that HWR ripple exceeds its DC average (contrast with FWR = 0.482).",
+          "explanation": "For an ideal HWR without filter, V_rms = V_m/2 and V_dc = V_m/pi, so gamma = sqrt((V_rms/V_dc)^2 - 1) = sqrt((pi/2)^2 - 1) = 1.21. (For FWR, gamma = 0.482.)"
+        },
+        {
+          "id": "26ECC41-p1-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "DMM Testing",
+          "question": "How do you distinguish an NPN BJT from a PNP BJT using a Digital Multimeter in diode-test mode?",
+          "answerText": "Identify the Base pin first. For NPN, placing the red (+) probe on Base and black (-) on Collector or Emitter shows ~0.6-0.7 V forward drop (OL reversed). For PNP, placing black (-) on Base and red (+) on Collector/Emitter conducts.",
+          "hint": "Think of a BJT as two back-to-back PN diodes sharing the Base terminal.",
+          "explanation": "In NPN, Base is P-type (positive probe on B forward-biases B-E and B-C junctions); in PNP, Base is N-type (negative probe on B forward-biases both junctions)."
+        },
+        {
+          "id": "26ECC41-p1-06",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Breakdown Mechanisms",
+          "question": "State two key differences between Zener breakdown and Avalanche breakdown in a reverse-biased diode.",
+          "answerText": "Zener breakdown occurs in heavily doped junctions (< ~5-6 V) due to direct electric-field quantum tunneling and has a negative temperature coefficient. Avalanche breakdown occurs in lightly doped junctions (> ~6 V) due to carrier collision multiplication and has a positive temperature coefficient.",
+          "hint": "Compare doping level, typical voltage range, and temperature coefficient.",
+          "explanation": "Above ~6 V, avalanche dominates; below ~5 V, Zener tunneling dominates. Around 5.6 V both cancel out, giving very temperature-stable reference diodes."
+        },
+        {
+          "id": "26ECC41-p1-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Rectifier Filter",
+          "question": "Briefly explain why a larger shunt filter capacitor C lowers the ripple voltage in a full-wave rectifier.",
+          "answerText": "The capacitor charges to peak voltage V_m and discharges slowly through load R_L between peaks; increasing C raises the discharge time constant tau = R_L * C, reducing voltage droop (V_r(pp) ~ I_dc / (2 f C)) and ripple.",
+          "hint": "Consider the RC discharge time constant relative to the half-cycle period 1/(2f).",
+          "explanation": "With R_L * C >> T/2, the output stays close to V_m between successive pulses, dramatically boosting V_dc and shrinking AC ripple."
+        },
+        {
+          "id": "26ECC41-p1-08",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Voltage Regulator",
+          "question": "Define Line Regulation and Load Regulation in a Zener voltage regulator experiment (Exp 6).",
+          "answerText": "Line Regulation measures output stability against input voltage changes at constant load: (Delta V_out / Delta V_in) * 100%. Load Regulation measures output stability from no-load to full-load at constant input: [(V_NL - V_FL) / V_FL] * 100%.",
+          "hint": "Distinguish varying the supply side versus varying the load resistor side.",
+          "explanation": "Both metrics approach 0% for an ideal regulator. Keeping both small confirms the Zener remains solidly inside its breakdown region across the operating range."
+        },
+        {
+          "id": "26ECC41-p1-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "CRO Measurement",
+          "question": "On a CRO, a sinusoidal signal spans 5.0 vertical divisions peak-to-peak at 2 V/div, and one complete cycle spans 4.0 horizontal divisions at 0.25 ms/div. Calculate (a) V_pp, (b) RMS voltage V_rms, and (c) frequency f.",
+          "answerText": "V_pp = 10 V; V_rms = 3.54 V; f = 1000 Hz (1 kHz)",
+          "hint": "Compute V_m = V_pp / 2, V_rms = V_m / sqrt(2), and T = divisions * Time/div.",
+          "explanation": "V_pp = 5.0 * 2 = 10 V -> V_m = 5 V -> V_rms = 5 / 1.414 = 3.536 V. Period T = 4.0 * 0.25 ms = 1.0 ms = 1e-3 s -> f = 1 / T = 1000 Hz (1 kHz)."
+        },
+        {
+          "id": "26ECC41-p1-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Lissajous Phase Shift",
+          "question": "In CRO XY mode, two equal-frequency sinusoids form a tilted ellipse whose y-intercept is y_1 = 1.5 divisions and maximum vertical excursion from center is y_2 = 3.0 divisions. Find the phase difference phi.",
+          "answerText": "phi = 30 deg (or 150 deg)",
+          "hint": "Apply sin(phi) = y_1 / y_2.",
+          "explanation": "sin(phi) = 1.5 / 3.0 = 0.5, giving phi = arcsin(0.5) = 30 deg (first/third quadrant tilt) or 150 deg (opposite tilt)."
+        },
+        {
+          "id": "26ECC41-p1-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Load Regulation",
+          "question": "A Zener regulator gives V_NL = 9.18 V with no load attached and drops to V_FL = 9.00 V under full load. Compute the percentage load regulation.",
+          "answerText": "2.0%",
+          "hint": "Use [(V_NL - V_FL) / V_FL] * 100%.",
+          "explanation": "% Load Reg = [(9.18 - 9.00) / 9.00] * 100% = (0.18 / 9.00) * 100% = 2.0%."
+        },
+        {
+          "id": "26ECC41-p1-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Full-Wave Rectifier Filter",
+          "question": "A 50 Hz full-wave bridge rectifier drives a load drawing I_dc = 20 mA through a shunt filter capacitor C = 470 uF. Estimate the approximate peak-to-peak ripple voltage V_r(pp).",
+          "answerText": "V_r(pp) = 0.426 V (426 mV)",
+          "hint": "Use V_r(pp) ~ I_dc / (f_ripple * C) where f_ripple = 2 * 50 Hz = 100 Hz for FWR.",
+          "explanation": "For FWR, ripple frequency f_r = 2 * 50 = 100 Hz. V_r(pp) = 20e-3 / (100 * 470e-6) = 0.02 / 0.047 = 0.4255 V (~426 mV)."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Module 2: BJT, JFET, Op-Amp & myRIO Interfacing (Exps 7-11B + Enquiries)",
+      "questions": [
+        {
+          "id": "26ECC41-p2-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Op-Amp IC 741",
+          "question": "On a standard 8-pin DIP IC 741 Op-Amp, which two pins receive the positive (+V_CC) and negative (-V_EE) DC supply voltages?",
+          "options": [
+            "Pin 2 (+V_CC) and Pin 3 (-V_EE)",
+            "Pin 7 (+V_CC) and Pin 4 (-V_EE)",
+            "Pin 6 (+V_CC) and Pin 1 (-V_EE)",
+            "Pin 8 (+V_CC) and Pin 5 (-V_EE)"
+          ],
+          "answer": 1,
+          "answerText": "Pin 7 (+V_CC) and Pin 4 (-V_EE)",
+          "hint": "Remember Pin 2 is (-), Pin 3 is (+), and Pin 6 is output.",
+          "explanation": "Standard 741 pinout: Pin 2 = Inverting input, Pin 3 = Non-inverting input, Pin 4 = -V_EE, Pin 6 = V_out, Pin 7 = +V_CC (Pins 1 & 5 are offset null; Pin 8 is NC)."
+        },
+        {
+          "id": "26ECC41-p2-02",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "CE BJT Characteristics",
+          "question": "In Common-Emitter output curves (I_C vs V_CE at constant I_B), why do the curves slope slightly upward in the active region instead of staying perfectly flat?",
+          "options": [
+            "Early effect (base-width modulation)",
+            "Zener breakdown at the emitter",
+            "Op-Amp virtual ground",
+            "Hall effect deflection"
+          ],
+          "answer": 0,
+          "answerText": "Early effect (base-width modulation)",
+          "hint": "Increasing reverse bias on the collector-base junction narrows the effective base width.",
+          "explanation": "As V_CE rises, the collector-base depletion region widens into the base, slightly reducing recombination and raising I_C, which gives a finite non-zero output conductance h_oe."
+        },
+        {
+          "id": "26ECC41-p2-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Op-Amp Integrator",
+          "question": "When a clean symmetric square wave is fed to an ideal IC 741 Op-Amp Integrator (Exp 10), what output waveform appears on the CRO?",
+          "options": [
+            "A narrower pulse train",
+            "A triangular wave",
+            "A constant zero-volt line",
+            "A doubled-frequency square wave"
+          ],
+          "answer": 1,
+          "answerText": "A triangular wave",
+          "hint": "What is the time integral of alternating constant positive and negative levels?",
+          "explanation": "Integrating a constant positive level produces a negative-going linear ramp (due to inversion); alternating positive/negative half-cycles yield a symmetric triangular wave."
+        },
+        {
+          "id": "26ECC41-p2-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "myRIO + LDR Interfacing",
+          "question": "Why is a Photo Cell (LDR) wired in a voltage-divider circuit with a fixed resistor before feeding its signal into myRIO analog input AI0 (Exp 11A)?",
+          "options": [
+            "AI0 measures voltage, whereas an LDR only changes electrical resistance with light",
+            "LDRs output AC mains voltage directly",
+            "To convert UART data into SPI clock signals",
+            "To supply +/-12 V to the IC 741"
+          ],
+          "answer": 0,
+          "answerText": "AI0 measures voltage, whereas an LDR only changes electrical resistance with light",
+          "hint": "Analog-to-digital converters digitize volts, not ohms directly.",
+          "explanation": "Pairing the LDR with a known resistor converts illumination-dependent resistance variations into a clean proportional voltage inside the myRIO AI0 input range (0-5 V)."
+        },
+        {
+          "id": "26ECC41-p2-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Op-Amp Virtual Ground",
+          "question": "Explain the concept of 'virtual ground' in an inverting IC 741 amplifier with negative feedback.",
+          "answerText": "Because the open-loop gain A_OL is extremely large (~10^5), keeping V_out finite forces the differential voltage (V_+ - V_-) to nearly 0 V. With Pin 3 (+) grounded, Pin 2 (-) sits virtually at 0 V without a direct wire to ground.",
+          "hint": "Use V_out = A_OL * (V_+ - V_-) with A_OL approaching infinity.",
+          "explanation": "Virtual ground simplifies analysis drastically: input current I_1 = V_in / R_1 flows entirely through feedback resistor R_f, yielding V_out = -(R_f / R_1) * V_in."
+        },
+        {
+          "id": "26ECC41-p2-06",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Dual Power Supply",
+          "question": "Why is IC 741 normally biased with a dual power supply (+/-12 V) instead of a single +12 V supply in Lab Exps 9 & 10?",
+          "answerText": "A dual supply allows the output voltage V_out to swing symmetrically both positive and negative around 0 V ground, accommodating AC signals and inverting outputs without clipping.",
+          "hint": "Consider what happens when V_in = +2 V enters an inverting amplifier of gain -5.",
+          "explanation": "With only +12 V and 0 V, an inverting amplifier cannot output negative voltages like -10 V, clipping the negative half-cycle at saturation."
+        },
+        {
+          "id": "26ECC41-p2-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Practical Differentiator",
+          "question": "Why is a small input resistor R_1 added in series with the input capacitor C_1 in a practical Op-Amp differentiator?",
+          "answerText": "At high frequencies, capacitive reactance X_c = 1/(2 pi f C_1) falls toward zero, making ideal gain (R_f / X_c) explode and amplify noise or cause instability. Adding R_1 caps high-frequency gain at R_f / R_1.",
+          "hint": "Consider what happens to capacitor impedance as frequency approaches infinity.",
+          "explanation": "The input resistor also keeps input impedance from dropping too low and prevents high-frequency oscillations."
+        },
+        {
+          "id": "26ECC41-p2-08",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Bluetooth UART",
+          "question": "In Exp 11B (myRIO + Bluetooth), define 'baud rate' and state why both the Bluetooth module and LabVIEW VISA Serial VI must share the exact same setting.",
+          "answerText": "Baud rate is the number of signal symbols (bits/sec for binary UART) transmitted per second. Since UART has no shared clock wire, mismatched baud rates cause sampling errors and garbled characters.",
+          "hint": "Remember asynchronous serial communication relies on pre-agreed timing (e.g., 9600 bps).",
+          "explanation": "Both transmitter and receiver reconstruct start/data/stop bits using independent internal clocks; identical baud rates keep bit boundaries synchronized."
+        },
+        {
+          "id": "26ECC41-p2-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "CE BJT h-Parameters",
+          "question": "From CE BJT output curves at constant V_CE = 5 V, increasing I_B from 20 uA to 40 uA raises I_C from 2.2 mA to 4.6 mA. Calculate h_fe.",
+          "answerText": "h_fe = 120",
+          "hint": "Compute h_fe = Delta I_C / Delta I_B in matching units (amperes or mA).",
+          "explanation": "Delta I_C = 4.6 - 2.2 = 2.4 mA = 2400 uA. Delta I_B = 40 - 20 = 20 uA. h_fe = 2400 / 20 = 120 (unitless current gain)."
+        },
+        {
+          "id": "26ECC41-p2-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "CE BJT Input Impedance",
+          "question": "On the CE input curve at fixed V_CE = 5 V, raising V_BE from 0.65 V to 0.71 V increases I_B from 15 uA to 45 uA. Find the input impedance h_ie.",
+          "answerText": "h_ie = 2000 ohm (2.0 k-ohm)",
+          "hint": "Use h_ie = Delta V_BE / Delta I_B.",
+          "explanation": "Delta V_BE = 0.06 V; Delta I_B = 30 uA = 3e-5 A. h_ie = 0.06 / 3e-5 = 2000 ohm = 2.0 k-ohm."
+        },
+        {
+          "id": "26ECC41-p2-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Op-Amp Inverting Adder",
+          "question": "In Exp 9, a 2-input inverting summer uses R_f = 20 k-ohm, R_1 = 10 k-ohm, and R_2 = 5 k-ohm. If V_1 = 1.0 V and V_2 = 0.5 V, calculate V_out.",
+          "answerText": "V_out = -4.0 V",
+          "hint": "Use V_out = -R_f * (V_1 / R_1 + V_2 / R_2).",
+          "explanation": "V_out = -20k * (1.0 / 10k + 0.5 / 5k) = -20 * (0.1 + 0.1) = -20 * 0.2 = -4.0 V (well inside +/-12 V supply rails)."
+        },
+        {
+          "id": "26ECC41-p2-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "JFET Parameters",
+          "question": "In Exp 8 (CS JFET), at V_DS = 10 V changing V_GS from -1.0 V to -1.5 V drops I_D from 6.0 mA to 4.2 mA. At fixed V_GS = -1.0 V, raising V_DS from 8 V to 12 V increases I_D from 5.9 mA to 6.1 mA. Find g_m, r_d, and mu.",
+          "answerText": "g_m = 3.6 mS; r_d = 20 k-ohm; mu = 72",
+          "hint": "Compute g_m = Delta I_D / Delta V_GS, r_d = Delta V_DS / Delta I_D, then mu = g_m * r_d.",
+          "explanation": "g_m = (6.0 - 4.2) mA / (-1.0 - (-1.5)) V = 1.8 mA / 0.5 V = 3.6 mS. r_d = (12 - 8) V / (6.1 - 5.9) mA = 4 V / 0.2 mA = 20 k-ohm. mu = g_m * r_d = 3.6e-3 * 20e3 = 72."
+        }
+      ]
+    }
+  ]
+}

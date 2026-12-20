@@ -1,3 +1,167 @@
+/** @type {Record<string, string>} */
+export const FALLBACK_SHORT = {
+  "26MTC01": "CNM",
+  "26PYC01": "OQT",
+  "26CSC01": "PSPC",
+  "26EGC01": "CE",
+  "26ECC40": "BES",
+  "26PYC02": "OQT Lab",
+  "26EGC02": "CS Lab",
+  "26CSC02": "PSPC Lab",
+  "26MEC02": "CAED",
+  "26ECC41": "BES Lab"
+};
+
+/** @type {string[]} */
+export const CANON_UNITS = [
+  "Unit I",
+  "Unit I & II",
+  "Units I–II",
+  "Unit II",
+  "Unit III",
+  "Unit IV",
+  "Unit V",
+  "Module 1",
+  "Module 1 (Curves & Points)",
+  "Module 1 (Projections)",
+  "Module 2",
+  "Module 2 (Isometric)",
+  "Module 2 (Solids & Sections)",
+  "Lab",
+  "All Units",
+  "Syllabus & Guides",
+  "Timetables & Notices",
+  "Student Resources"
+];
+
+/**
+ * Returns the canonical short label for a course object or code.
+ * @param {string | Record<string, any> | null | undefined} courseOrCode
+ * @param {Array<Record<string, any>>} [allCourses]
+ * @returns {string}
+ */
+export function getCourseShort(courseOrCode, allCourses) {
+  if (courseOrCode && typeof courseOrCode === "object") {
+    return courseOrCode.short || FALLBACK_SHORT[courseOrCode.code] || courseOrCode.code || "";
+  }
+  const code = String(courseOrCode || "");
+  if (!code || code === "GENERAL") return "";
+  if (Array.isArray(allCourses)) {
+    const found = allCourses.find(function (c) {
+      return c && c.code === code;
+    });
+    if (found && found.short) return found.short;
+  }
+  return FALLBACK_SHORT[code] || code;
+}
+
+/**
+ * Returns syllabus order index for a course code (`GENERAL` / unknown at end).
+ * @param {string} code
+ * @param {Array<Record<string, any>>} [allCourses]
+ * @returns {number}
+ */
+export function getCourseOrderIndex(code, allCourses) {
+  if (!code || code === "GENERAL") return 999;
+  if (Array.isArray(allCourses)) {
+    const idx = allCourses.findIndex(function (c) {
+      return c && c.code === code;
+    });
+    if (idx !== -1) return idx;
+  }
+  const fallbackKeys = Object.keys(FALLBACK_SHORT);
+  const fIdx = fallbackKeys.indexOf(code);
+  return fIdx !== -1 ? fIdx : 500;
+}
+
+/**
+ * Parses an integer unit/module number from a unit label string.
+ * @param {string | number | null | undefined} unitLabel
+ * @returns {number | null}
+ */
+export function parseUnitNumber(unitLabel) {
+  if (typeof unitLabel === "number" && Number.isFinite(unitLabel) && unitLabel > 0) {
+    return Math.floor(unitLabel);
+  }
+  const s = String(unitLabel || "").trim();
+  if (!s) return null;
+  if (/^(Lab|All Units|Syllabus|Timetables|Student Resources)/i.test(s)) return null;
+  const modMatch = s.match(/\bModule\s+(\d+)/i);
+  if (modMatch) return Number(modMatch[1]);
+  const numMatch = s.match(/\bUnits?\s+(\d+)/i);
+  if (numMatch) return Number(numMatch[1]);
+  const romMatch = s.match(/\bUnits?\s+(IV|III|II|I|V)\b/i);
+  if (romMatch) {
+    /** @type {Record<string, number>} */
+    const rom = { I: 1, II: 2, III: 3, IV: 4, V: 5 };
+    return rom[romMatch[1].toUpperCase()] || null;
+  }
+  return null;
+}
+
+/**
+ * Computes a numeric sort rank for canonical unit/module ordering.
+ * @param {string} label
+ * @returns {number}
+ */
+function getUnitSortRank(label) {
+  const s = String(label || "").trim();
+  const exact = CANON_UNITS.indexOf(s);
+  if (exact !== -1) return exact;
+  const uNum = parseUnitNumber(s);
+  if (/^Units?\s/i.test(s) && uNum !== null) {
+    return uNum <= 5 ? uNum + 0.5 : 10 + uNum;
+  }
+  if (/^Module\s/i.test(s) && uNum !== null) {
+    return 100 + uNum * 10;
+  }
+  return 500;
+}
+
+/**
+ * Strictly compares two unit/module labels in canonical syllabus order.
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
+export function compareUnits(a, b) {
+  const sa = String(a || "");
+  const sb = String(b || "");
+  const ra = getUnitSortRank(sa);
+  const rb = getUnitSortRank(sb);
+  if (ra !== rb) return ra - rb;
+  return sa.localeCompare(sb);
+}
+
+/**
+ * Respects OS/app reduced-motion preference for programmatic scroll behavior.
+ * @returns {"auto" | "smooth"}
+ */
+export function getScrollBehavior() {
+  if (typeof document !== "undefined" && document.documentElement.getAttribute("data-reduce-motion") === "true") {
+    return "auto";
+  }
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return "auto";
+  }
+  return "smooth";
+}
+
+/**
+ * Prepends the subject short form to searchable text so queries like "oqt" or "bes" rank first.
+ * @param {Record<string, any>} item
+ * @returns {string}
+ */
+export function enrichSearchText(item) {
+  const short = getCourseShort(item && item.c);
+  const base = String((item && item.x) || "");
+  return short ? short.toLowerCase() + " " + base : base;
+}
+
 /**
  * Splits a search query into normalized tokens (length >= 2).
  * @param {string} query
@@ -120,14 +284,14 @@ export const FEATURE_COMMANDS = [
     k: "Tool",
     c: "Drill",
     t: "Drill weakest 3 units (<60% Auto-Drill)",
-    x: "drill weakest 3 units auto drill quiz builder",
+    x: "drill weakest 3 units auto drill quiz builder cnm 26mtc01",
     h: "pages/26MTC01.html#mcq"
   },
   {
     k: "Tool",
     c: "Logbook",
     t: "Practical Lab Logbook & A4 Export",
-    x: "open lab logbook practical observations export pdf csv",
+    x: "open lab logbook practical observations export pdf csv pspc lab 26csc02",
     h: "pages/26CSC02.html#logbook"
   },
   {
@@ -148,42 +312,42 @@ export const FEATURE_COMMANDS = [
     k: "Tool",
     c: "Cram",
     t: "Panic Mode Exam-Eve Sprint",
-    x: "panic mode cram exam eve sprint weakest units",
+    x: "panic mode cram exam eve sprint weakest units cnm oqt pspc ce bes",
     h: "pages/cram.html"
   },
   {
     k: "Tool",
     c: "Cards",
     t: "Leitner Spaced-Repetition Flashcards",
-    x: "flashcards leitner spaced repetition recall",
+    x: "flashcards leitner spaced repetition recall cnm 26mtc01",
     h: "pages/26MTC01.html#units"
   },
   {
     k: "Tool",
     c: "Cards",
-    t: "26EGC01 3D Interactive Flashcards (45 Cards)",
-    x: "26egc01 communicative english 3d flashcards units iii iv v",
+    t: "CE · 26EGC01 3D Interactive Flashcards (45 Cards)",
+    x: "ce 26egc01 communicative english 3d flashcards units iii iv v",
     h: "pages/26EGC01.html#flashcards"
   },
   {
     k: "Tool",
     c: "Formula",
     t: "Formula Sheet Drawer",
-    x: "formula sheet drawer equations copy 26mtc01 26pyc01 26ecc40",
+    x: "formula sheet drawer equations copy cnm oqt bes 26mtc01 26pyc01 26ecc40",
     h: "pages/26MTC01.html#units"
   },
   {
     k: "Tool",
     c: "Sims",
     t: "Interactive STEM Simulators & Explorers",
-    x: "simulators numerical methods stepper c memory visualizer quantum simulator electronics circuit explorer",
+    x: "simulators numerical methods stepper c memory visualizer quantum simulator electronics circuit explorer cnm oqt pspc bes",
     h: "pages/26MTC01.html#units"
   },
   {
     k: "Tool",
     c: "Quiz",
     t: "Custom Multi-Unit Quiz Builder & Strict Exam Mode",
-    x: "custom quiz builder strict exam mode timer palette",
+    x: "custom quiz builder strict exam mode timer palette pspc 26csc01",
     h: "pages/26CSC01.html#mcq"
   },
   {
@@ -204,7 +368,7 @@ export const FEATURE_COMMANDS = [
     k: "Tool",
     c: "Library",
     t: "Study Materials & PDF Reader",
-    x: "study materials pdf ppt reader library",
+    x: "study materials pdf ppt reader library study guides",
     h: "pages/materials.html"
   },
   {
@@ -218,7 +382,7 @@ export const FEATURE_COMMANDS = [
     k: "Tool",
     c: "QG",
     t: "Quick Glance Revision Sheets",
-    x: "quick glance revision sheets audio",
+    x: "quick glance revision sheets audio cnm oqt pspc ce bes caed",
     h: "pages/quick-glance.html"
   },
   {
@@ -228,7 +392,13 @@ export const FEATURE_COMMANDS = [
     x: "previous year papers pyq split viewer sample paper",
     h: "pages/pyq.html"
   },
-  { k: "Tool", c: "Rev", t: "Timed Revision Test", x: "revision test timed 26pyc01", h: "pages/26PYC01.html#revision" },
+  {
+    k: "Tool",
+    c: "Rev",
+    t: "Timed Revision Test (OQT · 26PYC01)",
+    x: "revision test timed oqt 26pyc01",
+    h: "pages/26PYC01.html#revision"
+  },
   {
     k: "Tool",
     c: "About",

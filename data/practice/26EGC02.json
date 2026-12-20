@@ -1,0 +1,314 @@
+{
+  "courseCode": "26EGC02",
+  "short": "CS Lab",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Module 1: Computer-Aided Language Learning (CALL) Lab (Exercises 1-5)",
+      "questions": [
+        {
+          "id": "26EGC02-p1-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Organs of Speech",
+          "question": "In English articulatory phonetics, which of the following is classified as a PASSIVE articulator?",
+          "options": [
+            "Lower lip",
+            "Tongue tip",
+            "Alveolar ridge",
+            "Soft palate (velum)"
+          ],
+          "answer": 2,
+          "answerText": "Alveolar ridge",
+          "hint": "Passive articulators remain stationary while active articulators move toward them.",
+          "explanation": "The upper teeth, alveolar ridge, and hard palate are stationary (passive) articulators. The tongue, lower lip, and movable soft palate (velum) act as active articulators."
+        },
+        {
+          "id": "26EGC02-p1-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Syllable Structure",
+          "question": "In the syllable 'strength' (/streŋθ/), which sound serves as the mandatory nucleus?",
+          "options": [
+            "/s/",
+            "/t/",
+            "/e/",
+            "/θ/"
+          ],
+          "answer": 2,
+          "answerText": "/e/",
+          "hint": "Every English syllable requires a vowel (or syllabic consonant) at its core.",
+          "explanation": "In onset-nucleus-coda analysis, /str/ is the onset cluster, /e/ is the vowel nucleus, and /ŋθ/ is the coda cluster."
+        },
+        {
+          "id": "26EGC02-p1-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Word Stress",
+          "question": "Which word follows the rule of taking primary stress on its final syllable?",
+          "options": [
+            "Technical",
+            "Employee",
+            "Decision",
+            "Graphics"
+          ],
+          "answer": 1,
+          "answerText": "Employee",
+          "hint": "Check suffixes such as -ee, -eer, and -ese.",
+          "explanation": "Words ending in -ee, -eer, or -ese generally place primary stress on that final suffix: em-ploy-EE (unlike TECH-ni-cal, de-CI-sion, and GRA-phics)."
+        },
+        {
+          "id": "26EGC02-p1-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Intonation",
+          "question": "Which intonation contour is typically used on a wh-question asking directly for factual information, such as 'Where is the compiler installed?'",
+          "options": [
+            "Falling tone",
+            "Rising tone",
+            "Flat monotone",
+            "Steep rise only on 'is'"
+          ],
+          "answer": 0,
+          "answerText": "Falling tone",
+          "hint": "Distinguish open-ended wh-questions from yes/no questions.",
+          "explanation": "In standard RP English, direct wh-questions seeking information, factual statements, and commands typically end with a falling tone, whereas yes/no questions take a rising tone."
+        },
+        {
+          "id": "26EGC02-p1-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Phonetics",
+          "question": "Explain the difference between a monophthong and a diphthong, with one IPA example of each.",
+          "answerText": "A monophthong has a single steady tongue position (e.g., /i:/ in 'see'), while a diphthong glides smoothly from one vowel quality to another within the same syllable (e.g., /aɪ/ in 'time').",
+          "hint": "Think of pure (steady) vowels versus gliding vowels.",
+          "explanation": "English has 12 monophthongs (pure vowels with constant timbre) and 8 diphthongs (gliding vowels counted as a single syllable peak, such as /eɪ/ in 'day' and /aɪ/ in 'sky')."
+        },
+        {
+          "id": "26EGC02-p1-06",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Voicing",
+          "question": "How can a learner quickly verify whether an English consonant such as /z/ or /s/ is voiced or voiceless during CALL Lab practice?",
+          "answerText": "Place fingertips lightly on the throat (larynx) while prolonging the sound: voiced sounds (/z/) cause vocal-cord vibration, while voiceless sounds (/s/) produce none.",
+          "hint": "Use a physical tactile check over the Adam's apple.",
+          "explanation": "Voicing depends on vocal-fold vibration. Touching the larynx immediately distinguishes voiced pairs (/b, d, g, v, z/) from their voiceless counterparts (/p, t, k, f, s/)."
+        },
+        {
+          "id": "26EGC02-p1-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "MTI Neutralization",
+          "question": "Give two common Mother Tongue Influence (MTI) pronunciation errors encountered in Indian engineering classrooms and describe how to correct them.",
+          "answerText": "1) Confusing labiodental /v/ with bilabial /w/ (correct by touching upper teeth to lower lip for /v/ and rounding lips for /w/). 2) Adding an extra vowel before s-clusters like 'ischool' (correct by holding /s/ continuously before /k/).",
+          "hint": "Look at consonant pairs involving lips/teeth and initial consonant clusters.",
+          "explanation": "Other frequent MTI patterns include /s/ vs /ʃ/ confusion ('see' vs 'she') and dentalizing alveolar stops /t, d/. Minimal-pair drills in CALL software rapidly fix articulatory habits."
+        },
+        {
+          "id": "26EGC02-p1-08",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Listening Skills",
+          "question": "Name and briefly define three types of listening practiced in Exercise 5 of the CALL Lab.",
+          "answerText": "1) Active listening (focused attention with paraphrasing/feedback); 2) Critical listening (evaluating logic, evidence, and bias); 3) Empathetic listening (understanding the speaker's feelings and perspective).",
+          "hint": "Consider comprehension, evaluation, and emotional understanding.",
+          "explanation": "Engineering communication requires switching modes: active listening during team standups, critical listening during technical reviews, and empathetic listening during conflict resolution."
+        },
+        {
+          "id": "26EGC02-p1-09",
+          "type": "applied",
+          "difficulty": "Easy",
+          "topic": "Word Stress",
+          "question": "Divide the following words into syllables and capitalize the primary stressed syllable: (a) 'algorithm', (b) 'engineer', (c) 'photograph', (d) 'photography'.",
+          "answerText": "(a) AL-go-rithm, (b) en-gi-NEER, (c) PHO-to-graph, (d) pho-TOG-ra-phy",
+          "hint": "Notice how adding -y shifts stress in photography compared to photograph.",
+          "explanation": "Counting vowel peaks gives syllable splits: AL-go-rithm (3), en-gi-NEER (3, final -eer rule), PHO-to-graph (3), and pho-TOG-ra-phy (4, penultimate-shift rule with -y/-graphy)."
+        },
+        {
+          "id": "26EGC02-p1-10",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Noun-Verb Stress Shift",
+          "question": "Write two sentences using the word 'conduct' — once as a noun and once as a verb — and mark the stressed syllable in each case.",
+          "answerText": "Noun: 'His CON-duct during the lab viva was exemplary.' Verb: 'We will con-DUCT the diffraction experiment tomorrow.'",
+          "hint": "Two-syllable English homographs generally stress the 1st syllable as nouns and the 2nd as verbs.",
+          "explanation": "English distinguishes noun/verb pairs such as CONduct/conDUCT, PROject/proJECT, and EXport/exPORT purely through primary stress placement."
+        },
+        {
+          "id": "26EGC02-p1-11",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Intonation & Meaning",
+          "question": "Explain how changing the intonation contour on the single sentence 'You completed the report' shifts its communicative meaning (falling vs rising vs fall-rise).",
+          "answerText": "Falling: factual confirmation; Rising: genuine yes/no question expressing surprise; Fall-rise: reservation or implied 'but' (e.g., 'you finished it, though it needs checking').",
+          "hint": "Think of certainty, questioning, and polite hesitation/implication.",
+          "explanation": "Intonation conveys pragmatic intent beyond literal words: falling signals closure, rising requests confirmation, and fall-rise invites follow-up or expresses partial doubt."
+        },
+        {
+          "id": "26EGC02-p1-12",
+          "type": "applied",
+          "difficulty": "Hard",
+          "topic": "Listening Comprehension",
+          "question": "Read this audio-script excerpt: 'Although the prototype passed thermal tests, latency spiked 18% above spec; we must optimize memory allocation before Friday's demo.' Identify (a) one barrier that could cause a listener to miss '18%', and (b) a concise note-taking summary.",
+          "answerText": "(a) Distraction, rapid note-taking, or focusing only on 'passed thermal tests' (selective listening). (b) Summary: 'Thermal OK; latency +18% over spec -> fix memory alloc before Fri demo.'",
+          "hint": "Separate positive news from the critical action item and keep notes telegraphic.",
+          "explanation": "Effective technical listening captures contrastive markers ('although'), exact figures ('18%'), root-cause clues ('memory allocation'), and deadlines ('Friday')."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Module 2: Interactive Communication Skills (ICS) Lab (Exercises 1-5)",
+      "questions": [
+        {
+          "id": "26EGC02-p2-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Role Play",
+          "question": "During a workplace client-support role play (ICS-1), adapting vocabulary, tone, and formality to match the listener's role is called:",
+          "options": [
+            "Situational register",
+            "Monophthong gliding",
+            "Semantic blocking",
+            "Redundant phrasing"
+          ],
+          "answer": 0,
+          "answerText": "Situational register",
+          "hint": "Think about the term for formal versus informal language style tied to context.",
+          "explanation": "Register refers to choosing appropriate formality, tone, and technical vocabulary for a specific social or professional setting (e.g., speaking with a client vs a lab partner)."
+        },
+        {
+          "id": "26EGC02-p2-02",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Group Discussion",
+          "question": "Which opening approach works BEST when initiating a Group Discussion?",
+          "options": [
+            "Speaking loudest to silence everyone else immediately",
+            "Defining the topic scope briefly and inviting diverse viewpoints",
+            "Announcing a single final conclusion before anyone speaks",
+            "Reading an unrelated memorized quote for three minutes"
+          ],
+          "answer": 1,
+          "answerText": "Defining the topic scope briefly and inviting diverse viewpoints",
+          "hint": "Initiation adds points only when it helps the entire team start clearly.",
+          "explanation": "Evaluators reward initiators who frame the discussion clearly, offer one concise perspective, and create space for constructive participation."
+        },
+        {
+          "id": "26EGC02-p2-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Poster Presentation",
+          "question": "Which design choice makes a technical academic poster (ICS-4) readable from 1.5 to 2 meters away?",
+          "options": [
+            "Full 10-point paragraphs filling every edge of the sheet",
+            "Clear visual hierarchy, concise bullet points, labeled charts, and generous whitespace",
+            "Dark busy background photos behind thin colored text",
+            "Zero headings so viewers search for the title"
+          ],
+          "answer": 1,
+          "answerText": "Clear visual hierarchy, concise bullet points, labeled charts, and generous whitespace",
+          "hint": "Posters are visual anchors for a 3-minute pitch, not printed textbooks.",
+          "explanation": "Strong poster layout guides the viewer's eye cleanly from title to objective, method, results, and takeaway with large legible typography and balanced whitespace."
+        },
+        {
+          "id": "26EGC02-p2-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Public Speaking",
+          "question": "A speaker who frequently inserts fillers such as 'um', 'uh', and 'like' can most effectively eliminate them by:",
+          "options": [
+            "Talking twice as fast to finish quickly",
+            "Slowing slightly and pausing silently between key ideas",
+            "Looking down strictly at note cards throughout",
+            "Memorizing only the final sentence"
+          ],
+          "answer": 1,
+          "answerText": "Slowing slightly and pausing silently between key ideas",
+          "hint": "Fillers usually occur when the mouth moves faster than thought.",
+          "explanation": "Deliberate silent pauses give the speaker time to organize the next phrase while signaling confidence and letting the audience absorb important points."
+        },
+        {
+          "id": "26EGC02-p2-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Group Discussion",
+          "question": "Name the four primary dimensions evaluators typically assess during a Group Discussion.",
+          "answerText": "1) Content knowledge & relevance; 2) Communication clarity & fluency; 3) Teamwork, listening & leadership; 4) Non-verbal communication & poise.",
+          "hint": "Consider what you say, how you say it, how you work with others, and your body language.",
+          "explanation": "Strong GD performance balances accurate ideas with concise phrasing, collaborative turn-taking (including supporting quieter members), and confident open posture."
+        },
+        {
+          "id": "26EGC02-p2-06",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Debate",
+          "question": "What is the role of a rebuttal in a formal debate, and what makes a rebuttal persuasive?",
+          "answerText": "A rebuttal directly addresses and refutes an opponent's specific claim; it is persuasive when backed by verifiable evidence, calm tone, and clear logic rather than personal attacks.",
+          "hint": "Focus on attacking the argument, never the person.",
+          "explanation": "Weak rebuttals merely repeat one's own opening points. Strong rebuttals pinpoint a flaw in the opponent's premise, evidence, or assumption and counter it concisely."
+        },
+        {
+          "id": "26EGC02-p2-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Non-Verbal Communication",
+          "question": "Give three examples of positive non-verbal cues and one negative cue to avoid during ICS presentations.",
+          "answerText": "Positive: open posture facing the audience, sweeping inclusive eye contact, purposeful natural hand gestures. Negative: crossed arms, pacing nervously, or turning back to read slides.",
+          "hint": "Think of posture, gaze, and hand movement.",
+          "explanation": "Non-verbal signals reinforce credibility. Open gestures and balanced stance convey readiness, whereas fidgeting or reading continuously from a poster disconnects the audience."
+        },
+        {
+          "id": "26EGC02-p2-08",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Public Speaking",
+          "question": "Describe the standard three-part structure of an effective 3-minute technical speech.",
+          "answerText": "1) Opening/Hook (grab attention, state thesis/purpose); 2) Body (2-3 clearly signposted main points with evidence/examples); 3) Close (concise recap and memorable takeaway or call to action).",
+          "hint": "Think: tell them what you will tell them, tell them, and synthesize what it means.",
+          "explanation": "A disciplined 30s / 2m / 30s split keeps short speeches focused, prevents rambling, and ensures listeners leave remembering the central message."
+        },
+        {
+          "id": "26EGC02-p2-09",
+          "type": "applied",
+          "difficulty": "Easy",
+          "topic": "Group Discussion Phrasing",
+          "question": "Rewrite the blunt remark 'You are completely wrong, AI won't replace doctors' into a diplomatic, evidence-oriented Group Discussion response.",
+          "answerText": "'I appreciate your concern about automation. However, current clinical studies suggest AI primarily assists doctors with diagnostics rather than replacing human judgment and empathy.'",
+          "hint": "Acknowledge the speaker first, then pivot politely with a reason.",
+          "explanation": "Diplomatic disagreement preserves psychological safety in a GD, demonstrates active listening, and shifts the dialogue back to factual reasoning."
+        },
+        {
+          "id": "26EGC02-p2-10",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Debate Argumentation",
+          "question": "Draft a concise 2-sentence 'For' argument and a 1-sentence rebuttal against it for the debate motion: 'Should university exams be open-book?'",
+          "answerText": "For: 'Open-book exams reward analytical problem solving over rote memorization, mirroring real engineering workplaces where references are always accessible.' Rebuttal: 'Yet without strict time-tested foundational recall, students waste exam time searching notes and struggle to diagnose urgent problems fluently.'",
+          "hint": "Pair a real-world benefit with a practical counterweight.",
+          "explanation": "Balanced argumentation anticipates the opposing view clearly — a core skill in both formal debates and engineering design reviews."
+        },
+        {
+          "id": "26EGC02-p2-11",
+          "type": "applied",
+          "difficulty": "Medium",
+          "topic": "Poster Presentation",
+          "question": "Arrange these five poster sections into a logical left-to-right visual flow for a 3-column academic poster: References, Results & Chart, Title & Authors, Conclusion, Problem & Method.",
+          "answerText": "Top banner: Title & Authors | Col 1: Problem & Method | Col 2: Results & Chart | Col 3: Conclusion (top) and References (bottom, smaller font).",
+          "hint": "Place context first, visual proof in the center, and takeaways on the right.",
+          "explanation": "Readers scan posters in a Z-pattern across columns: top headline first, setup on the left, high-impact visual results at the center, and conclusions on the right."
+        },
+        {
+          "id": "26EGC02-p2-12",
+          "type": "applied",
+          "difficulty": "Hard",
+          "topic": "Role Play Scenario",
+          "question": "You are a student software lead in a Role Play whose demo crashed 2 minutes before presenting to a faculty reviewer. Write a calm, professional 3-sentence response outlining accountability and next steps.",
+          "answerText": "'Apologies for the interruption — an unhandled input triggered a crash during the live switch. I can walk through our architecture and recorded test outputs right now so we stay on schedule. I will fix the bug, add a regression check, and send the patched demo link by 4 PM today.'",
+          "hint": "Own the issue briefly without blaming others, offer an immediate fallback, and state a concrete follow-up time.",
+          "explanation": "Professional composure under pressure combines accountability, respect for the audience's time, and a measurable recovery plan."
+        }
+      ]
+    }
+  ]
+}

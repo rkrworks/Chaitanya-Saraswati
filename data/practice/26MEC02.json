@@ -1,0 +1,314 @@
+{
+  "courseCode": "26MEC02",
+  "short": "CAED",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Module 1: AutoCAD Basics, Conics, Points, Lines & Planes (Exps 1-6)",
+      "questions": [
+        {
+          "id": "26MEC02-p1-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "AutoCAD Basics",
+          "question": "Which AutoCAD status toggle snaps the cursor precisely onto endpoints, midpoints, centers, and tangents of existing geometry?",
+          "options": [
+            "ORTHO (F8)",
+            "OSNAP (F3)",
+            "GRID (F7)",
+            "ISOPLANE (F5)"
+          ],
+          "answer": 1,
+          "answerText": "OSNAP (F3)",
+          "hint": "Look at the acronym for Object Snap.",
+          "explanation": "OSNAP (F3) ensures exact geometric attachment to endpoints, midpoints, intersections, centers, and tangents, preventing tiny gaps that break trimming or hatching."
+        },
+        {
+          "id": "26MEC02-p1-02",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Orthographic Projection",
+          "question": "In BIS First-Angle Projection, where is the Left Side View of an object placed relative to its Front View?",
+          "options": [
+            "Directly to the left of the Front View",
+            "Directly to the right of the Front View",
+            "Directly below the Front View",
+            "Directly above the Front View"
+          ],
+          "answer": 1,
+          "answerText": "Directly to the right of the Front View",
+          "hint": "In First-Angle Projection, the image is projected behind the object along the line of sight.",
+          "explanation": "Looking from the left projects the profile onto the right profile plane, placing the Left Side View to the right of the Front View (and Top View below the Front View)."
+        },
+        {
+          "id": "26MEC02-p1-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Projection of Points",
+          "question": "A point Q lies in the 3rd Quadrant (25 mm below HP and 35 mm behind VP). Using First-Angle convention (HP rotated 90 deg clockwise), where do q' (FV) and q (TV) appear?",
+          "options": [
+            "q' above XY, q below XY",
+            "q' below XY, q above XY",
+            "Both q' and q above XY",
+            "Both q' and q below XY"
+          ],
+          "answer": 1,
+          "answerText": "q' below XY, q above XY",
+          "hint": "Below HP stays below XY; behind VP swings upward when HP rotates clockwise.",
+          "explanation": "For a 3rd-quadrant point, the Front View q' lies 25 mm below XY, and after rotating the HP clockwise by 90 deg, the Top View q swings 35 mm above XY."
+        },
+        {
+          "id": "26MEC02-p1-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Straight Lines",
+          "question": "For a straight line inclined to BOTH HP (true angle theta) and VP (true angle phi), how do the apparent angles (alpha in FV, beta in TV) compare with the true angles?",
+          "options": [
+            "alpha < theta and beta < phi",
+            "alpha = theta and beta = phi",
+            "alpha > theta and beta > phi",
+            "alpha + beta = 90 deg always"
+          ],
+          "answer": 2,
+          "answerText": "alpha > theta and beta > phi",
+          "hint": "Foreshortening shrinks the horizontal run of a projected line while keeping its vertical rise unchanged.",
+          "explanation": "Because the FV and TV lengths are foreshortened compared to the true length while end-offsets from XY stay fixed, sin(alpha) > sin(theta) and sin(beta) > sin(phi), so alpha > theta and beta > phi."
+        },
+        {
+          "id": "26MEC02-p1-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Quadrant Conventions",
+          "question": "Why are the 2nd and 4th quadrants avoided for standard orthographic engineering drawings?",
+          "answerText": "After rotating HP clockwise by 90 deg onto VP, both the Front View and Top View fall on the same side of the XY reference line (both above in Q2, both below in Q4), causing confusing overlaps.",
+          "hint": "Track where Front View and Top View land after unfolding HP.",
+          "explanation": "Only the 1st and 3rd quadrants keep the Front View and Top View cleanly separated on opposite sides of the XY line, preventing overlap and misinterpretation."
+        },
+        {
+          "id": "26MEC02-p1-06",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "AutoCAD Commands",
+          "question": "Distinguish between the TRIM and FILLET commands in AutoCAD, and state how FILLET with radius 0 behaves.",
+          "answerText": "TRIM cuts away excess segments beyond a selected boundary edge; FILLET connects two lines with a tangent arc of specified radius R. With R = 0, FILLET trims or extends the two lines to meet at a sharp corner.",
+          "hint": "Think about joining two non-intersecting lines at a right angle.",
+          "explanation": "Setting radius = 0 turns FILLET into one of the fastest ways to square up corners in 2D drafting without running separate TRIM and EXTEND commands."
+        },
+        {
+          "id": "26MEC02-p1-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Conic Sections",
+          "question": "Define eccentricity of a conic section and state the values for an ellipse, parabola, and hyperbola.",
+          "answerText": "Eccentricity e = (distance of moving point from Focus) / (perpendicular distance from Directrix). Ellipse: e < 1; Parabola: e = 1; Hyperbola: e > 1.",
+          "hint": "Remember the ratio e = VF / VA at the vertex V.",
+          "explanation": "In the general method, the vertex V divides the perpendicular distance from focus F to directrix A in the exact ratio e:1, establishing the starting point for plotting the curve."
+        },
+        {
+          "id": "26MEC02-p1-08",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Perpendicular Planes",
+          "question": "State the condition under which a flat regular lamina (plane) projects as a single straight line (edge view) in an orthographic view.",
+          "answerText": "A plane appears as an edge view (straight line) on any reference plane to which the lamina surface is strictly perpendicular.",
+          "hint": "Think of viewing a thin sheet of cardboard strictly edge-on.",
+          "explanation": "If a lamina is perpendicular to HP and inclined to VP, its Top View is a straight line inclined at angle phi to XY; in Stage 1 of the change-of-position method, we align the surface parallel to the other plane to read its True Shape."
+        },
+        {
+          "id": "26MEC02-p1-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Conic Construction",
+          "question": "To construct an ellipse of eccentricity e = 2/3 when the focus F is 50 mm from the directrix, calculate the exact distances from the vertex V to the focus (VF) and from the vertex V to the directrix (VA).",
+          "answerText": "VF = 20 mm; VA = 30 mm",
+          "hint": "Divide the 50 mm distance in the ratio 2 : 3.",
+          "explanation": "VF / VA = 2/3 and VF + VA = 50 mm. Total parts = 2 + 3 = 5, so 1 part = 10 mm. Thus VF = 20 mm and VA = 30 mm (check: 20/30 = 2/3)."
+        },
+        {
+          "id": "26MEC02-p1-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Conic Construction",
+          "question": "A hyperbola has eccentricity e = 3/2 and focus-to-directrix distance AF = 60 mm. Find the vertex distances VF and VA along the axis.",
+          "answerText": "VF = 36 mm; VA = 24 mm",
+          "hint": "Divide 60 mm in the ratio VF : VA = 3 : 2.",
+          "explanation": "Total parts = 3 + 2 = 5, so 1 part = 60 / 5 = 12 mm. VF = 3 * 12 = 36 mm and VA = 2 * 12 = 24 mm (check: 36/24 = 1.5 = e)."
+        },
+        {
+          "id": "26MEC02-p1-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Straight Lines",
+          "question": "A straight line AB of true length 80 mm is parallel to VP and inclined at theta = 30 deg to HP. Calculate the projected Front View length (a'b') and Top View length (ab).",
+          "answerText": "FV (a'b') = 80 mm (True Length); TV (ab) = 69.3 mm",
+          "hint": "Top view length is L * cos(theta).",
+          "explanation": "Because AB is parallel to VP, Front View shows True Length = 80 mm. Top View is foreshortened: ab = 80 * cos(30 deg) = 80 * 0.8660 = 69.28 mm (~69.3 mm)."
+        },
+        {
+          "id": "26MEC02-p1-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "AutoCAD Relative Polar",
+          "question": "Starting at point (10, 10) in AutoCAD, you draw a rectangle 40 mm wide and 30 mm tall by typing relative polar commands: '@40<0', '@30<90', '@40<180', and closing back to start. What are the absolute coordinates of all four corners?",
+          "answerText": "(10, 10), (50, 10), (50, 40), (10, 40)",
+          "hint": "Angle 0 deg moves +X, 90 deg moves +Y, and 180 deg moves -X.",
+          "explanation": "Start (10,10) -> +40 along X = (50,10) -> +30 along Y = (50,40) -> -40 along X = (10,40) -> Close returns to (10,10)."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Module 2: Solids, Inclined Axes, Sections & Isometric Projections (Exps 7-10)",
+      "questions": [
+        {
+          "id": "26MEC02-p2-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Projection of Solids",
+          "question": "A solid cylinder rests with its circular base flat on the HP and its axis perpendicular to the HP. What shapes appear in its Top View and Front View?",
+          "options": [
+            "TV: Rectangle, FV: Circle",
+            "TV: Circle, FV: Rectangle",
+            "Both views are circles",
+            "TV: Circle, FV: Triangle"
+          ],
+          "answer": 1,
+          "answerText": "TV: Circle, FV: Rectangle",
+          "hint": "Imagine looking straight down onto a tin can versus viewing it from the side.",
+          "explanation": "Looking vertically down gives the true circular base in Top View; viewing horizontally from the front shows a rectangle of width equal to diameter and height equal to axis length."
+        },
+        {
+          "id": "26MEC02-p2-02",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Sections of Solids",
+          "question": "When a right circular cone resting on its base on HP is cut by a section plane strictly PARALLEL to one of its extreme generators, the True Shape of the section is a:",
+          "options": [
+            "Circle",
+            "Ellipse",
+            "Parabola",
+            "Hyperbola"
+          ],
+          "answer": 2,
+          "answerText": "Parabola",
+          "hint": "Compare the cutting plane angle with the cone's generator angle.",
+          "explanation": "A cutting plane parallel to the base gives a circle; flatter than a generator gives an ellipse; parallel to a generator gives a parabola; steeper than a generator (cutting base) gives a hyperbola."
+        },
+        {
+          "id": "26MEC02-p2-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Line Conventions",
+          "question": "According to BIS drawing standards, how should a cutting plane (section plane) line be drawn?",
+          "options": [
+            "Continuous thick solid line",
+            "Short uniform dashed line",
+            "Chain-thin (long-short dash) line made thick at both ends with viewing arrows",
+            "Thin freehand wavy line"
+          ],
+          "answer": 2,
+          "answerText": "Chain-thin (long-short dash) line made thick at both ends with viewing arrows",
+          "hint": "It resembles a centerline with bold ends indicating where the cut starts and stops.",
+          "explanation": "BIS SP 46 designates a thin chain line with thickened ends and perpendicular arrows showing the direction of viewing for sectional projections."
+        },
+        {
+          "id": "26MEC02-p2-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Isometric Drafting in AutoCAD",
+          "question": "In AutoCAD, after activating Isometric Snap, which command option draws a circular hole lying on an isometric face?",
+          "options": [
+            "CIRCLE -> Tangent",
+            "ELLIPSE -> Isocircle (switching plane with F5)",
+            "ARC -> 3-Point",
+            "RECTANG -> Chamfer"
+          ],
+          "answer": 1,
+          "answerText": "ELLIPSE -> Isocircle (switching plane with F5)",
+          "hint": "Remember a circle projects as an ellipse on any of the three isometric planes.",
+          "explanation": "Using ISOPLANE (F5) selects Top, Left, or Right isometric plane, and ELLIPSE -> Isocircle automatically constructs the properly oriented isometric ellipse."
+        },
+        {
+          "id": "26MEC02-p2-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Solids Classification",
+          "question": "Differentiate structurally between a regular pentagonal prism and a regular pentagonal pyramid.",
+          "answerText": "A pentagonal prism has two identical parallel pentagonal bases connected by 5 rectangular lateral faces (10 corners, 15 edges). A pentagonal pyramid has one pentagonal base and 5 triangular slant faces meeting at a single apex (6 corners, 10 edges).",
+          "hint": "Compare the number of bases, lateral face shapes, and apex.",
+          "explanation": "Recognizing vertex and edge counts quickly prevents missing hidden edges during two-stage inclined-axis projections."
+        },
+        {
+          "id": "26MEC02-p2-06",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Visibility Rules",
+          "question": "When completing the final orthographic view of an inclined solid, state three rules used to decide whether each edge is continuous (visible) or dashed (hidden).",
+          "answerText": "1) The outermost boundary (contour) is always continuous visible. 2) Faces/bases closest to the observer are visible. 3) Any edge lying strictly behind a visible opaque face or crossing behind a visible edge is dashed (hidden).",
+          "hint": "Start with the outer silhouette, then inspect the side facing the observer.",
+          "explanation": "Following outer contour -> nearest base/apex -> hidden far edges systematically guarantees error-free solid drawings."
+        },
+        {
+          "id": "26MEC02-p2-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Isometric Projection",
+          "question": "Why are non-isometric lines (such as slanted pyramid edges or diagonal cuts) NOT measured directly using the isometric scale during isometric construction?",
+          "answerText": "Because non-isometric lines are not parallel to any of the three principal isometric axes (X, Y, Z), they foreshorten unequally and must be drawn by locating their endpoints via offset coordinates along the isometric axes.",
+          "hint": "Only lines parallel to the 30/90/30 axes shrink by the uniform factor 0.8165.",
+          "explanation": "Use the box/coordinate method: enclose the solid in an isometric bounding box and transfer endpoint offsets parallel to X, Y, and Z axes."
+        },
+        {
+          "id": "26MEC02-p2-08",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Sectioning",
+          "question": "Define 'Apparent Section' versus 'True Shape of Section' and explain when the two coincide.",
+          "answerText": "Apparent section is the foreshortened cut surface seen directly in a standard orthographic view; True Shape is the undistorted cut surface projected onto a plane parallel to the cutting plane. They coincide only when the cutting plane is parallel to that reference plane.",
+          "hint": "Think of a horizontal section plane (parallel to HP) viewed from the top.",
+          "explanation": "For an inclined section plane (AIP/AVP), projectors perpendicular to the section trace and distances transferred from the XY view reconstruct the True Shape."
+        },
+        {
+          "id": "26MEC02-p2-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Isometric Scale",
+          "question": "A rectangular block measures 75 mm x 50 mm x 30 mm. Compute the corresponding edge lengths used in its Isometric PROJECTION (factor = 0.8165).",
+          "answerText": "61.2 mm x 40.8 mm x 24.5 mm",
+          "hint": "Multiply each true dimension by sqrt(2/3) = 0.8165.",
+          "explanation": "75 * 0.8165 = 61.24 mm; 50 * 0.8165 = 40.83 mm; 30 * 0.8165 = 24.50 mm. (By contrast, an isometric VIEW uses 75, 50, and 30 mm directly.)"
+        },
+        {
+          "id": "26MEC02-p2-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Inclined Solids",
+          "question": "A hexagonal pyramid rests with one base edge on HP and its axis inclined at 40 deg to HP. What angle does its base plane make with the HP in Stage 2 of the Front View?",
+          "answerText": "50 deg",
+          "hint": "The base plane is always perpendicular (90 deg) to the solid's axis.",
+          "explanation": "Base inclination = 90 deg - axis inclination = 90 - 40 = 50 deg to HP (making the base edge view easier to tilt first in Stage 2)."
+        },
+        {
+          "id": "26MEC02-p2-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Sections of Prisms",
+          "question": "A square prism of base side 40 mm and height 60 mm rests on HP with a face parallel to VP. An AIP inclined at 45 deg to HP cuts all four vertical edges. Calculate the True Shape dimensions of the rectangular cut section.",
+          "answerText": "Width = 40 mm; Length = 56.6 mm (40 * sqrt(2))",
+          "hint": "Width perpendicular to the slope is unchanged; length stretches by 1 / cos(45 deg).",
+          "explanation": "Parallel to VP the width stays 40 mm. Along the 45 deg cutting plane, the span across the 40 mm horizontal depth is 40 / cos(45 deg) = 40 * sqrt(2) = 56.57 mm (~56.6 mm)."
+        },
+        {
+          "id": "26MEC02-p2-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Isometric Sphere on Block",
+          "question": "A sphere of true diameter 40 mm rests centrally on top of a cube of true edge 50 mm. In an ISOMETRIC PROJECTION (scale 0.8165), find (a) the projected cube edge length and (b) the apparent diameter drawn for the sphere.",
+          "answerText": "(a) Cube edge = 40.8 mm; (b) Sphere diameter = 40.0 mm (true diameter!)",
+          "hint": "Recall the special geometric rule for spheres in isometric projection.",
+          "explanation": "Every linear edge of the cube shrinks by 0.8165: 50 * 0.8165 = 40.83 mm. A sphere projects identically from every viewing angle, and when constructing a combined isometric projection using isometric scale, its visible circular contour retains its TRUE diameter of 40.0 mm (distance from cube top center to sphere center uses isometric radius 20 * 0.8165 = 16.33 mm)."
+        }
+      ]
+    }
+  ]
+}

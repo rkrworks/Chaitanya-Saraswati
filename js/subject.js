@@ -1,3 +1,4 @@
+import { getCourseShort, getScrollBehavior } from "./core/search.js";
 import { renderLabLogbook } from "./features/subject-logbook.js";
 import { initMcqPanel } from "./features/subject-mcq.js";
 import { renderOverview } from "./features/subject-overview.js";
@@ -20,6 +21,7 @@ function recordRecentVisit(course, tabName) {
   });
   list.unshift({
     code: course.code,
+    short: getCourseShort(course),
     title: course.title,
     tab: tabName || "overview",
     href: "pages/" + course.code + ".html#" + (tabName || "overview"),
@@ -47,7 +49,14 @@ function initSubject() {
     const revData = data.revision[code];
     if (!course || !unitData) return;
 
-    document.title = course.code + " " + course.title + " — Chaitanya Saraswati";
+    const courseShort = getCourseShort(course);
+    if (Array.isArray(unitData.units)) {
+      unitData.units.sort(function (/** @type {Record<string, any>} */ a, /** @type {Record<string, any>} */ b) {
+        return Number(a.unit) - Number(b.unit);
+      });
+    }
+
+    document.title = courseShort + " · " + course.code + " " + course.title + " — Chaitanya Saraswati";
 
     const headerEl = document.getElementById("subjectHeader");
     if (headerEl) {
@@ -59,12 +68,15 @@ function initSubject() {
       const prof = window.CS.getProgress().studentProfile || { name: "", roll: "" };
       const switchOpts = allCourses
         .map(function (/** @type {Record<string, any>} */ c) {
+          const cShort = getCourseShort(c);
           return (
             '<option value="' +
             esc(c.code) +
             '"' +
             (c.code === code ? " selected" : "") +
             ">" +
+            esc(cShort) +
+            " · " +
             esc(c.code) +
             " — " +
             esc(c.title) +
@@ -83,7 +95,9 @@ function initSubject() {
           : "") +
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px">' +
         "<div>" +
-        '<div class="eyebrow"><span class="mono">' +
+        '<div class="eyebrow"><span class="subject-short">' +
+        esc(courseShort) +
+        '</span> · <span class="mono">' +
         esc(course.code) +
         "</span> · " +
         esc(course.type) +
@@ -199,8 +213,7 @@ function initSubject() {
         const match = b.getAttribute("data-tab") === tabName;
         b.setAttribute("aria-selected", match ? "true" : "false");
         if (match) {
-          const red = document.documentElement.getAttribute("data-reduce-motion") === "true";
-          b.scrollIntoView({ inline: "center", block: "nearest", behavior: red ? "auto" : "smooth" });
+          b.scrollIntoView({ inline: "center", block: "nearest", behavior: getScrollBehavior() });
         }
         const panel = document.getElementById("panel-" + b.getAttribute("data-tab"));
         if (panel) {
@@ -230,14 +243,18 @@ function initSubject() {
       pager.innerHTML =
         '<a class="btn btn--secondary" href="' +
         esc(prevC.code) +
-        '.html">&larr; ' +
+        '.html">&larr; <span class="subject-short">' +
+        esc(getCourseShort(prevC)) +
+        "</span> " +
         esc(prevC.code) +
         " " +
         esc(prevC.title) +
         "</a>" +
         '<a class="btn btn--secondary" href="' +
         esc(nextC.code) +
-        '.html">' +
+        '.html"><span class="subject-short">' +
+        esc(getCourseShort(nextC)) +
+        "</span> " +
         esc(nextC.code) +
         " " +
         esc(nextC.title) +
@@ -322,7 +339,7 @@ function initSubject() {
               rHost.innerHTML = "";
               activateTab(savedPos.tab || "units", false);
               setTimeout(function () {
-                window.scrollTo({ top: savedPos.scrollY || 0, behavior: "smooth" });
+                window.scrollTo({ top: savedPos.scrollY || 0, behavior: getScrollBehavior() });
               }, 40);
             });
           }
@@ -338,23 +355,31 @@ function initSubject() {
 
     /** @type {ReturnType<typeof setTimeout>|null} */
     let resumeTimer = null;
+    let scrollRafPending = false;
+    function saveScrollSnapshot() {
+      scrollRafPending = false;
+      let activeUnitId = "";
+      if (currentTabName === "units") {
+        const cards = Array.from(document.querySelectorAll('#panel-units article[id^="unit-"]'));
+        const threshold = window.innerHeight * 0.45;
+        for (let i = 0; i < cards.length; i++) {
+          const rect = cards[i].getBoundingClientRect();
+          if (rect.top <= threshold && rect.bottom >= 80) {
+            activeUnitId = cards[i].id;
+            break;
+          }
+        }
+      }
+      saveResumeState(code, currentTabName, activeUnitId, window.scrollY);
+    }
     window.addEventListener(
       "scroll",
       function () {
         if (resumeTimer) clearTimeout(resumeTimer);
         resumeTimer = setTimeout(function () {
-          let activeUnitId = "";
-          if (currentTabName === "units") {
-            const cards = Array.from(document.querySelectorAll('#panel-units article[id^="unit-"]'));
-            for (let i = 0; i < cards.length; i++) {
-              const rect = cards[i].getBoundingClientRect();
-              if (rect.top <= window.innerHeight * 0.45 && rect.bottom >= 80) {
-                activeUnitId = cards[i].id;
-                break;
-              }
-            }
-          }
-          saveResumeState(code, currentTabName, activeUnitId, window.scrollY);
+          if (scrollRafPending) return;
+          scrollRafPending = true;
+          requestAnimationFrame(saveScrollSnapshot);
         }, 800);
       },
       { passive: true }

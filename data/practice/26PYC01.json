@@ -1,0 +1,676 @@
+{
+  "courseCode": "26PYC01",
+  "short": "OQT",
+  "units": [
+    {
+      "unit": 1,
+      "title": "UNIT-I: Wave Optics",
+      "questions": [
+        {
+          "id": "26PYC01-p1-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Interference",
+          "question": "Which optical instrument or setup divides an incident beam by amplitude splitting rather than wavefront splitting?",
+          "options": ["Lloyd's mirror", "Fresnel's biprism", "Young's double slit", "Mach-Zehnder interferometer"],
+          "answer": 3,
+          "answerText": "Mach-Zehnder interferometer",
+          "hint": "Amplitude splitting uses a partially reflecting beam splitter to divide one wave into two paths.",
+          "explanation": "A Mach-Zehnder interferometer uses a 50:50 beam splitter to split the amplitude of an incoming wave into two separate arms before recombining them at a second beam splitter. Young's slit, biprism, and Lloyd's mirror use wavefront splitting."
+        },
+        {
+          "id": "26PYC01-p1-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Thin Film Interference",
+          "question": "In reflected light from a parallel thin film of refractive index mu and thickness t (in air), the condition for constructive interference (bright fringe) at angle of refraction r is:",
+          "options": ["2 mu t cos(r) = (2n - 1) lambda/2", "2 mu t cos(r) = n lambda", "2 mu t sin(r) = n lambda", "mu t cos(r) = (2n + 1) lambda"],
+          "answer": 0,
+          "answerText": "2 mu t cos(r) = (2n - 1) lambda/2",
+          "hint": "Remember the additional lambda/2 path change upon reflection from the denser top surface.",
+          "explanation": "The ray reflected from the upper air-to-film boundary undergoes a pi phase shift (effective path lambda/2). Combining this with the geometric path difference 2 mu t cos(r) gives constructive interference when 2 mu t cos(r) = (2n - 1) lambda/2 (for n = 1, 2, 3, ...)."
+        },
+        {
+          "id": "26PYC01-p1-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Newton's Rings",
+          "question": "If the air film between the plano-convex lens and glass plate in a Newton's rings experiment is completely replaced by water (mu = 4/3), how do the ring diameters change?",
+          "options": ["They remain unchanged", "They decrease by a factor of sqrt(mu)", "They increase by a factor of mu", "They decrease by a factor of mu"],
+          "answer": 1,
+          "answerText": "They decrease by a factor of sqrt(mu)",
+          "hint": "Look at D_n^2 = 4 n lambda R / mu for dark rings in a medium of index mu.",
+          "explanation": "For a liquid of refractive index mu filling the gap, D_n = sqrt(4 n lambda R / mu) = D_n(air) / sqrt(mu). Thus all ring diameters contract by a factor of sqrt(4/3) approx. 1.155."
+        },
+        {
+          "id": "26PYC01-p1-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Diffraction Grating",
+          "question": "Compared to a double slit of the same spacing d, increasing the number of slits N in a diffraction grating primarily causes the principal maxima to become:",
+          "options": ["Wider and dimmer", "Closer together", "Much sharper and more intense", "Indistinguishable from secondary maxima"],
+          "answer": 2,
+          "answerText": "Much sharper and more intense",
+          "hint": "Intensity of principal maxima scales as N^2 while angular width scales as 1/N.",
+          "explanation": "In an N-slit grating, principal maxima occur at the same angles (d sin theta = n lambda), but their peak intensity increases proportionally to N^2 and their width narrows proportionally to 1/N, making spectral lines extremely sharp."
+        },
+        {
+          "id": "26PYC01-p1-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Fresnel vs Fraunhofer Diffraction",
+          "question": "State two essential experimental differences between Fresnel and Fraunhofer diffraction.",
+          "answerText": "In Fresnel diffraction, source and/or screen are at finite distances, wavefronts are spherical/cylindrical, and no lenses are used. In Fraunhofer diffraction, source and screen are effectively at infinity (using collimating/focusing lenses) and wavefronts are plane.",
+          "hint": "Compare the shape of the incident/diffracted wavefronts and the use of lenses.",
+          "explanation": "Fraunhofer diffraction simplifies mathematical analysis because all rays leaving the slit in a given direction remain parallel (plane wavefront), whereas Fresnel diffraction involves finite curvature wavefronts and changing phase across the aperture."
+        },
+        {
+          "id": "26PYC01-p1-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Newton's Rings",
+          "question": "Why are Newton's rings circular in shape, and why do they get progressively closer together as the ring order increases?",
+          "answerText": "They are circular because loci of equal air-film thickness t = r^2/(2R) are concentric circles. They crowd together because D_n proportional to sqrt(n), so the gap D_{n+1} - D_n decreases as n increases.",
+          "hint": "Relate the thickness of the air gap between a sphere and a flat plane to radial distance r.",
+          "explanation": "The spherical surface creates rotational symmetry around the point of contact, so every contour of constant optical path is a circle. Because the diameter grows as sqrt(n), the difference sqrt(n+1) - sqrt(n) shrinks as 1/(2 sqrt(n)), causing outer rings to pack more tightly."
+        },
+        {
+          "id": "26PYC01-p1-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Mach-Zehnder Interferometer",
+          "question": "Why is a Mach-Zehnder interferometer particularly preferred over a Michelson interferometer for measuring small refractive-index changes in a gas cell or optical waveguide?",
+          "answerText": "Its two arms are spatially separated and light passes through the sample only once, allowing easier insertion of large samples and avoiding back-reflection into the laser source.",
+          "hint": "Consider the beam path geometry (single-pass vs double-pass) and laser feedback.",
+          "explanation": "In a Mach-Zehnder interferometer, beams traverse two distinct paths only once before recombining at a second beam splitter, making it straightforward to isolate a test chamber in one arm and giving two complementary output ports without returning light directly to the source."
+        },
+        {
+          "id": "26PYC01-p1-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Diffraction Grating",
+          "question": "What causes 'missing orders' in the spectrum of a plane transmission diffraction grating with slit width a and opaque width b?",
+          "answerText": "An order n is missing whenever the grating principal maximum condition (a + b) sin theta = n lambda coincides with a single-slit diffraction minimum a sin theta = m lambda, i.e., when (a + b)/a = n/m.",
+          "hint": "Multiply the grating interference pattern by the single-slit diffraction envelope.",
+          "explanation": "The total intensity is modulated by the single-slit diffraction factor (sin beta / beta)^2. Whenever a principal maximum lands on a zero of the diffraction envelope, its intensity drops to zero and that spectral order disappears."
+        },
+        {
+          "id": "26PYC01-p1-09",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Newton's Rings",
+          "question": "In a Newton's rings setup with a plano-convex lens of radius of curvature R = 80 cm, the diameters of the 5th and 15th dark rings are 0.30 cm and 0.50 cm respectively. Calculate the wavelength of the light used in nm.",
+          "answerText": "500 nm",
+          "hint": "Use lambda = (D_{m+p}^2 - D_m^2) / (4 p R) with p = 10.",
+          "explanation": "D_15^2 - D_5^2 = 0.25 - 0.09 = 0.16 cm^2. Using lambda = 0.16 / (4 * 10 * 80) = 0.16 / 3200 = 5.0 * 10^(-5) cm = 500 nm."
+        },
+        {
+          "id": "26PYC01-p1-10",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Thin Film Interference",
+          "question": "Find the minimum non-zero thickness of a soap-like thin film (mu = 1.5) in air that strongly reflects light of wavelength 600 nm at normal incidence.",
+          "answerText": "100 nm",
+          "hint": "For maximum reflection at normal incidence (cos r = 1), set n = 1 in 2 mu t = (2n - 1) lambda/2.",
+          "explanation": "Minimum thickness occurs for n = 1: 2 mu t = lambda / 2, so t = lambda / (4 mu) = 600 / (4 * 1.5) = 600 / 6 = 100 nm."
+        },
+        {
+          "id": "26PYC01-p1-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Single-Slit Diffraction",
+          "question": "Monochromatic light of wavelength 500 nm falls normally on a single slit of width 0.2 mm. If the screen is placed 2.0 m away, find the full linear width of the central diffraction maximum in mm.",
+          "answerText": "10 mm",
+          "hint": "The central maximum spans between the first minima at +/- lambda D / a.",
+          "explanation": "First minima occur at y_1 = +/- (lambda D / a). Therefore, full central maximum width W = 2 lambda D / a = [2 * (500 * 10^(-9)) * 2.0] / (0.2 * 10^(-3)) = (2 * 10^(-6)) / (2 * 10^(-4)) = 0.01 m = 10 mm."
+        },
+        {
+          "id": "26PYC01-p1-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Diffraction Grating",
+          "question": "A plane transmission grating has 6000 lines per cm and is illuminated normally by light of wavelength 500 nm. Find (a) the highest observable order and (b) the diffraction angle for the 2nd-order maximum.",
+          "answerText": "Highest order = 3; 2nd-order angle approx. 36.87 deg",
+          "hint": "Compute grating element d = 1/(6000 cm^-1), then apply sin theta <= 1 and d sin theta = n lambda.",
+          "explanation": "Grating element d = 1/6000 cm = 1.667 * 10^(-6) m. (a) n_max <= d / lambda = (1.667 * 10^(-6)) / (5 * 10^(-7)) = 3.33, so highest observable order is 3. (b) sin(theta_2) = 2 * lambda / d = 10^(-6) / (1.667 * 10^(-6)) = 0.6, giving theta_2 = arcsin(0.6) approx. 36.87 deg."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "UNIT-II: Lasers and Fiber Optics",
+      "questions": [
+        {
+          "id": "26PYC01-p2-01",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Einstein's Coefficients",
+          "question": "According to Einstein's relations for a two-level atomic system in thermal equilibrium, the ratio of spontaneous emission to stimulated emission coefficients (A21 / B21) is proportional to:",
+          "options": ["nu", "nu^2", "nu^3", "1 / nu^3"],
+          "answer": 2,
+          "answerText": "nu^3",
+          "hint": "Recall A21 / B21 = 8 pi h nu^3 / c^3.",
+          "explanation": "Matching Einstein's steady-state energy density with Planck's radiation law gives A21 / B21 = (8 pi h nu^3) / c^3. Because of the nu^3 dependence, spontaneous emission dominates strongly over stimulated emission at high (optical/X-ray) frequencies unless population inversion is engineered."
+        },
+        {
+          "id": "26PYC01-p2-02",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Lasers",
+          "question": "Which pumping mechanism is used to achieve population inversion in a Helium-Neon (He-Ne) gas laser?",
+          "options": ["Electrical discharge (electron collision and resonant energy transfer)", "Flash lamp optical pumping", "Chemical reaction pumping", "Direct forward-bias carrier injection"],
+          "answer": 0,
+          "answerText": "Electrical discharge (electron collision and resonant energy transfer)",
+          "hint": "High-voltage DC discharge excites He atoms first, which collide with Ne atoms.",
+          "explanation": "In a He-Ne laser, free electrons in an electrical discharge excite He atoms to metastable levels (2^1S, 2^3S). Resonant collisions then transfer energy efficiently to nearby Ne atoms, inverting the Ne populations."
+        },
+        {
+          "id": "26PYC01-p2-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Optical Fibers",
+          "question": "The condition for a step-index optical fiber to operate strictly as a single-mode fiber is that its normalized frequency (V-number) satisfies:",
+          "options": ["V < 1.0", "V < 2.405", "V > 10", "V = 4.0"],
+          "answer": 1,
+          "answerText": "V < 2.405",
+          "hint": "This cutoff corresponds to the first zero of the Bessel function J0(x).",
+          "explanation": "When the V-number V = (pi d / lambda) * NA is less than 2.405 (the first root of J0), all higher-order modes are cut off and only the fundamental LP01 mode propagates, eliminating intermodal dispersion."
+        },
+        {
+          "id": "26PYC01-p2-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Laser Systems",
+          "question": "In a Ruby laser (Cr3+-doped Al2O3), the emitted laser light at 694.3 nm is produced as a:",
+          "options": ["Continuous blue beam", "Continuous infrared beam", "Tunable ultraviolet beam", "Pulsed red beam"],
+          "answer": 3,
+          "answerText": "Pulsed red beam",
+          "hint": "Ruby is a three-level laser pumped by a xenon flash tube.",
+          "explanation": "Because the Ruby laser is a three-level system whose lower lasing level is the ground state, maintaining continuous inversion is difficult; flash-lamp pumping yields intense pulsed red radiation at 694.3 nm."
+        },
+        {
+          "id": "26PYC01-p2-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Characteristics of Lasers",
+          "question": "List the four signature characteristics that distinguish laser light from ordinary incandescent light.",
+          "answerText": "Monochromaticity, coherence (both temporal and spatial), high directionality (low divergence), and extremely high intensity/brightness.",
+          "hint": "Think about wavelength spread, phase relationship, beam spread, and power density.",
+          "explanation": "Stimulated emission produces photons identical in frequency, phase, polarization, and direction. Combined with an optical cavity, this yields extreme monochromaticity, coherence, narrow beam divergence, and high irradiance."
+        },
+        {
+          "id": "26PYC01-p2-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Lasers",
+          "question": "Why is a four-level laser (like He-Ne) generally far more efficient and easier to operate continuously than a three-level laser (like Ruby)?",
+          "answerText": "In a four-level laser, the lower lasing level lies well above the ground state and stays nearly empty at thermal equilibrium, so population inversion requires far less pumping power.",
+          "hint": "Compare the number of atoms you must excite before N2 > N1 in each scheme.",
+          "explanation": "A three-level laser must pump over 50% of all ground-state atoms upward just to break even (N2 = N1). In a four-level laser, the lower lasing level empties rapidly to the ground state, so even a small population in the upper metastable level achieves inversion."
+        },
+        {
+          "id": "26PYC01-p2-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Optical Fibers",
+          "question": "Explain how a graded-index (GRIN) optical fiber reduces intermodal dispersion compared to a step-index multimode fiber.",
+          "answerText": "Its core refractive index decreases parabolically from axis to cladding, so off-axis rays travel faster in the lower-index outer region, equalizing travel times with shorter axial rays.",
+          "hint": "Recall that light speed in a medium is v = c / n.",
+          "explanation": "Although peripheral rays follow longer curved sinusoidal paths, they spend much of their time in regions of smaller n (higher velocity c/n). Thus axial and helical rays arrive almost simultaneously, cutting pulse broadening drastically."
+        },
+        {
+          "id": "26PYC01-p2-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Fiber Losses",
+          "question": "Name three major attenuation mechanisms in silica optical fibers and briefly state what causes each.",
+          "answerText": "(1) Absorption loss (intrinsic UV/IR & OH- impurity ions), (2) Rayleigh scattering (microscopic refractive-index fluctuations, proportional to 1/lambda^4), and (3) Bending losses (macro/micro-bending exceeding the critical angle).",
+          "hint": "Group losses into material absorption, scattering, and geometric/radiation effects.",
+          "explanation": "Absorption converts optical power to heat (notably OH- water peaks near 1380 nm). Rayleigh scattering dominates at shorter wavelengths and sets the fundamental transparency floor. Bending radiates energy into the cladding wherever the local angle drops below the critical angle."
+        },
+        {
+          "id": "26PYC01-p2-09",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Optical Fibers",
+          "question": "A step-index optical fiber has core index n1 = 1.48 and cladding index n2 = 1.46. Calculate (a) its numerical aperture (NA), (b) acceptance angle in air, and (c) acceptance angle when immersed in water (n0 = 1.33).",
+          "answerText": "NA = 0.2425; air = 14.03 deg; water = 10.50 deg",
+          "hint": "Use NA = sqrt(n1^2 - n2^2) and sin(theta_a) = NA / n0.",
+          "explanation": "NA = sqrt(1.48^2 - 1.46^2) = sqrt(2.1904 - 2.1316) = sqrt(0.0588) = 0.2425. In air (n0 = 1): theta_a = arcsin(0.2425) = 14.03 deg. In water (n0 = 1.33): theta_a = arcsin(0.2425 / 1.33) = arcsin(0.1823) = 10.50 deg."
+        },
+        {
+          "id": "26PYC01-p2-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Optical Fibers",
+          "question": "A step-index fiber has core diameter d = 50 micrometers and NA = 0.20. At operating wavelength lambda = 1.3 micrometers, calculate its V-number and the approximate number of guided modes.",
+          "answerText": "V approx. 24.17; approx. 292 modes",
+          "hint": "Use V = (pi * d / lambda) * NA and M approx. V^2 / 2 for a step-index multimode fiber.",
+          "explanation": "V = (pi * 50 * 0.20) / 1.3 = (10 * pi) / 1.3 = 24.17. Since V >> 2.405, the approximate total number of guided modes is M = V^2 / 2 = (24.17)^2 / 2 = 292 modes."
+        },
+        {
+          "id": "26PYC01-p2-11",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Fiber Attenuation",
+          "question": "An optical signal of power 2.0 mW enters a 4.0 km silica fiber link and emerges with power 0.50 mW. Find the attenuation coefficient of the fiber in dB/km.",
+          "answerText": "1.505 dB/km",
+          "hint": "Use alpha = (10 / L) * log10(P_in / P_out).",
+          "explanation": "alpha = (10 / 4.0) * log10(2.0 / 0.50) = 2.5 * log10(4) = 2.5 * 0.6021 = 1.505 dB/km."
+        },
+        {
+          "id": "26PYC01-p2-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Einstein's Coefficients",
+          "question": "Compute the thermal equilibrium population ratio N2 / N1 for the 632.8 nm red transition of a He-Ne laser at room temperature T = 300 K (given h = 6.626e-34 J*s, c = 3e8 m/s, k_B = 1.38e-23 J/K).",
+          "answerText": "approx. 1.12 x 10^(-33)",
+          "hint": "Apply the Boltzmann factor N2/N1 = exp(-h c / (lambda k_B T)).",
+          "explanation": "Photon energy E = h c / lambda = (6.626e-34 * 3e8) / 632.8e-9 = 3.141e-19 J (1.96 eV). Thermal energy k_B T = 1.38e-23 * 300 = 4.14e-21 J. The ratio E/(k_B T) = 75.87, so N2/N1 = e^(-75.87) approx. 1.12 x 10^(-33), showing why inversion cannot occur thermally."
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "UNIT-III: Quantum Mechanics",
+      "questions": [
+        {
+          "id": "26PYC01-p3-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Wavefunction Normalization",
+          "question": "For a physically acceptable one-dimensional wavefunction psi(x) representing a single bound particle, the normalization condition requires:",
+          "options": ["integral |psi(x)|^2 dx over all space = 1", "integral psi(x) dx over all space = 1", "integral |psi(x)| dx over all space = 0", "d psi / dx = 1 everywhere"],
+          "answer": 0,
+          "answerText": "integral |psi(x)|^2 dx over all space = 1",
+          "hint": "The total probability of finding the particle somewhere in space must equal 100%.",
+          "explanation": "Under Born's interpretation, |psi(x)|^2 dx is the probability of locating the particle in [x, x + dx]. Integrating over (-infinity, +infinity) must yield 1."
+        },
+        {
+          "id": "26PYC01-p3-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Particle in an Infinite Square Well",
+          "question": "For a particle trapped in a 1D infinite square well of width L in the second excited state (n = 3), how many nodes (zero-crossings) lie strictly inside the well (0 < x < L)?",
+          "options": ["0", "2", "1", "3"],
+          "answer": 1,
+          "answerText": "2",
+          "hint": "Inspect psi_3(x) = sqrt(2/L) sin(3 pi x / L) for 0 < x < L.",
+          "explanation": "In general, eigenstate psi_n has (n - 1) interior nodes where n pi x / L = k pi (k = 1, ..., n - 1). For n = 3, nodes occur at x = L/3 and x = 2L/3 — two interior nodes."
+        },
+        {
+          "id": "26PYC01-p3-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Free Electron Theory",
+          "question": "Which major experimental failure of the classical Drude free electron theory was resolved by the quantum Sommerfeld model?",
+          "options": ["Predicting Ohm's law", "Explaining metallic luster", "Explaining why conduction electrons contribute very little to the specific heat of metals", "Describing electric current in wires"],
+          "answer": 2,
+          "answerText": "Explaining why conduction electrons contribute very little to the specific heat of metals",
+          "hint": "Think about the Pauli exclusion principle restricting excitation to electrons near the Fermi level.",
+          "explanation": "Classical equipartition predicts an electronic specific heat of (3/2) R, roughly 100 times larger than observed at room temperature. Using Fermi-Dirac statistics, only electrons within ~k_B T of E_F can absorb thermal energy, matching experiments."
+        },
+        {
+          "id": "26PYC01-p3-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Kronig-Penney Model",
+          "question": "In the Kronig-Penney model, the energy band gap between allowed energy bands arises physically due to:",
+          "options": ["Gravity between lattice ions", "Photon absorption by core nuclei", "Ohmic heating inside the wire", "Bragg reflection of electron waves by the periodic crystal potential"],
+          "answer": 3,
+          "answerText": "Bragg reflection of electron waves by the periodic crystal potential",
+          "hint": "Notice that forbidden gaps open at wave vectors k = n pi / a.",
+          "explanation": "At Brillouin zone boundaries k = +/- n pi / a, electron matter waves satisfy the Bragg condition and form standing waves of two distinct energies, opening a forbidden energy gap between allowed bands."
+        },
+        {
+          "id": "26PYC01-p3-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Wave-Particle Duality",
+          "question": "Distinguish between phase velocity (v_p) and group velocity (v_g) of a de-Broglie wave packet representing a free particle.",
+          "answerText": "Phase velocity v_p = omega/k is the speed of individual monochromatic wave crests (which can exceed c). Group velocity v_g = d(omega)/dk is the speed of the packet envelope and equals the particle's classical velocity.",
+          "hint": "Compare the ratio omega/k with the derivative d(omega)/dk.",
+          "explanation": "A localized particle is modeled by superposing waves into a wave packet. The modulation envelope moves at v_g = d(omega)/dk = dE/dp = v_particle, transporting probability and energy, whereas individual carrier crests travel at v_p = E/p."
+        },
+        {
+          "id": "26PYC01-p3-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Schrodinger Equation",
+          "question": "Write down the 1D time-independent Schrodinger equation and name every physical quantity in it.",
+          "answerText": "(-hbar^2 / 2m) d^2psi/dx^2 + V(x) psi = E psi; hbar = h/(2pi) is reduced Planck's constant, m is particle mass, V(x) is potential energy, E is total energy eigenvalue, and psi(x) is the spatial wavefunction.",
+          "hint": "Substitute the kinetic energy operator p^2/(2m) = -(hbar^2/2m) d^2/dx^2 into H psi = E psi.",
+          "explanation": "When V is time-independent, separating Psi(x,t) = psi(x) e^(-iEt/hbar) reduces the time-dependent Schrodinger equation to the eigenvalue equation H psi = E psi, yielding stationary state energies E and wavefunctions psi(x)."
+        },
+        {
+          "id": "26PYC01-p3-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Uncertainty Principle",
+          "question": "Use Heisenberg's uncertainty principle to briefly explain why a free electron cannot permanently reside inside an atomic nucleus (radius ~10^(-14) m).",
+          "answerText": "Confining an electron to ~10^(-14) m forces minimum momentum delta_p ~ hbar/(2 delta_x), giving kinetic energy of tens of MeV—far greater than the ~4-8 MeV nuclear binding energy—so it cannot be bound.",
+          "hint": "Compute the approximate relativistic energy p c for delta_x ~ 10^(-14) m.",
+          "explanation": "For delta_x ~ 10^(-14) m, delta_p >= hbar/(2 delta_x) approx. 5.3e-21 kg*m/s. The corresponding relativistic energy E ~ p c is ~10 MeV (and even higher for the full diameter), far exceeding observed beta-decay energies (~1-4 MeV) and nuclear binding."
+        },
+        {
+          "id": "26PYC01-p3-08",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Band Theory Classification",
+          "question": "Compare conductors, semiconductors, and insulators strictly on the basis of their forbidden energy band gap (E_g) and band filling at 0 K.",
+          "answerText": "Conductors: overlapping valence/conduction bands (or partially filled band), E_g approx. 0 eV. Semiconductors: full valence band, empty conduction band, narrow E_g (~0.5-3 eV). Insulators: full valence band, empty conduction band, wide E_g (> ~3-4 eV).",
+          "hint": "Give approximate room-temperature E_g values in eV for each class.",
+          "explanation": "The size of the band gap controls how easily electrons can be thermally or electrically promoted from the valence band into empty states in the conduction band, explaining why conductivities span over 20 orders of magnitude."
+        },
+        {
+          "id": "26PYC01-p3-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "de-Broglie Wavelength",
+          "question": "Calculate the de-Broglie wavelength (in Angstroms) of an electron accelerated from rest through a potential difference of 150 V.",
+          "answerText": "1.002 Angstrom (approx. 1.0 A)",
+          "hint": "Use the non-relativistic shortcut lambda = 12.27 / sqrt(V) Angstroms.",
+          "explanation": "lambda = h / sqrt(2 m e V) = 12.27 / sqrt(150) = 12.27 / 12.247 = 1.0018 Angstroms (approx. 0.1002 nm)."
+        },
+        {
+          "id": "26PYC01-p3-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Particle in an Infinite Square Well",
+          "question": "An electron is confined in a 1D infinite square well of width L = 1.0 Angstrom (10^(-10) m). Calculate its ground-state energy E1 and the photon energy needed to excite it from n = 1 to n = 3 (in eV).",
+          "answerText": "E1 = 37.6 eV; excitation energy E3 - E1 = 300.8 eV",
+          "hint": "Use E_n = n^2 h^2 / (8 m L^2) and divide by 1.602e-19 J/eV.",
+          "explanation": "E1 = (6.626e-34)^2 / [8 * 9.11e-31 * (1e-10)^2] = 6.024e-18 J = 37.60 eV. Since E3 = 9 E1 = 338.43 eV, the excitation energy is E3 - E1 = 8 E1 = 300.8 eV."
+        },
+        {
+          "id": "26PYC01-p3-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Uncertainty Principle",
+          "question": "If the position of an electron is localized within an atomic scale delta_x = 1.0 Angstrom (10^(-10) m), calculate the minimum uncertainty in its velocity (m/s).",
+          "answerText": "approx. 5.79 x 10^5 m/s",
+          "hint": "Use delta_x * (m * delta_v) >= hbar / 2.",
+          "explanation": "delta_v_min = hbar / (2 m delta_x) = (1.0546e-34) / (2 * 9.11e-31 * 1.0e-10) = 5.788 x 10^5 m/s."
+        },
+        {
+          "id": "26PYC01-p3-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "de-Broglie Wavelength",
+          "question": "Compare the wavelength of a 100 eV photon with the de-Broglie wavelength of a 100 eV non-relativistic electron (both in nm).",
+          "answerText": "Photon: 12.41 nm; Electron: 0.1226 nm (ratio ~101:1)",
+          "hint": "Use lambda_ph = hc / E for the photon and lambda_e = h / sqrt(2 m E) for the electron.",
+          "explanation": "For E = 100 eV = 1.602e-17 J: Photon lambda = (6.626e-34 * 3e8) / 1.602e-17 = 12.41 nm. Electron lambda = 6.626e-34 / sqrt(2 * 9.11e-31 * 1.602e-17) = 0.1226 nm. At identical energy, the electron has ~100x shorter wavelength, enabling electron microscopy."
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "UNIT-IV: Semiconductors",
+      "questions": [
+        {
+          "id": "26PYC01-p4-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Fermi Distribution Function",
+          "question": "At absolute zero (T = 0 K), what is the value of the Fermi-Dirac occupancy probability f(E) for all energy states strictly above the Fermi level (E > E_F)?",
+          "options": ["0", "0.5", "1", "Depends on the band gap"],
+          "answer": 0,
+          "answerText": "0",
+          "hint": "Think of f(E) as a sharp step function at T = 0 K.",
+          "explanation": "As T -> 0 K, (E - E_F)/(k_B T) -> +infinity for E > E_F, so f(E) = 1/[1 + exp(+infinity)] = 0. All states above E_F are completely empty, and all states below E_F are completely filled."
+        },
+        {
+          "id": "26PYC01-p4-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Extrinsic Semiconductors",
+          "question": "As temperature increases from room temperature toward very high temperatures, the electrical behavior of a moderately doped n-type semiconductor eventually becomes:",
+          "options": ["Superconducting", "Purely insulating", "Intrinsic (n approx. p approx. n_i)", "p-type"],
+          "answer": 2,
+          "answerText": "Intrinsic (n approx. p approx. n_i)",
+          "hint": "Compare thermally generated electron-hole pairs n_i(T) with the fixed donor concentration N_d.",
+          "explanation": "Donor ionization saturates at moderate T, but n_i rises exponentially with temperature. At high T, n_i >> N_d, so thermally generated carriers overwhelm the dopants and the semiconductor behaves intrinsically."
+        },
+        {
+          "id": "26PYC01-p4-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Carrier Transport",
+          "question": "The Einstein relation connecting the diffusion constant D and mobility mu of charge carriers at absolute temperature T is:",
+          "options": ["D / mu = e / (k_B T)", "D / mu = k_B T / e", "D * mu = k_B T / e", "D / mu = T^2"],
+          "answer": 1,
+          "answerText": "D / mu = k_B T / e",
+          "hint": "Check units: D is m^2/s and mu is m^2/(V*s), so D/mu must have units of Volts.",
+          "explanation": "D / mu = k_B T / e = V_T (the thermal voltage, ~25.9 mV at 300 K). This links thermal random motion (diffusion) to field-driven motion (drift) because both share the same scattering mechanisms."
+        },
+        {
+          "id": "26PYC01-p4-04",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "P-N Junction",
+          "question": "In an unbiased P-N junction at thermal equilibrium, the net current crossing the junction is zero because:",
+          "options": ["No charge carriers exist anywhere in the semiconductor", "The depletion layer is infinitely thick", "Drift current and diffusion current are zero separately", "Drift current due to the built-in field exactly cancels diffusion current due to concentration gradients"],
+          "answer": 3,
+          "answerText": "Drift current due to the built-in field exactly cancels diffusion current due to concentration gradients",
+          "hint": "Two large opposing current components balance each other exactly at equilibrium.",
+          "explanation": "At equilibrium, majority carriers diffuse down their concentration gradient across the junction, while minority carriers are swept in the opposite direction by the built-in electric field inside the depletion region. These two opposing currents are equal in magnitude and cancel to zero net current."
+        },
+        {
+          "id": "26PYC01-p4-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Intrinsic Carrier Concentration",
+          "question": "State the qualitative meaning of Density of States g(E) and explain how intrinsic carrier concentration n_i is obtained using g(E) and f(E).",
+          "answerText": "g(E) is the number of allowed quantum states per unit volume per unit energy at energy E. Integrating g_c(E) f(E) dE over the conduction band gives n (and similarly holes p in the valence band); at equilibrium n = p = n_i.",
+          "hint": "Multiply how many 'seats' exist at energy E by the probability each seat is occupied.",
+          "explanation": "The occupancy probability f(E) alone does not give carrier count; multiplying by the density of states g(E) and integrating across the conduction band yields the electron concentration n = integral_{E_c}^{inf} g_c(E) f(E) dE."
+        },
+        {
+          "id": "26PYC01-p4-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Generation and Recombination",
+          "question": "Compare direct band-gap semiconductors (e.g., GaAs) and indirect band-gap semiconductors (e.g., Si) in terms of radiative recombination and LED suitability.",
+          "answerText": "In direct band-gap materials, conduction minimum and valence maximum occur at the same k, so electron-hole recombination efficiently emits photons (ideal for LEDs/lasers). In indirect materials, a phonon is needed for momentum conservation, so recombination is mostly non-radiative (heat).",
+          "hint": "Think about whether crystal momentum k changes during a vertical transition on an E-k diagram.",
+          "explanation": "Photons carry negligible momentum compared to lattice electrons. Direct recombination conserves momentum automatically, producing strong luminescence. Silicon's indirect gap prevents efficient light emission, though it excels for electronics and solar cells."
+        },
+        {
+          "id": "26PYC01-p4-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Hall Effect",
+          "question": "List three important material parameters that can be determined experimentally using the Hall Effect.",
+          "answerText": "(1) Type/sign of majority charge carriers (n-type vs p-type), (2) majority carrier concentration n (or p) from |R_H| = 1/(ne), and (3) carrier mobility mu = sigma * |R_H| (when combined with conductivity).",
+          "hint": "Recall the sign and magnitude of the Hall coefficient R_H = E_y / (J_x B_z).",
+          "explanation": "Measuring the transverse Hall voltage V_H across a current-carrying slab in a perpendicular magnetic field determines carrier sign immediately, yields carrier density n = IB / (e V_H t), and with resistivity rho gives drift mobility mu = R_H / rho."
+        },
+        {
+          "id": "26PYC01-p4-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Solar Cell",
+          "question": "Why does the power conversion efficiency of a single-junction Silicon solar cell have a fundamental upper limit (Shockley-Queisser limit of ~30-33%)?",
+          "answerText": "Photons with energy h nu < E_g pass through unabsorbed (transmission loss), while photons with h nu > E_g lose their excess energy (h nu - E_g) rapidly as lattice heat (thermalization loss), plus recombination losses.",
+          "hint": "Compare the solar spectrum wavelengths with Silicon's fixed band gap of 1.1 eV.",
+          "explanation": "A single band gap can optimally convert only photons near E_g. Below-gap infrared photons generate no electron-hole pairs, and high-energy blue/UV photons quickly relax down to the band edges as phonons (heat), capping ideal efficiency near 33%."
+        },
+        {
+          "id": "26PYC01-p4-09",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Fermi Distribution Function",
+          "question": "Calculate the Fermi-Dirac occupancy probability f(E) at T = 300 K for an energy state located 0.05 eV above the Fermi level (use k_B T = 0.02585 eV at 300 K).",
+          "answerText": "0.1262 (12.62%)",
+          "hint": "Substitute (E - E_F) / (k_B T) into f(E) = 1 / [1 + exp((E - E_F)/(k_B T))].",
+          "explanation": "(E - E_F)/(k_B T) = 0.05 / 0.02585 = 1.934. Thus exp(1.934) = 6.919, giving f(E) = 1 / (1 + 6.919) = 0.1262 (12.62%)."
+        },
+        {
+          "id": "26PYC01-p4-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Hall Effect",
+          "question": "A rectangular semiconductor slab of thickness t = 1.0 mm carries a current I = 10 mA in a perpendicular magnetic field B = 0.5 T. If the measured Hall voltage is V_H = 2.5 mV, calculate (a) the Hall coefficient R_H and (b) the majority carrier concentration n.",
+          "answerText": "R_H = 5.0 x 10^(-4) m^3/C; n approx. 1.25 x 10^(22) m^(-3)",
+          "hint": "Use R_H = (V_H * t) / (I * B) and n = 1 / (e * |R_H|).",
+          "explanation": "R_H = (2.5e-3 * 1.0e-3) / (10e-3 * 0.5) = 2.5e-6 / 5.0e-3 = 5.0 x 10^(-4) m^3/C. Then n = 1 / (1.602e-19 * 5.0e-4) = 1.248 x 10^(22) m^(-3)."
+        },
+        {
+          "id": "26PYC01-p4-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Intrinsic Conductivity",
+          "question": "For pure Silicon at 300 K, n_i = 1.5 x 10^(16) m^(-3), mu_e = 0.135 m^2/(V*s), and mu_h = 0.048 m^2/(V*s). Find the intrinsic electrical conductivity sigma_i and resistivity rho_i.",
+          "answerText": "sigma_i approx. 4.40 x 10^(-4) S/m; rho_i approx. 2274 ohm*m",
+          "hint": "Use sigma_i = n_i * e * (mu_e + mu_h) and rho_i = 1 / sigma_i.",
+          "explanation": "sigma_i = (1.5e16) * (1.602e-19) * (0.135 + 0.048) = (2.403e-3) * 0.183 = 4.3975 x 10^(-4) S/m. Thus rho_i = 1 / 4.3975e-4 approx. 2274 ohm*m."
+        },
+        {
+          "id": "26PYC01-p4-12",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Solar Cell",
+          "question": "A solar cell has open-circuit voltage V_oc = 0.60 V, short-circuit current I_sc = 35 mA, maximum-power voltage V_m = 0.48 V, and maximum-power current I_m = 31 mA. Find its maximum output power P_max and Fill Factor (FF).",
+          "answerText": "P_max = 14.88 mW; FF = 0.7086 (70.86%)",
+          "hint": "Use P_max = V_m * I_m and FF = (V_m * I_m) / (V_oc * I_sc).",
+          "explanation": "P_max = 0.48 V * 31 mA = 14.88 mW. Ideal product V_oc * I_sc = 0.60 * 35 = 21.0 mW. Therefore FF = 14.88 / 21.0 = 0.7086 (70.86%)."
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "UNIT-V: Quantum Computing",
+      "questions": [
+        {
+          "id": "26PYC01-p5-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Dirac Notation",
+          "question": "If |psi> = [i, 1]^T in the computational basis, what is the corresponding bra <psi|?",
+          "options": ["[i, 1]", "[-i, 1]", "[1, -i]", "[-i, -1]"],
+          "answer": 1,
+          "answerText": "[-i, 1]",
+          "hint": "Take the complex conjugate AND the transpose (Hermitian conjugate).",
+          "explanation": "The bra <psi| is the conjugate transpose of |psi>. Transposing [i, 1]^T gives [i, 1], and conjugating each entry yields [-i, 1]."
+        },
+        {
+          "id": "26PYC01-p5-02",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Bloch Sphere",
+          "question": "On the Bloch sphere, the equal superposition state |+> = (1/sqrt(2))(|0> + |1>) is located along which axis?",
+          "options": ["+x axis", "+z axis", "-z axis", "+y axis"],
+          "answer": 0,
+          "answerText": "+x axis",
+          "hint": "Match |psi> = cos(theta/2)|0> + e^(i phi) sin(theta/2)|1> with theta = pi/2, phi = 0.",
+          "explanation": "For theta = pi/2 and phi = 0: cos(pi/4)|0> + e^0 sin(pi/4)|1> = |+>. In Cartesian Bloch coordinates (sin theta cos phi, sin theta sin phi, cos theta), this is (1, 0, 0), i.e., the +x axis."
+        },
+        {
+          "id": "26PYC01-p5-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Quantum Gates",
+          "question": "What does applying the Hadamard gate H to the basis state |1> produce?",
+          "options": ["(1/sqrt(2))(|0> + |1>)", "i|0>", "(1/sqrt(2))(|0> - |1>)", "-|0>"],
+          "answer": 2,
+          "answerText": "(1/sqrt(2))(|0> - |1>)",
+          "hint": "Multiply the matrix H = (1/sqrt(2))[[1, 1], [1, -1]] by [0, 1]^T.",
+          "explanation": "H|1> = (1/sqrt(2)) * [1, -1]^T = (1/sqrt(2))(|0> - |1>), commonly denoted |->, which lies along the -x axis of the Bloch sphere."
+        },
+        {
+          "id": "26PYC01-p5-04",
+          "type": "mcq",
+          "difficulty": "Hard",
+          "topic": "Quantum Entanglement",
+          "question": "Starting from the product state |00>, which two-gate sequence creates the Bell entangled state (1/sqrt(2))(|00> + |11>)?",
+          "options": ["Pauli-X on q0, then Pauli-Z on q1", "Hadamard on q1, then Hadamard on q0", "CNOT(q0->q1), then Hadamard on q0", "Hadamard on q0, then CNOT(q0->q1)"],
+          "answer": 3,
+          "answerText": "Hadamard on q0, then CNOT(q0->q1)",
+          "hint": "First put the control qubit q0 into superposition, then entangle target q1 with it.",
+          "explanation": "Applying H to q0 turns |00> into (1/sqrt(2))(|00> + |10>). Next, CNOT(control=q0, target=q1) flips q1 only in the |10> branch, producing (1/sqrt(2))(|00> + |11>) = |Phi+>."
+        },
+        {
+          "id": "26PYC01-p5-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Qubits vs Classical Bits",
+          "question": "State two fundamental differences between a classical bit and a quantum bit (qubit) before measurement.",
+          "answerText": "A classical bit occupies only one discrete state (0 or 1), whereas a qubit exists in a continuous complex linear superposition alpha|0> + beta|1> (|alpha|^2 + |beta|^2 = 1). Multiple qubits can also be entangled, spanning a 2^n-dimensional Hilbert space.",
+          "hint": "Mention superposition, complex probability amplitudes, and entanglement.",
+          "explanation": "Classical bits are independent scalars in {0, 1}. Qubits carry both magnitude and relative phase (visualized on the Bloch sphere) and can exhibit non-classical correlations across registers of size n."
+        },
+        {
+          "id": "26PYC01-p5-06",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Quantum Measurements",
+          "question": "What happens to the quantum state |psi> = alpha|0> + beta|1> immediately after measuring it in the computational basis {|0>, |1>}?",
+          "answerText": "The superposition collapses irreversibly to |0> with probability |alpha|^2 or to |1> with probability |beta|^2; subsequent measurements in the same basis repeat that outcome.",
+          "hint": "Think about projective measurement (wavefunction collapse) and Born's rule.",
+          "explanation": "Quantum measurement is non-unitary and probabilistic. Although the qubit encodes continuous amplitudes alpha and beta before readout, a single measurement yields just one classical bit and destroys the prior superposition."
+        },
+        {
+          "id": "26PYC01-p5-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Quantum Gates",
+          "question": "Explain why every closed-system quantum logic gate must be reversible (unlike classical AND/OR gates).",
+          "answerText": "Because quantum evolution is described by unitary matrices U satisfying U^dagger U = I, every gate has a unique inverse U^(-1) = U^dagger, preserving total probability (norm = 1) and information.",
+          "hint": "Connect unitarity of U to invertibility and conservation of inner products.",
+          "explanation": "Classical AND/OR gates map 2 bits to 1 bit and erase input information irreversibly. Unitary matrices are always invertible and preserve vector lengths, so closed-system quantum gates can never lose information."
+        },
+        {
+          "id": "26PYC01-p5-08",
+          "type": "short",
+          "difficulty": "Hard",
+          "topic": "Challenges of Quantum Computing",
+          "question": "State three major engineering challenges hindering large-scale fault-tolerant quantum computers today.",
+          "answerText": "(1) Decoherence and short qubit coherence times from environmental noise, (2) high physical gate/readout error rates requiring massive quantum error-correction overhead, and (3) scaling control wiring and cryogenics (e.g., ~15 mK dilution refrigerators for superconducting qubits).",
+          "hint": "Think about noise, error correction (no-cloning!), and cryogenic/control scaling.",
+          "explanation": "Because the no-cloning theorem forbids simply copying unknown qubits for redundancy, protecting fragile quantum states demands complex multi-qubit error-correcting codes alongside ultra-low-temperature isolation and low-noise control electronics."
+        },
+        {
+          "id": "26PYC01-p5-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Qubit Normalization",
+          "question": "Given an unnormalized qubit state |phi> = 3|0> + 4i|1>, find (a) its normalization constant N so |psi> = N|phi> is valid, and (b) the probability of measuring |1>.",
+          "answerText": "N = 1/5 (0.2); P(|1>) = 16/25 = 0.64 (64%)",
+          "hint": "Compute <phi|phi> = |3|^2 + |4i|^2 and take its square root.",
+          "explanation": "<phi|phi> = 9 + 16 = 25, so N = 1/sqrt(25) = 1/5. Thus |psi> = (3/5)|0> + (4i/5)|1>. Probability of measuring |1> is |4i/5|^2 = 16/25 = 0.64 (and P(|0>) = 9/25 = 0.36)."
+        },
+        {
+          "id": "26PYC01-p5-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Inner Product and Orthogonality",
+          "question": "Compute the inner product <psi|phi> and the transition probability |<psi|phi>|^2 between |psi> = (1/sqrt(2))(|0> + i|1>) and |phi> = (1/sqrt(2))(|0> - i|1>).",
+          "answerText": "<psi|phi> = 0; probability = 0 (orthogonal states)",
+          "hint": "Remember to conjugate the coefficients of |psi> when forming <psi|.",
+          "explanation": "<psi| = (1/sqrt(2))[1, -i] and |phi> = (1/sqrt(2))[1, -i]^T. Thus <psi|phi> = (1/2)[1*1 + (-i)(-i)] = (1/2)[1 + i^2] = (1/2)[1 - 1] = 0. Hence |<psi|phi>|^2 = 0 — the states |+i> and |-i> are orthogonal (antipodal on the Bloch sphere's y-axis)."
+        },
+        {
+          "id": "26PYC01-p5-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Hilbert Space Scaling",
+          "question": "How many complex amplitudes are required to specify a general pure state of (a) a 5-qubit register and (b) a 10-qubit register? Calculate the ratio of their Hilbert-space dimensions.",
+          "answerText": "5 qubits: 32 amplitudes; 10 qubits: 1024 amplitudes; ratio = 32",
+          "hint": "An n-qubit register spans a Hilbert space of dimension 2^n.",
+          "explanation": "For n = 5, dim = 2^5 = 32 complex amplitudes. For n = 10, dim = 2^10 = 1024 complex amplitudes. Doubling the qubits squares the dimension: ratio = 1024 / 32 = 32 = 2^5."
+        },
+        {
+          "id": "26PYC01-p5-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Multi-Qubit State Probabilities",
+          "question": "A two-qubit register is in the normalized state |psi> = (1/2)|00> - (1/2)|01> + (i/2)|10> + (1/2)|11>. Calculate the probability that the first (left) qubit is measured as |1>, regardless of the second qubit.",
+          "answerText": "0.5 (1/2 or 50%)",
+          "hint": "Sum the squared magnitudes of all basis components whose first qubit is 1.",
+          "explanation": "The states with first qubit = 1 are |10> and |11>. Their probabilities are |i/2|^2 = 1/4 and |1/2|^2 = 1/4. Adding gives P(q0 = 1) = 1/4 + 1/4 = 1/2 = 0.5 (50%)."
+        }
+      ]
+    }
+  ]
+}

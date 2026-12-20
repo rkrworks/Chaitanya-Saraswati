@@ -5,6 +5,21 @@ import { getRootPrefix } from "../storage/progress-store.js";
 let dataPromise = null;
 /** @type {any[] | null} */
 let searchIndexCache = null;
+/** @type {Map<string, any>} */
+const practiceCache = new Map();
+
+const SHORT_FALLBACK = {
+  "26MTC01": "CNM",
+  "26PYC01": "OQT",
+  "26CSC01": "PSPC",
+  "26EGC01": "CE",
+  "26ECC40": "BES",
+  "26PYC02": "OQT Lab",
+  "26EGC02": "CS Lab",
+  "26CSC02": "PSPC Lab",
+  "26MEC02": "CAED",
+  "26ECC41": "BES Lab"
+};
 
 /**
  * Fetches and parses JSON over HTTP(S).
@@ -49,7 +64,16 @@ export function loadData() {
   const page = document.body.getAttribute("data-page") || "home";
   const courseCode = document.body.getAttribute("data-course") || "";
 
-  window.CS_DATA = { courses: null, pyq: null, materials: null, units: {}, mcq: {}, revision: {} };
+  window.CS_DATA = {
+    courses: null,
+    pyq: null,
+    materials: null,
+    units: {},
+    mcq: {},
+    revision: {},
+    practice: {},
+    loadPractice: loadPractice
+  };
 
   /** @type {Array<Promise<any>>} */
   const jobs = [
@@ -136,7 +160,16 @@ export function ensureUnitLoaded(code) {
   const root = getRootPrefix();
   return fetchJson(root + "data/units/" + code + ".json").then(function (d) {
     if (!window.CS_DATA)
-      window.CS_DATA = { courses: null, pyq: null, materials: null, units: {}, mcq: {}, revision: {} };
+      window.CS_DATA = {
+        courses: null,
+        pyq: null,
+        materials: null,
+        units: {},
+        mcq: {},
+        revision: {},
+        practice: {},
+        loadPractice: loadPractice
+      };
     window.CS_DATA.units[code] = d;
     return d;
   });
@@ -154,7 +187,16 @@ export function ensureMcqLoaded(code) {
   const root = getRootPrefix();
   return fetchJson(root + "data/mcq/" + code + ".json").then(function (d) {
     if (!window.CS_DATA)
-      window.CS_DATA = { courses: null, pyq: null, materials: null, units: {}, mcq: {}, revision: {} };
+      window.CS_DATA = {
+        courses: null,
+        pyq: null,
+        materials: null,
+        units: {},
+        mcq: {},
+        revision: {},
+        practice: {},
+        loadPractice: loadPractice
+      };
     window.CS_DATA.mcq[code] = d;
     return d;
   });
@@ -277,6 +319,128 @@ export function ensureSearchIndex() {
       });
   }
   return loadData().then(buildFallbackIndex);
+}
+
+/**
+ * Loads structured practice questions for a course from `data/practice/<code>.json`,
+ * falling back to `data/units/` + `data/mcq/` if missing or unreachable.
+ * @param {string} courseCode
+ * @returns {Promise<any>}
+ */
+export function loadPractice(courseCode) {
+  const code = String(courseCode || "").trim();
+  if (!code) return Promise.resolve({ courseCode: "", short: "", units: [] });
+  if (practiceCache.has(code)) return Promise.resolve(practiceCache.get(code));
+  if (window.CS_DATA && window.CS_DATA.practice && window.CS_DATA.practice[code]) {
+    practiceCache.set(code, window.CS_DATA.practice[code]);
+    return Promise.resolve(window.CS_DATA.practice[code]);
+  }
+
+  function buildFallbackPractice() {
+    return Promise.all([
+      ensureUnitLoaded(code).catch(function (err) {
+        reportError("practice:fallback-units", err);
+        return null;
+      }),
+      ensureMcqLoaded(code).catch(function (err) {
+        reportError("practice:fallback-mcq", err);
+        return null;
+      })
+    ]).then(function (pair) {
+      const unitData = pair[0];
+      const mcqData = pair[1];
+      const courseMeta =
+        window.CS_DATA && window.CS_DATA.courses && Array.isArray(window.CS_DATA.courses.courses)
+          ? window.CS_DATA.courses.courses.find(function (c) {
+              return c.code === code;
+            })
+          : null;
+      const shortName = (courseMeta && courseMeta.short) || SHORT_FALLBACK[code] || code;
+      const unitMap = new Map();
+      if (unitData && Array.isArray(unitData.units)) {
+        unitData.units.forEach(function (u) {
+          const uNum = Number(u.unit) || 1;
+          const qs = [];
+          (u.questionBank || []).forEach(function (q, idx) {
+            qs.push({
+              id: q.id || code + "-fb-qb-" + uNum + "-" + (idx + 1),
+              type: "short",
+              difficulty: "Medium",
+              topic: q.topic || u.title || "Core Concept",
+              question: q.question || "",
+              answerText: q.answer || q.solution || "",
+              hint: q.hint || "",
+              explanation: q.explanation || q.solution || ""
+            });
+          });
+          unitMap.set(uNum, { unit: uNum, title: u.title || "Unit " + uNum, questions: qs });
+        });
+      }
+      if (mcqData && Array.isArray(mcqData.questions)) {
+        mcqData.questions.forEach(function (m, idx) {
+          const uNum = Number(m.unit) || 1;
+          if (!unitMap.has(uNum)) {
+            unitMap.set(uNum, { unit: uNum, title: "Unit " + uNum, questions: [] });
+          }
+          const ansIdx = typeof m.answer === "number" ? m.answer : 0;
+          const opts = Array.isArray(m.options) ? m.options : [];
+          unitMap.get(uNum).questions.push({
+            id: m.id || code + "-fb-mcq-" + uNum + "-" + (idx + 1),
+            type: "mcq",
+            difficulty: m.difficulty || "Medium",
+            topic: m.topic || "Practice",
+            question: m.question || "",
+            options: opts,
+            answer: ansIdx,
+            answerText: opts[ansIdx] !== undefined ? String(opts[ansIdx]) : "",
+            hint: "",
+            explanation: m.explanation || ""
+          });
+        });
+      }
+      const units = Array.from(unitMap.values()).sort(function (a, b) {
+        return Number(a.unit) - Number(b.unit);
+      });
+      const result = { courseCode: code, short: shortName, units: units, isFallback: true };
+      practiceCache.set(code, result);
+      if (window.CS_DATA) {
+        if (!window.CS_DATA.practice) window.CS_DATA.practice = {};
+        window.CS_DATA.practice[code] = result;
+      }
+      return result;
+    });
+  }
+
+  if (location.protocol === "file:") {
+    return buildFallbackPractice();
+  }
+
+  const root = getRootPrefix();
+  const url = root + "data/practice/" + encodeURIComponent(code) + ".json";
+  return fetchJson(url)
+    .then(function (data) {
+      if (!data || !Array.isArray(data.units)) {
+        return buildFallbackPractice();
+      }
+      const sortedUnits = data.units.slice().sort(function (a, b) {
+        return Number(a.unit) - Number(b.unit);
+      });
+      const normalized = {
+        courseCode: data.courseCode || code,
+        short: data.short || SHORT_FALLBACK[code] || code,
+        units: sortedUnits
+      };
+      practiceCache.set(code, normalized);
+      if (window.CS_DATA) {
+        if (!window.CS_DATA.practice) window.CS_DATA.practice = {};
+        window.CS_DATA.practice[code] = normalized;
+      }
+      return normalized;
+    })
+    .catch(function (err) {
+      reportError("data:practice:" + code, err);
+      return buildFallbackPractice();
+    });
 }
 
 /**

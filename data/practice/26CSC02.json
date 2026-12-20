@@ -1,0 +1,314 @@
+{
+  "courseCode": "26CSC02",
+  "short": "PSPC Lab",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Module 1: Environment, Operators, Control Flow, Functions & Arrays (Exps 1-6)",
+      "questions": [
+        {
+          "id": "26CSC02-p1-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "GCC Toolchain",
+          "question": "Which GCC flag enables a standard set of helpful warnings (such as uninitialized variables and format mismatches) during lab compilation?",
+          "options": [
+            "-o",
+            "-Wall",
+            "-E",
+            "-c"
+          ],
+          "answer": 1,
+          "answerText": "-Wall",
+          "hint": "This flag asks GCC to turn on 'all' common warning checks.",
+          "explanation": "Running 'gcc -Wall -Wextra prog.c -o prog' catches subtle logic bugs early before execution; -o sets output name, -E stops after preprocessing, and -c compiles without linking."
+        },
+        {
+          "id": "26CSC02-p1-02",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Operators",
+          "question": "In C, what is the output of: int a = 7, b = 2; printf(\"%.1f\", (float)(a / b)); ?",
+          "options": [
+            "3.5",
+            "3.0",
+            "4.0",
+            "Compiler error"
+          ],
+          "answer": 1,
+          "answerText": "3.0",
+          "hint": "Look closely at the parentheses around (a / b) before the cast executes.",
+          "explanation": "Because both a and b are ints, (a / b) performs integer division first giving 3; casting 3 to float afterward prints 3.0. To get 3.5, write (float)a / b."
+        },
+        {
+          "id": "26CSC02-p1-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Control Flow",
+          "question": "How many times does the body of a do-while loop execute if its condition evaluates to false on the very first check?",
+          "options": [
+            "0 times",
+            "1 time",
+            "2 times",
+            "Infinite times"
+          ],
+          "answer": 1,
+          "answerText": "1 time",
+          "hint": "Is do-while an entry-controlled or exit-controlled loop?",
+          "explanation": "A do-while loop is exit-controlled: its body runs first, and the condition is checked afterward, guaranteeing at least one execution."
+        },
+        {
+          "id": "26CSC02-p1-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Bitwise Swap",
+          "question": "When swapping two variables via XOR (a ^= b; b ^= a; a ^= b;), in which situation does the trick FAIL and zero out the value?",
+          "options": [
+            "When a is negative",
+            "When a and b are both even",
+            "When a and b refer to the exact same memory location (aliased)",
+            "When a is larger than b"
+          ],
+          "answer": 2,
+          "answerText": "When a and b refer to the exact same memory location (aliased)",
+          "hint": "Evaluate x ^= x for any integer x.",
+          "explanation": "If a and b alias the same address (e.g., swapping arr[i] with arr[i]), the very first statement sets that location to x ^ x = 0, destroying the value."
+        },
+        {
+          "id": "26CSC02-p1-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Operators",
+          "question": "Differentiate between the bitwise AND operator (&) and the logical AND operator (&&) in C with a brief example.",
+          "answerText": "& operates bit-by-bit on integer representations without short-circuiting (e.g., 6 & 3 == 2); && evaluates truthiness (zero vs non-zero) with short-circuiting and returns 0 or 1 (e.g., 6 && 3 == 1).",
+          "hint": "Compare bit-level manipulation versus boolean short-circuit evaluation.",
+          "explanation": "Because && short-circuits, expressions like (d != 0 && n / d > 2) safely skip division by zero. Using & instead would evaluate both operands and risk crashing."
+        },
+        {
+          "id": "26CSC02-p1-06",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Control Flow",
+          "question": "What happens if you omit 'break;' at the end of a matching case inside a C switch statement?",
+          "answerText": "Execution falls through into subsequent case bodies until a break statement or the closing brace of switch is reached.",
+          "hint": "Remember C switch cases act as jump labels, not isolated blocks.",
+          "explanation": "Intentional fall-through can group cases (e.g., case 'a': case 'e':), but omitting break accidentally causes unwanted code from lower cases to execute too."
+        },
+        {
+          "id": "26CSC02-p1-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "2D Arrays",
+          "question": "Why must a function parameter receiving a 2D array specify the column count (e.g., int a[][10]) even though the row count can be omitted?",
+          "answerText": "Because C stores 2D arrays in row-major order, the compiler needs the column width to calculate the byte offset of a[i][j] = base + (i * COLS + j) * sizeof(int).",
+          "hint": "Write down the address arithmetic formula for accessing element (i, j) in contiguous memory.",
+          "explanation": "Without knowing how many columns make up one row, the compiler cannot know how far to jump in memory when incrementing row index i."
+        },
+        {
+          "id": "26CSC02-p1-08",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Recursion",
+          "question": "State the two essential components of a terminating recursive function and describe what happens if the base case is missing.",
+          "answerText": "1) A base case returning directly without recursing; 2) A recursive step that shrinks the problem toward the base case. Without a base case, call frames fill the stack until a stack overflow crash occurs.",
+          "hint": "Think about stack memory consumption during nested calls.",
+          "explanation": "Every active call pushes a stack frame (parameters, locals, return address). Infinite recursion exhausts the fixed call stack, typically triggering a segmentation fault."
+        },
+        {
+          "id": "26CSC02-p1-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Bitwise Trace",
+          "question": "Trace the output of the following C snippet: int x = 12, y = 10; printf(\"%d %d %d\", x | y, x ^ y, y >> 1);",
+          "answerText": "14 6 5",
+          "hint": "Write 12 as 1100 and 10 as 1010 in 4-bit binary.",
+          "explanation": "1100 | 1010 = 1110 (14); 1100 ^ 1010 = 0110 (6); 1010 >> 1 = 0101 (5). Hence output is '14 6 5'."
+        },
+        {
+          "id": "26CSC02-p1-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Recursion Trace",
+          "question": "Trace Euclid's recursive gcd(a, b) = (b == 0) ? a : gcd(b, a % b) for gcd(84, 30) and count the total number of function calls (including the base call).",
+          "answerText": "GCD = 6; 4 function calls",
+          "hint": "List each (a, b) pair until b becomes 0.",
+          "explanation": "Call 1: gcd(84, 30) -> Call 2: gcd(30, 24) -> Call 3: gcd(24, 6) -> Call 4: gcd(6, 0) returns 6. Total = 4 calls."
+        },
+        {
+          "id": "26CSC02-p1-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "2D Arrays",
+          "question": "To multiply matrix A of size 3x4 with matrix B of size 4x2, what is the dimension of result matrix C, and how many scalar multiplications are performed by the standard triple-nested loop?",
+          "answerText": "Dimension 3x2; 24 scalar multiplications",
+          "hint": "Each entry of C (m x q) computes a dot product of length n.",
+          "explanation": "For A(m x n) * B(n x q), C has dimensions m x q = 3 x 2 (6 entries). Each entry requires n = 4 multiplications, totaling 3 * 2 * 4 = 24 multiplications."
+        },
+        {
+          "id": "26CSC02-p1-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "1D Array In-Place Trace",
+          "question": "Write the array state after executing an in-place reverse loop (swapping a[i] and a[n-1-i] for i = 0; i < n/2; i++) on a = {11, 22, 33, 44, 55} (n = 5), and state how many swaps occur.",
+          "answerText": "{55, 44, 33, 22, 11}; 2 swaps",
+          "hint": "Remember integer division 5 / 2 = 2, leaving the middle element untouched.",
+          "explanation": "i = 0 swaps a[0] and a[4] -> {55, 22, 33, 44, 11}. i = 1 swaps a[1] and a[3] -> {55, 44, 33, 22, 11}. Loop terminates because n/2 = 2; total swaps = 2."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Module 2: Strings, Sorting/Searching, Pointers, Structures & Files (Exps 7-11)",
+      "questions": [
+        {
+          "id": "26CSC02-p2-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Strings",
+          "question": "What does strcmp(\"apple\", \"apricot\") return in C?",
+          "options": [
+            "0",
+            "A negative integer",
+            "A positive integer",
+            "1 (true)"
+          ],
+          "answer": 1,
+          "answerText": "A negative integer",
+          "hint": "Compare the first mismatching characters using their ASCII order.",
+          "explanation": "'a'=='a' and 'p'=='p', then 'p' (ASCII 112) < 'r' (ASCII 114), so strcmp returns a negative value (typically 'p' - 'r' = -2)."
+        },
+        {
+          "id": "26CSC02-p2-02",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Pointers & DMA",
+          "question": "How does calloc(n, sizeof(int)) differ from malloc(n * sizeof(int))?",
+          "options": [
+            "calloc allocates memory on the stack instead of the heap",
+            "calloc zero-initializes all allocated bytes; malloc leaves them uninitialized",
+            "calloc automatically frees itself at the end of the loop",
+            "malloc cannot allocate arrays of structs"
+          ],
+          "answer": 1,
+          "answerText": "calloc zero-initializes all allocated bytes; malloc leaves them uninitialized",
+          "hint": "Think of the 'c' in calloc as 'clear' (contiguous cleared allocation).",
+          "explanation": "Both return a void* to heap memory (or NULL on failure) that must be freed with free(). calloc zeroes every byte, whereas malloc contains indeterminate garbage values."
+        },
+        {
+          "id": "26CSC02-p2-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Binary Search",
+          "question": "Why is mid = low + (high - low) / 2 preferred over mid = (low + high) / 2 when implementing Binary Search?",
+          "options": [
+            "It cuts the number of loop iterations in half",
+            "It works on unsorted arrays",
+            "It prevents signed integer overflow when low and high are very large",
+            "It rounds upward instead of downward"
+          ],
+          "answer": 2,
+          "answerText": "It prevents signed integer overflow when low and high are very large",
+          "hint": "Consider what happens if low + high exceeds INT_MAX.",
+          "explanation": "Mathematically identical, low + (high - low) / 2 never computes a sum larger than high, avoiding undefined signed integer overflow on large arrays."
+        },
+        {
+          "id": "26CSC02-p2-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "File Handling",
+          "question": "What happens when you call fopen(\"report.txt\", \"w\") on a file that already exists and contains data?",
+          "options": [
+            "It fails and returns NULL",
+            "It appends new writes after existing data",
+            "It truncates (erases) existing contents to zero length",
+            "It opens the file read-only"
+          ],
+          "answer": 2,
+          "answerText": "It truncates (erases) existing contents to zero length",
+          "hint": "Contrast mode \"w\" with mode \"a\".",
+          "explanation": "Write mode (\"w\") creates a new file or immediately truncates an existing file. Use \"a\" to append safely without discarding prior content."
+        },
+        {
+          "id": "26CSC02-p2-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Pointers",
+          "question": "Explain the difference between a NULL pointer and a dangling pointer in C.",
+          "answerText": "A NULL pointer explicitly points to no valid address (safe to check with ptr == NULL); a dangling pointer still holds the address of freed or out-of-scope memory, causing undefined behavior if dereferenced.",
+          "hint": "Think about setting ptr = NULL immediately after free(ptr).",
+          "explanation": "After calling free(ptr), assigning ptr = NULL eliminates the dangling pointer so future checks catch invalid access reliably."
+        },
+        {
+          "id": "26CSC02-p2-06",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Sorting",
+          "question": "Compare Bubble Sort and Selection Sort in terms of worst-case comparisons and worst-case swaps on n elements.",
+          "answerText": "Both perform O(n^2) comparisons (~n(n-1)/2). Bubble Sort can perform up to O(n^2) swaps, while Selection Sort performs at most (n - 1) swaps, i.e., O(n).",
+          "hint": "Count how many swaps Selection Sort executes per outer pass.",
+          "explanation": "Selection Sort tracks the minimum index during the inner scan and swaps only once per pass, minimizing memory writes compared to Bubble Sort."
+        },
+        {
+          "id": "26CSC02-p2-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Structures",
+          "question": "What is structure padding in C, and why might sizeof(struct { char a; int b; }) be 8 bytes instead of 5?",
+          "answerText": "The compiler inserts unused padding bytes between members (and at the end) to align fields like int on natural word boundaries (e.g., 4-byte multiples) for faster CPU access.",
+          "hint": "Consider alignment requirements for a 4-byte integer after a 1-byte char.",
+          "explanation": "On typical 32/64-bit targets, 3 padding bytes follow 'char a' so 'int b' starts at offset 4, bringing total size to 1 + 3 + 4 = 8 bytes."
+        },
+        {
+          "id": "26CSC02-p2-08",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Random File Access",
+          "question": "Briefly explain the purpose of fseek() and ftell() when working with binary files in Exp 11.",
+          "answerText": "fseek(fp, offset, origin) repositions the file pointer relative to SEEK_SET, SEEK_CUR, or SEEK_END for random access; ftell(fp) returns the current byte offset from the start of the file.",
+          "hint": "Think how you jump directly to record #k or measure total file size.",
+          "explanation": "Combining fseek(fp, 0, SEEK_END) followed by ftell(fp) gives file size in bytes, while fseek(fp, k * sizeof(Rec), SEEK_SET) enables O(1) record jumps."
+        },
+        {
+          "id": "26CSC02-p2-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Strings",
+          "question": "A character array is declared as char s[] = \"CBIT\"; What are the values of strlen(s) and sizeof(s)?",
+          "answerText": "strlen(s) = 4; sizeof(s) = 5",
+          "hint": "Remember the hidden terminating null character '\\0'.",
+          "explanation": "strlen() counts characters before '\\0' (C, B, I, T -> 4), whereas sizeof(s) counts all bytes allocated including the null terminator '\\0' -> 5."
+        },
+        {
+          "id": "26CSC02-p2-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Selection Sort Trace",
+          "question": "Show the array state after the first TWO outer passes of ascending Selection Sort on {29, 10, 14, 37, 13}, and state how many comparisons occurred during those two passes.",
+          "answerText": "After pass 1: {10, 29, 14, 37, 13}; after pass 2: {10, 13, 14, 37, 29}; 7 comparisons total",
+          "hint": "Pass 1 scans indices 1..4 (4 comparisons); pass 2 scans indices 2..4 (3 comparisons).",
+          "explanation": "Pass 1 (i=0): min is 10 at index 1; swap with 29 -> {10, 29, 14, 37, 13} (4 comparisons). Pass 2 (i=1): min is 13 at index 4; swap with 29 -> {10, 13, 14, 37, 29} (3 comparisons). Total = 7."
+        },
+        {
+          "id": "26CSC02-p2-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Binary Search Trace",
+          "question": "Trace iterative Binary Search for key = 42 in arr = {5, 12, 18, 25, 31, 42, 56} (indices 0..6). List (low, high, mid, arr[mid]) at every step until found.",
+          "answerText": "Step 1: (0, 6, 3, 25); Step 2: (4, 6, 5, 42) -> Found at index 5 in 2 comparisons",
+          "hint": "Start with low = 0, high = 6 and shift low to mid + 1 when key > arr[mid].",
+          "explanation": "Step 1: mid = (0+6)/2 = 3, arr[3] = 25 < 42, so low = 4. Step 2: mid = 4 + (6-4)/2 = 5, arr[5] = 42 == key. Found at index 5."
+        },
+        {
+          "id": "26CSC02-p2-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Pointer Arithmetic",
+          "question": "Assuming 4-byte ints starting at address 2000 for int a[5] = {10, 20, 30, 40, 50}; int *p = a + 1; what are (a) the value of *p, (b) the address (p + 2), and (c) the value of p[3]?",
+          "answerText": "(a) *p = 20; (b) p + 2 = 2012; (c) p[3] = 50",
+          "hint": "Each pointer increment scales by sizeof(int) = 4 bytes.",
+          "explanation": "p = a + 1 points to a[1] (address 2004), so *p = 20. Address p + 2 = 2004 + 2 * 4 = 2012 (which is a[3]). p[3] = *(p + 3) = a[4] = 50."
+        }
+      ]
+    }
+  ]
+}

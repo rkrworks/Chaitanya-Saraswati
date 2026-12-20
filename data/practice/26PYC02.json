@@ -1,0 +1,314 @@
+{
+  "courseCode": "26PYC02",
+  "short": "OQT Lab",
+  "units": [
+    {
+      "unit": 1,
+      "title": "Module 1: Error Analysis, Wave Optics, Lasers & Fiber Optics (Exps 1-8)",
+      "questions": [
+        {
+          "id": "26PYC02-p1-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Error Analysis",
+          "question": "In Exp 1 (Torsional Pendulum), if the standard deviation across N = 9 independent trials is 0.06 s, what is the standard error of the mean?",
+          "options": [
+            "0.0067 s",
+            "0.02 s",
+            "0.06 s",
+            "0.18 s"
+          ],
+          "answer": 1,
+          "answerText": "0.02 s",
+          "hint": "Divide the standard deviation by the square root of the number of trials.",
+          "explanation": "Standard error of the mean = sigma / sqrt(N) = 0.06 / sqrt(9) = 0.06 / 3 = 0.02 s."
+        },
+        {
+          "id": "26PYC02-p1-02",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Newton's Rings",
+          "question": "Why does the central spot appear dark in reflected Newton's rings with an air film between the plano-convex lens and flat glass plate?",
+          "options": [
+            "The glass plate absorbs all incident sodium light",
+            "Ray reflected from the lower glass surface undergoes a pi phase shift at t = 0",
+            "Refraction inside the lens causes destructive polarization",
+            "The air film thickness equals half a wavelength at contact"
+          ],
+          "answer": 1,
+          "answerText": "Ray reflected from the lower glass surface undergoes a pi phase shift at t = 0",
+          "hint": "Think about reflection from a rarer-to-denser interface when film thickness approaches zero.",
+          "explanation": "At the point of contact t = 0, the optical path difference is solely due to the extra lambda/2 (pi radian) phase change upon reflection at the air-to-glass (rarer-to-denser) lower boundary, yielding destructive interference (dark center)."
+        },
+        {
+          "id": "26PYC02-p1-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Single Slit Diffraction",
+          "question": "When the adjustable slit width 'a' is gradually narrowed in the single-slit laser diffraction experiment (Exp 3), what happens to the central bright maximum?",
+          "options": [
+            "It becomes narrower and dimmer",
+            "It remains unchanged in width",
+            "It spreads wider across the screen",
+            "It splits into two identical central maxima"
+          ],
+          "answer": 2,
+          "answerText": "It spreads wider across the screen",
+          "hint": "Recall the inverse relation between slit width 'a' and minimum position y_1 = lambda * D / a.",
+          "explanation": "The angular half-width of the central maximum satisfies sin(theta_1) = lambda / a. Reducing 'a' increases theta_1, causing the central maximum (2 * y_1) to spread wider."
+        },
+        {
+          "id": "26PYC02-p1-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Optical Fiber",
+          "question": "If light is launched into an optical fiber at an incidence angle greater than its acceptance angle theta_a, the ray will:",
+          "options": [
+            "Undergo total internal reflection with zero loss",
+            "Refract out of the core into the cladding and attenuate",
+            "Reverse direction back to the laser source immediately",
+            "Travel faster than the speed of light in vacuum"
+          ],
+          "answer": 1,
+          "answerText": "Refract out of the core into the cladding and attenuate",
+          "hint": "Compare the resulting core-cladding angle with the critical angle.",
+          "explanation": "Launching beyond theta_a makes the internal angle at the core-cladding boundary smaller than the critical angle, violating total internal reflection so energy leaks into the cladding."
+        },
+        {
+          "id": "26PYC02-p1-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Error Analysis",
+          "question": "Distinguish between systematic error and random error in optical lab measurements, giving one lab example of each.",
+          "answerText": "Systematic error causes a consistent bias in one direction (e.g., zero error in a vernier scale); random error fluctuates unpredictably around the true value (e.g., stopwatch reaction-time scatter).",
+          "hint": "Think of repeatable offset errors vs unpredictable trial-to-trial fluctuations.",
+          "explanation": "Systematic errors shift every reading consistently (calibration offset, backlash, zero error) and cannot be reduced by averaging. Random errors scatter symmetrically due to environmental noise or human reaction time and decrease as 1/sqrt(N) with repeated trials."
+        },
+        {
+          "id": "26PYC02-p1-06",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Spectrometer & Grating",
+          "question": "Why are both left and right vernier window readings recorded for each spectral line in the diffraction grating experiment?",
+          "answerText": "Averaging diametrically opposite vernier readings cancels out eccentricity error between the spectrometer prism table/scale axis and the rotation center.",
+          "hint": "Consider what happens if the circular scale center does not perfectly coincide with the pivot.",
+          "explanation": "Even a slight mechanical offset (eccentricity) makes one vernier read slightly high and the opposite vernier (180 deg away) read equally low. Averaging both removes this geometric error."
+        },
+        {
+          "id": "26PYC02-p1-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Double Slit",
+          "question": "State the condition that produces a 'missing order' in a double-slit diffraction pattern.",
+          "answerText": "When the ratio (a + b) / a = m / p is an integer, the m-th interference maximum coincides with the p-th single-slit diffraction minimum and vanishes.",
+          "hint": "Equate the interference maximum angle and the single-slit minimum angle.",
+          "explanation": "Interference maxima occur at (a + b) sin(theta) = m lambda and diffraction minima occur at a sin(theta) = p lambda, where a is slit width and b is opaque separation. Dividing gives (a + b)/a = m/p; for example, if b = a, orders m = 2, 4, 6... are missing."
+        },
+        {
+          "id": "26PYC02-p1-08",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Fiber Losses",
+          "question": "List three physical mechanisms responsible for power loss (attenuation) in a step-index optical fiber measured in Exp 8.",
+          "answerText": "Rayleigh scattering, material absorption (OH- ions and impurities), and bending losses (macro-bending and micro-bending).",
+          "hint": "Include intrinsic glass effects as well as mechanical curvature effects.",
+          "explanation": "Intrinsic losses arise from Rayleigh scattering (proportional to 1/lambda^4) and infrared/impurity absorption. Extrinsic losses arise from macro-bends (tight winding radius violating TIR) and micro-bends from jacket stress."
+        },
+        {
+          "id": "26PYC02-p1-09",
+          "type": "numerical",
+          "difficulty": "Easy",
+          "topic": "Newton's Rings",
+          "question": "In a Newton's rings setup with sodium light (lambda = 589.3 nm), the squared diameters satisfy D_14^2 - D_4^2 = 0.236 cm^2. Calculate the radius of curvature R of the plano-convex lens.",
+          "answerText": "R = 100.1 cm (approx. 1.00 m)",
+          "hint": "Use R = (D_{n+p}^2 - D_n^2) / (4 p lambda) with consistent centimeter units.",
+          "explanation": "Here p = 14 - 4 = 10, lambda = 589.3 nm = 5.893e-5 cm, and D_14^2 - D_4^2 = 0.236 cm^2. R = 0.236 / (4 * 10 * 5.893e-5) = 0.236 / 0.0023572 = 100.12 cm (~1.00 m)."
+        },
+        {
+          "id": "26PYC02-p1-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Diffraction Grating",
+          "question": "A diffraction grating has 6000 lines/cm. The first-order yellow spectral line of mercury is observed at theta = 20.3 deg (sin 20.3 deg = 0.3469). Find the wavelength in nm.",
+          "answerText": "578.2 nm",
+          "hint": "Convert grating density N from lines/cm to lines/m and apply lambda = sin(theta) / (N * n).",
+          "explanation": "N = 6000 lines/cm = 6.0e5 lines/m, n = 1. lambda = 0.3469 / (6.0e5 * 1) = 5.7817e-7 m = 578.2 nm (close to the Hg yellow doublet at 577/579 nm)."
+        },
+        {
+          "id": "26PYC02-p1-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Optical Fiber",
+          "question": "In Exp 7, the laser cone exiting an optical fiber forms a circular spot of diameter W = 4.0 cm on a screen placed L = 6.0 cm from the fiber tip. Calculate NA and the acceptance angle.",
+          "answerText": "NA = 0.316; theta_a = 18.4 deg",
+          "hint": "Substitute W and L into NA = W / sqrt(4 L^2 + W^2).",
+          "explanation": "4 L^2 + W^2 = 4(36) + 16 = 160. NA = 4.0 / sqrt(160) = 4.0 / 12.649 = 0.3162. Acceptance angle theta_a = arcsin(0.3162) = 18.43 deg."
+        },
+        {
+          "id": "26PYC02-p1-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Fiber Losses",
+          "question": "An optical fiber outputs 120 uW through a 2 m sample and 75 uW through a 12 m sample of the same fiber. Calculate the attenuation coefficient alpha in dB/m and in dB/km.",
+          "answerText": "0.204 dB/m (204 dB/km)",
+          "hint": "Divide the dB loss 10 log10(P1 / P2) by the length difference (L2 - L1).",
+          "explanation": "Total loss = 10 log10(120 / 75) = 10 log10(1.6) = 2.041 dB over Delta L = 12 - 2 = 10 m. Therefore alpha = 2.041 / 10 = 0.204 dB/m = 204.1 dB/km."
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Module 2: Quantum & Semiconductor Device Labs (Exps 9-15)",
+      "questions": [
+        {
+          "id": "26PYC02-p2-01",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "Planck's Constant",
+          "question": "In the V_s versus frequency (nu) graph plotted in Exp 9 (Photocell), what physical quantity does the x-intercept represent?",
+          "options": [
+            "Planck's constant h",
+            "Threshold frequency nu_0",
+            "Maximum kinetic energy",
+            "Saturation photocurrent"
+          ],
+          "answer": 1,
+          "answerText": "Threshold frequency nu_0",
+          "hint": "Set stopping potential V_s = 0 in e V_s = h nu - h nu_0.",
+          "explanation": "When V_s = 0, photoelectrons are barely emitted with zero kinetic energy, giving h nu = phi = h nu_0. Thus the x-intercept equals the threshold frequency nu_0."
+        },
+        {
+          "id": "26PYC02-p2-02",
+          "type": "mcq",
+          "difficulty": "Easy",
+          "topic": "P-N Junction Diode",
+          "question": "Why is the dynamic (AC) resistance r_ac of a forward-biased P-N diode smaller than its static (DC) resistance R_dc above the knee voltage?",
+          "options": [
+            "The I-V curve rises steeply, so Delta V / Delta I is smaller than V / I",
+            "Reverse leakage current cancels the forward current",
+            "Static resistance ignores junction capacitance",
+            "Dynamic resistance is measured in reverse bias only"
+          ],
+          "answer": 0,
+          "answerText": "The I-V curve rises steeply, so Delta V / Delta I is smaller than V / I",
+          "hint": "Compare the slope of the tangent line with the slope of a line from the origin.",
+          "explanation": "Because current increases exponentially with voltage after the knee, the local tangent slope dI/dV is much steeper than the chord slope I/V from the origin; taking reciprocals gives r_ac < R_dc."
+        },
+        {
+          "id": "26PYC02-p2-03",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Hall Effect",
+          "question": "In Exp 13 (Hall Effect), how can you experimentally distinguish an n-type semiconductor specimen from a p-type specimen?",
+          "options": [
+            "By observing the polarity (sign) of the transverse Hall voltage V_H",
+            "By measuring only the DC resistance with an ohmmeter",
+            "By checking which side heats up faster",
+            "By verifying that V_H is independent of magnetic field B"
+          ],
+          "answer": 0,
+          "answerText": "By observing the polarity (sign) of the transverse Hall voltage V_H",
+          "hint": "Electrons and holes deflect to the same side under the Lorentz force, producing opposite charges there.",
+          "explanation": "Because majority carriers of opposite sign move in opposite drift directions for the same conventional current I, the Lorentz force deflects both to the same face, creating a negative Hall voltage (negative R_H) for n-type and positive V_H (positive R_H) for p-type."
+        },
+        {
+          "id": "26PYC02-p2-04",
+          "type": "mcq",
+          "difficulty": "Medium",
+          "topic": "Solar Cell",
+          "question": "For a practical solar cell evaluated in Exp 15, how do series resistance (R_s) and shunt resistance (R_sh) affect its Fill Factor?",
+          "options": [
+            "Ideal cell has low R_s (near 0) and high R_sh (near infinity) for maximum FF",
+            "Ideal cell has high R_s and low R_sh for maximum FF",
+            "Fill Factor depends only on incident color, not resistances",
+            "Making R_s equal to R_sh maximizes Fill Factor"
+          ],
+          "answer": 0,
+          "answerText": "Ideal cell has low R_s (near 0) and high R_sh (near infinity) for maximum FF",
+          "hint": "Series resistance drops voltage under load; shunt resistance leaks current across the junction.",
+          "explanation": "A small series resistance minimizes internal I^2 R_s voltage drops and a very large shunt resistance suppresses leakage paths, keeping the I-V curve rectangular so Fill Factor approaches its maximum."
+        },
+        {
+          "id": "26PYC02-p2-05",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Particle in a Box",
+          "question": "Why is the ground-state energy E_1 of a particle confined in a 1D infinite square well strictly greater than zero?",
+          "answerText": "Because confinement imposes a finite position uncertainty (Delta x <= L), the Heisenberg uncertainty principle requires non-zero minimum momentum and therefore non-zero kinetic energy.",
+          "hint": "Consider what Delta p would be if E_1 = 0 inside a finite box width L.",
+          "explanation": "Setting n = 0 gives psi(x) = 0 everywhere (particle doesn't exist). Physically, localizing a particle within L forces Delta p >= hbar / (2L), preventing zero kinetic energy (zero-point energy E_1 = h^2 / (8 m L^2) > 0)."
+        },
+        {
+          "id": "26PYC02-p2-06",
+          "type": "short",
+          "difficulty": "Easy",
+          "topic": "Energy Gap",
+          "question": "Why does the reverse saturation current I_s of a semiconductor diode rise rapidly when heated in an oil bath during Exp 11?",
+          "answerText": "Heating supplies thermal energy to break more covalent bonds, exponentially increasing the thermally generated minority carrier concentration that drives I_s.",
+          "hint": "Relate minority carrier density to the Boltzmann factor exp(-E_g / (2 k_B T)).",
+          "explanation": "Reverse saturation current is controlled by thermally generated electron-hole pairs proportional to exp(-E_g / (k_B T)). Raising T strongly boosts minority carriers, making the slope of log10(I_s) vs 1/T directly proportional to E_g."
+        },
+        {
+          "id": "26PYC02-p2-07",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "LED Characteristics",
+          "question": "Explain why a blue LED requires a higher forward turn-on voltage than a red LED in Exp 14.",
+          "answerText": "Blue photons have shorter wavelength and higher energy (E = h c / lambda), so the blue LED semiconductor requires a wider bandgap E_g and hence a larger threshold voltage V_th ~ E_g / e.",
+          "hint": "Compare photon energies around 460 nm (blue) versus 650 nm (red).",
+          "explanation": "Radiative recombination emits photons of energy h c / lambda approximately equal to the semiconductor bandgap E_g. Since blue light (~2.7 eV) has higher energy than red (~1.9 eV), electrons must overcome a larger barrier voltage (~2.6-3.2 V vs ~1.8-2.0 V)."
+        },
+        {
+          "id": "26PYC02-p2-08",
+          "type": "short",
+          "difficulty": "Medium",
+          "topic": "Solar Cell",
+          "question": "Why is the solar cell evaluated without an external DC bias supply in Exp 15?",
+          "answerText": "A solar cell operates in photovoltaic mode (fourth quadrant), directly converting incident photon energy into electrical power across a passive variable load resistor.",
+          "hint": "Distinguish between generating power and consuming power from a supply.",
+          "explanation": "Illuminating the P-N junction creates electron-hole pairs swept by the built-in electric field, self-generating a forward photovoltage and driving current through a variable load from short circuit (R=0) to open circuit (R=infinity)."
+        },
+        {
+          "id": "26PYC02-p2-09",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Planck's Constant",
+          "question": "In a photocell lab, stopping potential is 0.65 V for green light (lambda = 546 nm) and 1.25 V for violet light (lambda = 436 nm). Estimate Planck's constant h from these two points.",
+          "answerText": "h = 6.91e-34 J*s (approx. 6.9e-34 J*s)",
+          "hint": "Compute frequency nu = c / lambda for both wavelengths, then h = e * (Delta V_s / Delta nu).",
+          "explanation": "nu_1 = 3e8 / 5.46e-7 = 5.495e14 Hz; nu_2 = 3e8 / 4.36e-7 = 6.881e14 Hz. Delta nu = 1.386e14 Hz, Delta V_s = 0.60 V. Slope = 0.60 / 1.386e14 = 4.329e-15 V*s. h = 1.602e-19 * 4.329e-15 = 6.935e-34 J*s (or 6.91e-34 J*s using c = 2.998e8)."
+        },
+        {
+          "id": "26PYC02-p2-10",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Hall Effect",
+          "question": "A Germanium wafer of thickness t = 0.4 mm carries I = 8 mA in a transverse magnetic field B = 0.5 T and develops a Hall voltage V_H = 1.5 mV. Calculate the Hall coefficient R_H and carrier concentration n.",
+          "answerText": "R_H = 1.5e-4 m^3/C; n = 4.16e22 m^-3",
+          "hint": "First calculate R_H = (V_H * t) / (I * B), then n = 1 / (|R_H| * e).",
+          "explanation": "R_H = (1.5e-3 * 0.4e-3) / (8e-3 * 0.5) = 6e-7 / 4e-3 = 1.5e-4 m^3/C. Carrier concentration n = 1 / (1.5e-4 * 1.602e-19) = 4.16e22 m^-3."
+        },
+        {
+          "id": "26PYC02-p2-11",
+          "type": "numerical",
+          "difficulty": "Medium",
+          "topic": "Energy Gap",
+          "question": "In Exp 11, a plot of log10(I_s) versus 1000/T (in K^-1) for a Germanium diode yields a straight line with slope m = -1.78. Estimate the energy gap E_g in eV. (Take k_B = 1.38e-23 J/K, 1 eV = 1.60e-19 J.)",
+          "answerText": "E_g = 0.71 eV",
+          "hint": "Account for both the base-10 log factor (2.303) and the 1000/T scaling on the x-axis.",
+          "explanation": "Since ln(I_s) = const - E_g / (2 k_B T), log10(I_s) = const - [E_g / (2 * 2.303 * k_B * 1000)] * (1000/T). Thus E_g = 2 * 2.303 * k_B * 1000 * |slope| = 2 * 2.303 * 1.38e-23 * 1000 * 1.78 = 1.131e-19 J = 0.707 eV (~0.71 eV, matching Ge)."
+        },
+        {
+          "id": "26PYC02-p2-12",
+          "type": "numerical",
+          "difficulty": "Hard",
+          "topic": "Solar Cell",
+          "question": "A solar cell of active area 2 cm^2 receives irradiance 100 mW/cm^2. It measures V_oc = 0.60 V, I_sc = 50 mA, and peak power output at V_m = 0.48 V, I_m = 45 mA. Find the Fill Factor and conversion efficiency.",
+          "answerText": "FF = 0.72 (72%); Efficiency = 10.8%",
+          "hint": "Calculate P_max = V_m * I_m, P_in = irradiance * area, then FF = P_max / (V_oc * I_sc) and eta = P_max / P_in.",
+          "explanation": "P_max = 0.48 * 45 mA = 21.6 mW. V_oc * I_sc = 0.60 * 50 mA = 30.0 mW. FF = 21.6 / 30.0 = 0.72 (72%). Incident power P_in = 100 mW/cm^2 * 2 cm^2 = 200 mW. Efficiency eta = (21.6 / 200) * 100% = 10.8%."
+        }
+      ]
+    }
+  ]
+}

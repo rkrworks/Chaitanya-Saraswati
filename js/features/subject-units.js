@@ -1,5 +1,166 @@
+import { getCourseShort, getScrollBehavior, parseUnitNumber } from "../core/search.js";
 import { getMaterialsForUnit } from "../logic/quiz-engine.js";
 import { renderMaterialCardHtml, renderWorkedSteps, wireWorkedSteppers } from "./subject-overview.js";
+
+/** @type {Map<string, Promise<Record<string, any> | null>>} */
+const practiceCache = new Map();
+
+/**
+ * Lazily loads `data/practice/<code>.json` with in-memory caching.
+ * @param {string} code
+ * @returns {Promise<Record<string, any> | null>}
+ */
+function loadPracticeSet(code) {
+  if (practiceCache.has(code)) return /** @type {Promise<Record<string, any> | null>} */ (practiceCache.get(code));
+  const loader =
+    window.CS_DATA && typeof window.CS_DATA.loadPractice === "function"
+      ? Promise.resolve()
+          .then(function () {
+            return window.CS_DATA.loadPractice(code);
+          })
+          .catch(function () {
+            return null;
+          })
+      : fetch("../data/practice/" + encodeURIComponent(code) + ".json")
+          .then(function (res) {
+            return res.ok ? res.json() : null;
+          })
+          .catch(function () {
+            return null;
+          });
+  practiceCache.set(code, loader);
+  return loader;
+}
+
+/**
+ * Renders the expandable inline practice preview for one unit.
+ * @param {HTMLElement} host
+ * @param {string} code
+ * @param {string} courseShort
+ * @param {Record<string, any>} unitObj
+ * @param {() => void} onOpenGuide
+ */
+function populatePracticePreview(host, code, courseShort, unitObj, onOpenGuide) {
+  const esc = window.CS.escapeHtml;
+  const fmt = function (/** @type {string} */ s) {
+    return window.CS.formatMath(s, code);
+  };
+  const uNum = Number(unitObj.unit);
+  host.innerHTML = '<p class="muted" style="font-size:0.875rem">Loading practice set...</p>';
+  loadPracticeSet(code).then(function (pData) {
+    const pUnit =
+      pData && Array.isArray(pData.units)
+        ? pData.units.find(function (/** @type {Record<string, any>} */ x) {
+            return Number(x.unit) === uNum;
+          })
+        : null;
+    const qs = pUnit && Array.isArray(pUnit.questions) ? pUnit.questions : [];
+    if (!qs.length) {
+      host.innerHTML =
+        '<div class="callout callout--warn" style="font-size:0.875rem">Practice set is not available yet for ' +
+        esc(courseShort) +
+        " Unit " +
+        uNum +
+        ". Try the MCQ Quiz tab or open the Study Guide PDF.</div>";
+      return;
+    }
+    host.innerHTML =
+      '<div class="row-wrap" style="justify-content:space-between;margin-bottom:8px">' +
+      '<strong><span class="subject-short">' +
+      esc(courseShort) +
+      "</span> · Unit " +
+      uNum +
+      " Practice Set (" +
+      qs.length +
+      " Qs)</strong>" +
+      '<button type="button" class="btn btn--sm btn--primary" data-open-split-from-preview="' +
+      uNum +
+      '">Open PDF + Questions Split View</button>' +
+      "</div>" +
+      '<div class="stack" style="gap:10px">' +
+      qs
+        .map(function (/** @type {Record<string, any>} */ q, /** @type {number} */ qi) {
+          const isMcq = q.type === "mcq" && Array.isArray(q.options) && q.options.length > 0;
+          const optsHtml = isMcq
+            ? '<div class="stack" style="gap:6px;margin-top:8px">' +
+              q.options
+                .map(function (/** @type {string} */ opt, /** @type {number} */ oi) {
+                  return (
+                    '<button type="button" class="btn btn--sm btn--secondary" style="justify-content:flex-start;text-align:left" data-qp-q="' +
+                    qi +
+                    '" data-qp-opt="' +
+                    oi +
+                    '" data-qp-ans="' +
+                    Number(q.answer) +
+                    '">' +
+                    String.fromCharCode(65 + oi) +
+                    ". " +
+                    fmt(opt) +
+                    "</button>"
+                  );
+                })
+                .join("") +
+              '<div class="muted" style="font-size:0.8125rem" data-qp-feedback="' +
+              qi +
+              '"></div>' +
+              "</div>"
+            : "";
+          return (
+            '<div class="glance-box">' +
+            '<div class="row-wrap" style="gap:6px;margin-bottom:6px">' +
+            '<span class="badge badge--accent mono">Q' +
+            (qi + 1) +
+            "</span>" +
+            '<span class="badge badge--neutral">' +
+            esc(String(q.type || "practice").toUpperCase()) +
+            "</span>" +
+            (q.difficulty ? '<span class="badge badge--neutral">' + esc(q.difficulty) + "</span>" : "") +
+            (q.topic ? '<span class="muted" style="font-size:0.8125rem">' + esc(q.topic) + "</span>" : "") +
+            "</div>" +
+            '<p style="font-weight:500">' +
+            fmt(q.question) +
+            "</p>" +
+            optsHtml +
+            (q.hint
+              ? '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:0.875rem;color:var(--action);font-weight:600">Hint</summary><p class="muted" style="font-size:0.875rem;margin-top:4px">' +
+                fmt(q.hint) +
+                "</p></details>"
+              : "") +
+            '<details style="margin-top:4px"><summary style="cursor:pointer;font-size:0.875rem;color:var(--action);font-weight:600">Answer &amp; Explanation</summary><p style="font-size:0.875rem;margin-top:4px">' +
+            (q.answerText ? "<strong>" + fmt(q.answerText) + "</strong><br>" : "") +
+            (q.explanation ? fmt(q.explanation) : "") +
+            "</p></details>" +
+            "</div>"
+          );
+        })
+        .join("") +
+      "</div>";
+
+    const splitBtn = host.querySelector("[data-open-split-from-preview]");
+    if (splitBtn) splitBtn.addEventListener("click", onOpenGuide);
+
+    host.querySelectorAll("[data-qp-opt]").forEach(function (optBtn) {
+      optBtn.addEventListener("click", function () {
+        const qIdx = optBtn.getAttribute("data-qp-q");
+        const picked = Number(optBtn.getAttribute("data-qp-opt"));
+        const ans = Number(optBtn.getAttribute("data-qp-ans"));
+        const fb = host.querySelector('[data-qp-feedback="' + qIdx + '"]');
+        const isCorrect = picked === ans;
+        host.querySelectorAll('[data-qp-q="' + qIdx + '"]').forEach(function (b) {
+          const idx = Number(b.getAttribute("data-qp-opt"));
+          b.classList.remove("btn--primary");
+          if (idx === ans) b.classList.add("btn--primary");
+        });
+        if (fb instanceof HTMLElement) {
+          fb.textContent = isCorrect
+            ? "Correct! Expand Answer & Explanation below for full steps."
+            : "Not quite — correct option is " + String.fromCharCode(65 + ans) + ".";
+          fb.style.color = isCorrect ? "var(--ok)" : "var(--err)";
+        }
+      });
+    });
+  });
+}
 
 /**
  * Render the Subject Units, Experiments, Personal Notes, and mounted Study Tools/Simulators.
@@ -14,11 +175,17 @@ export function renderUnitsPanel(unitsPanel, code, course, unitData, allMats) {
   if (!unitsPanel) return;
   const panelEl = unitsPanel;
   const esc = window.CS.escapeHtml;
+  const courseShort = getCourseShort(course);
   const fmt = function (/** @type {string} */ s) {
     return window.CS.formatMath(s, code);
   };
+  const orderedUnits = (unitData.units || [])
+    .slice()
+    .sort(function (/** @type {Record<string, any>} */ a, /** @type {Record<string, any>} */ b) {
+      return Number(a.unit) - Number(b.unit);
+    });
   const p = window.CS.getProgress();
-  const tocLinks = unitData.units
+  const tocLinks = orderedUnits
     .map(function (/** @type {Record<string, any>} */ u) {
       return '<a class="unit-toc-link" href="#unit-' + u.unit + '">Unit ' + u.unit + "</a>";
     })
@@ -53,7 +220,7 @@ export function renderUnitsPanel(unitsPanel, code, course, unitData, allMats) {
   }
   html += '<div id="simMount"></div>';
 
-  unitData.units.forEach(function (/** @type {Record<string, any>} */ u) {
+  orderedUnits.forEach(function (/** @type {Record<string, any>} */ u) {
     const done = window.CS.isUnitComplete(code, u.unit);
     const bmKey = "unit:" + code + "-U" + u.unit;
     const bmed = window.CS.isBookmarked(bmKey);
@@ -109,6 +276,19 @@ export function renderUnitsPanel(unitsPanel, code, course, unitData, allMats) {
       '<div id="unitAudioMount-' +
       u.unit +
       '" class="no-print"></div>' +
+      '<div class="unit-study-row no-print">' +
+      '<button type="button" class="btn btn--sm btn--primary" data-open-guide-unit="' +
+      u.unit +
+      '">Open Study Guide PDF + Questions</button>' +
+      '<button type="button" class="btn btn--sm btn--secondary" data-toggle-practice-unit="' +
+      u.unit +
+      '" aria-expanded="false" aria-controls="unitPracticePreview-' +
+      u.unit +
+      '">Practice Set (12 Qs)</button>' +
+      "</div>" +
+      '<div class="unit-quick-practice no-print" id="unitPracticePreview-' +
+      u.unit +
+      '" hidden></div>' +
       '<p class="muted" style="font-size:0.9375rem"><strong>Syllabus topics:</strong> ' +
       fmt(u.syllabusTopics) +
       "</p>" +
@@ -252,7 +432,7 @@ export function renderUnitsPanel(unitsPanel, code, course, unitData, allMats) {
     window.CS_SIMS.renderQuantumSimulator(simMount, code);
     window.CS_SIMS.renderElectronicsExplorer(simMount, code);
   }
-  unitData.units.forEach(function (/** @type {Record<string, any>} */ u) {
+  orderedUnits.forEach(function (/** @type {Record<string, any>} */ u) {
     const aHost = document.getElementById("unitAudioMount-" + u.unit);
     if (aHost && window.CS_TOOLS.renderAudioBar) {
       window.CS_TOOLS.renderAudioBar(aHost, [u.title + ". " + u.summary].concat(u.quickGlance || []), {
@@ -260,15 +440,74 @@ export function renderUnitsPanel(unitsPanel, code, course, unitData, allMats) {
       });
     }
   });
+  /** @param {Record<string, any>} uObj */
+  function openUnitStudyGuide(uObj) {
+    const uNum = Number(uObj.unit);
+    const pdfUrl = "../study-guides/" + code + "/" + code + "-unit-" + uNum + ".pdf";
+    if (window.CS_READER) {
+      window.CS_READER.open({
+        url: pdfUrl,
+        downloadUrl: pdfUrl,
+        fileName: code + "-unit-" + uNum + ".pdf",
+        title: uObj.title,
+        subtitle: courseShort + " · " + code + " · Unit " + uNum + " Study Guide",
+        courseCode: code,
+        courseShort: courseShort,
+        unit: uNum,
+        showQuestions: true
+      });
+      return;
+    }
+    const prevHost = document.getElementById("unitPracticePreview-" + uNum);
+    if (prevHost) {
+      prevHost.hidden = false;
+      prevHost.innerHTML =
+        '<div class="callout callout--warn">In-app PDF reader is not loaded yet. ' +
+        '<a href="' +
+        esc(pdfUrl) +
+        '" target="_blank" rel="noopener">Open Study Guide PDF directly</a>.</div>';
+    }
+  }
+
+  panelEl.querySelectorAll("button[data-open-guide-unit]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const uNum = Number(btn.getAttribute("data-open-guide-unit"));
+      const uObj = orderedUnits.find(function (/** @type {Record<string, any>} */ x) {
+        return Number(x.unit) === uNum;
+      });
+      if (uObj) openUnitStudyGuide(uObj);
+    });
+  });
+
+  panelEl.querySelectorAll("button[data-toggle-practice-unit]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const uNum = Number(btn.getAttribute("data-toggle-practice-unit"));
+      const uObj = orderedUnits.find(function (/** @type {Record<string, any>} */ x) {
+        return Number(x.unit) === uNum;
+      });
+      const host = document.getElementById("unitPracticePreview-" + uNum);
+      if (!uObj || !host) return;
+      const opening = host.hidden;
+      host.hidden = !opening;
+      btn.setAttribute("aria-expanded", opening ? "true" : "false");
+      if (opening && !host.getAttribute("data-loaded")) {
+        host.setAttribute("data-loaded", "1");
+        populatePracticePreview(host, code, courseShort, uObj, function () {
+          openUnitStudyGuide(uObj);
+        });
+      }
+    });
+  });
+
   panelEl.querySelectorAll("[data-share-unit]").forEach(function (b) {
     b.addEventListener("click", function () {
       const uNum = Number(b.getAttribute("data-share-unit"));
-      const uObj = unitData.units.find(function (/** @type {Record<string, any>} */ x) {
+      const uObj = orderedUnits.find(function (/** @type {Record<string, any>} */ x) {
         return Number(x.unit) === uNum;
       });
       if (uObj && window.CS_TOOLS.shareStudyCard) {
         window.CS_TOOLS.shareStudyCard({
-          badge: code + " · Unit " + uObj.unit,
+          badge: courseShort + " · " + code + " · Unit " + uObj.unit,
           title: uObj.title,
           lines: (uObj.quickGlance || []).slice(0, 6),
           url: location.href.split("#")[0] + "#unit-" + uObj.unit,
@@ -315,36 +554,45 @@ export function renderUnitsPanel(unitsPanel, code, course, unitData, allMats) {
       const item = allMats.find(function (x) {
         return x.id === matId;
       });
-      const rHost = document.getElementById("unitMatReader-" + uNum);
-      if (!item || !rHost) return;
-      if (window.CS_READER && window.innerWidth <= 900) {
+      if (!item) return;
+      if (window.CS_READER) {
+        const parsedUnit = parseUnitNumber(item.unit) || Number(uNum) || null;
         window.CS_READER.open({
           url: "../" + item.previewFile,
           downloadUrl: "../" + item.file,
           fileName: item.fileName,
           title: item.title,
-          matId: item.id
+          subtitle: courseShort + " · " + code + (item.unit ? " · " + item.unit : ""),
+          matId: item.id,
+          courseCode: code,
+          courseShort: courseShort,
+          unit: parsedUnit,
+          showQuestions: true
         });
         return;
       }
+      const rHost = document.getElementById("unitMatReader-" + uNum);
+      if (!rHost) return;
       const isImg = /\.(jpe?g|png|webp)$/i.test(item.previewFile);
       rHost.hidden = false;
       rHost.innerHTML =
         '<div class="callout">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
-        "<strong>Reading: " +
+        "<strong>" +
         esc(item.title) +
         " (" +
         esc(item.format) +
         ")</strong>" +
         '<div class="row-wrap">' +
-        '<button type="button" class="btn btn--sm btn--secondary open-mobile-unit-reader">Full-Screen Reader</button>' +
         '<a class="btn btn--sm btn--primary" href="../' +
         esc(item.file) +
         '" download="' +
         esc(item.fileName) +
         '">Download Original</a>' +
-        '<button type="button" class="btn btn--sm btn--secondary close-unit-reader">Close Reader</button>' +
+        '<a class="btn btn--sm btn--secondary" href="../' +
+        esc(item.previewFile) +
+        '" target="_blank" rel="noopener">Open Full Tab</a>' +
+        '<button type="button" class="btn btn--sm btn--secondary close-unit-reader">Close</button>' +
         "</div>" +
         "</div>" +
         (isImg
@@ -353,31 +601,15 @@ export function renderUnitsPanel(unitsPanel, code, course, unitData, allMats) {
             '" alt="' +
             esc(item.title) +
             '" style="max-width:100%;height:auto">'
-          : '<iframe class="pyq-frame" style="height:560px" title="' +
-            esc(item.title) +
-            '" src="../' +
-            esc(item.previewFile) +
-            '"></iframe>') +
+          : '<p class="muted">In-app PDF reader is not loaded yet. Use Open Full Tab or Download Original above.</p>') +
         "</div>";
-      const mobBtn = rHost.querySelector(".open-mobile-unit-reader");
-      if (mobBtn && window.CS_READER) {
-        mobBtn.addEventListener("click", function () {
-          window.CS_READER.open({
-            url: "../" + item.previewFile,
-            downloadUrl: "../" + item.file,
-            fileName: item.fileName,
-            title: item.title,
-            matId: item.id
-          });
-        });
-      }
       const closeReader = rHost.querySelector(".close-unit-reader");
       if (closeReader)
         closeReader.addEventListener("click", function () {
           rHost.hidden = true;
           rHost.innerHTML = "";
         });
-      rHost.scrollIntoView({ behavior: "smooth" });
+      rHost.scrollIntoView({ behavior: getScrollBehavior() });
     });
   });
 
