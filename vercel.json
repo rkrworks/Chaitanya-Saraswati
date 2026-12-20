@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/(assets|materials|pyq)/(.*)",
+      "source": "/(assets|materials|pyq|study-guides)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
