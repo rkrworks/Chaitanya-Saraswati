@@ -44,6 +44,9 @@ export function resolveMaterialHref(relPath, _remoteUrl) {
   void _remoteUrl;
   const path = String(relPath || "");
   if (!path) return "";
+  if (path.indexOf("materials/") === 0 && typeof location !== "undefined" && /^https?:$/i.test(location.protocol)) {
+    return "../" + path + "?v=blob2";
+  }
   return "../" + path;
 }
 

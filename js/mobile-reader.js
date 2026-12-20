@@ -95,6 +95,17 @@
       prefix = protoMatch[1] + protoMatch[2];
       rest = protoMatch[3] || "/";
     }
+    let suffix = "";
+    const hashIdx = rest.indexOf("#");
+    if (hashIdx !== -1) {
+      suffix = rest.slice(hashIdx);
+      rest = rest.slice(0, hashIdx);
+    }
+    const qIdx = rest.indexOf("?");
+    if (qIdx !== -1) {
+      suffix = rest.slice(qIdx) + suffix;
+      rest = rest.slice(0, qIdx);
+    }
     const encoded = rest
       .split("/")
       .map(function (seg) {
@@ -102,7 +113,7 @@
         return encodeURIComponent(decodeSegmentSafe(seg));
       })
       .join("/");
-    return prefix + encoded;
+    return prefix + encoded + suffix;
   }
 
   function parseUnitNumber(rawUnit) {
@@ -824,7 +835,7 @@
         let reason = "Server returned HTTP " + resp.status + " (" + (resp.statusText || "Unavailable") + ").";
         if (resp.status === 404 && isMaterialsPath) {
           reason =
-            "File not found (HTTP 404). Raw files inside materials/ are stored locally and are not bundled on Vercel deployments. Use the built-in Unit Study Guide PDF or Practice Questions instead.";
+            "File not found (HTTP 404). Try Retry or refresh the page; you can also open the built-in Unit Study Guide PDF or Practice Questions.";
         }
         return { ok: false, status: resp.status, reason: reason };
       }
@@ -868,24 +879,24 @@
       });
     }
 
-    function tryRangeGet() {
-      return fetch(encodedUrl, {
+    function tryRangeGet(targetUrl) {
+      return fetch(targetUrl, {
         method: "GET",
         headers: { Range: "bytes=0-1023" },
-        cache: "default"
+        cache: "no-cache"
       }).then(evaluateResponse);
     }
 
-    return fetch(encodedUrl, { method: "HEAD", cache: "default" })
+    return fetch(encodedUrl, { method: "HEAD", cache: "no-cache" })
       .then(function (resp) {
-        if (resp.status === 405 || resp.status === 501) {
-          return tryRangeGet();
+        if (resp.status === 405 || resp.status === 501 || resp.status === 404) {
+          return tryRangeGet(encodedUrl);
         }
         return evaluateResponse(resp);
       })
       .catch(function (headErr) {
         reportIssue("reader:precheck-head", headErr);
-        return tryRangeGet().catch(function (getErr) {
+        return tryRangeGet(encodedUrl).catch(function (getErr) {
           reportIssue("reader:precheck", getErr);
           return checkCacheFallback(getErr);
         });
